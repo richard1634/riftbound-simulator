@@ -52,6 +52,7 @@ export function Card({ card, small, medium, hideImage, onClick, onDoubleClick, o
       onDoubleClick={onDoubleClick}
       onContextMenu={onContextMenu}
       onMouseEnter={(e) => {
+        if (def.cardType === 'RUNE') return; // no preview for runes
         const rect = e.currentTarget.getBoundingClientRect();
         setPreviewCard(card.instanceId, rect.left + rect.width / 2, rect.top + rect.height / 2);
       }}

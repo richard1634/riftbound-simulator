@@ -10,22 +10,16 @@ interface PlayerAreaProps {
   boardState: BoardState;
 }
 
-function OverlappingCards({ cards, cardWidth, cardHeight, maxWidth, size }: {
-  cards: any[]; cardWidth: number; cardHeight: number; maxWidth: number;
+function OverlappingCards({ cards, size }: {
+  cards: any[]; cardWidth?: number; cardHeight?: number;
   size?: 'small' | 'medium' | 'full';
 }) {
-  const count = cards.length;
-  const gap = 6;
-  const totalNatural = count * (cardWidth + gap);
-  const offset = totalNatural > maxWidth
-    ? Math.max(20, (maxWidth - cardWidth) / Math.max(count - 1, 1))
-    : cardWidth + gap;
-  const containerWidth = Math.min(totalNatural, maxWidth);
   const s = size ?? 'full';
+
   return (
-    <div style={{ position: 'relative', height: cardHeight, width: containerWidth }}>
-      {cards.map((c, i) => c && (
-        <div key={c.instanceId} style={{ position: 'absolute', left: i * offset, top: 0, zIndex: i }}>
+    <div style={{ display: 'flex', gap: 6, overflow: 'hidden', alignItems: 'flex-start' }}>
+      {cards.map((c) => c && (
+        <div key={c.instanceId} style={{ flexShrink: 1, minWidth: 30 }}>
           <DraggableCard card={c} small={s === 'small'} medium={s === 'medium'} />
         </div>
       ))}
@@ -33,40 +27,36 @@ function OverlappingCards({ cards, cardWidth, cardHeight, maxWidth, size }: {
   );
 }
 
-/** Rune pool with overlapping cards when crowded */
+/** Rune pool — 2 rows of up to 6, uses CSS flex shrink to handle tight space */
 function RunePoolCards({ cards, onRecycle }: { cards: any[]; onRecycle: (id: string) => void }) {
-  const count = cards.length;
-  if (count === 0) return null;
+  if (cards.length === 0) return null;
 
-  const CARD_W = 118;
-  const CARD_H = 165;
-  const MAX_WIDTH = 500;
-  const gap = 4;
-  const totalNatural = count * (CARD_W + gap);
-  const offset = totalNatural > MAX_WIDTH
-    ? Math.max(22, (MAX_WIDTH - CARD_W) / Math.max(count - 1, 1))
-    : CARD_W + gap;
-  const containerWidth = Math.min(totalNatural, MAX_WIDTH);
+  const COLS = 6;
+  const row1 = cards.slice(0, COLS);
+  const row2 = cards.slice(COLS);
+
+  const renderCard = (c: any) => c && (
+    <div key={c.instanceId} style={{ position: 'relative', flexShrink: 1, minWidth: 30 }}>
+      <DraggableCard card={c} small />
+      <button
+        onClick={(e) => { e.stopPropagation(); onRecycle(c.instanceId); }}
+        title="Recycle to rune deck"
+        style={{
+          position: 'absolute', bottom: 4, left: '50%', transform: 'translateX(-50%)',
+          padding: '2px 8px', fontSize: 8, fontWeight: 700,
+          background: 'rgba(142,68,173,0.85)', color: 'white',
+          border: '1px solid rgba(255,255,255,0.7)', borderRadius: 4,
+          cursor: 'pointer', backdropFilter: 'blur(2px)',
+          zIndex: 10,
+        }}
+      >Recycle</button>
+    </div>
+  );
 
   return (
-    <div style={{ position: 'relative', height: CARD_H + 16, width: containerWidth }}>
-      {cards.map((c, i) => c && (
-        <div key={c.instanceId} style={{
-          position: 'absolute', left: i * offset, top: 0, zIndex: i,
-        }}>
-          <DraggableCard card={c} small />
-          <button
-            style={{
-              display: 'block', margin: '2px auto 0', padding: '0 4px',
-              fontSize: 7, background: '#8e44ad', color: 'white',
-              border: 'none', borderRadius: 2, cursor: 'pointer',
-              fontWeight: 600, lineHeight: '12px',
-            }}
-            onClick={() => onRecycle(c.instanceId)}
-            title="Recycle"
-          >Recycle</button>
-        </div>
-      ))}
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 4, overflow: 'hidden' }}>
+      <div style={{ display: 'flex', gap: 4 }}>{row1.map(renderCard)}</div>
+      {row2.length > 0 && <div style={{ display: 'flex', gap: 4 }}>{row2.map(renderCard)}</div>}
     </div>
   );
 }
@@ -143,45 +133,47 @@ export function PlayerArea({ player, boardState }: PlayerAreaProps) {
 
         {/* Base zone */}
         <DropZone id={`${player.id}-field`} style={st.baseZone}>
+          <div style={st.zonePinnedLabel}>BASE</div>
           <DropZone id={`${player.id}-base`} style={{ display: 'contents' }}>
             {baseCards.length > 0
-              ? <OverlappingCards cards={baseCards} cardWidth={170} cardHeight={238} maxWidth={400} size="medium" />
-              : <span style={st.emptyLabel}>Base</span>}
+              ? <OverlappingCards cards={baseCards} cardWidth={170} cardHeight={238} size="medium" />
+              : null}
           </DropZone>
         </DropZone>
 
         <div style={st.baseSep} />
 
-        {/* Rune Pool — overlapping when crowded */}
+        {/* Rune Pool */}
         <DropZone id={`${player.id}-runePool`} style={st.runePoolInRow}>
-          <div style={st.slotLabel}>RUNE POOL ({player.runePool.length})</div>
+          <div style={st.zonePinnedLabel}>RUNE POOL ({player.runePool.length})</div>
           <RunePoolCards
             cards={player.runePool.map(id => boardState.cards[id]).filter(Boolean)}
             onRecycle={(id) => dispatchBoardAction({ type: 'RECYCLE_RUNE', playerId: player.id, runeInstanceId: id })}
           />
         </DropZone>
 
-        {/* Rune Deck */}
-        <div style={st.deckSlot} onClick={handleDrawRune} title="Channel a rune">
+        {/* Rune Deck — droppable: dragging a rune here puts it on top */}
+        <DropZone id={`${player.id}-runeDeck`} style={st.deckSlot}>
           <div style={st.slotLabel}>RUNES</div>
-          <div style={st.deckPile}>
+          <div style={st.deckPile} onClick={handleDrawRune} title="Channel a rune">
             <span style={st.deckCount}>{player.runeDeck.length}</span>
           </div>
-        </div>
+        </DropZone>
       </div>
     </div>
   );
 }
 
 const st: Record<string, React.CSSProperties> = {
-  container: { padding: '2px 12px', flexShrink: 0 },
-  row: { display: 'flex', gap: 6, alignItems: 'center' },
+  container: { padding: '2px 12px', flexShrink: 0, overflow: 'hidden' },
+  row: { display: 'flex', gap: 6, alignItems: 'center', overflow: 'hidden' },
 
-  slot: { display: 'flex', flexDirection: 'column', alignItems: 'center', flexShrink: 0 },
-  slotLabel: { fontSize: 8, color: 'rgba(255,255,255,0.5)', textTransform: 'uppercase' as const, letterSpacing: 1, marginBottom: 2 },
+  slot: { display: 'flex', flexDirection: 'column', alignItems: 'center', flexShrink: 1, minWidth: 0 },
+  slotLabel: { fontSize: 8, color: 'rgba(255,255,255,0.9)', textTransform: 'uppercase' as const, letterSpacing: 1, marginBottom: 2 },
   slotCard: {
-    width: SLOT_W, height: SLOT_H, borderRadius: 6, overflow: 'hidden',
-    border: '2px solid rgba(255,255,255,0.3)', background: '#111', position: 'relative' as const,
+    width: SLOT_W, maxWidth: SLOT_W, height: SLOT_H, borderRadius: 6, overflow: 'hidden',
+    border: '2px solid rgba(255,255,255,0.7)', background: '#111', position: 'relative' as const,
+    flexShrink: 1,
   },
   slotImg: { width: '100%', height: '100%', objectFit: 'cover', display: 'block' },
   slotPlaceholder: { width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#444', fontSize: 11 },
@@ -190,12 +182,18 @@ const st: Record<string, React.CSSProperties> = {
 
 
   baseZone: {
-    flex: 1, display: 'flex', padding: 4, height: 254, overflow: 'hidden',
-    alignItems: 'center', justifyContent: 'center',
-    border: '1px dashed rgba(255,255,255,0.2)', borderRadius: 8,
+    flex: 2, display: 'flex', padding: 4, height: 254, overflow: 'hidden',
+    minWidth: 200, alignItems: 'center', justifyContent: 'center',
+    border: '1px dashed rgba(255,255,255,0.7)', borderRadius: 8,
+    position: 'relative' as const,
   },
-  baseSep: { width: 1, height: 200, background: 'rgba(255,255,255,0.15)', flexShrink: 0 },
-  runePoolInRow: { display: 'flex', flexDirection: 'column' as const, gap: 2, flex: 0.5 },
+  baseSep: { width: 1, height: 200, background: 'rgba(255,255,255,0.5)', flexShrink: 0 },
+  runePoolInRow: {
+    display: 'flex', flexDirection: 'column' as const, gap: 2,
+    flex: 1, minWidth: 150, overflow: 'hidden',
+    height: 254, justifyContent: 'center', position: 'relative' as const,
+    border: '1px dashed rgba(255,255,255,0.7)', borderRadius: 8, padding: 4,
+  },
   deckSlot: { display: 'flex', flexDirection: 'column' as const, alignItems: 'center', gap: 2, flexShrink: 0 },
   deckPile: {
     width: 118, height: 165, borderRadius: 6, cursor: 'pointer',
@@ -203,5 +201,11 @@ const st: Record<string, React.CSSProperties> = {
     display: 'flex', alignItems: 'center', justifyContent: 'center',
   },
   deckCount: { fontSize: 22, fontWeight: 800, color: '#e0e0e0' },
-  emptyLabel: { fontSize: 9, color: 'rgba(255,255,255,0.35)', fontStyle: 'italic' },
+  zonePinnedLabel: {
+    position: 'absolute' as const, top: 4, left: 8,
+    fontSize: 10, fontWeight: 700, color: 'rgba(255,255,255,0.9)',
+    textTransform: 'uppercase' as const, letterSpacing: 1,
+    zIndex: 5, pointerEvents: 'none' as const,
+  },
+  emptyLabel: { fontSize: 9, color: 'rgba(255,255,255,0.8)', fontStyle: 'italic' },
 };

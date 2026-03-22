@@ -37,7 +37,11 @@ export function GameBoard() {
   useSoloTestMode();
 
   const sensors = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 5 } }));
-  const handleDragStart = useCallback((e: DragStartEvent) => setActiveDragId(e.active.id as string), []);
+  const { setPreviewCard } = useGameStore();
+  const handleDragStart = useCallback((e: DragStartEvent) => {
+    setActiveDragId(e.active.id as string);
+    setPreviewCard(null); // dismiss preview during drag
+  }, [setPreviewCard]);
   const handleDragEnd = useCallback((event: DragEndEvent) => {
     setActiveDragId(null);
     if (!boardState || !event.over) return;
@@ -46,9 +50,12 @@ export function GameBoard() {
     const cardId = event.active.id as string;
     const target = parseDropZoneId(event.over.id as string);
     if (!target) return;
+    // Dragging to rune deck puts card on top (index 0)
+    const toIndex = target.zone === Zone.RUNE_DECK ? 0 : undefined;
     dispatchBoardAction({
       type: 'MOVE_CARD', playerId: boardState.players[playerIndex]!.id, cardInstanceId: cardId,
       toZone: { playerId: target.playerId, zone: target.zone, battlefieldId: target.battlefieldId },
+      toIndex,
     });
   }, [boardState, playerIndex, dispatchBoardAction]);
 
@@ -157,51 +164,30 @@ export function GameBoard() {
           </div>
         )}
 
-        {/* Main content: left log, center board, right preview */}
+        {/* Board content */}
         <div style={s.mainContent}>
-          {/* Left column: log + score */}
-          <div style={s.leftColumn}>
-            <div style={s.logPanel}>
-              <div style={s.logTitle}>Game Log</div>
-              {boardState.log.slice(-12).map((entry, i) => (
-                <div key={i} style={s.logEntry}>{entry.message}</div>
-              ))}
+          {/* Top section: log + score on left, opponent area on right */}
+          <div style={s.topSection}>
+            <div style={s.logScoreColumn}>
+              <div style={s.logPanel}>
+                <div style={s.logTitle}>Game Log</div>
+                {boardState.log.slice(-8).map((entry, i) => (
+                  <div key={i} style={s.logEntry}>{entry.message}</div>
+                ))}
+              </div>
             </div>
 
-            {/* Score counter */}
-            <div style={s.scorePanel}>
-              <div style={s.scoreSide}>
-                <div style={s.scorePlayerName}>{myPlayer.name}</div>
-                <div style={s.scoreRow}>
-                  <button style={s.scoreBtn} onClick={() => dispatchBoardAction({ type: 'SET_SCORE', playerId: myPlayer.id, targetPlayerId: myPlayer.id, score: myPlayer.score - 1 })}>-</button>
-                  <div style={s.scoreNum}>{myPlayer.score}</div>
-                  <button style={s.scoreBtn} onClick={() => dispatchBoardAction({ type: 'SET_SCORE', playerId: myPlayer.id, targetPlayerId: myPlayer.id, score: myPlayer.score + 1 })}>+</button>
-                </div>
-              </div>
-              <div style={s.scoreVs}>vs</div>
-              <div style={s.scoreSide}>
-                <div style={s.scorePlayerName}>{oppPlayer.name}</div>
-                <div style={s.scoreRow}>
-                  <button style={s.scoreBtn} onClick={() => dispatchBoardAction({ type: 'SET_SCORE', playerId: myPlayer.id, targetPlayerId: oppPlayer.id, score: oppPlayer.score - 1 })}>-</button>
-                  <div style={s.scoreNum}>{oppPlayer.score}</div>
-                  <button style={s.scoreBtn} onClick={() => dispatchBoardAction({ type: 'SET_SCORE', playerId: myPlayer.id, targetPlayerId: oppPlayer.id, score: oppPlayer.score + 1 })}>+</button>
-                </div>
+            <div style={s.oppColumn}>
+              <PlayerArea player={oppPlayer} boardState={boardState} />
+              <div style={s.oppHand}>
+                {Array.from({ length: oppPlayer.hand.length }, (_, i) => <div key={i} style={s.oppCardBack} />)}
+                <span style={s.handCount}>{oppPlayer.hand.length}</span>
               </div>
             </div>
           </div>
 
-          {/* Center: opponent, battlefields, player */}
-          <div style={s.centerColumn}>
-            <PlayerArea player={oppPlayer} boardState={boardState} />
-
-            {/* Opponent hand */}
-            <div style={s.oppHand}>
-              {Array.from({ length: oppPlayer.hand.length }, (_, i) => <div key={i} style={s.oppCardBack} />)}
-              <span style={s.handCount}>{oppPlayer.hand.length}</span>
-            </div>
-
-            {/* Battlefields */}
-            <div style={s.battlefields}>
+          {/* Battlefields — full width below */}
+          <div style={s.battlefields}>
               {boardState.battlefields.map((bf, bfIdx) => {
                 const bfDef = getCardDef(bf.definitionId);
                 const myUnits = bf.units.filter(id => boardState.cards[id]?.ownerId === myPlayer.id);
@@ -264,9 +250,32 @@ export function GameBoard() {
                 );
               })}
               {boardState.battlefields.length === 0 && <div style={s.noBattlefields}>No battlefields yet</div>}
-            </div>
+          </div>
 
+          {/* My area — offset to align with opponent (log column is 220px + 1px border) */}
+          <div style={{ marginLeft: 221 }}>
             <PlayerArea player={myPlayer} boardState={boardState} />
+          </div>
+        </div>
+      </div>
+
+      {/* Score — fixed bottom left */}
+      <div style={s.scorePanelFixed}>
+        <div style={s.scoreSide}>
+          <div style={s.scorePlayerName}>{myPlayer.name}</div>
+          <div style={s.scoreRow}>
+            <button style={s.scoreBtn} onClick={() => dispatchBoardAction({ type: 'SET_SCORE', playerId: myPlayer.id, targetPlayerId: myPlayer.id, score: myPlayer.score - 1 })}>-</button>
+            <div style={s.scoreNum}>{myPlayer.score}</div>
+            <button style={s.scoreBtn} onClick={() => dispatchBoardAction({ type: 'SET_SCORE', playerId: myPlayer.id, targetPlayerId: myPlayer.id, score: myPlayer.score + 1 })}>+</button>
+          </div>
+        </div>
+        <div style={s.scoreVs}>vs</div>
+        <div style={s.scoreSide}>
+          <div style={s.scorePlayerName}>{oppPlayer.name}</div>
+          <div style={s.scoreRow}>
+            <button style={s.scoreBtn} onClick={() => dispatchBoardAction({ type: 'SET_SCORE', playerId: myPlayer.id, targetPlayerId: oppPlayer.id, score: oppPlayer.score - 1 })}>-</button>
+            <div style={s.scoreNum}>{oppPlayer.score}</div>
+            <button style={s.scoreBtn} onClick={() => dispatchBoardAction({ type: 'SET_SCORE', playerId: myPlayer.id, targetPlayerId: oppPlayer.id, score: oppPlayer.score + 1 })}>+</button>
           </div>
         </div>
       </div>
@@ -434,25 +443,30 @@ const s: Record<string, React.CSSProperties> = {
   passBtn: { padding: '5px 14px', borderRadius: 6, border: '1px solid rgba(255,255,255,0.3)', cursor: 'pointer', background: 'transparent', color: 'white', fontSize: 12 },
   showdownBtn: { padding: '3px 10px', borderRadius: 4, border: 'none', cursor: 'pointer', background: '#e94560', color: 'white', fontWeight: 700, fontSize: 11 },
 
-  // Main 3-column layout: log | board | (preview via CardPreview)
-  mainContent: { display: 'flex', flex: 1, overflow: 'hidden' },
+  mainContent: { display: 'flex', flexDirection: 'column' as const, flex: 1, overflow: 'auto', paddingBottom: 150 },
 
-  // Left column: log on top, score on bottom
-  leftColumn: {
+  // Top section: log+score on left, opponent area on right
+  topSection: { display: 'flex', flexShrink: 0 },
+  logScoreColumn: {
     width: 220, flexShrink: 0, display: 'flex', flexDirection: 'column' as const,
-    background: '#111', borderRight: '1px solid #1a1a2e',
+    background: '#111', borderRight: '1px solid #1a1a2e', borderBottom: '1px solid #1a1a2e',
   },
+  oppColumn: { flex: 1, minWidth: 0 },
   logPanel: {
-    flex: 1, overflowY: 'auto' as const, padding: 8, fontSize: 11, color: '#888',
+    flex: 1, overflowY: 'auto' as const, padding: 8, fontSize: 11, color: '#ccc',
   },
-  logTitle: { fontSize: 11, fontWeight: 700, color: '#555', textTransform: 'uppercase' as const, letterSpacing: 1, marginBottom: 6 },
+  logTitle: { fontSize: 11, fontWeight: 700, color: 'rgba(255,255,255,0.7)', textTransform: 'uppercase' as const, letterSpacing: 1, marginBottom: 6 },
   logEntry: { padding: '3px 0', borderBottom: '1px solid #1a1a1a' },
-  scorePanel: {
-    display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
-    padding: '10px 8px', borderTop: '1px solid #1a1a2e', flexShrink: 0,
+  scorePanelFixed: {
+    position: 'fixed' as const, bottom: 8, left: 8, zIndex: 25,
+    display: 'flex', alignItems: 'center', gap: 8,
+    padding: '8px 12px', background: 'rgba(17,17,17,0.95)',
+    border: '1px solid rgba(255,255,255,0.2)', borderRadius: 10,
+    boxShadow: '0 4px 16px rgba(0,0,0,0.5)',
+    pointerEvents: 'auto' as const,
   },
   scoreSide: { display: 'flex', flexDirection: 'column' as const, alignItems: 'center' },
-  scorePlayerName: { fontSize: 9, color: 'rgba(255,255,255,0.5)', marginBottom: 2 },
+  scorePlayerName: { fontSize: 9, color: 'rgba(255,255,255,0.7)', marginBottom: 2 },
   scoreRow: { display: 'flex', alignItems: 'center', gap: 4 },
   scoreBtn: {
     width: 22, height: 22, borderRadius: '50%', border: '1px solid #333',
@@ -460,10 +474,7 @@ const s: Record<string, React.CSSProperties> = {
     display: 'flex', alignItems: 'center', justifyContent: 'center',
   },
   scoreNum: { fontSize: 28, fontWeight: 800, color: '#e94560', lineHeight: 1, minWidth: 30, textAlign: 'center' as const },
-  scoreVs: { fontSize: 10, color: '#555' },
-
-  // Center column — the actual game board, overflow hidden so nothing escapes
-  centerColumn: { flex: 1, display: 'flex', flexDirection: 'column', minHeight: 0, overflow: 'auto', paddingBottom: 150 },
+  scoreVs: { fontSize: 10, color: '#888' },
 
   oppHand: { display: 'flex', gap: 2, justifyContent: 'center', padding: '1px', alignItems: 'center', flexShrink: 0 },
   oppCardBack: { width: 30, height: 42, borderRadius: 3, background: 'linear-gradient(135deg, #1a1a3e, #0f3460)', border: '1px solid #333' },
