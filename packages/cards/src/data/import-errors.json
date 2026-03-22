@@ -1,0 +1,5134 @@
+[
+  {
+    "id": "unl-131-219",
+    "name": "Abandon",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-179-298",
+    "name": "Acceptable Losses",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-056-298",
+    "name": "Adaptatron",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-001-221",
+    "name": "Against the Odds",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-066a-298",
+    "name": "Ahri, Alluring",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-066-298",
+    "name": "Ahri, Alluring",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-227-star-221",
+    "name": "Ahri, Inquisitive",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-227-221",
+    "name": "Ahri, Inquisitive",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-119-298",
+    "name": "Ahri, Inquisitive",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-119a-298",
+    "name": "Ahri, Inquisitive",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-109-221",
+    "name": "Akshan, Mischievous",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-230-298",
+    "name": "Albus Ferros",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-192-219",
+    "name": "Alpha Strike",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-169-221",
+    "name": "Altar of Memories",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-117-221",
+    "name": "Ancient Henge",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-131-221",
+    "name": "Ancient Warmonger",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-011-221",
+    "name": "Angle Shot",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-148-298",
+    "name": "Anivia, Primal",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogs-001-024",
+    "name": "Annie, Fiery",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogs-010-024",
+    "name": "Annie, Stubborn",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-224-star-221",
+    "name": "Aphelios, Exalted",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-049-221",
+    "name": "Aphelios, Exalted",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-224-221",
+    "name": "Aphelios, Exalted",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-041-221",
+    "name": "Apprentice Smith",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-200-221",
+    "name": "Arcane Shift",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-124-298",
+    "name": "Arena Bar",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-198-221",
+    "name": "Arise!",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-002-221",
+    "name": "Armed Assailant",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-169-219",
+    "name": "Ashe, Focused",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-061-221",
+    "name": "Aspiring Engineer",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-019-221",
+    "name": "Assembly Rig",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-170-219",
+    "name": "Atakhan",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-107-298",
+    "name": "Ava Achiever",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-050a-221",
+    "name": "Azir, Ascendant",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-050-221",
+    "name": "Azir, Ascendant",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-177a-221",
+    "name": "Azir, Sovereign",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-177-221",
+    "name": "Azir, Sovereign",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-161-221",
+    "name": "B.F. Sword",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-042-219",
+    "name": "Back Off",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-206-298",
+    "name": "Back to Back",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-242-298",
+    "name": "Baited Hook",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-228-star-221",
+    "name": "Bard, Mercurial",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-228-221",
+    "name": "Bard, Mercurial",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-079-221",
+    "name": "Bard, Mercurial",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-147a-219",
+    "name": "Baron Nashor",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-147-219",
+    "name": "Baron Nashor",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-012-221",
+    "name": "Battering Ram",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-132-221",
+    "name": "Beast Below",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-080-221",
+    "name": "Bellows Breath",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-125-298",
+    "name": "Bilgewater Bully",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-t02",
+    "name": "Bird",
+    "issues": [
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-121-221",
+    "name": "Black Market Broker",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-178-221",
+    "name": "Blade of the Ruined King",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-013-221",
+    "name": "Blast Corps Cadet",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogs-012-024",
+    "name": "Blast of Power",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-097-298",
+    "name": "Blastcone Fae",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-001-298",
+    "name": "Blazing Scorcher",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-019-219",
+    "name": "Blighted Battleaxe",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-025-298",
+    "name": "Blind Fury",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-067-298",
+    "name": "Blitzcrank, Impassive",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-057-298",
+    "name": "Block",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-162-221",
+    "name": "Blood Money",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-109-219",
+    "name": "Blood Rose",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-003-221",
+    "name": "Blood Rush",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-087a-219",
+    "name": "Blue Sentinel",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-087-219",
+    "name": "Blue Sentinel",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-151-221",
+    "name": "Bonds of Strength",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-118-221",
+    "name": "Boneshiver",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-133-221",
+    "name": "Boots of Swiftness",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-002-298",
+    "name": "Brazen Buccaneer",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-071-221",
+    "name": "Breakneck Mech",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-042-221",
+    "name": "Brutalizer",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-026-298",
+    "name": "Brynhir Thundersong",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-062-221",
+    "name": "Bubble Bot",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-091-221",
+    "name": "Buhru Captain",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-268-298",
+    "name": "Bullet Time",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-004-221",
+    "name": "Bushwhack",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-068-298",
+    "name": "Caitlyn, Patrolling",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-101-219",
+    "name": "Call to Battle",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-207-298",
+    "name": "Call to Glory",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-122-221",
+    "name": "Called Shot",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-127-298",
+    "name": "Cannon Barrage",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-015-298",
+    "name": "Captain Farron",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-081-221",
+    "name": "Card Sharp",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-149-298",
+    "name": "Carnivorous Snapvine",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-138-298",
+    "name": "Catalyst of Aeons",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-165-298",
+    "name": "Cemetery Attendant",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-128-298",
+    "name": "Challenge",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-043-298",
+    "name": "Charm",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-063-221",
+    "name": "Chemtech Cask",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-003-298",
+    "name": "Chemtech Enforcer",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-139-298",
+    "name": "Cithria of Cloudfield",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-004-298",
+    "name": "Cleave",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-044-298",
+    "name": "Clockwork Keeper",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-064-221",
+    "name": "Cloth Armor",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-092-221",
+    "name": "Combat Chef",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-031-219",
+    "name": "Combat Experience",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-231-298",
+    "name": "Commander Ledros",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-091-219",
+    "name": "Concentrate",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-129-298",
+    "name": "Confront",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-083-298",
+    "name": "Consult the Past",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-108-298",
+    "name": "Convergent Mutation",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-179-221",
+    "name": "Corina Veraza",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-123-221",
+    "name": "Corrupt Enforcer",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-194-221",
+    "name": "Counter Strike",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-130-298",
+    "name": "Crackshot Corsair",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-122-219",
+    "name": "Crescent Guardian",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-072-219",
+    "name": "Crescent Strike",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-154-219",
+    "name": "Crimson Pigeons",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-102-219",
+    "name": "Crowd Favorite",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-208-298",
+    "name": "Cruel Patron",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-134-221",
+    "name": "Cull",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-209-298",
+    "name": "Cull the Weak",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-148-219",
+    "name": "Cursed Sarcophagus",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-182-219",
+    "name": "Curtain Call",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-020-219",
+    "name": "Dancing Grenade",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-182-221",
+    "name": "Danger Zone",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-016-298",
+    "name": "Dangerous Duo",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-210-298",
+    "name": "Daring Poro",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-225-219",
+    "name": "Daring Poro",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-236-221",
+    "name": "Darius, Executioner",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-236-star-221",
+    "name": "Darius, Executioner",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-243a-298",
+    "name": "Darius, Executioner",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-243-298",
+    "name": "Darius, Executioner",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-027-298",
+    "name": "Darius, Trifarian",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-027a-298",
+    "name": "Darius, Trifarian",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-093-221",
+    "name": "Dauntless Vanguard",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-160-298",
+    "name": "Dazzling Aurora",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-161-298",
+    "name": "Deadbloom Predator",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-073-219",
+    "name": "Deadly Flourish",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-163-221",
+    "name": "Deathgrip",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogs-024-024",
+    "name": "Decisive Strike",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-196-221",
+    "name": "Defiant Dance",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-045-298",
+    "name": "Defy",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-092-219",
+    "name": "Demacian Diplomat",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-031-221",
+    "name": "Desert's Call",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-005-221",
+    "name": "Detonate",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-079-219",
+    "name": "Diana, Lunari",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-149-219",
+    "name": "Diana, No Longer Human",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-149a-219",
+    "name": "Diana, No Longer Human",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-094-221",
+    "name": "Direwing",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-032-221",
+    "name": "Disarming Rake",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-058-298",
+    "name": "Discipline",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-005-298",
+    "name": "Disintegrate",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-244-298",
+    "name": "Divine Judgment",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-095-221",
+    "name": "Doran's Blade",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-124-221",
+    "name": "Doran's Ring",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-033-221",
+    "name": "Doran's Shield",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-061-219",
+    "name": "Downstage Dramatics",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-147-221",
+    "name": "Downwell",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-109-298",
+    "name": "Dr. Mundo, Expert",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-164-221",
+    "name": "Drag Under",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-258-298",
+    "name": "Dragon's Rage",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-148-221",
+    "name": "Draven, Audacious",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-148a-221",
+    "name": "Draven, Audacious",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-028-298",
+    "name": "Draven, Showboat",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-020-221",
+    "name": "Draven, Vanquisher",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-020a-221",
+    "name": "Draven, Vanquisher",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-072-221",
+    "name": "Dropboarder",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-131-298",
+    "name": "Dune Drake",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-027-221",
+    "name": "Dunebreaker",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-084-298",
+    "name": "Eager Apprentice",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-006-221",
+    "name": "Eager Drakehound",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-059-298",
+    "name": "Eclipse Herald",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-139-221",
+    "name": "Edge of Night",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-110-298",
+    "name": "Ekko, Recurrent",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-118a-219",
+    "name": "Elder Dragon",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-118-219",
+    "name": "Elder Dragon",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-167-298",
+    "name": "Ember Monk",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-152-221",
+    "name": "Eminent Benefactor",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-043-221",
+    "name": "Emperor's Divide",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-046-298",
+    "name": "En Garde",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-098-298",
+    "name": "Energy Conduit",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-043-219",
+    "name": "Enthusiastic Promoter",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-134-219",
+    "name": "Existential Dread",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-073-221",
+    "name": "Experimental Hexplate",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-153-221",
+    "name": "Eye of the Herald",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-082a-221",
+    "name": "Ezreal, Dashing",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-082-221",
+    "name": "Ezreal, Dashing",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-149-221",
+    "name": "Ezreal, Prodigy",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-149a-221",
+    "name": "Ezreal, Prodigy",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-220-298",
+    "name": "Facebreaker",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-135-221",
+    "name": "Factory Recall",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-180-298",
+    "name": "Fading Memories",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-101-221",
+    "name": "Fae Dragon",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-125-221",
+    "name": "Fae Porter",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-211-298",
+    "name": "Faithful Manufactor",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-085-298",
+    "name": "Falling Comet",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-029-298",
+    "name": "Falling Star",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-034-221",
+    "name": "Feral Strength",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-021-221",
+    "name": "Ferrous Forerunner",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-168-298",
+    "name": "Fight or Flight",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogs-022-024",
+    "name": "Final Spark",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-047-298",
+    "name": "Find Your Center",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-110a-221",
+    "name": "Fiora, Peerless",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-110-221",
+    "name": "Fiora, Peerless",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-232-298",
+    "name": "Fiora, Victorious",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-180a-221",
+    "name": "Fiora, Worthy",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-180-221",
+    "name": "Fiora, Worthy",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogs-002-024",
+    "name": "Firestorm",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-132-298",
+    "name": "First Mate",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-140-221",
+    "name": "Fizz, Trickster",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-006-298",
+    "name": "Flame Chompers",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogs-011-024",
+    "name": "Flash",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-133-298",
+    "name": "Flurry of Blades",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-065-221",
+    "name": "Forecaster",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-212-298",
+    "name": "Forge of the Future",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-190-221",
+    "name": "Forgefire Cape",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-256-298",
+    "name": "Fox-Fire",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-011-219",
+    "name": "Fresh Beans",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-046-219",
+    "name": "Friendship",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-074-219",
+    "name": "Frigid Jewel",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-066-221",
+    "name": "Frigid Touch",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-067-221",
+    "name": "Frostcoat Cub",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-171-219",
+    "name": "Galio, Indefatigable",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-099-298",
+    "name": "Garbage Grabber",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogs-013-024",
+    "name": "Garen, Commander",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogs-007-024",
+    "name": "Garen, Rugged",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-068-221",
+    "name": "Gearhead",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-007-221",
+    "name": "Gem Jammer",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-100-298",
+    "name": "Gemcraft Seer",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-094-219",
+    "name": "Gemhand Hunter",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogs-008-024",
+    "name": "Gentlemen's Duel",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-008-298",
+    "name": "Get Excited!",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-165-221",
+    "name": "Glasc Mixologist",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-233-298",
+    "name": "Grand Strategem",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-051-221",
+    "name": "Guardian Angel",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-035-221",
+    "name": "Guardian of the Passage",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-154-221",
+    "name": "Guards!",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-264-298",
+    "name": "Guerilla Warfare",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-169-298",
+    "name": "Gust",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-075-219",
+    "name": "Gustwalker",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-088-219",
+    "name": "Gutter Palace",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-136-221",
+    "name": "Hard Bargain",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-234-298",
+    "name": "Harnessed Dragon",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-137-221",
+    "name": "Harpoon Squad",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-052-221",
+    "name": "Heart of Dark Ice",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-142-219",
+    "name": "Heedless Resurrection",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-111-298",
+    "name": "Heimerdinger, Inventor",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-140-298",
+    "name": "Herald of Scales",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-034-219",
+    "name": "Herald of Spring",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-111-221",
+    "name": "Here to Help",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-102-221",
+    "name": "Hexdrinker",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-083-221",
+    "name": "Hextech Anomaly",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-188-219",
+    "name": "Hextech Gauntlets",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-009-298",
+    "name": "Hextech Ray",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-213-298",
+    "name": "Hidden Blade",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogs-020-024",
+    "name": "Highlander",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-155-221",
+    "name": "Honest Broker",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-202-221",
+    "name": "Hostile Takeover",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-096-219",
+    "name": "Hunter's Machete",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-080-219",
+    "name": "Hwei, Brooding Painter",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-050-219",
+    "name": "Iascylla",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-248-298",
+    "name": "Icathian Rain",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-065-219",
+    "name": "Icevale Archer",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-037-298",
+    "name": "Immortal Phoenix",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-221-298",
+    "name": "Imperial Decree",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogs-003-024",
+    "name": "Incinerate",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-002-219",
+    "name": "Inferna",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-135-219",
+    "name": "Insightful Investigator",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-201-298",
+    "name": "Invert Timelines",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-027-219",
+    "name": "Inviolus Vox",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-225-221",
+    "name": "Irelia, Fervent",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-057a-221",
+    "name": "Irelia, Fervent",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-225-star-221",
+    "name": "Irelia, Fervent",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-057-221",
+    "name": "Irelia, Fervent",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-141a-221",
+    "name": "Irelia, Graceful",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-141-221",
+    "name": "Irelia, Graceful",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-017-298",
+    "name": "Iron Ballista",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-177-219",
+    "name": "Ivern, Friend to All",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-177a-219",
+    "name": "Ivern, Friend to All",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-051-219",
+    "name": "Ivern, Nurturer",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-051a-219",
+    "name": "Ivern, Nurturer",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-142-221",
+    "name": "Jae Medarda",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-053-221",
+    "name": "Janna, Savior",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-103-221",
+    "name": "Jaull-Fish",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-054-221",
+    "name": "Jax, Unmatched",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-054a-221",
+    "name": "Jax, Unmatched",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-119a-221",
+    "name": "Jax, Unrelenting",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-119-221",
+    "name": "Jax, Unrelenting",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-084-221",
+    "name": "Jayce, Man of Progress",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-086-298",
+    "name": "Jeweled Colossus",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-089a-219",
+    "name": "Jhin, Meticulous Killer",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-089-219",
+    "name": "Jhin, Meticulous Killer",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-022a-219",
+    "name": "Jhin, Murderous Artist",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-022-219",
+    "name": "Jhin, Murderous Artist",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-030a-298",
+    "name": "Jinx, Demolitionist",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-030-298",
+    "name": "Jinx, Demolitionist",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-202a-298",
+    "name": "Jinx, Rebel",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-202-298",
+    "name": "Jinx, Rebel",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-038-298",
+    "name": "Kadregrin the Infernal",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-112-298",
+    "name": "Kai'Sa, Evolutionary",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-112a-298",
+    "name": "Kai'Sa, Evolutionary",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-039a-298",
+    "name": "Kai'Sa, Survivor",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-039-298",
+    "name": "Kai'Sa, Survivor",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-237-star-221",
+    "name": "Karma, Channeler",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-237-221",
+    "name": "Karma, Channeler",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-235-298",
+    "name": "Karma, Channeler",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-236-298",
+    "name": "Karthus, Eternal",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-112-221",
+    "name": "Kato the Arm",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-189-298",
+    "name": "Kayn, Unleashed",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-204-219",
+    "name": "Keeper's Verdict",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-119-219",
+    "name": "Kha'Zix, Evolving Hunter",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-119a-219",
+    "name": "Kha'Zix, Evolving Hunter",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-143a-219",
+    "name": "Kha'Zix, Mutating Horror",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-143-219",
+    "name": "Kha'Zix, Mutating Horror",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-237-298",
+    "name": "King's Edict",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-141-298",
+    "name": "Kinkou Monk",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-190-298",
+    "name": "Kog'Maw, Caustic",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-150-298",
+    "name": "Kraken Hunter",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-260-298",
+    "name": "Last Breath",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-150-221",
+    "name": "Last Rites",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-069-298",
+    "name": "Last Stand",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-096-221",
+    "name": "Laurent Bladekeeper",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-156-221",
+    "name": "Laurent Duelist",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-090-219",
+    "name": "LeBlanc, Everywhere at Once",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-090a-219",
+    "name": "LeBlanc, Everywhere at Once",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-087-298",
+    "name": "Lecturing Yordle",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-078a-298",
+    "name": "Lee Sin, Ascetic",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-078-298",
+    "name": "Lee Sin, Ascetic",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-151a-298",
+    "name": "Lee Sin, Centered",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-151-298",
+    "name": "Lee Sin, Centered",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-044-221",
+    "name": "Legion Quartermaster",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-010-298",
+    "name": "Legion Rearguard",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-238a-298",
+    "name": "Leona, Determined",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-238-298",
+    "name": "Leona, Determined",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-079-298",
+    "name": "Leona, Zealot",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-079a-298",
+    "name": "Leona, Zealot",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-058a-219",
+    "name": "Lillia, Protector of Dreams",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-058-219",
+    "name": "Lillia, Protector of Dreams",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-190-219",
+    "name": "Lilting Lullaby",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-036-221",
+    "name": "Lonely Poro",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-221-219",
+    "name": "Lonely Poro",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-022-221",
+    "name": "Long Sword",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-156-219",
+    "name": "Loyal Poro",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-126-221",
+    "name": "Loyal Pup",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-028-221",
+    "name": "Lucian, Gunslinger",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-028a-221",
+    "name": "Lucian, Gunslinger",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-113a-221",
+    "name": "Lucian, Merciless",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-113-221",
+    "name": "Lucian, Merciless",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogs-014-024",
+    "name": "Lux, Crownguard",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogs-006-024",
+    "name": "Lux, Illuminated",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-239-298",
+    "name": "Machine Evangel",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-191-298",
+    "name": "Maddened Marauder",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-163-219",
+    "name": "Mageseeker Investigator",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-070-298",
+    "name": "Mageseeker Warden",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-011-298",
+    "name": "Magma Wurm",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-113-298",
+    "name": "Malzahar, Fanatic",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-114-221",
+    "name": "Marching Orders",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-060-298",
+    "name": "Mask of Foresight",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-127-221",
+    "name": "Master Bingwen",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-113-219",
+    "name": "Master Yi, Tempered",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-113a-219",
+    "name": "Master Yi, Tempered",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-059-219",
+    "name": "Master Yi, Unstoppable",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-059a-219",
+    "name": "Master Yi, Unstoppable",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-048-298",
+    "name": "Meditation",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-088-298",
+    "name": "Mega-Mech",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-126-219",
+    "name": "Megatusk",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-192-298",
+    "name": "Mindsplitter",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-014-221",
+    "name": "Minotaur Reckoner",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-200-219",
+    "name": "Mirror Image",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-003-219",
+    "name": "Mischievous Marai",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-193-298",
+    "name": "Miss Fortune, Buccaneer",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-193a-298",
+    "name": "Miss Fortune, Buccaneer",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-162a-298",
+    "name": "Miss Fortune, Captain",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-162-298",
+    "name": "Miss Fortune, Captain",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-152-298",
+    "name": "Mistfall",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-134-298",
+    "name": "Mobilize",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-198-219",
+    "name": "Moonfall",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-170-298",
+    "name": "Morbid Return",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-047-219",
+    "name": "Mosstomper",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-142-298",
+    "name": "Mountain Drake",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-101-298",
+    "name": "Mushroom Pouch",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-036-219",
+    "name": "Mutated Mouser",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-224-219",
+    "name": "Mystic Poro",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-171-298",
+    "name": "Mystic Poro",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-080-298",
+    "name": "Mystic Reversal",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-037-221",
+    "name": "Navori Scout",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-055-221",
+    "name": "Needlessly Large Yordle",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-114-219",
+    "name": "Nidalee, Cat Form",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-115-219",
+    "name": "Nilah, Joyful Ascetic",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-194-298",
+    "name": "Nocturne, Horrifying",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-045-221",
+    "name": "Not So Fast",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-222-298",
+    "name": "Noxian Drummer",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-254-298",
+    "name": "Noxian Guillotine",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-012-298",
+    "name": "Noxus Hopeful",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-018-298",
+    "name": "Noxus Saboteur",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-204-221",
+    "name": "On the Hunt",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-090-298",
+    "name": "Orb of Regret",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-058-221",
+    "name": "Ornn, Blacksmith",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-058a-221",
+    "name": "Ornn, Blacksmith",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-085a-221",
+    "name": "Ornn, Forge God",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-085-221",
+    "name": "Ornn, Forge God",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-153-298",
+    "name": "Overt Operation",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-128-221",
+    "name": "Overzealous Fan",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-181-298",
+    "name": "Pack of Wonders",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-135-298",
+    "name": "Pakaa Cub",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-071-298",
+    "name": "Party Favors",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-223-298",
+    "name": "Peak Guardian",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-015-221",
+    "name": "Perched Grimwyrm",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-104-221",
+    "name": "Petricite Monument",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-215-298",
+    "name": "Petty Officer",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-074-221",
+    "name": "Pickpocket",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-023-221",
+    "name": "Piercing Light",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-143-298",
+    "name": "Pirate's Haven",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-091-298",
+    "name": "Pit Crew",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-136-298",
+    "name": "Pit Rookie",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-049-298",
+    "name": "Playful Phantom",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-069-221",
+    "name": "Plundering Poro",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-222-219",
+    "name": "Plundering Poro",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-061-298",
+    "name": "Poro Herder",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-046-221",
+    "name": "Poro Snax",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-102-298",
+    "name": "Portal Rescue",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-203-298",
+    "name": "Possession",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-220-219",
+    "name": "Pouty Poro",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-013-298",
+    "name": "Pouty Poro",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-087-221",
+    "name": "Premonition",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-154-298",
+    "name": "Primal Strength",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-075-221",
+    "name": "Prize of Progress",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-076-221",
+    "name": "Production Surge",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-114-298",
+    "name": "Progress Day",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-115-298",
+    "name": "Promising Future",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-097-221",
+    "name": "Punch First",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-028a-219",
+    "name": "Pyke, Dockside Butcher",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-028-219",
+    "name": "Pyke, Dockside Butcher",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-145a-219",
+    "name": "Pyke, Returned",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-145-219",
+    "name": "Pyke, Returned",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-155-298",
+    "name": "Qiyana, Victorious",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-191-221",
+    "name": "Rabadon's Deathcrown",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-031-298",
+    "name": "Raging Firebrand",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-019-298",
+    "name": "Raging Soul",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-166-221",
+    "name": "Rally the Troops",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-103-298",
+    "name": "Ravenbloom Student",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-032-298",
+    "name": "Ravenborn Tome",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-172-298",
+    "name": "Rebuke",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-271-298",
+    "name": "Recruit (DE)",
+    "issues": [
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-272-298",
+    "name": "Recruit (NX)",
+    "issues": [
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-273-298",
+    "name": "Recruit (ZN)",
+    "issues": [
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogs-015-024",
+    "name": "Recruit the Vanguard",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-016-221",
+    "name": "Recurve Bow",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-t06",
+    "name": "Reflection",
+    "issues": [
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-062-298",
+    "name": "Reinforce",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-029a-221",
+    "name": "Rek'Sai, Breacher",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-029-221",
+    "name": "Rek'Sai, Breacher",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-170a-221",
+    "name": "Rek'Sai, Swarm Queen",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-170-221",
+    "name": "Rek'Sai, Swarm Queen",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-184-221",
+    "name": "Relentless Pursuit",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-024-221",
+    "name": "Rell, Magnetic",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-171a-221",
+    "name": "Renata Glasc, Industrialist",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-171-221",
+    "name": "Renata Glasc, Industrialist",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-088-221",
+    "name": "Renata Glasc, Mastermind",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-088a-221",
+    "name": "Renata Glasc, Mastermind",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-025-221",
+    "name": "Rengar, Pouncing",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-120a-219",
+    "name": "Rengar, Trophy Hunter",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-120-219",
+    "name": "Rengar, Trophy Hunter",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-024-219",
+    "name": "Rengar, Unseen",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-024a-219",
+    "name": "Rengar, Unseen",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-104-298",
+    "name": "Retreat",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-195-298",
+    "name": "Rhasa the Sunderer",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-038-221",
+    "name": "Ribbon Dancer",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-173-298",
+    "name": "Ride the Wind",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-179-219",
+    "name": "Rift Herald",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-179a-219",
+    "name": "Rift Herald",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-206-221",
+    "name": "Riposte",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-092-298",
+    "name": "Riptide Rex",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-077-221",
+    "name": "Rocket Barrage",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-039-221",
+    "name": "Royal Entourage",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-157-221",
+    "name": "Royal Guard",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-105-221",
+    "name": "Ruin Runner",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-026-221",
+    "name": "Rumble, Hotheaded",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-026a-221",
+    "name": "Rumble, Hotheaded",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-089-221",
+    "name": "Rumble, Scrapper",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-089a-221",
+    "name": "Rumble, Scrapper",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-050-298",
+    "name": "Rune Prison",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-156-298",
+    "name": "Sabotage",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-172-221",
+    "name": "Sacred Shears",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-173-219",
+    "name": "Sacrifice",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-174-298",
+    "name": "Sai Scout",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-224-298",
+    "name": "Salvage",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-158-221",
+    "name": "Sandshifter",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-182-298",
+    "name": "Scrapheap",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-020-298",
+    "name": "Scrapyard Champion",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-157-219",
+    "name": "Scrutinizing Sergeant",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-098-221",
+    "name": "Sea Monkey",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-234-221",
+    "name": "Seal of Discord",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-204-298",
+    "name": "Seal of Discord",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-226-221",
+    "name": "Seal of Focus",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-081-298",
+    "name": "Seal of Focus",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-229-221",
+    "name": "Seal of Insight",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-120-298",
+    "name": "Seal of Insight",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-222-221",
+    "name": "Seal of Rage",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-040-298",
+    "name": "Seal of Rage",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-231-221",
+    "name": "Seal of Strength",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-163-298",
+    "name": "Seal of Strength",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-238-221",
+    "name": "Seal of Unity",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-245-298",
+    "name": "Seal of Unity",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-008-221",
+    "name": "Sentinel Adept",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-009-221",
+    "name": "Serrated Dirk",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-232-star-221",
+    "name": "Sett, Brawler",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-232-221",
+    "name": "Sett, Brawler",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-164a-298",
+    "name": "Sett, Brawler",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-164-298",
+    "name": "Sett, Brawler",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-240-298",
+    "name": "Sett, Kingpin",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-240a-298",
+    "name": "Sett, Kingpin",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-037-219",
+    "name": "Shadow Watcher",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-165-219",
+    "name": "Shadow's Call",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-033-298",
+    "name": "Shakedown",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-006-219",
+    "name": "Sharkling",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-241-298",
+    "name": "Shen, Kinkou",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-175-298",
+    "name": "Shipyard Skulker",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-106-221",
+    "name": "Show of Strength",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-270-298",
+    "name": "Showstopper",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-192-221",
+    "name": "Shurelya's Requiem",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-047-221",
+    "name": "Simian Ancestor",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-105-298",
+    "name": "Singularity",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-137-219",
+    "name": "Sinister Poro",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-266-298",
+    "name": "Siphon Power",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-120-221",
+    "name": "Sivir, Ambitious",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-120a-221",
+    "name": "Sivir, Ambitious",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-143-221",
+    "name": "Sivir, Mercenary",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-143a-221",
+    "name": "Sivir, Mercenary",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-014-298",
+    "name": "Sky Splitter",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-030-221",
+    "name": "Skyfall of Areion",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-007-219",
+    "name": "Smite",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-093-298",
+    "name": "Smoke Screen",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-176-298",
+    "name": "Sneaky Deckhand",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-216-298",
+    "name": "Soaring Scout",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-225-298",
+    "name": "Solari Chief",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-051-298",
+    "name": "Solari Shieldbearer",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-072-298",
+    "name": "Solari Shrine",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-073-298",
+    "name": "Sona, Harmonious",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-239-star-221",
+    "name": "Soraka, Wanderer",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-173-221",
+    "name": "Soraka, Wanderer",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-239-221",
+    "name": "Soraka, Wanderer",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-077-219",
+    "name": "Soul Shepherd",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-039-219",
+    "name": "Soul Sword",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-196-298",
+    "name": "Soulgorger",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-226-298",
+    "name": "Spectral Matron",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-186-221",
+    "name": "Spinning Axe",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-144-221",
+    "name": "Spirit Wheel",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-063-298",
+    "name": "Spirit's Refuge",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-144-298",
+    "name": "Spoils of War",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-t07",
+    "name": "Sprite",
+    "issues": [
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-274-298",
+    "name": "Sprite",
+    "issues": [
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-094-298",
+    "name": "Sprite Call",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-106-298",
+    "name": "Sprite Mother",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-183-298",
+    "name": "Stacked Deck",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-166-219",
+    "name": "Stalking Wolf",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-052-298",
+    "name": "Stalwart Poro",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-053-298",
+    "name": "Stand United",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-128-219",
+    "name": "Star-Crossed",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-177-298",
+    "name": "Stealthy Pursuer",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-048-221",
+    "name": "Stellacorn Herder",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-056-221",
+    "name": "Sterak's Gage",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-250-298",
+    "name": "Stormbringer",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-137-298",
+    "name": "Stormclaw Ursine",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-107-221",
+    "name": "Strike Down",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-095-298",
+    "name": "Stupefy",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-017-221",
+    "name": "Sudden Storm",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-021-298",
+    "name": "Sun Disc",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-054-298",
+    "name": "Sunlit Guardian",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-252-298",
+    "name": "Super Mega Death Rocket!",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-059-221",
+    "name": "Svellsongur",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-145-221",
+    "name": "Switcheroo",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-227-298",
+    "name": "Symbol of the Solari",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-074-298",
+    "name": "Taric, Protector",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-075-298",
+    "name": "Tasty Faefolk",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-197a-298",
+    "name": "Teemo, Scout",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-197-298",
+    "name": "Teemo, Scout",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-230-star-221",
+    "name": "Teemo, Strategist",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-230-221",
+    "name": "Teemo, Strategist",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-121a-298",
+    "name": "Teemo, Strategist",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-121-298",
+    "name": "Teemo, Strategist",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-078-221",
+    "name": "Temporal Portal",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-129-221",
+    "name": "Temptation",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-198-298",
+    "name": "The Harrowing",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-138-219",
+    "name": "The List",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-180-219",
+    "name": "The Ruination",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-184-298",
+    "name": "The Syren",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-090-221",
+    "name": "The Zero Drive",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-022-298",
+    "name": "Thermo Beam",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-116-298",
+    "name": "Thousand-Tailed Watcher",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-184-219",
+    "name": "Thrill of the Hunt",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-040-221",
+    "name": "Thwonk!",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-060-221",
+    "name": "Tianna Crownguard",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogs-018-024",
+    "name": "Tibbers",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-199-298",
+    "name": "Tideturner",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-122-298",
+    "name": "Time Warp",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-008-219",
+    "name": "Towering Pairofant",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-185-298",
+    "name": "Traveling Merchant",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-130-221",
+    "name": "Treasure Hunter",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-186-298",
+    "name": "Treasure Trove",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-217-298",
+    "name": "Trifarian Gloryseeker",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-115-221",
+    "name": "Trinity Force",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-174-221",
+    "name": "Trove Golem",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-159-221",
+    "name": "Trusty Ramhound",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-034-298",
+    "name": "Tryndamere, Barbarian",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-070-219",
+    "name": "Turn to Dust",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-200-298",
+    "name": "Twisted Fate, Gambler",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-157-298",
+    "name": "Udyr, Wildman",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-160-219",
+    "name": "Ultrasoft Poro",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-123-298",
+    "name": "Unchecked Power",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-178-298",
+    "name": "Undercover Agent",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-175-221",
+    "name": "Undertitan",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-168-219",
+    "name": "Undying Loyalty",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-023-298",
+    "name": "Unlicensed Armory",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-167-221",
+    "name": "Unsung Hero",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-145-298",
+    "name": "Unyielding Spirit",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-009-219",
+    "name": "Upstage Comedy",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-168-221",
+    "name": "Vanguard Armory",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogs-016-024",
+    "name": "Vanguard Attendant",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-218-298",
+    "name": "Vanguard Captain",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-228-298",
+    "name": "Vanguard Helm",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-219-298",
+    "name": "Vanguard Sergeant",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-223-star-221",
+    "name": "Vayne, Hunter",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-223-221",
+    "name": "Vayne, Hunter",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-035-298",
+    "name": "Vayne, Hunter",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-229-298",
+    "name": "Vengeance",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-099-221",
+    "name": "Veteran Poro",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-223-219",
+    "name": "Veteran Poro",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-146-221",
+    "name": "Vex, Cheerless",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-036-298",
+    "name": "Vi, Destructive",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-030a-219",
+    "name": "Vi, Hotheaded",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-030-219",
+    "name": "Vi, Hotheaded",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-117-298",
+    "name": "Viktor, Innovator",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-117a-298",
+    "name": "Viktor, Innovator",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-246-298",
+    "name": "Viktor, Leader",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-246a-298",
+    "name": "Viktor, Leader",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-060-219",
+    "name": "Vilemaw",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-060a-219",
+    "name": "Vilemaw",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-010-221",
+    "name": "Void Drone",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-018-221",
+    "name": "Void Hatchling",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-188-221",
+    "name": "Void Rush",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-024-298",
+    "name": "Void Seeker",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-041-298",
+    "name": "Volibear, Furious",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-041a-298",
+    "name": "Volibear, Furious",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-158a-298",
+    "name": "Volibear, Imposing",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-158-298",
+    "name": "Volibear, Imposing",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-070-221",
+    "name": "Wages of Pain",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-130-219",
+    "name": "Walking Roost",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-146-298",
+    "name": "Wallop",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-108-221",
+    "name": "Warmog's Armor",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-159-298",
+    "name": "Warwick, Hunter",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-096-298",
+    "name": "Watchful Sentry",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-187-298",
+    "name": "Whirlwind",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-082-298",
+    "name": "Whiteflame Protector",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-055-298",
+    "name": "Wielder of Water",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-147-298",
+    "name": "Wildclaw Shaman",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-108-219",
+    "name": "Wily Newtfish",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-064-298",
+    "name": "Wind Wall",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-138-221",
+    "name": "Windsinger",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-065-298",
+    "name": "Wizened Elder",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-086-221",
+    "name": "World Atlas",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-118-298",
+    "name": "Wraith of Echoes",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-176-221",
+    "name": "Xin Zhao, Vigilant",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-076a-298",
+    "name": "Yasuo, Remorseful",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-076-298",
+    "name": "Yasuo, Remorseful",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-205-298",
+    "name": "Yasuo, Windrider",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-235-star-221",
+    "name": "Yasuo, Windrider",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-205a-298",
+    "name": "Yasuo, Windrider",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-235-221",
+    "name": "Yasuo, Windrider",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogs-009-024",
+    "name": "Yi, Honed",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogs-004-024",
+    "name": "Yi, Meditative",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-116-221",
+    "name": "Yone, Blademaster",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-233-221",
+    "name": "Yone, Blademaster",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-233-star-221",
+    "name": "Yone, Blademaster",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-100-221",
+    "name": "Yordle Explorer",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-056-219",
+    "name": "Yuumi, Magical Cat",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "sfd-160-221",
+    "name": "Zaun Punk",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-188-298",
+    "name": "Zaunite Bouncer",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-262-298",
+    "name": "Zenith Blade",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogs-005-024",
+    "name": "Zephyr Sage",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  },
+  {
+    "id": "ogn-077-298",
+    "name": "Zhonya's Hourglass",
+    "issues": [
+      "energyCost: Expected number, received object"
+    ]
+  },
+  {
+    "id": "unl-086-219",
+    "name": "Zilean, Time Mage",
+    "issues": [
+      "energyCost: Expected number, received object",
+      "might: Expected number, received object"
+    ]
+  }
+]
