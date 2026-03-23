@@ -806,6 +806,50 @@ export function GameBoard() {
           </button>
         </div>
 
+        {/* Priority indicator — always visible when someone has priority to respond */}
+        {(() => {
+          const chainPriorityId = useGameStore.getState().chainPriorityPlayerId;
+          const showdown = boardState.showdown;
+          let priorityMessage = '';
+          let isYourPriority = false;
+
+          if (showdown) {
+            if (showdown.phase === 'DECLARED') {
+              const defName = boardState.players.find(p => p.id === showdown.defendingPlayerId)?.name ?? '?';
+              priorityMessage = `${defName} — You may play Reaction spells or Pass`;
+              isYourPriority = showdown.defendingPlayerId === myPlayer.id;
+            } else if (showdown.phase === 'RESPONDING') {
+              const atkName = boardState.players.find(p => p.id === showdown.attackingPlayerId)?.name ?? '?';
+              priorityMessage = `${atkName} — You may respond or Pass`;
+              isYourPriority = showdown.attackingPlayerId === myPlayer.id;
+            } else if (showdown.phase === 'RESOLVING') {
+              priorityMessage = 'Both players passed — Combat resolving!';
+              isYourPriority = true;
+            }
+          } else if (chainPriorityId && chainCards.length > 0) {
+            const prioName = boardState.players.find(p => p.id === chainPriorityId)?.name ?? '?';
+            priorityMessage = `${prioName} has priority — Play Reaction spells or Pass`;
+            isYourPriority = chainPriorityId === myPlayer.id;
+          }
+
+          if (!priorityMessage) return null;
+
+          return (
+            <div style={{
+              ...s.priorityBar,
+              background: isYourPriority
+                ? 'linear-gradient(90deg, #27ae60, #2ecc71)'
+                : 'linear-gradient(90deg, #e74c3c, #c0392b)',
+              animation: isYourPriority ? 'reactGlow 1s ease-in-out infinite' : undefined,
+            }}>
+              <span style={s.priorityIcon}>{isYourPriority ? '🟢' : '🔴'}</span>
+              <span style={s.priorityMessage}>
+                {isYourPriority ? 'YOUR PRIORITY — ' : ''}{priorityMessage}
+              </span>
+            </div>
+          );
+        })()}
+
         {/* SHOWDOWN — prominent full-width banner */}
         {boardState.showdown && (() => {
           const sd = boardState.showdown;
@@ -1415,6 +1459,14 @@ const s: Record<string, React.CSSProperties> = {
   endTurnBtn: { padding: '6px 18px', borderRadius: 6, border: 'none', cursor: 'pointer', background: '#e94560', color: 'white', fontWeight: 700, fontSize: 13 },
   undoBtn: { padding: '5px 10px', borderRadius: 6, border: '1px solid #333', cursor: 'pointer', background: '#0f3460', color: '#aaa', fontSize: 11 },
 
+  priorityBar: {
+    padding: '10px 20px', color: 'white', flexShrink: 0,
+    display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10,
+    fontWeight: 700, fontSize: 15,
+    boxShadow: '0 4px 12px rgba(0,0,0,0.4)',
+  },
+  priorityIcon: { fontSize: 20 },
+  priorityMessage: { letterSpacing: 0.5 },
   showdownBanner: {
     padding: '12px 20px', background: 'linear-gradient(135deg, #8e44ad, #c0392b)',
     color: 'white', flexShrink: 0, textAlign: 'center' as const,
