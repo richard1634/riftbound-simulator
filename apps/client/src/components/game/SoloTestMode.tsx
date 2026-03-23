@@ -145,27 +145,30 @@ export function useSoloTestMode() {
     return () => clearTimeout(timer);
   }, [isSolo, soloMode, chainPriorityPlayerId, botPlayerId]);
 
-  // Bot responds to showdowns when defender
+  // Bot responds to showdowns — handles all phases where bot has priority
   useEffect(() => {
     if (!isSolo || soloMode !== 'bot' || !boardState) return;
     if (!boardState.showdown) return;
 
     const sd = boardState.showdown;
-    // Bot is defender and it's DECLARED phase — bot should respond
-    if (sd.defendingPlayerId === botPlayerId && sd.phase === 'DECLARED') {
-      const timer = setTimeout(() => {
-        const dispatchBoardAction = useGameStore.getState().dispatchBoardAction;
-        // Bot passes on showdown response (basic behavior)
-        dispatchBoardAction({ type: 'RESPOND_SHOWDOWN', playerId: botPlayerId, pass: true });
-      }, 1500);
-      return () => clearTimeout(timer);
-    }
+    let botShouldAct = false;
 
-    // Bot is attacker and it's RESPONDING phase — bot should pass
-    if (sd.attackingPlayerId === botPlayerId && sd.phase === 'RESPONDING') {
+    // Bot is defender in DECLARED phase — bot responds
+    if (sd.defendingPlayerId === botPlayerId && sd.phase === 'DECLARED') botShouldAct = true;
+    // Bot is attacker in RESPONDING phase — bot responds
+    if (sd.attackingPlayerId === botPlayerId && sd.phase === 'RESPONDING') botShouldAct = true;
+
+    if (botShouldAct) {
       const timer = setTimeout(() => {
+        const currentState = useGameStore.getState().boardState;
+        if (!currentState?.showdown) return;
         const dispatchBoardAction = useGameStore.getState().dispatchBoardAction;
-        dispatchBoardAction({ type: 'RESPOND_SHOWDOWN', playerId: botPlayerId, pass: true });
+        // Bot passes (basic behavior — could play reaction spells here in future)
+        dispatchBoardAction({
+          type: 'RESPOND_SHOWDOWN',
+          playerId: botPlayerId,
+          pass: true,
+        });
       }, 1500);
       return () => clearTimeout(timer);
     }

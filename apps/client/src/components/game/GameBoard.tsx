@@ -792,7 +792,9 @@ export function GameBoard() {
             {isMyTurn ? 'YOUR TURN' : `${oppPlayer.name}'s Turn`}
           </span>
           {boardState.showdown && (
-            <span style={{ ...s.turnTag, background: '#8e44ad' }}>SHOWDOWN — {boardState.showdown.phase}</span>
+            <span style={{ ...s.turnTag, background: '#c0392b', animation: 'reactGlow 1.5s ease-in-out infinite' }}>
+              ⚔️ SHOWDOWN IN PROGRESS
+            </span>
           )}
           <div style={{ flex: 1 }} />
           {isMyTurn && <button style={s.endTurnBtn} onClick={() => handleEndTurn()}>End Turn</button>}
@@ -804,40 +806,36 @@ export function GameBoard() {
           </button>
         </div>
 
-        {/* Showdown bar with priority passing */}
+        {/* SHOWDOWN — prominent full-width banner */}
         {boardState.showdown && (() => {
           const sd = boardState.showdown;
           const attackerName = boardState.players.find(p => p.id === sd.attackingPlayerId)?.name ?? '?';
           const defenderName = boardState.players.find(p => p.id === sd.defendingPlayerId)?.name ?? '?';
           const bfDef = getCardDef(boardState.battlefields.find(b => b.id === sd.battlefieldId)?.definitionId ?? '');
 
+          // Determine who has priority
+          const priorityPlayer = sd.phase === 'DECLARED' ? defenderName
+            : sd.phase === 'RESPONDING' ? attackerName : 'Resolving...';
+          const priorityPlayerId = sd.phase === 'DECLARED' ? sd.defendingPlayerId
+            : sd.phase === 'RESPONDING' ? sd.attackingPlayerId : '';
+
           return (
-            <div style={s.showdownBar}>
-              <span>SHOWDOWN at {bfDef?.name ?? sd.battlefieldId} — {attackerName} vs {defenderName}</span>
-              <span style={s.showdownPhase}>{sd.phase}</span>
+            <div style={s.showdownBanner}>
+              <div style={s.showdownTitle}>⚔️ SHOWDOWN ⚔️</div>
+              <div style={s.showdownInfo}>
+                {bfDef?.name ?? sd.battlefieldId} — {attackerName} (ATK) vs {defenderName} (DEF)
+              </div>
 
-              {sd.phase === 'DECLARED' && (
-                <>
-                  <span style={s.showdownPriority}>{defenderName} may respond</span>
-                  <button style={s.reactBtn} onClick={() => dispatchBoardAction({
-                    type: 'RESPOND_SHOWDOWN', playerId: sd.defendingPlayerId, pass: false,
-                  })}>React ({defenderName})</button>
-                  <button style={s.passBtn} onClick={() => dispatchBoardAction({
-                    type: 'RESPOND_SHOWDOWN', playerId: sd.defendingPlayerId, pass: true,
-                  })}>Pass</button>
-                </>
-              )}
-
-              {sd.phase === 'RESPONDING' && (
-                <>
-                  <span style={s.showdownPriority}>{attackerName} may respond</span>
-                  <button style={s.reactBtn} onClick={() => dispatchBoardAction({
-                    type: 'RESPOND_SHOWDOWN', playerId: sd.attackingPlayerId, pass: false,
-                  })}>React ({attackerName})</button>
-                  <button style={s.passBtn} onClick={() => dispatchBoardAction({
-                    type: 'RESPOND_SHOWDOWN', playerId: sd.attackingPlayerId, pass: true,
-                  })}>Pass</button>
-                </>
+              {(sd.phase === 'DECLARED' || sd.phase === 'RESPONDING') && (
+                <div style={s.showdownActions}>
+                  <span style={s.showdownPriorityText}>Priority: {priorityPlayer}</span>
+                  <button style={s.showdownReactBtn} onClick={() => dispatchBoardAction({
+                    type: 'RESPOND_SHOWDOWN', playerId: priorityPlayerId, pass: false,
+                  })}>Play Reaction</button>
+                  <button style={s.showdownPassBtn} onClick={() => dispatchBoardAction({
+                    type: 'RESPOND_SHOWDOWN', playerId: priorityPlayerId, pass: true,
+                  })}>Pass Priority</button>
+                </div>
               )}
 
               {sd.phase === 'RESOLVING' && (
@@ -1417,9 +1415,26 @@ const s: Record<string, React.CSSProperties> = {
   endTurnBtn: { padding: '6px 18px', borderRadius: 6, border: 'none', cursor: 'pointer', background: '#e94560', color: 'white', fontWeight: 700, fontSize: 13 },
   undoBtn: { padding: '5px 10px', borderRadius: 6, border: '1px solid #333', cursor: 'pointer', background: '#0f3460', color: '#aaa', fontSize: 11 },
 
-  showdownBar: { padding: '8px 16px', background: '#8e44ad', color: 'white', fontSize: 13, fontWeight: 700, display: 'flex', alignItems: 'center', gap: 10, justifyContent: 'center', flexShrink: 0, flexWrap: 'wrap' as const },
-  showdownPhase: { background: 'rgba(0,0,0,0.3)', padding: '2px 8px', borderRadius: 4, fontSize: 10 },
-  showdownPriority: { fontSize: 11, opacity: 0.8 },
+  showdownBanner: {
+    padding: '12px 20px', background: 'linear-gradient(135deg, #8e44ad, #c0392b)',
+    color: 'white', flexShrink: 0, textAlign: 'center' as const,
+    borderBottom: '3px solid #e74c3c',
+    animation: 'reactGlow 2s ease-in-out infinite',
+  },
+  showdownTitle: { fontSize: 20, fontWeight: 900, letterSpacing: 3, marginBottom: 4 },
+  showdownInfo: { fontSize: 13, opacity: 0.9, marginBottom: 8 },
+  showdownActions: { display: 'flex', gap: 10, justifyContent: 'center', alignItems: 'center' },
+  showdownPriorityText: { fontSize: 13, fontWeight: 700, background: 'rgba(0,0,0,0.3)', padding: '4px 12px', borderRadius: 6 },
+  showdownReactBtn: {
+    padding: '6px 16px', fontSize: 12, fontWeight: 700,
+    background: '#e94560', color: 'white', border: 'none', borderRadius: 6,
+    cursor: 'pointer',
+  },
+  showdownPassBtn: {
+    padding: '6px 16px', fontSize: 12, fontWeight: 600,
+    background: 'rgba(255,255,255,0.15)', color: 'white',
+    border: '1px solid rgba(255,255,255,0.4)', borderRadius: 6, cursor: 'pointer',
+  },
   reactBtn: { padding: '5px 14px', borderRadius: 6, border: 'none', cursor: 'pointer', background: '#e94560', color: 'white', fontWeight: 700, fontSize: 13 },
   passBtn: { padding: '5px 14px', borderRadius: 6, border: '1px solid rgba(255,255,255,0.3)', cursor: 'pointer', background: 'transparent', color: 'white', fontSize: 12 },
   showdownBtn: { padding: '3px 10px', borderRadius: 4, border: 'none', cursor: 'pointer', background: '#e94560', color: 'white', fontWeight: 700, fontSize: 11 },
