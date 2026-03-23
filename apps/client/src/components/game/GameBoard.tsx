@@ -128,6 +128,13 @@ export function GameBoard() {
     const draggedCard = boardState.cards[cardId];
     const activePlayerId = boardState.players[boardState.activePlayerIndex]!.id;
 
+    const gameMode = useGameStore.getState().gameMode;
+
+    // In enforced mode, block non-spell plays during showdown
+    if (gameMode === 'enforced' && boardState.showdown && overId !== 'chain-zone') {
+      return; // Only spells to chain allowed during showdown
+    }
+
     // During chain, only the priority player can act, and only with reaction spells
     if (chainCards.length > 0 && draggedCard) {
       const priorityPlayerId = boardState.players[chainPriority]?.id;
@@ -144,8 +151,8 @@ export function GameBoard() {
           }
         }
       }
-    } else if (!chainCards.length) {
-      // Normal turn — only active player can act
+    } else if (!chainCards.length && gameMode === 'enforced') {
+      // Normal turn — only active player can act (enforced mode)
       if (draggedCard && draggedCard.ownerId !== activePlayerId) return;
     }
 
@@ -244,20 +251,21 @@ export function GameBoard() {
     const isToPlayArea = target.zone === Zone.FIELD || target.zone === Zone.BASE;
     const isToRuneZone = target.zone === Zone.RUNE_POOL || target.zone === Zone.RUNE_DECK;
 
-    // Only rune cards can go to rune pool/rune deck
-    if (isToRuneZone && !isRune) return;
-
-    // Rune cards can't go to base or field
-    if (isRune && isToPlayArea) return;
-
-    // Units from hand must go to field first (not directly to battlefield)
-    if (isFromHand && target.battlefieldId && def?.cardType === 'UNIT') {
-      alert('Units must be played to your base first, then moved to a battlefield on a later action.');
-      return;
+    // Enforced mode rules
+    if (gameMode === 'enforced') {
+      // Only rune cards can go to rune pool/rune deck
+      if (isToRuneZone && !isRune) return;
+      // Rune cards can't go to base or field
+      if (isRune && isToPlayArea) return;
+      // Units from hand must go to field first (not directly to battlefield)
+      if (isFromHand && target.battlefieldId && def?.cardType === 'UNIT') {
+        alert('Units must be played to your base first, then moved to a battlefield on a later action.');
+        return;
+      }
     }
 
-    // Cost check: energy (exhaust runes) + power (recycle matching domain rune)
-    if (isFromHand && isToPlayArea && def && (def.energyCost > 0 || def.powerCost > 0)) {
+    // Cost check: energy (exhaust runes) + power (recycle matching domain rune) — enforced mode only
+    if (gameMode === 'enforced' && isFromHand && isToPlayArea && def && (def.energyCost > 0 || def.powerCost > 0)) {
       const cardOwner = boardState.players.find(p => p.id === card!.ownerId)!;
       const readyRunes = cardOwner.runePool.filter(id => {
         const r = boardState.cards[id];
@@ -315,18 +323,20 @@ export function GameBoard() {
       }
     }
 
-    // Moving to battlefield: unit must be ready (not exhausted)
-    if (target.battlefieldId && card && card.status === 'EXHAUSTED' && !isFromHand) {
-      alert('This unit is exhausted and cannot move until readied next turn.');
-      return;
-    }
-
-    // Moving between battlefields: need Ganking keyword
-    if (target.battlefieldId && card?.battlefieldId && card.battlefieldId !== target.battlefieldId) {
-      const hasGanking = card.keywords.includes('GANKING') || card.gearKeywords.includes('GANKING');
-      if (!hasGanking) {
-        alert('Units need the Ganking keyword to move between battlefields. Move back to base first.');
+    // Enforced movement rules
+    if (gameMode === 'enforced') {
+      // Moving to battlefield: unit must be ready (not exhausted)
+      if (target.battlefieldId && card && card.status === 'EXHAUSTED' && !isFromHand) {
+        alert('This unit is exhausted and cannot move until readied next turn.');
         return;
+      }
+      // Moving between battlefields: need Ganking keyword
+      if (target.battlefieldId && card?.battlefieldId && card.battlefieldId !== target.battlefieldId) {
+        const hasGanking = card.keywords.includes('GANKING') || card.gearKeywords.includes('GANKING');
+        if (!hasGanking) {
+          alert('Units need the Ganking keyword to move between battlefields. Move back to base first.');
+          return;
+        }
       }
     }
 

@@ -36,6 +36,7 @@ export interface GameStore {
   onTargetSelect: ((cardId: string) => void) | null;
   chainPriorityPlayerId: string | null;
   soloMode: 'bot' | 'manual';
+  gameMode: 'enforced' | 'free';
   devMode: boolean;
   toggleDevMode: () => void;
   contextMenuPosition: { x: number; y: number } | null;
@@ -117,6 +118,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
   onTargetSelect: null,
   chainPriorityPlayerId: null,
   soloMode: 'bot',
+  gameMode: 'enforced',
   devMode: false,
   toggleDevMode() { set({ devMode: !get().devMode }); },
   contextMenuPosition: null,

@@ -3,8 +3,8 @@ import { Zone } from '@riftbound/engine';
 import type { CardDefinition } from '@riftbound/engine';
 import { getLegalMoves, getBattlefieldMight, type LegalMove } from '../../data/legalMoves.js';
 import { parseSpellEffects, isCounterSpell, parseInnateKeywords } from '../../data/spellParser.js';
-import { resolveCombat, postCombatCleanup } from '../../data/combat.js';
-import { useGameStore } from '../../state/gameStore.js';
+// combat resolution now handled by GameBoard showdown UI, not bot
+// useGameStore not needed here — bot actions dispatched externally
 
 /**
  * Smart bot that makes legal moves with basic strategy.
@@ -335,24 +335,11 @@ export function executeBotAction(
       break;
     }
     case 'DECLARE_SHOWDOWN': {
+      // Just declare — DON'T auto-resolve. The showdown UI handles priority.
+      // Human defender gets React/Pass buttons. Bot will respond via SoloTestMode hooks.
       dispatchBoardAction({
         type: 'DECLARE_SHOWDOWN', playerId: botPlayerId, battlefieldId: action.battlefieldId,
       });
-      // Auto-resolve combat after a delay
-      setTimeout(() => {
-        const currentState = useGameStore.getState().boardState;
-        if (!currentState) return;
-        const combatActions = resolveCombat(currentState, action.battlefieldId, botPlayerId, cardDefs);
-        for (const a of combatActions) dispatchBoardAction(a);
-
-        setTimeout(() => {
-          const postState = useGameStore.getState().boardState;
-          if (!postState) return;
-          const cleanupActions = postCombatCleanup(postState, action.battlefieldId, botPlayerId, cardDefs);
-          for (const a of cleanupActions) dispatchBoardAction(a);
-          dispatchBoardAction({ type: 'RESOLVE_SHOWDOWN', playerId: botPlayerId });
-        }, 500);
-      }, 1000);
       break;
     }
     case 'PASS_TURN': {

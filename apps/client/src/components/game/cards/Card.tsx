@@ -157,8 +157,8 @@ export function Card({ card, small, medium, hideImage, onClick, onDoubleClick, o
         <div style={cardStyles.gearBadge}>{card.attachments.length} gear</div>
       )}
 
-      {/* Ability buttons — for activated abilities on the card */}
-      {def.text && !small && card.zone !== Zone.HAND && card.zone !== Zone.DECK && (() => {
+      {/* Ability buttons — only in free mode */}
+      {useGameStore.getState().gameMode === 'free' && def.text && !small && card.zone !== Zone.HAND && card.zone !== Zone.DECK && (() => {
         const abilities = parseCardAbilities(def.text);
         if (abilities.length === 0) return null;
         return (

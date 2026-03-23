@@ -40,8 +40,11 @@ export function DraggableCard({ card, small, medium, hideImage }: DraggableCardP
     disabled: !isMyCard,
   });
 
+  const gameMode = useGameStore(s => s.gameMode);
   const handleClick = () => {
     if (!myId || !isMyCard) return;
+    // In enforced mode, no free tap/untap — only game mechanics change card state
+    if (gameMode === 'enforced') return;
     dispatchBoardAction({
       type: card.status === 'READY' ? 'TAP_CARD' : 'UNTAP_CARD',
       playerId: myId,

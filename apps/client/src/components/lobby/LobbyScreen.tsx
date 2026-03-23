@@ -11,6 +11,7 @@ export function LobbyScreen() {
   const [waiting, setWaiting] = useState(false);
   const [step, setStep] = useState<'name' | 'deck'>('name');
   const [soloMode, setSoloMode] = useState<'bot' | 'manual'>('bot');
+  const [gameMode, setGameMode] = useState<'enforced' | 'free'>('enforced');
 
   const startSoloGame = (deck: MetaDeck) => {
     const myDeckList = resolveMetaDeck(deck);
@@ -47,6 +48,7 @@ export function LobbyScreen() {
       opponentConnected: true,
       roomCode: 'SOLO',
       soloMode,
+      gameMode,
       devMode: soloMode === 'manual',
     });
   };
@@ -77,21 +79,30 @@ export function LobbyScreen() {
             onChange={e => setPlayerName(e.target.value)} autoFocus
           />
 
-          <div style={st.row}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginBottom: 12 }}>
             <button
               style={{ ...st.button, background: '#8e44ad' }}
-              onClick={() => { if (playerName.trim()) { setSoloMode('bot'); setStep('deck'); } }}
+              onClick={() => { if (playerName.trim()) { setSoloMode('bot'); setGameMode('enforced'); setStep('deck'); } }}
               disabled={!playerName.trim()}
             >
               Play vs Bot
             </button>
-            <button
-              style={{ ...st.button, background: '#2c3e50' }}
-              onClick={() => { if (playerName.trim()) { setSoloMode('manual'); setStep('deck'); } }}
-              disabled={!playerName.trim()}
-            >
-              Solo (Manual)
-            </button>
+            <div style={st.row}>
+              <button
+                style={{ ...st.button, background: '#27ae60' }}
+                onClick={() => { if (playerName.trim()) { setSoloMode('manual'); setGameMode('free'); setStep('deck'); } }}
+                disabled={!playerName.trim()}
+              >
+                Free Play
+              </button>
+              <button
+                style={{ ...st.button, background: '#2c3e50' }}
+                onClick={() => { if (playerName.trim()) { setSoloMode('manual'); setGameMode('enforced'); setStep('deck'); } }}
+                disabled={!playerName.trim()}
+              >
+                Solo (Rules)
+              </button>
+            </div>
           </div>
 
           <div style={st.divider}>or play online</div>
