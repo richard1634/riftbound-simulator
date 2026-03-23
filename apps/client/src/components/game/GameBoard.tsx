@@ -1406,9 +1406,9 @@ function BattlefieldCards({ cardIds, boardState }: { cardIds: string[]; boardSta
   const count = cardIds.length;
   if (count === 0) return null;
 
-  const CARD_W = 130;
-  const CARD_H = 182;
-  const MAX_WIDTH = 550;
+  const CARD_W = 90;
+  const CARD_H = 126;
+  const MAX_WIDTH = 500;
   const gap = 6;
   const totalNatural = count * (CARD_W + gap);
   const offset = totalNatural > MAX_WIDTH
@@ -1429,7 +1429,7 @@ function BattlefieldCards({ cardIds, boardState }: { cardIds: string[]; boardSta
               top: 0,
               zIndex: i,
             }}>
-              <DraggableCard card={c} medium />
+              <DraggableCard card={c} small />
             </div>
           );
         })}

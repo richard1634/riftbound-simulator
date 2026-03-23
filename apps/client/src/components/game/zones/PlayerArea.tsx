@@ -208,7 +208,7 @@ const st: Record<string, React.CSSProperties> = {
 
 
   baseZone: {
-    flex: 2, display: 'flex', padding: 4, height: 254, overflow: 'hidden',
+    flex: 2, display: 'flex', padding: 4, height: 254, overflow: 'visible',
     minWidth: 200, alignItems: 'center', justifyContent: 'center',
     border: '1px dashed rgba(255,255,255,0.7)', borderRadius: 8,
     position: 'relative' as const,

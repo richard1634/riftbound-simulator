@@ -6,7 +6,7 @@ import { createInitialBoard } from '@riftbound/shared';
 
 export function LobbyScreen() {
   const { connect, createRoom, joinRoom, roomCode } = useGameStore();
-  const [playerName, setPlayerName] = useState('');
+  const [playerName, setPlayerName] = useState('Richard');
   const [joinCode, setJoinCode] = useState('');
   const [waiting, setWaiting] = useState(false);
   const [step, setStep] = useState<'name' | 'deck'>('name');
