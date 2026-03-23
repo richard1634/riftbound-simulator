@@ -53,14 +53,14 @@ export function createInitialBoard(
     // Create legend card (dedicated slot, always visible)
     const legendCard = createCard(p.deck.legendDefinitionId, p.id, Zone.LEGEND_ZONE);
 
-    // Create champion card (dedicated slot, face-up, separate from deck)
-    const championCard = createCard(p.deck.championDefinitionId, p.id, Zone.LEGEND_ZONE);
+    // Create champion card — goes into starting hand
+    const championCard = createCard(p.deck.championDefinitionId, p.id, Zone.HAND);
 
-    // Create main deck — exclude the champion definition since it's in its own slot
+    // Create main deck — exclude the champion definition since it's in hand
     const mainDeckDefs = [...p.deck.mainDeck];
     const champDefIdx = mainDeckDefs.indexOf(p.deck.championDefinitionId);
     if (champDefIdx !== -1) {
-      mainDeckDefs.splice(champDefIdx, 1); // remove one copy of champion from deck
+      mainDeckDefs.splice(champDefIdx, 1);
     }
 
     const mainCards = mainDeckDefs.map(defId =>
@@ -74,9 +74,9 @@ export function createInitialBoard(
     );
     const shuffledRuneDeck = rng.shuffle(runeCards.map(c => c.instanceId));
 
-    // Deal 4 cards as starting hand
+    // Deal 4 cards as starting hand (champion is the 5th card in hand)
     const deckArr = [...shuffledDeck];
-    const handArr: string[] = [];
+    const handArr: string[] = [championCard.instanceId]; // champion starts in hand
     for (let i = 0; i < 4 && deckArr.length > 0; i++) {
       const cardId = deckArr.shift()!;
       handArr.push(cardId);

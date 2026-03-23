@@ -1,5 +1,6 @@
 import React from 'react';
 import type { FreePlayPlayerState, BoardState } from '@riftbound/shared';
+import { Zone } from '@riftbound/engine';
 import { DropZone } from './DropZone.js';
 import { DraggableCard } from './DraggableCard.js';
 import { useGameStore } from '../../../state/gameStore.js';
@@ -73,7 +74,8 @@ export function PlayerArea({ player, boardState }: PlayerAreaProps) {
   const legendCard = boardState.cards[player.legendInstanceId];
   const legendExhausted = legendCard?.status === 'EXHAUSTED';
   const championCard = boardState.cards[player.championInstanceId];
-  const championInSlot = championCard && championCard.zone === 'LEGEND_ZONE';
+  const championOnField = championCard && (championCard.zone === Zone.FIELD || championCard.zone === Zone.BASE);
+  const championInHand = championCard && championCard.zone === Zone.HAND;
 
   const handleLegendTap = () => {
     dispatchBoardAction({
@@ -84,12 +86,6 @@ export function PlayerArea({ player, boardState }: PlayerAreaProps) {
   };
 
   const handleDrawRune = () => dispatchBoardAction({ type: 'DRAW_RUNE', playerId: player.id, count: 1 });
-  const handlePlayChampion = () => {
-    dispatchBoardAction({
-      type: 'MOVE_CARD', playerId: myId, cardInstanceId: player.championInstanceId,
-      toZone: { playerId: player.id, zone: 'FIELD' as any },
-    });
-  };
 
   const baseCards = [...player.field, ...player.base]
     .filter(id => { const c = boardState.cards[id]; return c && !c.battlefieldId; })
@@ -128,7 +124,7 @@ export function PlayerArea({ player, boardState }: PlayerAreaProps) {
         <div style={st.slot}>
           <div style={st.slotLabel}>CHAMPION</div>
           <div
-            style={{ ...st.slotCard, borderColor: championInSlot ? '#f39c12' : '#444', cursor: 'pointer' }}
+            style={{ ...st.slotCard, borderColor: championOnField ? '#27ae60' : championInHand ? '#f39c12' : '#444', cursor: 'pointer' }}
             onMouseEnter={(e) => {
               const rect = e.currentTarget.getBoundingClientRect();
               setPreviewCard(player.championInstanceId, rect.left + rect.width / 2, rect.top + rect.height / 2);
@@ -137,10 +133,10 @@ export function PlayerArea({ player, boardState }: PlayerAreaProps) {
           >
             {championDef?.imageUrl
               ? <img src={imgUrl(championDef)} alt={championDef.name}
-                  style={{ ...st.slotImg, ...(championInSlot ? {} : { opacity: 0.25 }) }} draggable={false} />
+                  style={{ ...st.slotImg, ...(championOnField ? { opacity: 0.25 } : {}) }} draggable={false} />
               : <div style={st.slotPlaceholder}>Champ</div>}
-            {!championInSlot && <div style={st.inPlayBadge}>IN PLAY</div>}
-            {championInSlot && <button style={st.playBtnInside} onClick={handlePlayChampion}>Play</button>}
+            {championOnField && <div style={st.inPlayBadge}>ON FIELD</div>}
+            {championInHand && <div style={{ ...st.inPlayBadge, background: 'rgba(243,156,18,0.8)' }}>IN HAND</div>}
           </div>
         </div>
 

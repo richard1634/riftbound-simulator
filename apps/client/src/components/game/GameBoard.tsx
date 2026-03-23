@@ -208,6 +208,12 @@ export function GameBoard() {
     // Rune cards can't go to base or field
     if (isRune && isToPlayArea) return;
 
+    // Units from hand must go to field first (not directly to battlefield)
+    if (isFromHand && target.battlefieldId && def?.cardType === 'UNIT') {
+      alert('Units must be played to your base first, then moved to a battlefield on a later action.');
+      return;
+    }
+
     // Cost check: energy (exhaust runes) + power (recycle matching domain rune)
     if (isFromHand && isToPlayArea && def && (def.energyCost > 0 || def.powerCost > 0)) {
       const cardOwner = boardState.players.find(p => p.id === card!.ownerId)!;
@@ -267,6 +273,21 @@ export function GameBoard() {
       }
     }
 
+    // Moving to battlefield: unit must be ready (not exhausted)
+    if (target.battlefieldId && card && card.status === 'EXHAUSTED' && !isFromHand) {
+      alert('This unit is exhausted and cannot move until readied next turn.');
+      return;
+    }
+
+    // Moving between battlefields: need Ganking keyword
+    if (target.battlefieldId && card?.battlefieldId && card.battlefieldId !== target.battlefieldId) {
+      const hasGanking = card.keywords.includes('GANKING') || card.gearKeywords.includes('GANKING');
+      if (!hasGanking) {
+        alert('Units need the Ganking keyword to move between battlefields. Move back to base first.');
+        return;
+      }
+    }
+
     // Dragging to rune deck puts card on top (index 0)
     const cardOwnerId = card?.ownerId ?? myId;
     const toIndex = target.zone === Zone.RUNE_DECK ? 0 : undefined;
@@ -276,8 +297,8 @@ export function GameBoard() {
       toIndex,
     });
 
-    // Auto-exhaust cards when played from hand to field/base/battlefield
-    if (isFromHand && isToPlayArea) {
+    // Auto-exhaust cards when played to field/base or moved to battlefield
+    if ((isFromHand && isToPlayArea) || target.battlefieldId) {
       dispatchBoardAction({
         type: 'TAP_CARD', playerId: cardOwnerId, cardInstanceId: cardId,
       });
