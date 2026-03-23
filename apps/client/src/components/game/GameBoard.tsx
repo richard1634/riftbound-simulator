@@ -382,12 +382,7 @@ export function GameBoard() {
           });
         }
 
-        // Accelerate: if paid for, enter ready instead of exhausted
-        if (innateKeywords.includes('ACCELERATE')) {
-          dispatchBoardAction({
-            type: 'UNTAP_CARD', playerId: cardOwnerId, cardInstanceId: cardId,
-          });
-        }
+        // Accelerate: card enters exhausted, player must click ACCEL token to pay and ready
       }
     }
   }, [boardState, playerIndex, dispatchBoardAction, getCardDef]);

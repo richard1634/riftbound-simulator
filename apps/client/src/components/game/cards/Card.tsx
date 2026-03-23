@@ -32,6 +32,35 @@ function parseCardAbilities(text: string): CardAbility[] {
   return abilities;
 }
 
+function handleAccelerateClick(card: any, _def: CardDefinition) {
+  const store = useGameStore.getState();
+  const { dispatchBoardAction, boardState } = store;
+  if (!boardState) return;
+
+  const activeId = boardState.players[boardState.activePlayerIndex]?.id;
+  if (card.ownerId !== activeId && !store.devMode) return;
+
+  // Accelerate costs 1 energy (exhaust a ready rune)
+  const owner = boardState.players.find((p: any) => p.id === card.ownerId);
+  if (!owner) return;
+
+  const readyRunes = owner.runePool.filter((id: string) => {
+    const r = boardState.cards[id];
+    return r && r.status === 'READY';
+  });
+
+  if (readyRunes.length < 1) {
+    alert('Not enough energy to Accelerate! Need 1 ready rune.');
+    return;
+  }
+
+  // Auto-exhaust 1 rune for the cost
+  dispatchBoardAction({ type: 'TAP_CARD', playerId: card.ownerId, cardInstanceId: readyRunes[0]! });
+
+  // Ready the unit
+  dispatchBoardAction({ type: 'UNTAP_CARD', playerId: card.ownerId, cardInstanceId: card.instanceId });
+}
+
 function handleAbilityClick(ability: CardAbility, card: any, def: CardDefinition) {
   const store = useGameStore.getState();
   const { dispatchBoardAction, boardState } = store;
@@ -180,11 +209,25 @@ export function Card({ card, small, medium, hideImage, onClick, onDoubleClick, o
         );
       })()}
 
-      {/* Keyword tokens — always visible */}
+      {/* Keyword tokens — ACCELERATE is clickable when exhausted */}
       {stats.allKeywords.length > 0 && (
         <div style={cardStyles.tokenBar}>
           {stats.allKeywords.map((k, i) => {
             const tokenStyle = getTokenStyle(k);
+            const isAccel = k === 'ACCELERATE';
+            const canActivateAccel = isAccel && isExhausted && card.zone !== Zone.HAND && card.zone !== Zone.DECK;
+
+            if (canActivateAccel) {
+              return (
+                <button key={i} style={{ ...cardStyles.token, ...tokenStyle, ...cardStyles.accelClickable, border: 'none' }}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    handleAccelerateClick(card, def);
+                  }}
+                  title="Pay 1 energy to ready this unit"
+                >⚡ READY (1E)</button>
+              );
+            }
             return <span key={i} style={{ ...cardStyles.token, ...tokenStyle }}>{getTokenLabel(k)}</span>;
           })}
         </div>
@@ -305,6 +348,12 @@ const cardStyles: Record<string, React.CSSProperties> = {
     position: 'absolute', bottom: 28, right: 3, background: '#f39c12', borderRadius: 4,
     padding: '1px 5px', fontSize: 9, fontWeight: 700, color: '#000',
     border: '1px solid rgba(255,255,255,0.3)',
+  },
+  accelClickable: {
+    cursor: 'pointer',
+    animation: 'reactGlow 1.5s ease-in-out infinite',
+    fontWeight: 800,
+    padding: '3px 8px',
   },
   tokenBar: {
     position: 'absolute', bottom: 0, left: 0, right: 0, display: 'flex',

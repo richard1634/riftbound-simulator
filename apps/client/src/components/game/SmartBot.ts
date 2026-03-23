@@ -4,7 +4,7 @@ import type { CardDefinition } from '@riftbound/engine';
 import { getLegalMoves, getBattlefieldMight, type LegalMove } from '../../data/legalMoves.js';
 import { parseSpellEffects, isCounterSpell, parseInnateKeywords } from '../../data/spellParser.js';
 // combat resolution now handled by GameBoard showdown UI, not bot
-// useGameStore not needed here — bot actions dispatched externally
+import { useGameStore } from '../../state/gameStore.js';
 
 /**
  * Smart bot that makes legal moves with basic strategy.
@@ -262,8 +262,22 @@ export function executeBotAction(
         for (const kw of keywords) {
           dispatchBoardAction({ type: 'ADD_KEYWORD', playerId: botPlayerId, cardInstanceId: action.cardId, keyword: kw });
         }
+        // Accelerate: pay 1 extra energy to enter ready
         if (keywords.includes('ACCELERATE')) {
-          dispatchBoardAction({ type: 'UNTAP_CARD', playerId: botPlayerId, cardInstanceId: action.cardId });
+          // Check if bot has a ready rune to pay
+          const latestState = useGameStore.getState().boardState ?? boardState;
+          const botPlayer = latestState.players?.find((p: any) => p.id === botPlayerId);
+          if (botPlayer) {
+            const readyRune = botPlayer.runePool.find((id: string) => {
+              const r = latestState.cards[id];
+              return r && r.status === 'READY';
+            });
+            if (readyRune) {
+              dispatchBoardAction({ type: 'TAP_CARD', playerId: botPlayerId, cardInstanceId: readyRune });
+              dispatchBoardAction({ type: 'UNTAP_CARD', playerId: botPlayerId, cardInstanceId: action.cardId });
+            }
+            // If can't pay, unit stays exhausted
+          }
         }
       }
       break;
