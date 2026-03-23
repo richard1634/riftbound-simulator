@@ -61,16 +61,57 @@ export function GameBoard() {
 
   useSoloTestMode();
 
-  // Auto-channel runes for first player when game starts
+  // Track active player changes to run start-of-turn ABCD
+  const lastActiveRef = React.useRef<string | null>(null);
   const gameStartedRef = React.useRef(false);
   React.useEffect(() => {
-    if (!boardState || boardState.phase !== 'PLAYING' || gameStartedRef.current) return;
-    gameStartedRef.current = true;
-    const firstPlayer = boardState.players[0]!;
-    // C — Channel 2 runes for first player
-    dispatchBoardAction({ type: 'DRAW_RUNE', playerId: firstPlayer.id, count: 2 });
-    // D — First player does NOT draw on turn 1 (Riftbound rule)
-  }, [boardState?.phase]);
+    if (!boardState || boardState.phase !== 'PLAYING') return;
+
+    const currentPlayerId = boardState.players[boardState.activePlayerIndex]?.id;
+    if (!currentPlayerId) return;
+
+    // First time game starts
+    if (!gameStartedRef.current) {
+      gameStartedRef.current = true;
+      lastActiveRef.current = currentPlayerId;
+      // Turn 1, Player 1: Channel 2 runes, no draw
+      dispatchBoardAction({ type: 'DRAW_RUNE', playerId: currentPlayerId, count: 2 });
+      return;
+    }
+
+    // Active player changed — run start-of-turn for the new active player
+    if (lastActiveRef.current !== currentPlayerId) {
+      lastActiveRef.current = currentPlayerId;
+      const player = boardState.players[boardState.activePlayerIndex]!;
+
+      // A — Awaken: Ready all cards
+      dispatchBoardAction({ type: 'UNTAP_ALL', playerId: player.id });
+
+      // B — Beginning: Score 1 point per held battlefield
+      let pointsScored = 0;
+      for (const bf of boardState.battlefields) {
+        if (bf.controlledBy === player.id) pointsScored++;
+      }
+      if (pointsScored > 0) {
+        const newScore = player.score + pointsScored;
+        dispatchBoardAction({ type: 'SET_SCORE', playerId: player.id, targetPlayerId: player.id, score: newScore });
+        if (newScore >= 8) {
+          setTimeout(() => alert(`${player.name} wins with ${newScore} points!`), 100);
+        }
+      }
+
+      // C — Channel runes (3 for second player on turn 1, else 2)
+      const isSecondPlayerFirstTurn = boardState.turnNumber === 1 && boardState.activePlayerIndex === 1;
+      const runeCount = isSecondPlayerFirstTurn ? 3 : 2;
+      dispatchBoardAction({ type: 'DRAW_RUNE', playerId: player.id, count: runeCount });
+
+      // D — Draw 1 card (first player skips on turn 1)
+      const isFirstPlayerFirstTurn = boardState.turnNumber === 1 && boardState.activePlayerIndex === 0;
+      if (!isFirstPlayerFirstTurn) {
+        dispatchBoardAction({ type: 'DRAW_CARD', playerId: player.id, count: 1 });
+      }
+    }
+  }, [boardState?.phase, boardState?.activePlayerIndex, boardState?.turnNumber]);
 
   const sensors = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 5 } }));
   const { setPreviewCard } = useGameStore();
@@ -605,13 +646,12 @@ export function GameBoard() {
     useGameStore.setState({ chainPriorityPlayerId: null });
   };
 
-  // End turn: heal units, pass turn, then do start-of-turn for next player
-  // Follows Riftbound ABCD turn structure
+  // End turn: cleanup current player, then pass (useEffect handles start-of-turn for next player)
   const handleEndTurn = () => {
     if (!boardState) return;
     const currentPlayer = boardState.players[boardState.activePlayerIndex]!;
 
-    // End of turn: heal all damage on current player's units, clear temp effects
+    // End of turn cleanup: heal damage, clear temp effects
     for (const cardId of currentPlayer.field) {
       const card = boardState.cards[cardId];
       if (!card) continue;
@@ -621,15 +661,12 @@ export function GameBoard() {
       if (card.mightModifier !== 0) {
         dispatchBoardAction({ type: 'SET_MIGHT_MODIFIER', playerId: currentPlayer.id, cardInstanceId: cardId, modifier: 0 });
       }
-      // Clear temporary keywords
       for (const kw of card.keywords) {
         dispatchBoardAction({ type: 'REMOVE_KEYWORD', playerId: currentPlayer.id, cardInstanceId: cardId, keyword: kw });
       }
-      // Clear stun
       if (card.statusMarkers.includes('STUNNED')) {
         dispatchBoardAction({ type: 'REMOVE_STATUS_MARKER', playerId: currentPlayer.id, cardInstanceId: cardId, marker: 'STUNNED' });
       }
-      // Kill temporary units
       if (card.statusMarkers.includes('TEMPORARY')) {
         dispatchBoardAction({
           type: 'MOVE_CARD', playerId: currentPlayer.id, cardInstanceId: cardId,
@@ -638,49 +675,8 @@ export function GameBoard() {
       }
     }
 
-    // Pass turn
+    // Pass turn — the useEffect watching activePlayerIndex will handle ABCD for next player
     dispatchBoardAction({ type: 'PASS_TURN', playerId: currentPlayer.id });
-
-    // Start of next player's turn — ABCD phases
-    setTimeout(() => {
-      const newState = useGameStore.getState().boardState;
-      if (!newState) return;
-      const nextPlayer = newState.players[newState.activePlayerIndex]!;
-
-      // A — Awaken: Ready all cards
-      dispatchBoardAction({ type: 'UNTAP_ALL', playerId: nextPlayer.id });
-
-      // B — Beginning: Score 1 point per held battlefield
-      let pointsScored = 0;
-      for (const bf of newState.battlefields) {
-        if (bf.controlledBy === nextPlayer.id) {
-          pointsScored++;
-        }
-      }
-      if (pointsScored > 0) {
-        const newScore = nextPlayer.score + pointsScored;
-        dispatchBoardAction({
-          type: 'SET_SCORE', playerId: nextPlayer.id,
-          targetPlayerId: nextPlayer.id, score: newScore,
-        });
-
-        // Win check: 8 points
-        if (newScore >= 8) {
-          alert(`${nextPlayer.name} wins with ${newScore} points!`);
-        }
-      }
-
-      // C — Channel: Draw 2 runes (3 for second player on turn 1)
-      const isSecondPlayerFirstTurn = newState.turnNumber === 1 && newState.activePlayerIndex === 1;
-      const runeCount = isSecondPlayerFirstTurn ? 3 : 2;
-      dispatchBoardAction({ type: 'DRAW_RUNE', playerId: nextPlayer.id, count: runeCount });
-
-      // D — Draw: Draw 1 card (first player skips draw on turn 1 in standard)
-      const isFirstPlayerFirstTurn = newState.turnNumber === 1 && newState.activePlayerIndex === 0;
-      if (!isFirstPlayerFirstTurn) {
-        dispatchBoardAction({ type: 'DRAW_CARD', playerId: nextPlayer.id, count: 1 });
-      }
-    }, 50);
   };
 
   if (!boardState) return <div style={s.loading}>Loading...</div>;
