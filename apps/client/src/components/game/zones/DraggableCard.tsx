@@ -13,15 +13,18 @@ interface DraggableCardProps {
 
 export function DraggableCard({ card, small, medium, hideImage }: DraggableCardProps) {
   const { openContextMenu, dispatchBoardAction, boardState, playerIndex } = useGameStore();
+  const devMode = useGameStore(s => s.devMode);
+  const myId = boardState?.players[playerIndex]?.id;
+  const isMyCard = card.ownerId === myId || devMode;
+
   const { attributes, listeners, setNodeRef, transform, isDragging } = useDraggable({
     id: card.instanceId,
     data: { card },
+    disabled: !isMyCard,
   });
 
-  const myId = boardState?.players[playerIndex]?.id;
-
-  const handleDoubleClick = () => {
-    if (!myId) return;
+  const handleClick = () => {
+    if (!myId || !isMyCard) return;
     dispatchBoardAction({
       type: card.status === 'READY' ? 'TAP_CARD' : 'UNTAP_CARD',
       playerId: myId,
@@ -31,6 +34,7 @@ export function DraggableCard({ card, small, medium, hideImage }: DraggableCardP
 
   const handleContextMenu = (e: React.MouseEvent) => {
     e.preventDefault();
+    if (!isMyCard) return;
     openContextMenu(card.instanceId, e.clientX, e.clientY);
   };
 
@@ -47,7 +51,7 @@ export function DraggableCard({ card, small, medium, hideImage }: DraggableCardP
         small={small}
         medium={medium}
         hideImage={hideImage}
-        onDoubleClick={handleDoubleClick}
+        onClick={handleClick}
         onContextMenu={handleContextMenu}
       />
     </div>

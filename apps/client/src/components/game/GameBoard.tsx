@@ -30,9 +30,17 @@ function parseDropZoneId(id: string): { playerId: string; zone: Zone; battlefiel
 }
 
 export function GameBoard() {
-  const { boardState, dispatchBoardAction, playerIndex, undo, getCardDef } = useGameStore();
+  const { boardState, dispatchBoardAction, playerIndex, undo, getCardDef, devMode, toggleDevMode } = useGameStore();
   const [activeDragId, setActiveDragId] = React.useState<string | null>(null);
   const [mulliganSelection, setMulliganSelection] = React.useState<Set<string>>(new Set());
+
+  // Spell chain + targeting state
+  const [chainCards, setChainCards] = React.useState<{ cardId: string; targetId: string | null; resolved: boolean }[]>([]);
+  const [targetingSpell, setTargetingSpell] = React.useState<string | null>(null);
+  const [targetArrow, setTargetArrow] = React.useState<{ fromId: string; toId: string } | null>(null);
+  const [_awaitingResponse, setAwaitingResponse] = React.useState(false);
+  const [chainPriority, setChainPriority] = React.useState<number>(0);
+  const [consecutivePasses, setConsecutivePasses] = React.useState(0);
 
   useSoloTestMode();
 
@@ -45,19 +53,189 @@ export function GameBoard() {
   const handleDragEnd = useCallback((event: DragEndEvent) => {
     setActiveDragId(null);
     if (!boardState || !event.over) return;
-    const isMyTurn = boardState.activePlayerIndex === playerIndex;
-    if (!isMyTurn) return;
     const cardId = event.active.id as string;
-    const target = parseDropZoneId(event.over.id as string);
+    const overId = event.over.id as string;
+    const myId = boardState.players[playerIndex]!.id;
+    const isMyTurn = boardState.activePlayerIndex === playerIndex;
+    const devMode = useGameStore.getState().devMode;
+    const draggedCard = boardState.cards[cardId];
+
+    // During chain, only the priority player can act
+    if (chainCards.length > 0 && draggedCard) {
+      const cardOwnerIdx = boardState.players.findIndex(p => p.id === draggedCard.ownerId);
+      if (!devMode && cardOwnerIdx !== chainPriority) return;
+    } else if (!chainCards.length) {
+      if (!isMyTurn && !devMode) return;
+    }
+
+    // Dropping into the chain zone — play spell to chain
+    if (overId === 'chain-zone') {
+      const card = boardState.cards[cardId];
+      if (!card) return;
+
+      // Check energy cost for spells too
+      const spellDef = getCardDef(card.definitionId);
+      if (spellDef && spellDef.energyCost > 0) {
+        const cardOwner = boardState.players.find(p => p.id === card.ownerId)!;
+        const readyRunes = cardOwner.runePool.filter(id => {
+          const r = boardState.cards[id];
+          return r && r.status === 'READY';
+        });
+        if (readyRunes.length < spellDef.energyCost) {
+          alert(`Not enough energy! ${cardOwner.name} needs ${spellDef.energyCost}, has ${readyRunes.length} ready runes.`);
+          return;
+        }
+        for (let i = 0; i < spellDef.energyCost; i++) {
+          dispatchBoardAction({ type: 'TAP_CARD', playerId: card.ownerId, cardInstanceId: readyRunes[i]! });
+        }
+      }
+
+      // Move spell from hand to graveyard (it lives in chain visually until resolved)
+      dispatchBoardAction({
+        type: 'MOVE_CARD', playerId: card.ownerId, cardInstanceId: cardId,
+        toZone: { playerId: card.ownerId, zone: Zone.GRAVEYARD },
+      });
+
+      // Add to chain — reset passes since a new spell was played
+      setChainCards(prev => [...prev, { cardId, targetId: null, resolved: false }]);
+      setConsecutivePasses(0);
+
+      // Check if spell needs a target
+      const def = getCardDef(card.definitionId);
+      if (def?.text) {
+        const cardOwnerIdx = boardState.players.findIndex(p => p.id === card.ownerId);
+        const opponentIdx = cardOwnerIdx === 0 ? 1 : 0;
+
+        const needsTarget = /target|give|deal.*damage|\+\d+.*Might|-\d+.*Might|friendly|enemy|choose|unit/i.test(def.text);
+        if (needsTarget) {
+          setTimeout(() => {
+            setTargetingSpell(cardId);
+            useGameStore.setState({
+              onTargetSelect: (targetCardId: string) => {
+                setTargetArrow({ fromId: cardId, toId: targetCardId });
+                setChainCards(prev => prev.map(c =>
+                  c.cardId === cardId ? { ...c, targetId: targetCardId } : c
+                ));
+                setTargetingSpell(null);
+                setAwaitingResponse(true);
+                setChainPriority(opponentIdx); // opponent gets priority to react
+                useGameStore.setState({ onTargetSelect: null });
+              }
+            });
+          }, 100);
+        } else {
+          setAwaitingResponse(true);
+          setChainPriority(opponentIdx);
+        }
+      } else {
+        setAwaitingResponse(true);
+        const cardOwnerIdx = boardState.players.findIndex(p => p.id === card.ownerId);
+        setChainPriority(cardOwnerIdx === 0 ? 1 : 0);
+      }
+      return;
+    }
+
+    const target = parseDropZoneId(overId);
     if (!target) return;
+
+    const card = boardState.cards[cardId];
+    const def = card ? getCardDef(card.definitionId) : null;
+    const isRune = def?.cardType === 'RUNE';
+    const isFromHand = card?.zone === Zone.HAND;
+    const isToPlayArea = target.zone === Zone.FIELD || target.zone === Zone.BASE;
+    const isToRuneZone = target.zone === Zone.RUNE_POOL || target.zone === Zone.RUNE_DECK;
+
+    // Only rune cards can go to rune pool/rune deck
+    if (isToRuneZone && !isRune) return;
+
+    // Rune cards can't go to base or field
+    if (isRune && isToPlayArea) return;
+
+    // Energy cost check: only when playing from hand to field/base/battlefield
+    // Use the card OWNER's rune pool (matters in dev mode when playing opponent's cards)
+    if (isFromHand && isToPlayArea && def && def.energyCost > 0) {
+      const cardOwner = boardState.players.find(p => p.id === card!.ownerId)!;
+      const readyRunes = cardOwner.runePool.filter(id => {
+        const r = boardState.cards[id];
+        return r && r.status === 'READY';
+      });
+
+      if (readyRunes.length < def.energyCost) {
+        alert(`Not enough energy! ${cardOwner.name} needs ${def.energyCost}, has ${readyRunes.length} ready runes.`);
+        return;
+      }
+
+      // Auto-exhaust the required number of runes from the card owner's pool
+      for (let i = 0; i < def.energyCost; i++) {
+        dispatchBoardAction({
+          type: 'TAP_CARD', playerId: card!.ownerId, cardInstanceId: readyRunes[i]!,
+        });
+      }
+    }
+
     // Dragging to rune deck puts card on top (index 0)
+    const cardOwnerId = card?.ownerId ?? myId;
     const toIndex = target.zone === Zone.RUNE_DECK ? 0 : undefined;
     dispatchBoardAction({
-      type: 'MOVE_CARD', playerId: boardState.players[playerIndex]!.id, cardInstanceId: cardId,
+      type: 'MOVE_CARD', playerId: cardOwnerId, cardInstanceId: cardId,
       toZone: { playerId: target.playerId, zone: target.zone, battlefieldId: target.battlefieldId },
       toIndex,
     });
-  }, [boardState, playerIndex, dispatchBoardAction]);
+
+    // Auto-exhaust cards when played from hand to field/base/battlefield
+    if (isFromHand && isToPlayArea) {
+      dispatchBoardAction({
+        type: 'TAP_CARD', playerId: cardOwnerId, cardInstanceId: cardId,
+      });
+    }
+  }, [boardState, playerIndex, dispatchBoardAction, getCardDef]);
+
+
+  // Resolve the chain — LIFO, apply effects, move to graveyard
+  const resolveChain = () => {
+    if (!boardState) return;
+    const resolved = [...chainCards].reverse();
+    for (const entry of resolved) {
+      const spellCard = boardState.cards[entry.cardId];
+      const spellDef = spellCard ? getCardDef(spellCard.definitionId) : null;
+      const tgt = entry.targetId ? boardState.cards[entry.targetId] : null;
+      const spellOwner = spellCard?.ownerId ?? boardState.players[playerIndex]!.id;
+
+      if (spellDef?.text && tgt && entry.targetId) {
+        const buffMatch = spellDef.text.match(/\+(\d+)\s*(?:Might|strength)/i);
+        const damageMatch = spellDef.text.match(/deal\s*(\d+)\s*damage/i) ?? spellDef.text.match(/-(\d+)\s*Might/i);
+        const assaultMatch = spellDef.text.match(/Assault\s*(\d+)/i);
+
+        if (buffMatch) {
+          dispatchBoardAction({
+            type: 'SET_MIGHT_MODIFIER', playerId: spellOwner,
+            cardInstanceId: entry.targetId, modifier: tgt.mightModifier + parseInt(buffMatch[1]!, 10),
+          });
+        }
+        if (assaultMatch) {
+          dispatchBoardAction({
+            type: 'SET_MIGHT_MODIFIER', playerId: spellOwner,
+            cardInstanceId: entry.targetId, modifier: tgt.mightModifier + parseInt(assaultMatch[1]!, 10),
+          });
+        }
+        if (damageMatch) {
+          dispatchBoardAction({
+            type: 'SET_DAMAGE', playerId: spellOwner,
+            cardInstanceId: entry.targetId, damage: tgt.damage + parseInt(damageMatch[1]!, 10),
+          });
+        }
+      }
+
+      dispatchBoardAction({
+        type: 'MOVE_CARD', playerId: spellOwner, cardInstanceId: entry.cardId,
+        toZone: { playerId: spellOwner, zone: Zone.GRAVEYARD },
+      });
+    }
+
+    setChainCards([]);
+    setTargetArrow(null);
+    setAwaitingResponse(false);
+  };
 
   if (!boardState) return <div style={s.loading}>Loading...</div>;
 
@@ -132,7 +310,13 @@ export function GameBoard() {
   // ── Main Game Board ──
   return (
     <DndContext sensors={sensors} onDragStart={handleDragStart} onDragEnd={handleDragEnd}>
-      <div style={s.board}>
+      <style>{`
+        @keyframes reactGlow {
+          0%, 100% { box-shadow: 0 0 8px rgba(233,69,96,0.4); }
+          50% { box-shadow: 0 0 20px rgba(233,69,96,0.8), 0 0 40px rgba(233,69,96,0.3); }
+        }
+      `}</style>
+      <div style={{ ...s.board, ...(targetingSpell ? { cursor: 'crosshair' } : {}) }}>
         {/* Turn bar */}
         <div style={s.turnBar}>
           <span style={s.turnLabel}>Turn {boardState.turnNumber}</span>
@@ -146,6 +330,10 @@ export function GameBoard() {
           {isMyTurn && <button style={s.endTurnBtn} onClick={() => dispatchBoardAction({ type: 'PASS_TURN', playerId: myPlayer.id })}>End Turn</button>}
           {!isMyTurn && <span style={s.waitLabel}>Waiting...</span>}
           <button style={s.undoBtn} onClick={undo}>Undo</button>
+          <button style={{ ...s.undoBtn, ...(devMode ? { background: '#e94560', color: 'white' } : {}) }}
+            onClick={toggleDevMode}>
+            {devMode ? 'DEV ON' : 'DEV'}
+          </button>
         </div>
 
         {/* Showdown bar */}
@@ -166,27 +354,82 @@ export function GameBoard() {
 
         {/* Board content */}
         <div style={s.mainContent}>
-          {/* Top section: log + score on left, opponent area on right */}
-          <div style={s.topSection}>
-            <div style={s.logScoreColumn}>
-              <div style={s.logPanel}>
-                <div style={s.logTitle}>Game Log</div>
-                {boardState.log.slice(-8).map((entry, i) => (
-                  <div key={i} style={s.logEntry}>{entry.message}</div>
-                ))}
+          {/* Opponent area — full width */}
+          {/* Opponent area */}
+          <PlayerArea player={oppPlayer} boardState={boardState} />
+
+          {/* Opponent hand (centered) + deck/gy (anchored right) */}
+          <div style={s.oppHandRow}>
+            {devMode && (
+              <div style={s.oppHandPiles}>
+                <div style={s.oppSmallPile} onClick={() => dispatchBoardAction({ type: 'DRAW_CARD', playerId: oppPlayer.id, count: 1 })} title="Draw for opponent">
+                  <img src="https://cardgamer.com/wp-content/uploads/2025/06/riftbound-blue-cards-1024x576.jpg" alt="Deck" style={s.pileImg} draggable={false} />
+                  <div style={s.pileOverlay}>
+                    <span style={s.oppPileCount}>{oppPlayer.deck.length}</span>
+                    <span style={s.oppPileLabel}>DECK</span>
+                  </div>
+                </div>
+                <DropZone id={`${oppPlayer.id}-graveyard`} style={s.oppSmallPile}>
+                  <img src="https://cardgamer.com/wp-content/uploads/2025/06/riftbound-blue-cards-1024x576.jpg" alt="GY" style={s.pileImg} draggable={false} />
+                  <div style={s.pileOverlay}>
+                    <span style={s.oppPileCount}>{oppPlayer.graveyard.length}</span>
+                    <span style={s.oppPileLabel}>GY</span>
+                  </div>
+                </DropZone>
               </div>
+            )}
+
+            {/* Centered hand with overlapping cards */}
+            <div style={s.oppHandCenter}>
+              {devMode ? (
+                (() => {
+                  const cards = oppPlayer.hand.map(id => boardState.cards[id]).filter(Boolean);
+                  const count = cards.length;
+                  const CARD_W = 70;
+                  const gap = 4;
+                  const maxW = 500;
+                  const natural = count * (CARD_W + gap) - gap;
+                  const needsOverlap = natural > maxW;
+                  const offset = needsOverlap ? Math.max(20, (maxW - CARD_W) / Math.max(count - 1, 1)) : CARD_W + gap;
+
+                  if (!needsOverlap) {
+                    return (
+                      <div style={{ display: 'flex', gap }}>
+                        {cards.map(c => c && <DraggableCard key={c.instanceId} card={c} small />)}
+                      </div>
+                    );
+                  }
+                  return (
+                    <div style={{ position: 'relative', height: 98, width: Math.min(natural, maxW) }}>
+                      {cards.map((c, i) => c && (
+                        <div key={c.instanceId} style={{ position: 'absolute', left: i * offset, top: 0, zIndex: i }}>
+                          <DraggableCard card={c} small />
+                        </div>
+                      ))}
+                    </div>
+                  );
+                })()
+              ) : (
+                <div style={{ display: 'flex', gap: 2 }}>
+                  {Array.from({ length: oppPlayer.hand.length }, (_, i) => <div key={i} style={s.oppCardBack} />)}
+                </div>
+              )}
+              <span style={s.handCount}>{oppPlayer.hand.length}</span>
             </div>
 
-            <div style={s.oppColumn}>
-              <PlayerArea player={oppPlayer} boardState={boardState} />
-              <div style={s.oppHand}>
-                {Array.from({ length: oppPlayer.hand.length }, (_, i) => <div key={i} style={s.oppCardBack} />)}
-                <span style={s.handCount}>{oppPlayer.hand.length}</span>
-              </div>
-            </div>
+            <div style={{ flex: 1 }} />
           </div>
 
-          {/* Battlefields — full width below */}
+          {/* Battlefields row: log on left, battlefields center */}
+          <div style={s.bfRow}>
+            {/* Game log — left of battlefields */}
+            <div style={s.logPanelInline}>
+              <div style={s.logTitle}>Game Log</div>
+              {boardState.log.slice(-10).map((entry, i) => (
+                <div key={i} style={s.logEntry}>{entry.message}</div>
+              ))}
+            </div>
+
           <div style={s.battlefields}>
               {boardState.battlefields.map((bf, bfIdx) => {
                 const bfDef = getCardDef(bf.definitionId);
@@ -252,12 +495,98 @@ export function GameBoard() {
               {boardState.battlefields.length === 0 && <div style={s.noBattlefields}>No battlefields yet</div>}
           </div>
 
-          {/* My area — offset to align with opponent (log column is 220px + 1px border) */}
-          <div style={{ marginLeft: 221 }}>
-            <PlayerArea player={myPlayer} boardState={boardState} />
+          {/* Spell Chain / Stack zone — right of battlefields */}
+          <div style={s.chainZone}>
+            <div style={s.chainTitle}>CHAIN ({chainCards.length})</div>
+            <DropZone id={`chain-zone`} style={s.chainDropArea}>
+              {chainCards.map(entry => {
+                const c = boardState.cards[entry.cardId];
+                if (!c) return null;
+                const def = getCardDef(c.definitionId);
+                const targetCard = entry.targetId ? boardState.cards[entry.targetId] : null;
+                const targetDef = targetCard ? getCardDef(targetCard.definitionId) : null;
+
+                return (
+                  <div key={entry.cardId} style={s.chainCard}>
+                    <DraggableCard card={c} small />
+                    <div style={s.chainCardName}>{def?.name}</div>
+                    {entry.targetId && targetDef && (
+                      <div style={s.chainTargetLabel}>→ {targetDef.name}</div>
+                    )}
+                    {!entry.targetId && !targetingSpell && (
+                      <button style={s.targetBtn} onClick={() => {
+                        setTargetingSpell(entry.cardId);
+                        setTargetArrow(null);
+                        useGameStore.setState({
+                          onTargetSelect: (targetCardId: string) => {
+                            setTargetArrow({ fromId: entry.cardId, toId: targetCardId });
+                            setChainCards(prev => prev.map(ch =>
+                              ch.cardId === entry.cardId ? { ...ch, targetId: targetCardId } : ch
+                            ));
+                            setTargetingSpell(null);
+                            setAwaitingResponse(true);
+                            useGameStore.setState({ onTargetSelect: null });
+                          }
+                        });
+                      }}>Target</button>
+                    )}
+                  </div>
+                );
+              })}
+              {chainCards.length === 0 && <div style={s.chainEmpty}>Drag spells here</div>}
+            </DropZone>
+
+            {/* Chain controls — just Pass Priority + Resolve */}
+            {chainCards.length > 0 && !targetingSpell && (
+              <div style={s.chainControls}>
+                <button style={s.passPriorityBtn} onClick={() => {
+                  if (consecutivePasses >= 1) {
+                    // Both passed — resolve
+                    resolveChain();
+                    setConsecutivePasses(0);
+                  } else {
+                    const otherIdx = chainPriority === 0 ? 1 : 0;
+                    setChainPriority(otherIdx);
+                    setConsecutivePasses(prev => prev + 1);
+                  }
+                }}>
+                  Pass Priority ({boardState.players[chainPriority]?.name}'s turn)
+                </button>
+                <button style={s.resolveBtn} onClick={() => { resolveChain(); setConsecutivePasses(0); }}>
+                  Resolve Chain
+                </button>
+              </div>
+            )}
           </div>
+          </div>
+
+          {/* Targeting overlay — when selecting a target, show prompt */}
+          {targetingSpell && (
+            <div style={s.targetOverlay}>
+              <div style={s.targetPrompt}>
+                Select a target card for your spell
+                <button style={s.targetCancelBtn} onClick={() => { setTargetingSpell(null); setTargetArrow(null); useGameStore.setState({ onTargetSelect: null }); }}>Cancel</button>
+              </div>
+            </div>
+          )}
+
+          {/* Arrow display */}
+          {targetArrow && (
+            <div style={s.arrowDisplay}>
+              {(() => {
+                const fromDef = boardState.cards[targetArrow.fromId] ? getCardDef(boardState.cards[targetArrow.fromId]!.definitionId) : null;
+                const toDef = boardState.cards[targetArrow.toId] ? getCardDef(boardState.cards[targetArrow.toId]!.definitionId) : null;
+                return <span>{fromDef?.name ?? '?'} → {toDef?.name ?? '?'}</span>;
+              })()}
+              <button style={s.targetCancelBtn} onClick={() => setTargetArrow(null)}>Clear</button>
+            </div>
+          )}
+
+          {/* My area */}
+          <PlayerArea player={myPlayer} boardState={boardState} />
         </div>
       </div>
+
 
       {/* Score — fixed bottom left */}
       <div style={s.scorePanelFixed}>
@@ -289,12 +618,18 @@ export function GameBoard() {
         {/* Deck + Graveyard to the right of the hand fan */}
         <div style={s.handSidePiles}>
           <div style={s.handPile} onClick={() => dispatchBoardAction({ type: 'DRAW_CARD', playerId: myPlayer.id, count: 1 })} title="Draw">
-            <span style={s.handPileCount}>{myPlayer.deck.length}</span>
-            <span style={s.handPileLabel}>DECK</span>
+            <img src="https://cardgamer.com/wp-content/uploads/2025/06/riftbound-blue-cards-1024x576.jpg" alt="Deck" style={s.pileImg} draggable={false} />
+            <div style={s.pileOverlay}>
+              <span style={s.handPileCount}>{myPlayer.deck.length}</span>
+              <span style={s.handPileLabel}>DECK</span>
+            </div>
           </div>
           <DropZone id={`${myPlayer.id}-graveyard`} style={s.handGraveyardPile}>
-            <span style={s.handPileCount}>{myPlayer.graveyard.length}</span>
-            <span style={s.handPileLabel}>GY</span>
+            <img src="https://cardgamer.com/wp-content/uploads/2025/06/riftbound-blue-cards-1024x576.jpg" alt="GY" style={s.pileImg} draggable={false} />
+            <div style={s.pileOverlay}>
+              <span style={s.handPileCount}>{myPlayer.graveyard.length}</span>
+              <span style={s.handPileLabel}>GY</span>
+            </div>
           </DropZone>
         </div>
       </div>
@@ -445,18 +780,16 @@ const s: Record<string, React.CSSProperties> = {
 
   mainContent: { display: 'flex', flexDirection: 'column' as const, flex: 1, overflow: 'auto', paddingBottom: 150 },
 
-  // Top section: log+score on left, opponent area on right
-  topSection: { display: 'flex', flexShrink: 0 },
-  logScoreColumn: {
-    width: 220, flexShrink: 0, display: 'flex', flexDirection: 'column' as const,
-    background: '#111', borderRight: '1px solid #1a1a2e', borderBottom: '1px solid #1a1a2e',
+  bfRow: { display: 'flex', flex: 1, alignItems: 'stretch', gap: 8, padding: '0 8px' },
+  logPanelInline: {
+    width: 180, flexShrink: 0, overflowY: 'auto' as const,
+    padding: 8, background: 'rgba(17,17,17,0.7)',
+    border: '1px solid rgba(255,255,255,0.15)', borderRadius: 8,
+    fontSize: 10, color: '#ccc', alignSelf: 'center',
+    maxHeight: '100%',
   },
-  oppColumn: { flex: 1, minWidth: 0 },
-  logPanel: {
-    flex: 1, overflowY: 'auto' as const, padding: 8, fontSize: 11, color: '#ccc',
-  },
-  logTitle: { fontSize: 11, fontWeight: 700, color: 'rgba(255,255,255,0.7)', textTransform: 'uppercase' as const, letterSpacing: 1, marginBottom: 6 },
-  logEntry: { padding: '3px 0', borderBottom: '1px solid #1a1a1a' },
+  logTitle: { fontSize: 9, fontWeight: 700, color: 'rgba(255,255,255,0.7)', textTransform: 'uppercase' as const, letterSpacing: 1, marginBottom: 4 },
+  logEntry: { padding: '2px 0', borderBottom: '1px solid #222' },
   scorePanelFixed: {
     position: 'fixed' as const, bottom: 8, left: 8, zIndex: 25,
     display: 'flex', alignItems: 'center', gap: 8,
@@ -476,11 +809,20 @@ const s: Record<string, React.CSSProperties> = {
   scoreNum: { fontSize: 28, fontWeight: 800, color: '#e94560', lineHeight: 1, minWidth: 30, textAlign: 'center' as const },
   scoreVs: { fontSize: 10, color: '#888' },
 
-  oppHand: { display: 'flex', gap: 2, justifyContent: 'center', padding: '1px', alignItems: 'center', flexShrink: 0 },
+  oppHandRow: { display: 'flex', alignItems: 'center', padding: '2px 8px', flexShrink: 0 },
+  oppHandCenter: { flex: 2, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 6 },
   oppCardBack: { width: 30, height: 42, borderRadius: 3, background: 'linear-gradient(135deg, #1a1a3e, #0f3460)', border: '1px solid #333' },
   handCount: { fontSize: 11, color: '#666', marginLeft: 6 },
+  oppHandPiles: { display: 'flex', gap: 6, alignItems: 'center', flexShrink: 0 },
+  oppSmallPile: {
+    width: 65, height: 90, borderRadius: 8, overflow: 'hidden', position: 'relative' as const,
+    border: '2px solid rgba(255,255,255,0.3)', cursor: 'pointer',
+    boxShadow: '0 2px 8px rgba(0,0,0,0.4)',
+  },
+  oppPileCount: { fontSize: 20, fontWeight: 800, color: '#fff', textShadow: '0 2px 6px rgba(0,0,0,0.8)' },
+  oppPileLabel: { fontSize: 8, color: 'rgba(255,255,255,0.8)', textTransform: 'uppercase' as const, letterSpacing: 1, textShadow: '0 1px 4px rgba(0,0,0,0.8)' },
 
-  battlefields: { display: 'flex', gap: 16, justifyContent: 'center', alignItems: 'stretch', padding: '4px 16px', flex: 1 },
+  battlefields: { display: 'flex', gap: 16, justifyContent: 'center', alignItems: 'stretch', padding: '4px 8px', flex: 1 },
   noBattlefields: { display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#444', fontSize: 14, flex: 1 },
   battlefield: { flex: 1, borderRadius: 12, overflow: 'hidden', border: '2px solid rgba(255,255,255,0.2)', position: 'relative' as const, background: '#111' },
   bfOverlay: { display: 'flex', flexDirection: 'column' as const, height: '100%', background: 'rgba(0,0,0,0.35)', position: 'relative' as const, zIndex: 1 },
@@ -508,21 +850,90 @@ const s: Record<string, React.CSSProperties> = {
     pointerEvents: 'auto' as const,
   },
   handPile: {
-    width: 60, height: 80, borderRadius: 8, cursor: 'pointer',
-    background: 'linear-gradient(135deg, #1a1a3e, #0f3460)',
-    border: '2px solid rgba(255,255,255,0.2)',
-    display: 'flex', flexDirection: 'column' as const, alignItems: 'center', justifyContent: 'center',
+    width: 90, height: 120, borderRadius: 10, cursor: 'pointer',
+    border: '2px solid rgba(255,255,255,0.4)',
+    overflow: 'hidden', position: 'relative' as const,
     boxShadow: '0 4px 12px rgba(0,0,0,0.5)',
   },
   handGraveyardPile: {
-    width: 60, height: 80, borderRadius: 8,
-    background: 'rgba(20,10,10,0.9)',
-    border: '2px solid rgba(255,255,255,0.15)',
-    display: 'flex', flexDirection: 'column' as const, alignItems: 'center', justifyContent: 'center',
+    width: 90, height: 120, borderRadius: 10,
+    border: '2px solid rgba(255,255,255,0.3)',
+    overflow: 'hidden', position: 'relative' as const,
     boxShadow: '0 4px 12px rgba(0,0,0,0.5)',
   },
-  handPileCount: { fontSize: 20, fontWeight: 800, color: '#e0e0e0' },
-  handPileLabel: { fontSize: 8, color: 'rgba(255,255,255,0.5)', textTransform: 'uppercase' as const, letterSpacing: 1 },
+  pileImg: { width: '100%', height: '100%', objectFit: 'cover', display: 'block' },
+  pileOverlay: {
+    position: 'absolute' as const, inset: 0,
+    display: 'flex', flexDirection: 'column' as const, alignItems: 'center', justifyContent: 'center',
+    background: 'rgba(0,0,0,0.5)',
+  },
+  handPileCount: { fontSize: 28, fontWeight: 800, color: '#fff', textShadow: '0 2px 8px rgba(0,0,0,0.8)' },
+  handPileLabel: { fontSize: 10, color: 'rgba(255,255,255,0.9)', textTransform: 'uppercase' as const, letterSpacing: 1, textShadow: '0 1px 4px rgba(0,0,0,0.8)' },
+  // Chain / spell stack zone
+  chainZone: {
+    width: 140, flexShrink: 0, display: 'flex', flexDirection: 'column' as const,
+    alignItems: 'center', gap: 4, padding: '4px 4px',
+  },
+  chainTitle: {
+    fontSize: 10, fontWeight: 700, color: 'rgba(255,255,255,0.7)',
+    textTransform: 'uppercase' as const, letterSpacing: 1,
+  },
+  chainDropArea: {
+    flex: 1, width: '100%', display: 'flex', flexDirection: 'column' as const,
+    gap: 6, alignItems: 'center', justifyContent: 'flex-start',
+    border: '1px dashed rgba(255,255,255,0.4)', borderRadius: 8,
+    padding: 6, overflow: 'auto' as const, minHeight: 100,
+  },
+  chainCard: {
+    display: 'flex', flexDirection: 'column' as const, alignItems: 'center', gap: 2,
+  },
+  chainCardName: { fontSize: 9, color: 'rgba(255,255,255,0.8)', textAlign: 'center' as const, maxWidth: 120, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' as const },
+  chainTargetLabel: { fontSize: 8, color: '#f39c12', textAlign: 'center' as const, fontWeight: 600 },
+  chainEmpty: { fontSize: 10, color: 'rgba(255,255,255,0.3)', textAlign: 'center' as const, padding: 10 },
+  chainControls: { display: 'flex', flexDirection: 'column' as const, gap: 6, alignItems: 'center', padding: 6, borderTop: '1px solid rgba(255,255,255,0.2)' },
+  passPriorityBtn: {
+    padding: '8px 14px', fontSize: 11, fontWeight: 700, width: '100%',
+    background: '#e94560', color: 'white', border: 'none', borderRadius: 6,
+    cursor: 'pointer', animation: 'reactGlow 1.5s ease-in-out infinite',
+    textAlign: 'center' as const,
+  },
+  resolveBtn: {
+    padding: '2px 8px', fontSize: 8, fontWeight: 700,
+    background: '#27ae60', color: 'white', border: 'none', borderRadius: 3,
+    cursor: 'pointer',
+  },
+  targetBtn: {
+    padding: '2px 8px', fontSize: 8, fontWeight: 700,
+    background: '#e94560', color: 'white', border: 'none', borderRadius: 3,
+    cursor: 'pointer',
+  },
+
+  // Targeting overlay
+  targetOverlay: {
+    position: 'fixed' as const, top: 50, left: '50%', transform: 'translateX(-50%)',
+    zIndex: 200, pointerEvents: 'none' as const,
+  },
+  targetPrompt: {
+    background: 'rgba(233,69,96,0.95)', color: 'white', padding: '8px 20px',
+    borderRadius: 8, fontSize: 13, fontWeight: 700, display: 'flex', gap: 12,
+    alignItems: 'center', boxShadow: '0 4px 16px rgba(0,0,0,0.5)',
+    pointerEvents: 'auto' as const,
+  },
+  targetCancelBtn: {
+    padding: '3px 10px', fontSize: 10, background: 'rgba(255,255,255,0.2)',
+    color: 'white', border: '1px solid rgba(255,255,255,0.4)', borderRadius: 4,
+    cursor: 'pointer',
+  },
+
+  // Arrow display
+  arrowDisplay: {
+    position: 'fixed' as const, top: 50, left: '50%', transform: 'translateX(-50%)',
+    zIndex: 150, background: 'rgba(142,68,173,0.9)', color: 'white',
+    padding: '6px 16px', borderRadius: 8, fontSize: 12, fontWeight: 600,
+    display: 'flex', gap: 10, alignItems: 'center',
+    boxShadow: '0 4px 12px rgba(0,0,0,0.4)',
+  },
+
   handDisabled: { opacity: 0.5 },
 
   // Setup screens (battlefield select, mulligan)

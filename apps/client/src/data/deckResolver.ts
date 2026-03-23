@@ -142,12 +142,31 @@ export function resolveMetaDeck(deck: MetaDeck): DeckList | null {
     else break;
   }
 
-  // Resolve rune deck
-  const runeCards = allCards.filter(c => c.cardType === 'RUNE');
+  // Resolve rune deck — use correct domain colors with proper split
   const runeDeck: string[] = [];
-  if (runeCards.length > 0) {
-    const rune = runeCards[0]!;
-    for (let i = 0; i < 12; i++) runeDeck.push(rune.id);
+  const domain1 = deck.domains[0];
+  const domain2 = deck.domains[1];
+  const [split1, split2] = deck.runesSplit;
+
+  // Find rune card for each domain (prefer non-alternate art, no 'a' in id)
+  const findRune = (domain: string) => {
+    const runes = allCards.filter(c => c.cardType === 'RUNE' && c.domains?.includes(domain as any) && !c.id.includes('a-'));
+    return runes[0] ?? allCards.find(c => c.cardType === 'RUNE' && c.domains?.includes(domain as any));
+  };
+
+  const rune1 = findRune(domain1);
+  const rune2 = domain1 === domain2 ? rune1 : findRune(domain2);
+
+  if (rune1) {
+    for (let i = 0; i < split1; i++) runeDeck.push(rune1.id);
+  }
+  if (rune2) {
+    for (let i = 0; i < split2; i++) runeDeck.push(rune2.id);
+  }
+  // Pad to 12 if needed
+  while (runeDeck.length < 12) {
+    if (rune1) runeDeck.push(rune1.id);
+    else break;
   }
 
   // Resolve battlefields

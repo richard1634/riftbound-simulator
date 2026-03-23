@@ -70,8 +70,18 @@ export function PlayerArea({ player, boardState }: PlayerAreaProps) {
 
   const legendDef = getCardDef(player.legendDefinitionId);
   const championDef = getCardDef(player.championDefinitionId);
+  const legendCard = boardState.cards[player.legendInstanceId];
+  const legendExhausted = legendCard?.status === 'EXHAUSTED';
   const championCard = boardState.cards[player.championInstanceId];
   const championInSlot = championCard && championCard.zone === 'LEGEND_ZONE';
+
+  const handleLegendTap = () => {
+    dispatchBoardAction({
+      type: legendExhausted ? 'UNTAP_CARD' : 'TAP_CARD',
+      playerId: myId,
+      cardInstanceId: player.legendInstanceId,
+    });
+  };
 
   const handleDrawRune = () => dispatchBoardAction({ type: 'DRAW_RUNE', playerId: player.id, count: 1 });
   const handlePlayChampion = () => {
@@ -96,7 +106,11 @@ export function PlayerArea({ player, boardState }: PlayerAreaProps) {
         <div style={st.slot}>
           <div style={st.slotLabel}>LEGEND</div>
           <div
-            style={{ ...st.slotCard, borderColor: '#e94560', cursor: 'pointer' }}
+            style={{
+              ...st.slotCard, borderColor: '#e94560', cursor: 'pointer',
+              ...(legendExhausted ? { transform: 'rotate(90deg)', transformOrigin: 'center center' } : {}),
+            }}
+            onClick={handleLegendTap}
             onMouseEnter={(e) => {
               const rect = e.currentTarget.getBoundingClientRect();
               setPreviewCard(player.legendInstanceId, rect.left + rect.width / 2, rect.top + rect.height / 2);
@@ -104,8 +118,9 @@ export function PlayerArea({ player, boardState }: PlayerAreaProps) {
             onMouseLeave={() => setPreviewCard(null)}
           >
             {legendDef?.imageUrl
-              ? <img src={imgUrl(legendDef)} alt={legendDef.name} style={st.slotImg} draggable={false} />
+              ? <img src={imgUrl(legendDef)} alt={legendDef.name} style={{ ...st.slotImg, ...(legendExhausted ? { opacity: 0.6 } : {}) }} draggable={false} />
               : <div style={st.slotPlaceholder}>Legend</div>}
+            {legendExhausted && <div style={st.exhaustedBadge}>EXHAUSTED</div>}
           </div>
         </div>
 
@@ -125,8 +140,8 @@ export function PlayerArea({ player, boardState }: PlayerAreaProps) {
                   style={{ ...st.slotImg, ...(championInSlot ? {} : { opacity: 0.25 }) }} draggable={false} />
               : <div style={st.slotPlaceholder}>Champ</div>}
             {!championInSlot && <div style={st.inPlayBadge}>IN PLAY</div>}
+            {championInSlot && <button style={st.playBtnInside} onClick={handlePlayChampion}>Play</button>}
           </div>
-          {championInSlot && <button style={st.playBtn} onClick={handlePlayChampion}>Play</button>}
         </div>
 
         <div style={st.baseSep} />
@@ -156,7 +171,10 @@ export function PlayerArea({ player, boardState }: PlayerAreaProps) {
         <DropZone id={`${player.id}-runeDeck`} style={st.deckSlot}>
           <div style={st.slotLabel}>RUNES</div>
           <div style={st.deckPile} onClick={handleDrawRune} title="Channel a rune">
-            <span style={st.deckCount}>{player.runeDeck.length}</span>
+            <img src="https://cardgamer.com/wp-content/uploads/2025/06/riftbound-white-cards-1024x576.jpg" alt="Rune Deck" style={st.deckPileImg} draggable={false} />
+            <div style={st.deckPileOverlay}>
+              <span style={st.deckCount}>{player.runeDeck.length}</span>
+            </div>
           </div>
         </DropZone>
       </div>
@@ -178,7 +196,12 @@ const st: Record<string, React.CSSProperties> = {
   slotImg: { width: '100%', height: '100%', objectFit: 'cover', display: 'block' },
   slotPlaceholder: { width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#444', fontSize: 11 },
   inPlayBadge: { position: 'absolute' as const, bottom: 0, left: 0, right: 0, background: 'rgba(0,0,0,0.75)', padding: '2px 0', textAlign: 'center' as const, fontSize: 8, color: '#888', fontWeight: 700 },
-  playBtn: { marginTop: 3, padding: '2px 8px', fontSize: 9, borderRadius: 4, border: 'none', background: '#f39c12', color: '#000', fontWeight: 700, cursor: 'pointer' },
+  playBtnInside: {
+    position: 'absolute' as const, bottom: 8, left: '50%', transform: 'translateX(-50%)',
+    padding: '4px 12px', fontSize: 10, fontWeight: 700, borderRadius: 4,
+    border: 'none', background: '#f39c12', color: '#000', cursor: 'pointer',
+    zIndex: 10, boxShadow: '0 2px 8px rgba(0,0,0,0.5)',
+  },
 
 
   baseZone: {
@@ -197,15 +220,25 @@ const st: Record<string, React.CSSProperties> = {
   deckSlot: { display: 'flex', flexDirection: 'column' as const, alignItems: 'center', gap: 2, flexShrink: 0 },
   deckPile: {
     width: 118, height: 165, borderRadius: 6, cursor: 'pointer',
-    background: 'linear-gradient(135deg, #1a1a3e, #0f3460)', border: '1px solid #333',
-    display: 'flex', alignItems: 'center', justifyContent: 'center',
+    border: '1px solid #333', overflow: 'hidden', position: 'relative' as const,
   },
-  deckCount: { fontSize: 22, fontWeight: 800, color: '#e0e0e0' },
+  deckPileImg: { width: '100%', height: '100%', objectFit: 'cover', display: 'block' },
+  deckPileOverlay: {
+    position: 'absolute' as const, inset: 0,
+    display: 'flex', alignItems: 'center', justifyContent: 'center',
+    background: 'rgba(0,0,0,0.4)',
+  },
+  deckCount: { fontSize: 22, fontWeight: 800, color: '#fff', textShadow: '0 2px 8px rgba(0,0,0,0.8)' },
   zonePinnedLabel: {
     position: 'absolute' as const, top: 4, left: 8,
     fontSize: 10, fontWeight: 700, color: 'rgba(255,255,255,0.9)',
     textTransform: 'uppercase' as const, letterSpacing: 1,
     zIndex: 5, pointerEvents: 'none' as const,
+  },
+  exhaustedBadge: {
+    position: 'absolute' as const, top: '50%', left: '50%', transform: 'translate(-50%, -50%) rotate(-90deg)',
+    background: 'rgba(0,0,0,0.7)', color: '#e94560', padding: '3px 10px',
+    borderRadius: 4, fontSize: 10, fontWeight: 700, letterSpacing: 1,
   },
   emptyLabel: { fontSize: 9, color: 'rgba(255,255,255,0.8)', fontStyle: 'italic' },
 };

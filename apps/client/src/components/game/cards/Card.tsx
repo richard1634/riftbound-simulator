@@ -16,7 +16,7 @@ interface CardProps {
 }
 
 export function Card({ card, small, medium, hideImage, onClick, onDoubleClick, onContextMenu, style }: CardProps) {
-  const { getCardDef, setPreviewCard } = useGameStore();
+  const { getCardDef, setPreviewCard, onTargetSelect } = useGameStore();
   const def = getCardDef(card.definitionId);
 
   if (!def || card.faceDown || hideImage) {
@@ -27,7 +27,7 @@ export function Card({ card, small, medium, hideImage, onClick, onDoubleClick, o
         onDoubleClick={onDoubleClick}
         onContextMenu={onContextMenu}
       >
-        <div style={cardStyles.backLabel}>Riftbound</div>
+        <img src="https://cardgamer.com/wp-content/uploads/2025/06/riftbound-blue-cards-1024x576.jpg" alt="Card back" style={cardStyles.backImg} draggable={false} />
       </div>
     );
   }
@@ -42,13 +42,21 @@ export function Card({ card, small, medium, hideImage, onClick, onDoubleClick, o
 
   return (
     <div
+      data-card-id={card.instanceId}
       style={{
         ...cardStyles.base,
         ...(small ? cardStyles.small : medium ? cardStyles.medium : {}),
         ...(isExhausted ? cardStyles.exhausted : {}),
         ...style,
       }}
-      onClick={onClick}
+      onClick={(e) => {
+        if (onTargetSelect) {
+          e.stopPropagation();
+          onTargetSelect(card.instanceId);
+          return;
+        }
+        onClick?.(e);
+      }}
       onDoubleClick={onDoubleClick}
       onContextMenu={onContextMenu}
       onMouseEnter={(e) => {
@@ -66,7 +74,12 @@ export function Card({ card, small, medium, hideImage, onClick, onDoubleClick, o
         draggable={false}
       />
 
-      {/* Stat overlays */}
+      {/* Energy cost - top left */}
+      {def.energyCost > 0 && (
+        <div style={cardStyles.energyBadge}>{def.energyCost}</div>
+      )}
+
+      {/* Might - top right */}
       {stats.effectiveMight !== null && (
         <div style={{
           ...cardStyles.mightBadge,
@@ -123,22 +136,27 @@ const cardStyles: Record<string, React.CSSProperties> = {
   },
   small: { width: 70, height: 98 },
   medium: { width: 170, height: 238 },
-  exhausted: { transform: 'rotate(90deg)', margin: '16px 8px' },
-  back: {
-    background: 'linear-gradient(135deg, #1a1a3e, #0f3460)', display: 'flex',
-    alignItems: 'center', justifyContent: 'center',
-  },
-  backLabel: { color: '#e94560', fontWeight: 700, fontSize: 10, letterSpacing: 1 },
+  exhausted: { transform: 'rotate(90deg)', transformOrigin: 'center center' },
+  back: { overflow: 'hidden' },
+  backImg: { width: '100%', height: '100%', objectFit: 'cover', display: 'block' },
   image: { width: '100%', height: '100%', objectFit: 'cover', display: 'block' },
-  mightBadge: {
-    position: 'absolute', top: 2, right: 2, borderRadius: 10, minWidth: 22, height: 22,
+  energyBadge: {
+    position: 'absolute', top: 4, left: 4, borderRadius: 12, minWidth: 26, height: 26,
     display: 'flex', alignItems: 'center', justifyContent: 'center',
-    fontSize: 12, fontWeight: 800, color: 'white', padding: '0 4px',
+    fontSize: 14, fontWeight: 800, color: 'white', background: '#2980b9',
+    border: '2px solid rgba(255,255,255,0.5)', boxShadow: '0 2px 6px rgba(0,0,0,0.5)',
+  },
+  mightBadge: {
+    position: 'absolute', top: 4, right: 4, borderRadius: 12, minWidth: 30, height: 30,
+    display: 'flex', alignItems: 'center', justifyContent: 'center',
+    fontSize: 16, fontWeight: 900, color: 'white', padding: '0 4px',
+    border: '2px solid rgba(255,255,255,0.5)', boxShadow: '0 2px 6px rgba(0,0,0,0.5)',
   },
   damageBadge: {
-    position: 'absolute', top: 2, left: 2, borderRadius: 10, minWidth: 22, height: 22,
+    position: 'absolute', top: 36, right: 4, borderRadius: 10, minWidth: 24, height: 24,
     display: 'flex', alignItems: 'center', justifyContent: 'center',
-    fontSize: 11, fontWeight: 700, color: 'white', background: '#e74c3c', padding: '0 4px',
+    fontSize: 12, fontWeight: 700, color: 'white', background: '#e74c3c',
+    border: '2px solid rgba(255,255,255,0.4)',
   },
   gearBadge: {
     position: 'absolute', bottom: 24, right: 2, background: '#f39c12', borderRadius: 4,

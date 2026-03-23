@@ -33,6 +33,9 @@ export interface GameStore {
   previewCardId: string | null;
   previewPosition: { x: number; y: number } | null;
   contextMenuCardId: string | null;
+  onTargetSelect: ((cardId: string) => void) | null;
+  devMode: boolean;
+  toggleDevMode: () => void;
   contextMenuPosition: { x: number; y: number } | null;
   chatMessages: { from: string; message: string; timestamp: number }[];
 
@@ -109,6 +112,9 @@ export const useGameStore = create<GameStore>((set, get) => ({
   previewCardId: null,
   previewPosition: null,
   contextMenuCardId: null,
+  onTargetSelect: null,
+  devMode: true,
+  toggleDevMode() { set({ devMode: !get().devMode }); },
   contextMenuPosition: null,
   chatMessages: [],
 

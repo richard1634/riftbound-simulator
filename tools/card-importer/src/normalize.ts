@@ -283,8 +283,16 @@ function unwrapNumber(val: unknown): number | null {
   if (val === null || val === undefined) return null;
   if (typeof val === 'object' && val !== null) {
     const obj = val as Record<string, unknown>;
+    // Direct number value: { value: 5 }
     if ('value' in obj && typeof obj['value'] === 'number') return obj['value'];
     if ('value' in obj && obj['value'] === null) return null;
+    // Nested object value: { value: { id: 3, label: "3" } }
+    if ('value' in obj && typeof obj['value'] === 'object' && obj['value'] !== null) {
+      const inner = obj['value'] as Record<string, unknown>;
+      if ('id' in inner && typeof inner['id'] === 'number') return inner['id'];
+    }
+    // Direct id: { id: 3 }
+    if ('id' in obj && typeof obj['id'] === 'number') return obj['id'];
   }
   return null;
 }
