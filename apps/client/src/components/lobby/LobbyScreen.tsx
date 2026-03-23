@@ -10,6 +10,7 @@ export function LobbyScreen() {
   const [joinCode, setJoinCode] = useState('');
   const [waiting, setWaiting] = useState(false);
   const [step, setStep] = useState<'name' | 'deck'>('name');
+  const [soloMode, setSoloMode] = useState<'bot' | 'manual'>('bot');
 
   const startSoloGame = (deck: MetaDeck) => {
     const myDeckList = resolveMetaDeck(deck);
@@ -45,6 +46,8 @@ export function LobbyScreen() {
       screen: 'game',
       opponentConnected: true,
       roomCode: 'SOLO',
+      soloMode,
+      devMode: soloMode === 'manual',
     });
   };
 
@@ -74,13 +77,22 @@ export function LobbyScreen() {
             onChange={e => setPlayerName(e.target.value)} autoFocus
           />
 
-          <button
-            style={{ ...st.button, background: '#8e44ad', marginBottom: 12 }}
-            onClick={() => { if (playerName.trim()) setStep('deck'); }}
-            disabled={!playerName.trim()}
-          >
-            Solo Test (vs Bot)
-          </button>
+          <div style={st.row}>
+            <button
+              style={{ ...st.button, background: '#8e44ad' }}
+              onClick={() => { if (playerName.trim()) { setSoloMode('bot'); setStep('deck'); } }}
+              disabled={!playerName.trim()}
+            >
+              Play vs Bot
+            </button>
+            <button
+              style={{ ...st.button, background: '#2c3e50' }}
+              onClick={() => { if (playerName.trim()) { setSoloMode('manual'); setStep('deck'); } }}
+              disabled={!playerName.trim()}
+            >
+              Solo (Manual)
+            </button>
+          </div>
 
           <div style={st.divider}>or play online</div>
           <div style={st.row}>

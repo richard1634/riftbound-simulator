@@ -34,7 +34,8 @@ export interface GameStore {
   previewPosition: { x: number; y: number } | null;
   contextMenuCardId: string | null;
   onTargetSelect: ((cardId: string) => void) | null;
-  chainPriorityPlayerId: string | null; // who has priority during a chain
+  chainPriorityPlayerId: string | null;
+  soloMode: 'bot' | 'manual';
   devMode: boolean;
   toggleDevMode: () => void;
   contextMenuPosition: { x: number; y: number } | null;
@@ -115,7 +116,8 @@ export const useGameStore = create<GameStore>((set, get) => ({
   contextMenuCardId: null,
   onTargetSelect: null,
   chainPriorityPlayerId: null,
-  devMode: true,
+  soloMode: 'bot',
+  devMode: false,
   toggleDevMode() { set({ devMode: !get().devMode }); },
   contextMenuPosition: null,
   chatMessages: [],
