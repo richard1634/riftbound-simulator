@@ -9,6 +9,7 @@ import { Card } from './cards/Card.js';
 import { CardPreview } from './cards/CardPreview.js';
 import { CardContextMenu } from './cards/CardContextMenu.js';
 import { useSoloTestMode } from './SoloTestMode.js';
+import { parseSpellEffects, totalTargetsNeeded, isCounterSpell } from '../../data/spellParser.js';
 
 function parseDropZoneId(id: string): { playerId: string; zone: Zone; battlefieldId?: string } | null {
   if (id.startsWith('bf-')) {
@@ -35,10 +36,14 @@ export function GameBoard() {
   const [mulliganSelection, setMulliganSelection] = React.useState<Set<string>>(new Set());
 
   // Spell chain + targeting state
-  const [chainCards, setChainCards] = React.useState<{ cardId: string; targetId: string | null; resolved: boolean }[]>([]);
+  const [chainCards, setChainCards] = React.useState<{
+    cardId: string;
+    targets: string[]; // card instance IDs this spell targets
+    pendingTargets: number; // how many more targets needed
+    ownerId: string;
+  }[]>([]);
   const [targetingSpell, setTargetingSpell] = React.useState<string | null>(null);
   const [targetArrow, setTargetArrow] = React.useState<{ fromId: string; toId: string } | null>(null);
-  const [_awaitingResponse, setAwaitingResponse] = React.useState(false);
   const [chainPriority, setChainPriority] = React.useState<number>(0);
   const [consecutivePasses, setConsecutivePasses] = React.useState(0);
 
@@ -96,41 +101,59 @@ export function GameBoard() {
         toZone: { playerId: card.ownerId, zone: Zone.GRAVEYARD },
       });
 
-      // Add to chain — reset passes since a new spell was played
-      setChainCards(prev => [...prev, { cardId, targetId: null, resolved: false }]);
+      // Parse spell effects
+      const chainSpellDef = getCardDef(card.definitionId);
+      const effects = chainSpellDef?.text ? parseSpellEffects(chainSpellDef.text) : [];
+      const targetsNeeded = totalTargetsNeeded(effects);
+      const cardOwnerIdx = boardState.players.findIndex(p => p.id === card.ownerId);
+      const opponentIdx = cardOwnerIdx === 0 ? 1 : 0;
+
+      // Add to chain
+      setChainCards(prev => [...prev, {
+        cardId, targets: [], pendingTargets: targetsNeeded, ownerId: card.ownerId,
+      }]);
       setConsecutivePasses(0);
+      setChainPriority(opponentIdx);
 
-      // Check if spell needs a target
-      const def = getCardDef(card.definitionId);
-      if (def?.text) {
-        const cardOwnerIdx = boardState.players.findIndex(p => p.id === card.ownerId);
-        const opponentIdx = cardOwnerIdx === 0 ? 1 : 0;
+      // If needs targets, enter targeting mode — apply effects immediately on target select
+      if (targetsNeeded > 0) {
+        let remaining = targetsNeeded;
+        let effectIdx = 0;
+        setTimeout(() => {
+          setTargetingSpell(cardId);
+          useGameStore.setState({
+            onTargetSelect: (targetCardId: string) => {
+              remaining--;
+              setChainCards(prev => prev.map(c => {
+                if (c.cardId !== cardId) return c;
+                return { ...c, targets: [...c.targets, targetCardId], pendingTargets: remaining };
+              }));
+              setTargetArrow({ fromId: cardId, toId: targetCardId });
 
-        const needsTarget = /target|give|deal.*damage|\+\d+.*Might|-\d+.*Might|friendly|enemy|choose|unit/i.test(def.text);
-        if (needsTarget) {
-          setTimeout(() => {
-            setTargetingSpell(cardId);
-            useGameStore.setState({
-              onTargetSelect: (targetCardId: string) => {
-                setTargetArrow({ fromId: cardId, toId: targetCardId });
-                setChainCards(prev => prev.map(c =>
-                  c.cardId === cardId ? { ...c, targetId: targetCardId } : c
-                ));
+              // Apply the effect immediately so damage/buff shows right away
+              const currentState = useGameStore.getState().boardState;
+              const tgt = currentState?.cards[targetCardId];
+              if (tgt && effects[effectIdx]) {
+                const effect = effects[effectIdx]!;
+                const tgtDef = getCardDef(tgt.definitionId);
+                applyEffect(effect, targetCardId, tgt, tgtDef, card.ownerId);
+              }
+              effectIdx++;
+
+              if (remaining <= 0) {
                 setTargetingSpell(null);
-                setAwaitingResponse(true);
-                setChainPriority(opponentIdx); // opponent gets priority to react
                 useGameStore.setState({ onTargetSelect: null });
               }
-            });
-          }, 100);
-        } else {
-          setAwaitingResponse(true);
-          setChainPriority(opponentIdx);
-        }
+            }
+          });
+        }, 100);
       } else {
-        setAwaitingResponse(true);
-        const cardOwnerIdx = boardState.players.findIndex(p => p.id === card.ownerId);
-        setChainPriority(cardOwnerIdx === 0 ? 1 : 0);
+        // No targets — apply non-targeted effects immediately (like Draw)
+        for (const effect of effects) {
+          if (effect.type === 'DRAW') {
+            dispatchBoardAction({ type: 'DRAW_CARD', playerId: card.ownerId, count: effect.amount });
+          }
+        }
       }
       return;
     }
@@ -191,50 +214,156 @@ export function GameBoard() {
   }, [boardState, playerIndex, dispatchBoardAction, getCardDef]);
 
 
-  // Resolve the chain — LIFO, apply effects, move to graveyard
-  const resolveChain = () => {
-    if (!boardState) return;
-    const resolved = [...chainCards].reverse();
-    for (const entry of resolved) {
-      const spellCard = boardState.cards[entry.cardId];
-      const spellDef = spellCard ? getCardDef(spellCard.definitionId) : null;
-      const tgt = entry.targetId ? boardState.cards[entry.targetId] : null;
-      const spellOwner = spellCard?.ownerId ?? boardState.players[playerIndex]!.id;
+  // Apply a single spell effect to a target
+  const applyEffect = (effect: ReturnType<typeof parseSpellEffects>[0], targetId: string, tgt: any, tgtDef: any, spellOwnerId: string) => {
+    switch (effect.type) {
+      case 'DAMAGE': {
+        const amount = effect.amount === -1
+          ? (tgtDef?.might ?? 0) + tgt.mightModifier + tgt.gearMightBonus
+          : effect.amount;
+        dispatchBoardAction({
+          type: 'SET_DAMAGE', playerId: spellOwnerId,
+          cardInstanceId: targetId, damage: tgt.damage + amount,
+        });
+        break;
+      }
+      case 'BUFF_MIGHT':
+      case 'ASSAULT':
+      case 'SHIELD':
+        dispatchBoardAction({
+          type: 'SET_MIGHT_MODIFIER', playerId: spellOwnerId,
+          cardInstanceId: targetId, modifier: tgt.mightModifier + effect.amount,
+        });
+        break;
+      case 'DEBUFF_MIGHT':
+        dispatchBoardAction({
+          type: 'SET_MIGHT_MODIFIER', playerId: spellOwnerId,
+          cardInstanceId: targetId, modifier: tgt.mightModifier - effect.amount,
+        });
+        break;
+      case 'KILL':
+        dispatchBoardAction({
+          type: 'MOVE_CARD', playerId: tgt.ownerId, cardInstanceId: targetId,
+          toZone: { playerId: tgt.ownerId, zone: Zone.GRAVEYARD },
+        });
+        break;
+      case 'DRAW':
+        dispatchBoardAction({
+          type: 'DRAW_CARD', playerId: spellOwnerId, count: effect.amount,
+        });
+        break;
+    }
+  };
 
-      if (spellDef?.text && tgt && entry.targetId) {
-        const buffMatch = spellDef.text.match(/\+(\d+)\s*(?:Might|strength)/i);
-        const damageMatch = spellDef.text.match(/deal\s*(\d+)\s*damage/i) ?? spellDef.text.match(/-(\d+)\s*Might/i);
-        const assaultMatch = spellDef.text.match(/Assault\s*(\d+)/i);
+  // Reverse a spell's effects (when countered)
+  const reverseSpellEffects = (entry: typeof chainCards[0]) => {
+    const spellCard = boardState?.cards[entry.cardId];
+    if (!spellCard) return;
+    const spellDef = getCardDef(spellCard.definitionId);
+    const effects = spellDef?.text ? parseSpellEffects(spellDef.text) : [];
 
-        if (buffMatch) {
-          dispatchBoardAction({
-            type: 'SET_MIGHT_MODIFIER', playerId: spellOwner,
-            cardInstanceId: entry.targetId, modifier: tgt.mightModifier + parseInt(buffMatch[1]!, 10),
-          });
-        }
-        if (assaultMatch) {
-          dispatchBoardAction({
-            type: 'SET_MIGHT_MODIFIER', playerId: spellOwner,
-            cardInstanceId: entry.targetId, modifier: tgt.mightModifier + parseInt(assaultMatch[1]!, 10),
-          });
-        }
-        if (damageMatch) {
-          dispatchBoardAction({
-            type: 'SET_DAMAGE', playerId: spellOwner,
-            cardInstanceId: entry.targetId, damage: tgt.damage + parseInt(damageMatch[1]!, 10),
-          });
+    let effectIdx = 0;
+    for (const effect of effects) {
+      for (let t = 0; t < effect.targets; t++) {
+        const targetId = entry.targets[effectIdx];
+        effectIdx++;
+        if (!targetId) continue;
+
+        const latestState = useGameStore.getState().boardState;
+        const tgt = latestState?.cards[targetId];
+        if (!tgt) continue;
+
+        // Reverse the effect
+        switch (effect.type) {
+          case 'DAMAGE':
+            const amount = effect.amount === -1 ? 0 : effect.amount;
+            dispatchBoardAction({
+              type: 'SET_DAMAGE', playerId: spellCard.ownerId,
+              cardInstanceId: targetId, damage: Math.max(0, tgt.damage - amount),
+            });
+            break;
+          case 'BUFF_MIGHT':
+          case 'ASSAULT':
+          case 'SHIELD':
+            dispatchBoardAction({
+              type: 'SET_MIGHT_MODIFIER', playerId: spellCard.ownerId,
+              cardInstanceId: targetId, modifier: tgt.mightModifier - effect.amount,
+            });
+            break;
+          case 'DEBUFF_MIGHT':
+            dispatchBoardAction({
+              type: 'SET_MIGHT_MODIFIER', playerId: spellCard.ownerId,
+              cardInstanceId: targetId, modifier: tgt.mightModifier + effect.amount,
+            });
+            break;
         }
       }
-
-      dispatchBoardAction({
-        type: 'MOVE_CARD', playerId: spellOwner, cardInstanceId: entry.cardId,
-        toZone: { playerId: spellOwner, zone: Zone.GRAVEYARD },
-      });
     }
+  };
+
+  // Resolve chain — effects already applied, just handle counters and death
+  const resolveChain = () => {
+    if (!boardState) return;
+
+    // Check for counter spells — LIFO, last spell resolves first
+    const toResolve = [...chainCards].reverse();
+    for (const entry of toResolve) {
+      const spellCard = boardState.cards[entry.cardId];
+      if (!spellCard) continue;
+      const spellDef = getCardDef(spellCard.definitionId);
+      const effects = spellDef?.text ? parseSpellEffects(spellDef.text) : [];
+
+      if (isCounterSpell(effects)) {
+        // Counter targets another spell in the chain — reverse that spell's effects
+        for (const targetId of entry.targets) {
+          const counteredEntry = chainCards.find(e => e.cardId === targetId);
+          if (counteredEntry) {
+            reverseSpellEffects(counteredEntry);
+          }
+        }
+      }
+    }
+
+    // Check for dead units, then clean up survivors
+    setTimeout(() => {
+      const finalState = useGameStore.getState().boardState;
+      if (!finalState) return;
+
+      for (const [id, card] of Object.entries(finalState.cards)) {
+        const def = getCardDef(card.definitionId);
+        if (def?.cardType !== 'UNIT') continue;
+        if (def.might === null) continue;
+
+        const effectiveMight = (def.might ?? 0) + card.mightModifier + card.gearMightBonus;
+
+        if (card.damage >= effectiveMight && effectiveMight > 0) {
+          // Unit is dead — move to graveyard
+          if (card.zone === Zone.FIELD || card.zone === Zone.BASE) {
+            dispatchBoardAction({
+              type: 'MOVE_CARD', playerId: card.ownerId, cardInstanceId: id,
+              toZone: { playerId: card.ownerId, zone: Zone.GRAVEYARD },
+            });
+          }
+        } else {
+          // Unit survived — clear damage and temporary buffs/debuffs
+          // Gear bonuses (gearMightBonus) persist, only manual modifiers reset
+          if (card.damage > 0 || card.mightModifier !== 0) {
+            dispatchBoardAction({
+              type: 'SET_DAMAGE', playerId: card.ownerId,
+              cardInstanceId: id, damage: 0,
+            });
+            dispatchBoardAction({
+              type: 'SET_MIGHT_MODIFIER', playerId: card.ownerId,
+              cardInstanceId: id, modifier: 0,
+            });
+          }
+        }
+      }
+    }, 100);
 
     setChainCards([]);
     setTargetArrow(null);
-    setAwaitingResponse(false);
+    setConsecutivePasses(0);
   };
 
   if (!boardState) return <div style={s.loading}>Loading...</div>;
@@ -503,32 +632,39 @@ export function GameBoard() {
                 const c = boardState.cards[entry.cardId];
                 if (!c) return null;
                 const def = getCardDef(c.definitionId);
-                const targetCard = entry.targetId ? boardState.cards[entry.targetId] : null;
-                const targetDef = targetCard ? getCardDef(targetCard.definitionId) : null;
+                const effects = def?.text ? parseSpellEffects(def.text) : [];
+                const effectSummary = effects.map(e => e.description).join(', ');
 
                 return (
                   <div key={entry.cardId} style={s.chainCard}>
                     <DraggableCard card={c} small />
                     <div style={s.chainCardName}>{def?.name}</div>
-                    {entry.targetId && targetDef && (
-                      <div style={s.chainTargetLabel}>→ {targetDef.name}</div>
-                    )}
-                    {!entry.targetId && !targetingSpell && (
+                    <div style={s.chainEffectLabel}>{effectSummary}</div>
+                    {entry.targets.map((tid, i) => {
+                      const tDef = boardState.cards[tid] ? getCardDef(boardState.cards[tid]!.definitionId) : null;
+                      return <div key={i} style={s.chainTargetLabel}>→ {tDef?.name ?? '?'}</div>;
+                    })}
+                    {entry.pendingTargets > 0 && !targetingSpell && (
                       <button style={s.targetBtn} onClick={() => {
                         setTargetingSpell(entry.cardId);
                         setTargetArrow(null);
                         useGameStore.setState({
                           onTargetSelect: (targetCardId: string) => {
                             setTargetArrow({ fromId: entry.cardId, toId: targetCardId });
-                            setChainCards(prev => prev.map(ch =>
-                              ch.cardId === entry.cardId ? { ...ch, targetId: targetCardId } : ch
-                            ));
-                            setTargetingSpell(null);
-                            setAwaitingResponse(true);
-                            useGameStore.setState({ onTargetSelect: null });
+                            setChainCards(prev => prev.map(ch => {
+                              if (ch.cardId !== entry.cardId) return ch;
+                              const newTargets = [...ch.targets, targetCardId];
+                              return { ...ch, targets: newTargets, pendingTargets: ch.pendingTargets - 1 };
+                            }));
+                            // Check if still needs more
+                            const remaining = entry.pendingTargets - 1;
+                            if (remaining <= 0) {
+                              setTargetingSpell(null);
+                              useGameStore.setState({ onTargetSelect: null });
+                            }
                           }
                         });
-                      }}>Target</button>
+                      }}>Target ({entry.pendingTargets} left)</button>
                     )}
                   </div>
                 );
@@ -888,6 +1024,7 @@ const s: Record<string, React.CSSProperties> = {
     display: 'flex', flexDirection: 'column' as const, alignItems: 'center', gap: 2,
   },
   chainCardName: { fontSize: 9, color: 'rgba(255,255,255,0.8)', textAlign: 'center' as const, maxWidth: 120, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' as const },
+  chainEffectLabel: { fontSize: 8, color: '#3498db', textAlign: 'center' as const, fontStyle: 'italic' },
   chainTargetLabel: { fontSize: 8, color: '#f39c12', textAlign: 'center' as const, fontWeight: 600 },
   chainEmpty: { fontSize: 10, color: 'rgba(255,255,255,0.3)', textAlign: 'center' as const, padding: 10 },
   chainControls: { display: 'flex', flexDirection: 'column' as const, gap: 6, alignItems: 'center', padding: 6, borderTop: '1px solid rgba(255,255,255,0.2)' },
