@@ -10,7 +10,7 @@ import { CardPreview } from './cards/CardPreview.js';
 import { CardContextMenu } from './cards/CardContextMenu.js';
 import { useSoloTestMode } from './SoloTestMode.js';
 import { parseSpellEffects, totalTargetsNeeded, isCounterSpell, parseInnateKeywords } from '../../data/spellParser.js';
-import { resolveCombat as resolveCombatFn, postCombatCleanup as postCombatCleanupFn } from '../../data/combat.js';
+import { resolveCombat as resolveCombatFn } from '../../data/combat.js';
 
 function parseDropZoneId(id: string): { playerId: string; zone: Zone; battlefieldId?: string } | null {
   if (id.startsWith('bf-')) {
@@ -843,15 +843,61 @@ export function GameBoard() {
               {sd.phase === 'RESOLVING' && (
                 <button style={s.reactBtn} onClick={() => {
                   const cardDefs = useGameStore.getState().cardDefs;
+
+                  // Step 1: Apply combat damage
                   const combatActions = resolveCombatFn(boardState, sd.battlefieldId, sd.attackingPlayerId, cardDefs);
                   for (const a of combatActions) dispatchBoardAction(a as any);
+
+                  // Step 2: Wait for state to update, then check deaths and cleanup
                   setTimeout(() => {
                     const postState = useGameStore.getState().boardState;
                     if (!postState) return;
-                    const cleanup = postCombatCleanupFn(postState, sd.battlefieldId, sd.attackingPlayerId, cardDefs);
-                    for (const a of cleanup) dispatchBoardAction(a as any);
+
+                    const bf = postState.battlefields.find(b => b.id === sd.battlefieldId);
+                    if (!bf) return;
+
+                    let attackersAlive = 0;
+                    let defendersAlive = 0;
+
+                    // Check each unit — kill if damage >= effective might
+                    for (const unitId of [...bf.units]) {
+                      const card = postState.cards[unitId];
+                      if (!card) continue;
+                      const def = cardDefs.get(card.definitionId);
+                      if (!def || def.might === null) continue;
+
+                      const effectiveMight = (def.might ?? 0) + card.mightModifier + card.gearMightBonus;
+
+                      if (card.damage >= effectiveMight && effectiveMight > 0) {
+                        // Dead
+                        dispatchBoardAction({
+                          type: 'MOVE_CARD', playerId: card.ownerId, cardInstanceId: unitId,
+                          toZone: { playerId: card.ownerId, zone: Zone.GRAVEYARD },
+                        } as any);
+                      } else {
+                        // Alive — heal and clear temp effects
+                        if (card.damage > 0) dispatchBoardAction({ type: 'SET_DAMAGE', playerId: card.ownerId, cardInstanceId: unitId, damage: 0 } as any);
+                        if (card.mightModifier !== 0) dispatchBoardAction({ type: 'SET_MIGHT_MODIFIER', playerId: card.ownerId, cardInstanceId: unitId, modifier: 0 } as any);
+                        for (const kw of card.keywords) dispatchBoardAction({ type: 'REMOVE_KEYWORD', playerId: card.ownerId, cardInstanceId: unitId, keyword: kw } as any);
+                        if (card.statusMarkers.includes('STUNNED')) dispatchBoardAction({ type: 'REMOVE_STATUS_MARKER', playerId: card.ownerId, cardInstanceId: unitId, marker: 'STUNNED' } as any);
+
+                        if (card.ownerId === sd.attackingPlayerId) attackersAlive++;
+                        else defendersAlive++;
+                      }
+                    }
+
+                    // Conquest: if all defenders dead, attacker conquers
+                    if (defendersAlive === 0 && attackersAlive > 0) {
+                      dispatchBoardAction({ type: 'SET_BATTLEFIELD_CONTROL', playerId: sd.attackingPlayerId, battlefieldId: sd.battlefieldId, controlledBy: sd.attackingPlayerId } as any);
+                      const attacker = postState.players.find(p => p.id === sd.attackingPlayerId);
+                      if (attacker) {
+                        dispatchBoardAction({ type: 'SET_SCORE', playerId: sd.attackingPlayerId, targetPlayerId: sd.attackingPlayerId, score: attacker.score + 1 } as any);
+                      }
+                    }
+
+                    // End showdown
                     dispatchBoardAction({ type: 'RESOLVE_SHOWDOWN', playerId: sd.attackingPlayerId });
-                  }, 300);
+                  }, 500);
                 }}>Resolve Combat</button>
               )}
             </div>
