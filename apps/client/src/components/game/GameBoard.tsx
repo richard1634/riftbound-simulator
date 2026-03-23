@@ -43,11 +43,33 @@ export function GameBoard() {
     ownerId: string;
   }[]>([]);
   const [targetingSpell, setTargetingSpell] = React.useState<string | null>(null);
+  // Pending card play that needs rune recycling for power cost
+  const [pendingPowerPlay, setPendingPowerPlay] = React.useState<{
+    cardId: string; target: any; powerNeeded: number; powerDomain: string; cardOwnerId: string;
+  } | null>(null);
   const [targetArrow, setTargetArrow] = React.useState<{ fromId: string; toId: string } | null>(null);
-  const [chainPriority, setChainPriority] = React.useState<number>(0);
+  const [chainPriority, setChainPriorityRaw] = React.useState<number>(0);
   const [consecutivePasses, setConsecutivePasses] = React.useState(0);
 
+  // Sync chain priority to store so DraggableCard can read it
+  const setChainPriority = (idx: number) => {
+    setChainPriorityRaw(idx);
+    const playerId = boardState?.players[idx]?.id ?? null;
+    useGameStore.setState({ chainPriorityPlayerId: playerId });
+  };
+
   useSoloTestMode();
+
+  // Auto-channel runes for first player when game starts
+  const gameStartedRef = React.useRef(false);
+  React.useEffect(() => {
+    if (!boardState || boardState.phase !== 'PLAYING' || gameStartedRef.current) return;
+    gameStartedRef.current = true;
+    const firstPlayer = boardState.players[0]!;
+    // Channel 2 runes + draw 1 card for first player
+    dispatchBoardAction({ type: 'DRAW_RUNE', playerId: firstPlayer.id, count: 2 });
+    dispatchBoardAction({ type: 'DRAW_CARD', playerId: firstPlayer.id, count: 1 });
+  }, [boardState?.phase]);
 
   const sensors = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 5 } }));
   const { setPreviewCard } = useGameStore();
@@ -61,16 +83,28 @@ export function GameBoard() {
     const cardId = event.active.id as string;
     const overId = event.over.id as string;
     const myId = boardState.players[playerIndex]!.id;
-    const isMyTurn = boardState.activePlayerIndex === playerIndex;
-    const devMode = useGameStore.getState().devMode;
     const draggedCard = boardState.cards[cardId];
+    const activePlayerId = boardState.players[boardState.activePlayerIndex]!.id;
 
-    // During chain, only the priority player can act
+    // During chain, only the priority player can act, and only with reaction spells
     if (chainCards.length > 0 && draggedCard) {
-      const cardOwnerIdx = boardState.players.findIndex(p => p.id === draggedCard.ownerId);
-      if (!devMode && cardOwnerIdx !== chainPriority) return;
+      const priorityPlayerId = boardState.players[chainPriority]?.id;
+      if (draggedCard.ownerId !== priorityPlayerId) return;
+
+      // Only allow reaction spells to the chain during opponent's response
+      if (overId === 'chain-zone') {
+        const spellDef = getCardDef(draggedCard.definitionId);
+        if (spellDef?.cardType === 'SPELL' && spellDef.text) {
+          const isReaction = /\[Reaction\]/i.test(spellDef.text);
+          if (!isReaction) {
+            alert('Only Reaction spells can be played during a chain!');
+            return;
+          }
+        }
+      }
     } else if (!chainCards.length) {
-      if (!isMyTurn && !devMode) return;
+      // Normal turn — only active player can act
+      if (draggedCard && draggedCard.ownerId !== activePlayerId) return;
     }
 
     // Dropping into the chain zone — play spell to chain
@@ -174,25 +208,62 @@ export function GameBoard() {
     // Rune cards can't go to base or field
     if (isRune && isToPlayArea) return;
 
-    // Energy cost check: only when playing from hand to field/base/battlefield
-    // Use the card OWNER's rune pool (matters in dev mode when playing opponent's cards)
-    if (isFromHand && isToPlayArea && def && def.energyCost > 0) {
+    // Cost check: energy (exhaust runes) + power (recycle matching domain rune)
+    if (isFromHand && isToPlayArea && def && (def.energyCost > 0 || def.powerCost > 0)) {
       const cardOwner = boardState.players.find(p => p.id === card!.ownerId)!;
       const readyRunes = cardOwner.runePool.filter(id => {
         const r = boardState.cards[id];
         return r && r.status === 'READY';
       });
 
-      if (readyRunes.length < def.energyCost) {
-        alert(`Not enough energy! ${cardOwner.name} needs ${def.energyCost}, has ${readyRunes.length} ready runes.`);
+      // Total runes needed: energy + power (power runes get recycled, not just exhausted)
+      const totalRunesNeeded = def.energyCost + def.powerCost;
+      if (readyRunes.length < totalRunesNeeded) {
+        alert(`Not enough runes! ${cardOwner.name} needs ${def.energyCost} energy + ${def.powerCost} power, has ${readyRunes.length} ready runes.`);
         return;
       }
 
-      // Auto-exhaust the required number of runes from the card owner's pool
-      for (let i = 0; i < def.energyCost; i++) {
-        dispatchBoardAction({
-          type: 'TAP_CARD', playerId: card!.ownerId, cardInstanceId: readyRunes[i]!,
+      // Power cost: need to recycle runes matching the card's domain
+      if (def.powerCost > 0) {
+        const cardDomains = def.domains ?? [];
+        const matchingRunes = readyRunes.filter(id => {
+          const r = boardState.cards[id];
+          const rDef = r ? getCardDef(r.definitionId) : null;
+          return rDef?.domains?.some((d: string) => cardDomains.includes(d as any));
         });
+
+        if (matchingRunes.length < def.powerCost) {
+          alert(`Not enough matching power runes! Need ${def.powerCost} ${cardDomains.join('/')} rune(s), have ${matchingRunes.length}.`);
+          return;
+        }
+
+        // If exactly enough matching runes, auto-recycle them
+        if (matchingRunes.length === def.powerCost) {
+          for (const runeId of matchingRunes) {
+            dispatchBoardAction({ type: 'RECYCLE_RUNE', playerId: card!.ownerId, runeInstanceId: runeId });
+          }
+        } else {
+          // Multiple choices — prompt player to select which rune(s) to recycle
+          // Store pending play and show rune selection UI
+          setPendingPowerPlay({
+            cardId, target, powerNeeded: def.powerCost,
+            powerDomain: cardDomains.join('/'), cardOwnerId: card!.ownerId,
+          });
+          return; // Don't play card yet — wait for rune selection
+        }
+      }
+
+      // Energy cost: exhaust remaining ready runes (after recycling power runes)
+      const updatedState = useGameStore.getState().boardState;
+      if (updatedState) {
+        const updatedOwner = updatedState.players.find(p => p.id === card!.ownerId)!;
+        const stillReady = updatedOwner.runePool.filter(id => {
+          const r = updatedState.cards[id];
+          return r && r.status === 'READY';
+        });
+        for (let i = 0; i < def.energyCost && i < stillReady.length; i++) {
+          dispatchBoardAction({ type: 'TAP_CARD', playerId: card!.ownerId, cardInstanceId: stillReady[i]! });
+        }
       }
     }
 
@@ -492,6 +563,34 @@ export function GameBoard() {
     setChainCards([]);
     setTargetArrow(null);
     setConsecutivePasses(0);
+    useGameStore.setState({ chainPriorityPlayerId: null });
+  };
+
+  // End turn: ready all cards, pass turn, auto-channel runes for next player
+  const handleEndTurn = () => {
+    if (!boardState) return;
+    const currentPlayer = boardState.players[boardState.activePlayerIndex]!;
+
+    // Pass turn
+    dispatchBoardAction({ type: 'PASS_TURN', playerId: currentPlayer.id });
+
+    // After passing, the next player needs their start-of-turn actions
+    setTimeout(() => {
+      const newState = useGameStore.getState().boardState;
+      if (!newState) return;
+      const nextPlayer = newState.players[newState.activePlayerIndex]!;
+
+      // Ready all the next player's cards
+      dispatchBoardAction({ type: 'UNTAP_ALL', playerId: nextPlayer.id });
+
+      // Auto-channel runes: 2 per turn (3 for second player on turn 1)
+      const isSecondPlayerFirstTurn = newState.turnNumber === 1 && newState.activePlayerIndex === 1;
+      const runeCount = isSecondPlayerFirstTurn ? 3 : 2;
+      dispatchBoardAction({ type: 'DRAW_RUNE', playerId: nextPlayer.id, count: runeCount });
+
+      // Auto-draw 1 card
+      dispatchBoardAction({ type: 'DRAW_CARD', playerId: nextPlayer.id, count: 1 });
+    }, 50);
   };
 
   if (!boardState) return <div style={s.loading}>Loading...</div>;
@@ -572,8 +671,23 @@ export function GameBoard() {
           0%, 100% { box-shadow: 0 0 8px rgba(233,69,96,0.4); }
           50% { box-shadow: 0 0 20px rgba(233,69,96,0.8), 0 0 40px rgba(233,69,96,0.3); }
         }
+        @keyframes targetPulse {
+          0%, 100% { border-color: rgba(233,69,96,0.3); }
+          50% { border-color: rgba(233,69,96,1); }
+        }
+        .targeting-mode { cursor: crosshair !important; }
+        .targeting-mode * { cursor: crosshair !important; }
+        .targeting-mode [data-card-id] {
+          animation: targetPulse 1s ease-in-out infinite;
+          border-width: 3px !important;
+        }
+        .targeting-mode [data-card-id]:hover {
+          transform: scale(1.05);
+          box-shadow: 0 0 20px rgba(233,69,96,0.6);
+          z-index: 50;
+        }
       `}</style>
-      <div style={{ ...s.board, ...(targetingSpell ? { cursor: 'crosshair' } : {}) }}>
+      <div style={s.board} className={targetingSpell ? 'targeting-mode' : ''}>
         {/* Turn bar */}
         <div style={s.turnBar}>
           <span style={s.turnLabel}>Turn {boardState.turnNumber}</span>
@@ -584,7 +698,7 @@ export function GameBoard() {
             <span style={{ ...s.turnTag, background: '#8e44ad' }}>SHOWDOWN — {boardState.showdown.phase}</span>
           )}
           <div style={{ flex: 1 }} />
-          {isMyTurn && <button style={s.endTurnBtn} onClick={() => dispatchBoardAction({ type: 'PASS_TURN', playerId: myPlayer.id })}>End Turn</button>}
+          {isMyTurn && <button style={s.endTurnBtn} onClick={() => handleEndTurn()}>End Turn</button>}
           {!isMyTurn && <span style={s.waitLabel}>Waiting...</span>}
           <button style={s.undoBtn} onClick={undo}>Undo</button>
           <button style={{ ...s.undoBtn, ...(devMode ? { background: '#e94560', color: 'white' } : {}) }}
@@ -825,14 +939,96 @@ export function GameBoard() {
           </div>
 
           {/* Targeting overlay — when selecting a target, show prompt */}
-          {targetingSpell && (
-            <div style={s.targetOverlay}>
-              <div style={s.targetPrompt}>
-                Select a target card for your spell
-                <button style={s.targetCancelBtn} onClick={() => { setTargetingSpell(null); setTargetArrow(null); useGameStore.setState({ onTargetSelect: null }); }}>Cancel</button>
+          {targetingSpell && (() => {
+            const spellCard = boardState.cards[targetingSpell];
+            const spellDef = spellCard ? getCardDef(spellCard.definitionId) : null;
+            return (
+              <div style={s.targetOverlay}>
+                <div style={s.targetPrompt}>
+                  <div style={s.targetIcon}>🎯</div>
+                  <div>
+                    <div style={s.targetTitle}>SELECT A TARGET</div>
+                    <div style={s.targetSpellName}>{spellDef?.name ?? 'Spell'}</div>
+                  </div>
+                  <button style={s.targetCancelBtn} onClick={() => { setTargetingSpell(null); setTargetArrow(null); useGameStore.setState({ onTargetSelect: null }); }}>Cancel</button>
+                </div>
               </div>
-            </div>
-          )}
+            );
+          })()}
+
+          {/* Rune selection for power cost */}
+          {pendingPowerPlay && (() => {
+            const pp = pendingPowerPlay;
+            const owner = boardState.players.find(p => p.id === pp.cardOwnerId);
+            if (!owner) return null;
+            const matchingRunes = owner.runePool.filter(id => {
+              const r = boardState.cards[id];
+              if (!r || r.status !== 'READY') return false;
+              const rDef = getCardDef(r.definitionId);
+              const cardDef = getCardDef(boardState.cards[pp.cardId]?.definitionId ?? '');
+              const cardDomains = cardDef?.domains ?? [];
+              return rDef?.domains?.some((d: string) => cardDomains.includes(d as any));
+            });
+
+            return (
+              <div style={s.runeSelectOverlay}>
+                <div style={s.runeSelectPrompt}>
+                  <div style={s.runeSelectTitle}>Recycle {pp.powerNeeded} {pp.powerDomain} rune(s) for Power</div>
+                  <div style={s.runeSelectCards}>
+                    {matchingRunes.map(id => {
+                      const r = boardState.cards[id];
+                      if (!r) return null;
+                      return (
+                        <div key={id} style={s.runeSelectCard} onClick={() => {
+                          dispatchBoardAction({ type: 'RECYCLE_RUNE', playerId: pp.cardOwnerId, runeInstanceId: id });
+                          const remaining = pp.powerNeeded - 1;
+                          if (remaining <= 0) {
+                            // Power paid — now pay energy and play the card
+                            setPendingPowerPlay(null);
+                            const def = getCardDef(boardState.cards[pp.cardId]?.definitionId ?? '');
+                            if (def && def.energyCost > 0) {
+                              const updState = useGameStore.getState().boardState;
+                              if (updState) {
+                                const updOwner = updState.players.find(p => p.id === pp.cardOwnerId)!;
+                                const ready = updOwner.runePool.filter(rid => {
+                                  const rr = updState.cards[rid];
+                                  return rr && rr.status === 'READY';
+                                });
+                                for (let i = 0; i < def.energyCost && i < ready.length; i++) {
+                                  dispatchBoardAction({ type: 'TAP_CARD', playerId: pp.cardOwnerId, cardInstanceId: ready[i]! });
+                                }
+                              }
+                            }
+                            // Now play the card
+                            dispatchBoardAction({
+                              type: 'MOVE_CARD', playerId: pp.cardOwnerId, cardInstanceId: pp.cardId,
+                              toZone: { playerId: pp.target.playerId, zone: pp.target.zone, battlefieldId: pp.target.battlefieldId },
+                            });
+                            dispatchBoardAction({ type: 'TAP_CARD', playerId: pp.cardOwnerId, cardInstanceId: pp.cardId });
+                            // Apply innate keywords
+                            if (def?.text && def.cardType === 'UNIT') {
+                              const innate = parseInnateKeywords(def.text);
+                              for (const kw of innate) {
+                                dispatchBoardAction({ type: 'ADD_KEYWORD', playerId: pp.cardOwnerId, cardInstanceId: pp.cardId, keyword: kw });
+                              }
+                              if (innate.includes('ACCELERATE')) {
+                                dispatchBoardAction({ type: 'UNTAP_CARD', playerId: pp.cardOwnerId, cardInstanceId: pp.cardId });
+                              }
+                            }
+                          } else {
+                            setPendingPowerPlay({ ...pp, powerNeeded: remaining });
+                          }
+                        }}>
+                          <DraggableCard card={r} small />
+                        </div>
+                      );
+                    })}
+                  </div>
+                  <button style={s.targetCancelBtn} onClick={() => setPendingPowerPlay(null)}>Cancel</button>
+                </div>
+              </div>
+            );
+          })()}
 
           {/* Arrow display */}
           {targetArrow && (
@@ -1179,15 +1375,18 @@ const s: Record<string, React.CSSProperties> = {
     zIndex: 200, pointerEvents: 'none' as const,
   },
   targetPrompt: {
-    background: 'rgba(233,69,96,0.95)', color: 'white', padding: '8px 20px',
-    borderRadius: 8, fontSize: 13, fontWeight: 700, display: 'flex', gap: 12,
-    alignItems: 'center', boxShadow: '0 4px 16px rgba(0,0,0,0.5)',
-    pointerEvents: 'auto' as const,
+    background: 'rgba(233,69,96,0.95)', color: 'white', padding: '12px 24px',
+    borderRadius: 12, fontSize: 13, fontWeight: 700, display: 'flex', gap: 14,
+    alignItems: 'center', boxShadow: '0 8px 32px rgba(233,69,96,0.4), 0 4px 16px rgba(0,0,0,0.5)',
+    pointerEvents: 'auto' as const, animation: 'reactGlow 1.5s ease-in-out infinite',
   },
+  targetIcon: { fontSize: 28 },
+  targetTitle: { fontSize: 14, fontWeight: 800, letterSpacing: 1 },
+  targetSpellName: { fontSize: 11, opacity: 0.8, marginTop: 2 },
   targetCancelBtn: {
-    padding: '3px 10px', fontSize: 10, background: 'rgba(255,255,255,0.2)',
-    color: 'white', border: '1px solid rgba(255,255,255,0.4)', borderRadius: 4,
-    cursor: 'pointer',
+    padding: '4px 12px', fontSize: 10, background: 'rgba(255,255,255,0.2)',
+    color: 'white', border: '1px solid rgba(255,255,255,0.4)', borderRadius: 6,
+    cursor: 'pointer', marginLeft: 8,
   },
 
   // Arrow display
@@ -1198,6 +1397,20 @@ const s: Record<string, React.CSSProperties> = {
     display: 'flex', gap: 10, alignItems: 'center',
     boxShadow: '0 4px 12px rgba(0,0,0,0.4)',
   },
+
+  // Rune selection overlay
+  runeSelectOverlay: {
+    position: 'fixed' as const, inset: 0, background: 'rgba(0,0,0,0.7)',
+    display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 300,
+  },
+  runeSelectPrompt: {
+    background: '#16213e', borderRadius: 16, padding: 24,
+    border: '2px solid #8e44ad', boxShadow: '0 8px 32px rgba(142,68,173,0.4)',
+    display: 'flex', flexDirection: 'column' as const, alignItems: 'center', gap: 16,
+  },
+  runeSelectTitle: { fontSize: 16, fontWeight: 700, color: '#8e44ad' },
+  runeSelectCards: { display: 'flex', gap: 12 },
+  runeSelectCard: { cursor: 'pointer', transition: 'transform 0.15s', borderRadius: 8, padding: 4, border: '2px solid transparent' },
 
   handDisabled: { opacity: 0.5 },
 

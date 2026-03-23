@@ -243,13 +243,7 @@ export function normalizeRiotCard(raw: RiotGalleryCard): NormalizedCard {
   // Extract numeric values - might be plain numbers or {label, value} objects
   const energyCost = unwrapNumber(raw.energy);
   const might = unwrapNumber(raw.might);
-
-  // Extract power cost from card text if present (e.g., "⚡1" or "Power: 1")
-  let powerCost = 0;
-  const powerMatch = cleanText.match(/⚡\s*(\d+)/);
-  if (powerMatch?.[1]) {
-    powerCost = parseInt(powerMatch[1], 10);
-  }
+  const powerCost = unwrapNumber((raw as any).power) ?? 0;
 
   return {
     id: raw.id,

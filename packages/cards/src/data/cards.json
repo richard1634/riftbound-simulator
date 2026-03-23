@@ -116,7 +116,7 @@
     ],
     "rarity": "SHOWCASE",
     "energyCost": 5,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 4,
     "keywords": [],
     "abilities": [],
@@ -140,7 +140,7 @@
     ],
     "rarity": "RARE",
     "energyCost": 5,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 4,
     "keywords": [],
     "abilities": [],
@@ -149,30 +149,6 @@
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/fabbcc2f83f397cf07299236a702db05a151053b-744x1039.png?accountingTag=RB",
     "thumbnailUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/fabbcc2f83f397cf07299236a702db05a151053b-744x1039.png?accountingTag=RB",
-    "artist": "Unknown",
-    "championName": "Ahri",
-    "isSignature": false
-  },
-  {
-    "id": "sfd-227-221",
-    "name": "Ahri, Inquisitive",
-    "set": "SFD",
-    "collectorNumber": "227",
-    "cardType": "UNIT",
-    "domains": [
-      "MIND"
-    ],
-    "rarity": "SHOWCASE",
-    "energyCost": 3,
-    "powerCost": 0,
-    "might": 3,
-    "keywords": [],
-    "abilities": [],
-    "text": "When I attack or defend, give an enemy unit here -2 Might this turn, to a minimum of 1 Might.",
-    "flavorText": "",
-    "spellSpeed": null,
-    "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/d4c332e90c97e5e70b996598cd4a0f731b77fdef-744x1039.png?accountingTag=RB",
-    "thumbnailUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/d4c332e90c97e5e70b996598cd4a0f731b77fdef-744x1039.png?accountingTag=RB",
     "artist": "Unknown",
     "championName": "Ahri",
     "isSignature": false
@@ -188,7 +164,7 @@
     ],
     "rarity": "SHOWCASE",
     "energyCost": 3,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 3,
     "keywords": [],
     "abilities": [],
@@ -197,6 +173,30 @@
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/608f786c30a7e80db87d3c2d45bc0c26b0840c5e-744x1039.png?accountingTag=RB",
     "thumbnailUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/608f786c30a7e80db87d3c2d45bc0c26b0840c5e-744x1039.png?accountingTag=RB",
+    "artist": "Unknown",
+    "championName": "Ahri",
+    "isSignature": false
+  },
+  {
+    "id": "sfd-227-221",
+    "name": "Ahri, Inquisitive",
+    "set": "SFD",
+    "collectorNumber": "227",
+    "cardType": "UNIT",
+    "domains": [
+      "MIND"
+    ],
+    "rarity": "SHOWCASE",
+    "energyCost": 3,
+    "powerCost": 1,
+    "might": 3,
+    "keywords": [],
+    "abilities": [],
+    "text": "When I attack or defend, give an enemy unit here -2 Might this turn, to a minimum of 1 Might.",
+    "flavorText": "",
+    "spellSpeed": null,
+    "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/d4c332e90c97e5e70b996598cd4a0f731b77fdef-744x1039.png?accountingTag=RB",
+    "thumbnailUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/d4c332e90c97e5e70b996598cd4a0f731b77fdef-744x1039.png?accountingTag=RB",
     "artist": "Unknown",
     "championName": "Ahri",
     "isSignature": false
@@ -212,7 +212,7 @@
     ],
     "rarity": "EPIC",
     "energyCost": 3,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 3,
     "keywords": [],
     "abilities": [],
@@ -236,7 +236,7 @@
     ],
     "rarity": "SHOWCASE",
     "energyCost": 3,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 3,
     "keywords": [],
     "abilities": [],
@@ -309,7 +309,7 @@
     ],
     "rarity": "EPIC",
     "energyCost": 3,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": null,
     "keywords": [],
     "abilities": [],
@@ -381,7 +381,7 @@
     ],
     "rarity": "EPIC",
     "energyCost": 2,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": null,
     "keywords": [
       {
@@ -472,7 +472,7 @@
     ],
     "rarity": "RARE",
     "energyCost": 7,
-    "powerCost": 0,
+    "powerCost": 2,
     "might": 8,
     "keywords": [],
     "abilities": [],
@@ -496,7 +496,7 @@
     ],
     "rarity": "EPIC",
     "energyCost": 5,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 4,
     "keywords": [],
     "abilities": [],
@@ -520,7 +520,7 @@
     ],
     "rarity": "RARE",
     "energyCost": 4,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 3,
     "keywords": [],
     "abilities": [],
@@ -544,7 +544,7 @@
     ],
     "rarity": "SHOWCASE",
     "energyCost": 4,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 4,
     "keywords": [],
     "abilities": [],
@@ -568,7 +568,7 @@
     ],
     "rarity": "RARE",
     "energyCost": 4,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 4,
     "keywords": [],
     "abilities": [],
@@ -592,7 +592,7 @@
     ],
     "rarity": "SHOWCASE",
     "energyCost": 4,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 4,
     "keywords": [],
     "abilities": [],
@@ -641,7 +641,7 @@
     ],
     "rarity": "EPIC",
     "energyCost": 3,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": null,
     "keywords": [],
     "abilities": [],
@@ -690,7 +690,7 @@
     ],
     "rarity": "EPIC",
     "energyCost": 6,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": null,
     "keywords": [],
     "abilities": [],
@@ -714,7 +714,7 @@
     ],
     "rarity": "COMMON",
     "energyCost": 6,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 6,
     "keywords": [
       {
@@ -743,7 +743,7 @@
     ],
     "rarity": "RARE",
     "energyCost": 5,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 4,
     "keywords": [],
     "abilities": [],
@@ -791,7 +791,7 @@
     ],
     "rarity": "COMMON",
     "energyCost": 3,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 3,
     "keywords": [],
     "abilities": [],
@@ -839,7 +839,7 @@
     ],
     "rarity": "RARE",
     "energyCost": 10,
-    "powerCost": 0,
+    "powerCost": 3,
     "might": 7,
     "keywords": [
       {
@@ -892,7 +892,7 @@
     ],
     "rarity": "SHOWCASE",
     "energyCost": 6,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 6,
     "keywords": [],
     "abilities": [],
@@ -916,7 +916,7 @@
     ],
     "rarity": "RARE",
     "energyCost": 6,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 6,
     "keywords": [],
     "abilities": [],
@@ -925,35 +925,6 @@
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/3c42c02f6ebd2e4d4a640c2c6ac081231439888e-744x1039.png?accountingTag=RB",
     "thumbnailUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/3c42c02f6ebd2e4d4a640c2c6ac081231439888e-744x1039.png?accountingTag=RB",
-    "artist": "Unknown",
-    "championName": "Azir",
-    "isSignature": false
-  },
-  {
-    "id": "sfd-177-221",
-    "name": "Azir, Sovereign",
-    "set": "SFD",
-    "collectorNumber": "177",
-    "cardType": "UNIT",
-    "domains": [
-      "ORDER"
-    ],
-    "rarity": "EPIC",
-    "energyCost": 4,
-    "powerCost": 0,
-    "might": 4,
-    "keywords": [
-      {
-        "keyword": "ACCELERATE",
-        "value": null
-      }
-    ],
-    "abilities": [],
-    "text": "[Accelerate] (You may pay  as an additional cost to have me enter ready.)\nWhen I attack, you may move any number of your token units to this battlefield.",
-    "flavorText": "",
-    "spellSpeed": null,
-    "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/088970936fc800bd2c4b36636734e16c83e1c8f9-744x1039.png?accountingTag=RB",
-    "thumbnailUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/088970936fc800bd2c4b36636734e16c83e1c8f9-744x1039.png?accountingTag=RB",
     "artist": "Unknown",
     "championName": "Azir",
     "isSignature": false
@@ -983,6 +954,35 @@
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/62c75543213df186d3f05236fda6abe8992c948e-744x1039.png?accountingTag=RB",
     "thumbnailUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/62c75543213df186d3f05236fda6abe8992c948e-744x1039.png?accountingTag=RB",
+    "artist": "Unknown",
+    "championName": "Azir",
+    "isSignature": false
+  },
+  {
+    "id": "sfd-177-221",
+    "name": "Azir, Sovereign",
+    "set": "SFD",
+    "collectorNumber": "177",
+    "cardType": "UNIT",
+    "domains": [
+      "ORDER"
+    ],
+    "rarity": "EPIC",
+    "energyCost": 4,
+    "powerCost": 0,
+    "might": 4,
+    "keywords": [
+      {
+        "keyword": "ACCELERATE",
+        "value": null
+      }
+    ],
+    "abilities": [],
+    "text": "[Accelerate] (You may pay  as an additional cost to have me enter ready.)\nWhen I attack, you may move any number of your token units to this battlefield.",
+    "flavorText": "",
+    "spellSpeed": null,
+    "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/088970936fc800bd2c4b36636734e16c83e1c8f9-744x1039.png?accountingTag=RB",
+    "thumbnailUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/088970936fc800bd2c4b36636734e16c83e1c8f9-744x1039.png?accountingTag=RB",
     "artist": "Unknown",
     "championName": "Azir",
     "isSignature": false
@@ -1147,7 +1147,7 @@
     ],
     "rarity": "SHOWCASE",
     "energyCost": 4,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 4,
     "keywords": [],
     "abilities": [],
@@ -1171,7 +1171,7 @@
     ],
     "rarity": "SHOWCASE",
     "energyCost": 4,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 4,
     "keywords": [],
     "abilities": [],
@@ -1195,7 +1195,7 @@
     ],
     "rarity": "RARE",
     "energyCost": 4,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 4,
     "keywords": [],
     "abilities": [],
@@ -1219,7 +1219,7 @@
     ],
     "rarity": "SHOWCASE",
     "energyCost": 10,
-    "powerCost": 0,
+    "powerCost": 3,
     "might": 12,
     "keywords": [],
     "abilities": [],
@@ -1243,7 +1243,7 @@
     ],
     "rarity": "EPIC",
     "energyCost": 10,
-    "powerCost": 0,
+    "powerCost": 3,
     "might": 12,
     "keywords": [],
     "abilities": [],
@@ -1440,7 +1440,7 @@
     ],
     "rarity": "UNCOMMON",
     "energyCost": 7,
-    "powerCost": 0,
+    "powerCost": 2,
     "might": 8,
     "keywords": [],
     "abilities": [],
@@ -1464,7 +1464,7 @@
     ],
     "rarity": "RARE",
     "energyCost": 1,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": null,
     "keywords": [],
     "abilities": [],
@@ -1649,7 +1649,7 @@
     ],
     "rarity": "EPIC",
     "energyCost": 3,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": null,
     "keywords": [],
     "abilities": [],
@@ -1697,7 +1697,7 @@
     ],
     "rarity": "COMMON",
     "energyCost": 6,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": null,
     "keywords": [],
     "abilities": [],
@@ -1721,7 +1721,7 @@
     ],
     "rarity": "UNCOMMON",
     "energyCost": 2,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 2,
     "keywords": [],
     "abilities": [],
@@ -1798,7 +1798,7 @@
     ],
     "rarity": "RARE",
     "energyCost": 4,
-    "powerCost": 0,
+    "powerCost": 2,
     "might": null,
     "keywords": [],
     "abilities": [],
@@ -1897,7 +1897,7 @@
     ],
     "rarity": "RARE",
     "energyCost": 5,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 5,
     "keywords": [
       {
@@ -2066,7 +2066,7 @@
     ],
     "rarity": "SHOWCASE",
     "energyCost": 4,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 4,
     "keywords": [
       {
@@ -2095,7 +2095,7 @@
     ],
     "rarity": "EPIC",
     "energyCost": 4,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 4,
     "keywords": [
       {
@@ -2269,36 +2269,6 @@
     "isSignature": false
   },
   {
-    "id": "ogn-309-star-298",
-    "name": "Bounty Hunter",
-    "set": "OGN",
-    "collectorNumber": "309",
-    "cardType": "LEGEND",
-    "domains": [
-      "BODY",
-      "CHAOS"
-    ],
-    "rarity": "SHOWCASE",
-    "energyCost": 0,
-    "powerCost": 0,
-    "might": null,
-    "keywords": [
-      {
-        "keyword": "GANKING",
-        "value": null
-      }
-    ],
-    "abilities": [],
-    "text": ": Give a unit [Ganking] this turn. (It can move from battlefield to battlefield.)",
-    "flavorText": "",
-    "spellSpeed": null,
-    "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/37153cce7f58b2fceb28ea9ff91deb0411f849e2-1488x2078.png?accountingTag=RB",
-    "thumbnailUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/37153cce7f58b2fceb28ea9ff91deb0411f849e2-1488x2078.png?accountingTag=RB",
-    "artist": "Unknown",
-    "championName": null,
-    "isSignature": false
-  },
-  {
     "id": "ogn-309-298",
     "name": "Bounty Hunter",
     "set": "OGN",
@@ -2324,6 +2294,36 @@
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/f4b7f334f442d30ccea4743c641760c5533804b4-1488x2078.png?accountingTag=RB",
     "thumbnailUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/f4b7f334f442d30ccea4743c641760c5533804b4-1488x2078.png?accountingTag=RB",
+    "artist": "Unknown",
+    "championName": null,
+    "isSignature": false
+  },
+  {
+    "id": "ogn-309-star-298",
+    "name": "Bounty Hunter",
+    "set": "OGN",
+    "collectorNumber": "309",
+    "cardType": "LEGEND",
+    "domains": [
+      "BODY",
+      "CHAOS"
+    ],
+    "rarity": "SHOWCASE",
+    "energyCost": 0,
+    "powerCost": 0,
+    "might": null,
+    "keywords": [
+      {
+        "keyword": "GANKING",
+        "value": null
+      }
+    ],
+    "abilities": [],
+    "text": ": Give a unit [Ganking] this turn. (It can move from battlefield to battlefield.)",
+    "flavorText": "",
+    "spellSpeed": null,
+    "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/37153cce7f58b2fceb28ea9ff91deb0411f849e2-1488x2078.png?accountingTag=RB",
+    "thumbnailUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/37153cce7f58b2fceb28ea9ff91deb0411f849e2-1488x2078.png?accountingTag=RB",
     "artist": "Unknown",
     "championName": null,
     "isSignature": false
@@ -2363,7 +2363,7 @@
     ],
     "rarity": "UNCOMMON",
     "energyCost": 8,
-    "powerCost": 0,
+    "powerCost": 2,
     "might": 7,
     "keywords": [
       {
@@ -2492,7 +2492,7 @@
     ],
     "rarity": "COMMON",
     "energyCost": 3,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 3,
     "keywords": [],
     "abilities": [],
@@ -2541,7 +2541,7 @@
     ],
     "rarity": "COMMON",
     "energyCost": 2,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": null,
     "keywords": [],
     "abilities": [],
@@ -2565,7 +2565,7 @@
     ],
     "rarity": "RARE",
     "energyCost": 3,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 3,
     "keywords": [],
     "abilities": [],
@@ -2642,7 +2642,7 @@
     ],
     "rarity": "COMMON",
     "energyCost": 0,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": null,
     "keywords": [],
     "abilities": [],
@@ -2651,30 +2651,6 @@
     "spellSpeed": "ACTION",
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/08b859c0e21eba5a033f480702bcdd1045f6294b-744x1039.png?accountingTag=RB",
     "thumbnailUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/08b859c0e21eba5a033f480702bcdd1045f6294b-744x1039.png?accountingTag=RB",
-    "artist": "Unknown",
-    "championName": null,
-    "isSignature": false
-  },
-  {
-    "id": "ogn-042a-298",
-    "name": "Calm Rune",
-    "set": "OGN",
-    "collectorNumber": "42",
-    "cardType": "RUNE",
-    "domains": [
-      "CALM"
-    ],
-    "rarity": "SHOWCASE",
-    "energyCost": 0,
-    "powerCost": 0,
-    "might": null,
-    "keywords": [],
-    "abilities": [],
-    "text": "",
-    "flavorText": "",
-    "spellSpeed": null,
-    "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/88187b586b9b3cc2f48fd20c806dd5fc5e1bfc71-1488x2078.png?accountingTag=RB",
-    "thumbnailUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/88187b586b9b3cc2f48fd20c806dd5fc5e1bfc71-1488x2078.png?accountingTag=RB",
     "artist": "Unknown",
     "championName": null,
     "isSignature": false
@@ -2704,6 +2680,30 @@
     "isSignature": false
   },
   {
+    "id": "ogn-042a-298",
+    "name": "Calm Rune",
+    "set": "OGN",
+    "collectorNumber": "42",
+    "cardType": "RUNE",
+    "domains": [
+      "CALM"
+    ],
+    "rarity": "SHOWCASE",
+    "energyCost": 0,
+    "powerCost": 0,
+    "might": null,
+    "keywords": [],
+    "abilities": [],
+    "text": "",
+    "flavorText": "",
+    "spellSpeed": null,
+    "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/88187b586b9b3cc2f48fd20c806dd5fc5e1bfc71-1488x2078.png?accountingTag=RB",
+    "thumbnailUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/88187b586b9b3cc2f48fd20c806dd5fc5e1bfc71-1488x2078.png?accountingTag=RB",
+    "artist": "Unknown",
+    "championName": null,
+    "isSignature": false
+  },
+  {
     "id": "ogn-127-298",
     "name": "Cannon Barrage",
     "set": "OGN",
@@ -2714,7 +2714,7 @@
     ],
     "rarity": "COMMON",
     "energyCost": 2,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": null,
     "keywords": [
       {
@@ -2743,7 +2743,7 @@
     ],
     "rarity": "UNCOMMON",
     "energyCost": 4,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 5,
     "keywords": [
       {
@@ -2796,7 +2796,7 @@
     ],
     "rarity": "RARE",
     "energyCost": 5,
-    "powerCost": 0,
+    "powerCost": 2,
     "might": 6,
     "keywords": [],
     "abilities": [],
@@ -2844,7 +2844,7 @@
     ],
     "rarity": "COMMON",
     "energyCost": 3,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 3,
     "keywords": [],
     "abilities": [],
@@ -2868,7 +2868,7 @@
     ],
     "rarity": "COMMON",
     "energyCost": 2,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": null,
     "keywords": [],
     "abilities": [],
@@ -2940,7 +2940,7 @@
     ],
     "rarity": "COMMON",
     "energyCost": 1,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": null,
     "keywords": [],
     "abilities": [],
@@ -3230,7 +3230,7 @@
     ],
     "rarity": "RARE",
     "energyCost": 6,
-    "powerCost": 0,
+    "powerCost": 4,
     "might": 8,
     "keywords": [
       {
@@ -3340,7 +3340,7 @@
     ],
     "rarity": "RARE",
     "energyCost": 2,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": null,
     "keywords": [
       {
@@ -3369,7 +3369,7 @@
     ],
     "rarity": "EPIC",
     "energyCost": 7,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 6,
     "keywords": [
       {
@@ -3398,7 +3398,7 @@
     ],
     "rarity": "COMMON",
     "energyCost": 3,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 4,
     "keywords": [],
     "abilities": [],
@@ -3423,7 +3423,7 @@
     ],
     "rarity": "EPIC",
     "energyCost": 2,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": null,
     "keywords": [
       {
@@ -3500,7 +3500,7 @@
     ],
     "rarity": "UNCOMMON",
     "energyCost": 3,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": null,
     "keywords": [],
     "abilities": [],
@@ -3620,7 +3620,7 @@
     ],
     "rarity": "COMMON",
     "energyCost": 2,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": null,
     "keywords": [],
     "abilities": [],
@@ -3644,7 +3644,7 @@
     ],
     "rarity": "EPIC",
     "energyCost": 4,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": null,
     "keywords": [],
     "abilities": [],
@@ -3693,7 +3693,7 @@
     ],
     "rarity": "RARE",
     "energyCost": 2,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": null,
     "keywords": [],
     "abilities": [],
@@ -3718,7 +3718,7 @@
     ],
     "rarity": "EPIC",
     "energyCost": 1,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": null,
     "keywords": [
       {
@@ -3834,7 +3834,7 @@
     ],
     "rarity": "SHOWCASE",
     "energyCost": 6,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 6,
     "keywords": [
       {
@@ -3863,7 +3863,7 @@
     ],
     "rarity": "SHOWCASE",
     "energyCost": 6,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 6,
     "keywords": [
       {
@@ -3882,35 +3882,6 @@
     "isSignature": false
   },
   {
-    "id": "ogn-243-298",
-    "name": "Darius, Executioner",
-    "set": "OGN",
-    "collectorNumber": "243",
-    "cardType": "UNIT",
-    "domains": [
-      "ORDER"
-    ],
-    "rarity": "EPIC",
-    "energyCost": 6,
-    "powerCost": 0,
-    "might": 6,
-    "keywords": [
-      {
-        "keyword": "LEGION",
-        "value": null
-      }
-    ],
-    "abilities": [],
-    "text": "[Legion] — When you play me, ready me. (Get the effect if you've played another card this turn)\nOther friendly units have +1 Might here.",
-    "flavorText": "",
-    "spellSpeed": null,
-    "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/7b71cf13a07074a6eccbe88ae6c74133d989cb68-744x1039.png?accountingTag=RB",
-    "thumbnailUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/7b71cf13a07074a6eccbe88ae6c74133d989cb68-744x1039.png?accountingTag=RB",
-    "artist": "Unknown",
-    "championName": "Darius",
-    "isSignature": false
-  },
-  {
     "id": "ogn-243a-298",
     "name": "Darius, Executioner",
     "set": "OGN",
@@ -3921,7 +3892,7 @@
     ],
     "rarity": "SHOWCASE",
     "energyCost": 6,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 6,
     "keywords": [
       {
@@ -3940,25 +3911,30 @@
     "isSignature": false
   },
   {
-    "id": "ogn-027a-298",
-    "name": "Darius, Trifarian",
+    "id": "ogn-243-298",
+    "name": "Darius, Executioner",
     "set": "OGN",
-    "collectorNumber": "27",
+    "collectorNumber": "243",
     "cardType": "UNIT",
     "domains": [
-      "FURY"
+      "ORDER"
     ],
-    "rarity": "SHOWCASE",
-    "energyCost": 5,
-    "powerCost": 0,
-    "might": 5,
-    "keywords": [],
+    "rarity": "EPIC",
+    "energyCost": 6,
+    "powerCost": 1,
+    "might": 6,
+    "keywords": [
+      {
+        "keyword": "LEGION",
+        "value": null
+      }
+    ],
     "abilities": [],
-    "text": "When you play your second card in a turn, give me +2 Might this turn and ready me.",
+    "text": "[Legion] — When you play me, ready me. (Get the effect if you've played another card this turn)\nOther friendly units have +1 Might here.",
     "flavorText": "",
     "spellSpeed": null,
-    "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/df878ecc25160bb7e53b254a609ec243e133e8f1-744x1039.png?accountingTag=RB",
-    "thumbnailUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/df878ecc25160bb7e53b254a609ec243e133e8f1-744x1039.png?accountingTag=RB",
+    "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/7b71cf13a07074a6eccbe88ae6c74133d989cb68-744x1039.png?accountingTag=RB",
+    "thumbnailUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/7b71cf13a07074a6eccbe88ae6c74133d989cb68-744x1039.png?accountingTag=RB",
     "artist": "Unknown",
     "championName": "Darius",
     "isSignature": false
@@ -3974,7 +3950,7 @@
     ],
     "rarity": "RARE",
     "energyCost": 5,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 5,
     "keywords": [],
     "abilities": [],
@@ -3983,6 +3959,30 @@
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/bf7a4900fd2296972c1305a4707c23860bb0522e-744x1039.png?accountingTag=RB",
     "thumbnailUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/bf7a4900fd2296972c1305a4707c23860bb0522e-744x1039.png?accountingTag=RB",
+    "artist": "Unknown",
+    "championName": "Darius",
+    "isSignature": false
+  },
+  {
+    "id": "ogn-027a-298",
+    "name": "Darius, Trifarian",
+    "set": "OGN",
+    "collectorNumber": "27",
+    "cardType": "UNIT",
+    "domains": [
+      "FURY"
+    ],
+    "rarity": "SHOWCASE",
+    "energyCost": 5,
+    "powerCost": 1,
+    "might": 5,
+    "keywords": [],
+    "abilities": [],
+    "text": "When you play your second card in a turn, give me +2 Might this turn and ready me.",
+    "flavorText": "",
+    "spellSpeed": null,
+    "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/df878ecc25160bb7e53b254a609ec243e133e8f1-744x1039.png?accountingTag=RB",
+    "thumbnailUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/df878ecc25160bb7e53b254a609ec243e133e8f1-744x1039.png?accountingTag=RB",
     "artist": "Unknown",
     "championName": "Darius",
     "isSignature": false
@@ -4113,7 +4113,7 @@
     ],
     "rarity": "COMMON",
     "energyCost": 4,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 4,
     "keywords": [],
     "abilities": [],
@@ -4137,7 +4137,7 @@
     ],
     "rarity": "EPIC",
     "energyCost": 9,
-    "powerCost": 0,
+    "powerCost": 2,
     "might": null,
     "keywords": [],
     "abilities": [],
@@ -4161,7 +4161,7 @@
     ],
     "rarity": "EPIC",
     "energyCost": 8,
-    "powerCost": 0,
+    "powerCost": 2,
     "might": 8,
     "keywords": [
       {
@@ -4274,7 +4274,7 @@
     ],
     "rarity": "EPIC",
     "energyCost": 5,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": null,
     "keywords": [],
     "abilities": [],
@@ -4299,7 +4299,7 @@
     ],
     "rarity": "EPIC",
     "energyCost": 1,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": null,
     "keywords": [
       {
@@ -4328,7 +4328,7 @@
     ],
     "rarity": "COMMON",
     "energyCost": 1,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": null,
     "keywords": [
       {
@@ -4405,7 +4405,7 @@
     ],
     "rarity": "COMMON",
     "energyCost": 1,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": null,
     "keywords": [],
     "abilities": [],
@@ -4453,7 +4453,7 @@
     ],
     "rarity": "EPIC",
     "energyCost": 4,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 3,
     "keywords": [
       {
@@ -4482,7 +4482,7 @@
     ],
     "rarity": "SHOWCASE",
     "energyCost": 4,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 3,
     "keywords": [],
     "abilities": [],
@@ -4530,7 +4530,7 @@
     ],
     "rarity": "COMMON",
     "energyCost": 3,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 2,
     "keywords": [],
     "abilities": [],
@@ -4607,7 +4607,7 @@
     ],
     "rarity": "EPIC",
     "energyCost": 7,
-    "powerCost": 0,
+    "powerCost": 2,
     "might": null,
     "keywords": [],
     "abilities": [],
@@ -4732,7 +4732,7 @@
     ],
     "rarity": "EPIC",
     "energyCost": 8,
-    "powerCost": 0,
+    "powerCost": 2,
     "might": null,
     "keywords": [],
     "abilities": [],
@@ -4756,7 +4756,7 @@
     ],
     "rarity": "RARE",
     "energyCost": 8,
-    "powerCost": 0,
+    "powerCost": 2,
     "might": 6,
     "keywords": [],
     "abilities": [],
@@ -4780,7 +4780,7 @@
     ],
     "rarity": "UNCOMMON",
     "energyCost": 5,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": null,
     "keywords": [],
     "abilities": [],
@@ -4805,7 +4805,7 @@
     ],
     "rarity": "EPIC",
     "energyCost": 4,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": null,
     "keywords": [],
     "abilities": [],
@@ -4829,7 +4829,7 @@
     ],
     "rarity": "EPIC",
     "energyCost": 6,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 6,
     "keywords": [
       {
@@ -4858,7 +4858,7 @@
     ],
     "rarity": "SHOWCASE",
     "energyCost": 6,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 6,
     "keywords": [
       {
@@ -4887,7 +4887,7 @@
     ],
     "rarity": "RARE",
     "energyCost": 5,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 3,
     "keywords": [],
     "abilities": [],
@@ -5007,7 +5007,7 @@
     ],
     "rarity": "EPIC",
     "energyCost": 7,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 7,
     "keywords": [],
     "abilities": [],
@@ -5079,7 +5079,7 @@
     ],
     "rarity": "COMMON",
     "energyCost": 3,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 3,
     "keywords": [],
     "abilities": [],
@@ -5103,7 +5103,7 @@
     ],
     "rarity": "UNCOMMON",
     "energyCost": 7,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 7,
     "keywords": [],
     "abilities": [],
@@ -5151,7 +5151,7 @@
     ],
     "rarity": "RARE",
     "energyCost": 5,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 5,
     "keywords": [
       {
@@ -5184,7 +5184,7 @@
     ],
     "rarity": "SHOWCASE",
     "energyCost": 12,
-    "powerCost": 0,
+    "powerCost": 4,
     "might": 10,
     "keywords": [],
     "abilities": [],
@@ -5208,7 +5208,7 @@
     ],
     "rarity": "EPIC",
     "energyCost": 12,
-    "powerCost": 0,
+    "powerCost": 4,
     "might": 10,
     "keywords": [],
     "abilities": [],
@@ -5460,7 +5460,7 @@
     ],
     "rarity": "UNCOMMON",
     "energyCost": 1,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": null,
     "keywords": [],
     "abilities": [],
@@ -5532,7 +5532,7 @@
     ],
     "rarity": "SHOWCASE",
     "energyCost": 4,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 3,
     "keywords": [],
     "abilities": [],
@@ -5556,7 +5556,7 @@
     ],
     "rarity": "RARE",
     "energyCost": 4,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 3,
     "keywords": [],
     "abilities": [],
@@ -5580,7 +5580,7 @@
     ],
     "rarity": "EPIC",
     "energyCost": 3,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 3,
     "keywords": [],
     "abilities": [],
@@ -5604,7 +5604,7 @@
     ],
     "rarity": "SHOWCASE",
     "energyCost": 3,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 3,
     "keywords": [],
     "abilities": [],
@@ -5676,7 +5676,7 @@
     ],
     "rarity": "UNCOMMON",
     "energyCost": 4,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": null,
     "keywords": [],
     "abilities": [],
@@ -5700,7 +5700,7 @@
     ],
     "rarity": "UNCOMMON",
     "energyCost": 7,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 7,
     "keywords": [],
     "abilities": [],
@@ -5796,7 +5796,7 @@
     ],
     "rarity": "RARE",
     "energyCost": 2,
-    "powerCost": 0,
+    "powerCost": 2,
     "might": null,
     "keywords": [],
     "abilities": [],
@@ -5849,7 +5849,7 @@
     ],
     "rarity": "RARE",
     "energyCost": 6,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 6,
     "keywords": [
       {
@@ -5941,30 +5941,6 @@
     "isSignature": false
   },
   {
-    "id": "sfd-110a-221",
-    "name": "Fiora, Peerless",
-    "set": "SFD",
-    "collectorNumber": "110",
-    "cardType": "UNIT",
-    "domains": [
-      "BODY"
-    ],
-    "rarity": "SHOWCASE",
-    "energyCost": 3,
-    "powerCost": 0,
-    "might": 3,
-    "keywords": [],
-    "abilities": [],
-    "text": "When I attack or defend one on one, double my Might this combat.",
-    "flavorText": "",
-    "spellSpeed": null,
-    "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/9081906c24455218d9fef8c0faa04ecc85dc462c-744x1039.png",
-    "thumbnailUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/9081906c24455218d9fef8c0faa04ecc85dc462c-744x1039.png",
-    "artist": "Unknown",
-    "championName": "Fiora",
-    "isSignature": false
-  },
-  {
     "id": "sfd-110-221",
     "name": "Fiora, Peerless",
     "set": "SFD",
@@ -5975,7 +5951,7 @@
     ],
     "rarity": "RARE",
     "energyCost": 3,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 3,
     "keywords": [],
     "abilities": [],
@@ -5984,6 +5960,30 @@
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/3fb80fed6fb916f47b7cebd5b31a970f1d0d562a-744x1039.png",
     "thumbnailUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/3fb80fed6fb916f47b7cebd5b31a970f1d0d562a-744x1039.png",
+    "artist": "Unknown",
+    "championName": "Fiora",
+    "isSignature": false
+  },
+  {
+    "id": "sfd-110a-221",
+    "name": "Fiora, Peerless",
+    "set": "SFD",
+    "collectorNumber": "110",
+    "cardType": "UNIT",
+    "domains": [
+      "BODY"
+    ],
+    "rarity": "SHOWCASE",
+    "energyCost": 3,
+    "powerCost": 1,
+    "might": 3,
+    "keywords": [],
+    "abilities": [],
+    "text": "When I attack or defend one on one, double my Might this combat.",
+    "flavorText": "",
+    "spellSpeed": null,
+    "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/9081906c24455218d9fef8c0faa04ecc85dc462c-744x1039.png",
+    "thumbnailUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/9081906c24455218d9fef8c0faa04ecc85dc462c-744x1039.png",
     "artist": "Unknown",
     "championName": "Fiora",
     "isSignature": false
@@ -6144,7 +6144,7 @@
     ],
     "rarity": "UNCOMMON",
     "energyCost": 6,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": null,
     "keywords": [],
     "abilities": [],
@@ -6192,7 +6192,7 @@
     ],
     "rarity": "RARE",
     "energyCost": 3,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 3,
     "keywords": [],
     "abilities": [],
@@ -6395,7 +6395,7 @@
     ],
     "rarity": "EPIC",
     "energyCost": 4,
-    "powerCost": 0,
+    "powerCost": 2,
     "might": null,
     "keywords": [],
     "abilities": [],
@@ -6723,7 +6723,7 @@
     ],
     "rarity": "RARE",
     "energyCost": 3,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 6,
     "keywords": [
       {
@@ -6804,7 +6804,7 @@
     ],
     "rarity": "EPIC",
     "energyCost": 6,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 5,
     "keywords": [],
     "abilities": [],
@@ -6828,7 +6828,7 @@
     ],
     "rarity": "RARE",
     "energyCost": 6,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 5,
     "keywords": [
       {
@@ -6919,7 +6919,7 @@
     ],
     "rarity": "UNCOMMON",
     "energyCost": 3,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 3,
     "keywords": [],
     "abilities": [],
@@ -6967,7 +6967,7 @@
     ],
     "rarity": "COMMON",
     "energyCost": 6,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": null,
     "keywords": [],
     "abilities": [],
@@ -6991,7 +6991,7 @@
     ],
     "rarity": "COMMON",
     "energyCost": 2,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": null,
     "keywords": [],
     "abilities": [],
@@ -7015,7 +7015,7 @@
     ],
     "rarity": "UNCOMMON",
     "energyCost": 5,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 5,
     "keywords": [
       {
@@ -7227,7 +7227,7 @@
     ],
     "rarity": "RARE",
     "energyCost": 6,
-    "powerCost": 0,
+    "powerCost": 3,
     "might": null,
     "keywords": [],
     "abilities": [],
@@ -7473,7 +7473,7 @@
     ],
     "rarity": "EPIC",
     "energyCost": 2,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": null,
     "keywords": [],
     "abilities": [],
@@ -7526,7 +7526,7 @@
     ],
     "rarity": "UNCOMMON",
     "energyCost": 3,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 3,
     "keywords": [
       {
@@ -7763,7 +7763,7 @@
     ],
     "rarity": "RARE",
     "energyCost": 8,
-    "powerCost": 0,
+    "powerCost": 2,
     "might": 6,
     "keywords": [],
     "abilities": [],
@@ -7811,7 +7811,7 @@
     ],
     "rarity": "RARE",
     "energyCost": 3,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": null,
     "keywords": [],
     "abilities": [],
@@ -7835,7 +7835,7 @@
     ],
     "rarity": "RARE",
     "energyCost": 2,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": null,
     "keywords": [
       {
@@ -7864,7 +7864,7 @@
     ],
     "rarity": "RARE",
     "energyCost": 3,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 3,
     "keywords": [],
     "abilities": [],
@@ -7912,7 +7912,7 @@
     ],
     "rarity": "COMMON",
     "energyCost": 4,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 4,
     "keywords": [],
     "abilities": [],
@@ -7921,31 +7921,6 @@
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/5bf7ba27b809d22296deb755b6f5324ac46a5a20-744x1039.png",
     "thumbnailUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/5bf7ba27b809d22296deb755b6f5324ac46a5a20-744x1039.png",
-    "artist": "Unknown",
-    "championName": null,
-    "isSignature": false
-  },
-  {
-    "id": "ogn-308-star-298",
-    "name": "Herald of the Arcane",
-    "set": "OGN",
-    "collectorNumber": "308",
-    "cardType": "LEGEND",
-    "domains": [
-      "MIND",
-      "ORDER"
-    ],
-    "rarity": "SHOWCASE",
-    "energyCost": 0,
-    "powerCost": 0,
-    "might": null,
-    "keywords": [],
-    "abilities": [],
-    "text": ", : Play a 1 Might Recruit unit token.",
-    "flavorText": "",
-    "spellSpeed": null,
-    "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/e345a5fc347e6a5835f2afa33492058fdbfcb169-744x1039.png",
-    "thumbnailUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/e345a5fc347e6a5835f2afa33492058fdbfcb169-744x1039.png",
     "artist": "Unknown",
     "championName": null,
     "isSignature": false
@@ -8001,6 +7976,31 @@
     "isSignature": false
   },
   {
+    "id": "ogn-308-star-298",
+    "name": "Herald of the Arcane",
+    "set": "OGN",
+    "collectorNumber": "308",
+    "cardType": "LEGEND",
+    "domains": [
+      "MIND",
+      "ORDER"
+    ],
+    "rarity": "SHOWCASE",
+    "energyCost": 0,
+    "powerCost": 0,
+    "might": null,
+    "keywords": [],
+    "abilities": [],
+    "text": ", : Play a 1 Might Recruit unit token.",
+    "flavorText": "",
+    "spellSpeed": null,
+    "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/e345a5fc347e6a5835f2afa33492058fdbfcb169-744x1039.png",
+    "thumbnailUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/e345a5fc347e6a5835f2afa33492058fdbfcb169-744x1039.png",
+    "artist": "Unknown",
+    "championName": null,
+    "isSignature": false
+  },
+  {
     "id": "sfd-111-221",
     "name": "Here to Help",
     "set": "SFD",
@@ -8011,7 +8011,7 @@
     ],
     "rarity": "RARE",
     "energyCost": 2,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": null,
     "keywords": [],
     "abilities": [],
@@ -8059,7 +8059,7 @@
     ],
     "rarity": "RARE",
     "energyCost": 3,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": null,
     "keywords": [
       {
@@ -8113,7 +8113,7 @@
     ],
     "rarity": "COMMON",
     "energyCost": 1,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": null,
     "keywords": [],
     "abilities": [],
@@ -8137,7 +8137,7 @@
     ],
     "rarity": "COMMON",
     "energyCost": 2,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": null,
     "keywords": [],
     "abilities": [],
@@ -8221,7 +8221,7 @@
     ],
     "rarity": "EPIC",
     "energyCost": 5,
-    "powerCost": 0,
+    "powerCost": 2,
     "might": null,
     "keywords": [],
     "abilities": [],
@@ -8269,7 +8269,7 @@
     ],
     "rarity": "RARE",
     "energyCost": 5,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 5,
     "keywords": [],
     "abilities": [],
@@ -8293,7 +8293,7 @@
     ],
     "rarity": "RARE",
     "energyCost": 7,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 6,
     "keywords": [],
     "abilities": [],
@@ -8318,7 +8318,7 @@
     ],
     "rarity": "EPIC",
     "energyCost": 7,
-    "powerCost": 0,
+    "powerCost": 3,
     "might": null,
     "keywords": [],
     "abilities": [],
@@ -8366,7 +8366,7 @@
     ],
     "rarity": "EPIC",
     "energyCost": 3,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 3,
     "keywords": [
       {
@@ -8395,7 +8395,7 @@
     ],
     "rarity": "UNCOMMON",
     "energyCost": 5,
-    "powerCost": 0,
+    "powerCost": 2,
     "might": null,
     "keywords": [],
     "abilities": [],
@@ -8500,7 +8500,7 @@
     ],
     "rarity": "EPIC",
     "energyCost": 3,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": null,
     "keywords": [],
     "abilities": [],
@@ -8524,7 +8524,7 @@
     ],
     "rarity": "EPIC",
     "energyCost": 8,
-    "powerCost": 0,
+    "powerCost": 2,
     "might": 8,
     "keywords": [],
     "abilities": [],
@@ -8535,35 +8535,6 @@
     "thumbnailUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/9b742ef3dc17f5da03d41e3349839037183b5ea9-744x1039.png",
     "artist": "Unknown",
     "championName": null,
-    "isSignature": false
-  },
-  {
-    "id": "sfd-225-221",
-    "name": "Irelia, Fervent",
-    "set": "SFD",
-    "collectorNumber": "225",
-    "cardType": "UNIT",
-    "domains": [
-      "CALM"
-    ],
-    "rarity": "SHOWCASE",
-    "energyCost": 5,
-    "powerCost": 0,
-    "might": 4,
-    "keywords": [
-      {
-        "keyword": "DEFLECT",
-        "value": null
-      }
-    ],
-    "abilities": [],
-    "text": "[Deflect] (Opponents must pay  to choose me with a spell or ability.)\nWhen you choose or ready me, give me +1 Might this turn.",
-    "flavorText": "",
-    "spellSpeed": null,
-    "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/40454a8534f7c9444bafd000ffbfc0e5bcc847f0-744x1039.png",
-    "thumbnailUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/40454a8534f7c9444bafd000ffbfc0e5bcc847f0-744x1039.png",
-    "artist": "Unknown",
-    "championName": "Irelia",
     "isSignature": false
   },
   {
@@ -8625,6 +8596,35 @@
     "isSignature": false
   },
   {
+    "id": "sfd-225-221",
+    "name": "Irelia, Fervent",
+    "set": "SFD",
+    "collectorNumber": "225",
+    "cardType": "UNIT",
+    "domains": [
+      "CALM"
+    ],
+    "rarity": "SHOWCASE",
+    "energyCost": 5,
+    "powerCost": 0,
+    "might": 4,
+    "keywords": [
+      {
+        "keyword": "DEFLECT",
+        "value": null
+      }
+    ],
+    "abilities": [],
+    "text": "[Deflect] (Opponents must pay  to choose me with a spell or ability.)\nWhen you choose or ready me, give me +1 Might this turn.",
+    "flavorText": "",
+    "spellSpeed": null,
+    "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/40454a8534f7c9444bafd000ffbfc0e5bcc847f0-744x1039.png",
+    "thumbnailUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/40454a8534f7c9444bafd000ffbfc0e5bcc847f0-744x1039.png",
+    "artist": "Unknown",
+    "championName": "Irelia",
+    "isSignature": false
+  },
+  {
     "id": "sfd-057-221",
     "name": "Irelia, Fervent",
     "set": "SFD",
@@ -8654,30 +8654,6 @@
     "isSignature": false
   },
   {
-    "id": "sfd-141a-221",
-    "name": "Irelia, Graceful",
-    "set": "SFD",
-    "collectorNumber": "141",
-    "cardType": "UNIT",
-    "domains": [
-      "CHAOS"
-    ],
-    "rarity": "SHOWCASE",
-    "energyCost": 4,
-    "powerCost": 0,
-    "might": 4,
-    "keywords": [],
-    "abilities": [],
-    "text": "Your spells that choose me cost  or  less.",
-    "flavorText": "",
-    "spellSpeed": null,
-    "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/08419c2b5b7aa7e5f63854e324d5dabe0b5997a2-744x1039.png",
-    "thumbnailUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/08419c2b5b7aa7e5f63854e324d5dabe0b5997a2-744x1039.png",
-    "artist": "Unknown",
-    "championName": "Irelia",
-    "isSignature": false
-  },
-  {
     "id": "sfd-141-221",
     "name": "Irelia, Graceful",
     "set": "SFD",
@@ -8688,7 +8664,7 @@
     ],
     "rarity": "RARE",
     "energyCost": 4,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 4,
     "keywords": [],
     "abilities": [],
@@ -8697,6 +8673,30 @@
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/03b9d73a7ef02447d7f4b67381a76616249061cc-744x1039.png",
     "thumbnailUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/03b9d73a7ef02447d7f4b67381a76616249061cc-744x1039.png",
+    "artist": "Unknown",
+    "championName": "Irelia",
+    "isSignature": false
+  },
+  {
+    "id": "sfd-141a-221",
+    "name": "Irelia, Graceful",
+    "set": "SFD",
+    "collectorNumber": "141",
+    "cardType": "UNIT",
+    "domains": [
+      "CHAOS"
+    ],
+    "rarity": "SHOWCASE",
+    "energyCost": 4,
+    "powerCost": 1,
+    "might": 4,
+    "keywords": [],
+    "abilities": [],
+    "text": "Your spells that choose me cost  or  less.",
+    "flavorText": "",
+    "spellSpeed": null,
+    "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/08419c2b5b7aa7e5f63854e324d5dabe0b5997a2-744x1039.png",
+    "thumbnailUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/08419c2b5b7aa7e5f63854e324d5dabe0b5997a2-744x1039.png",
     "artist": "Unknown",
     "championName": "Irelia",
     "isSignature": false
@@ -8784,7 +8784,7 @@
     ],
     "rarity": "RARE",
     "energyCost": 5,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 4,
     "keywords": [],
     "abilities": [],
@@ -8808,7 +8808,7 @@
     ],
     "rarity": "SHOWCASE",
     "energyCost": 5,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 4,
     "keywords": [],
     "abilities": [],
@@ -8832,7 +8832,7 @@
     ],
     "rarity": "RARE",
     "energyCost": 5,
-    "powerCost": 0,
+    "powerCost": 2,
     "might": 5,
     "keywords": [],
     "abilities": [],
@@ -8856,7 +8856,7 @@
     ],
     "rarity": "RARE",
     "energyCost": 3,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 3,
     "keywords": [
       {
@@ -8885,7 +8885,7 @@
     ],
     "rarity": "UNCOMMON",
     "energyCost": 7,
-    "powerCost": 0,
+    "powerCost": 2,
     "might": 6,
     "keywords": [
       {
@@ -8914,7 +8914,7 @@
     ],
     "rarity": "RARE",
     "energyCost": 5,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 5,
     "keywords": [
       {
@@ -8951,7 +8951,7 @@
     ],
     "rarity": "SHOWCASE",
     "energyCost": 5,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 5,
     "keywords": [
       {
@@ -8978,30 +8978,6 @@
     "isSignature": false
   },
   {
-    "id": "sfd-119a-221",
-    "name": "Jax, Unrelenting",
-    "set": "SFD",
-    "collectorNumber": "119",
-    "cardType": "UNIT",
-    "domains": [
-      "BODY"
-    ],
-    "rarity": "SHOWCASE",
-    "energyCost": 4,
-    "powerCost": 0,
-    "might": 3,
-    "keywords": [],
-    "abilities": [],
-    "text": "[Weaponmaster] (When you play me, you may [Equip] one of your Equipment to me for  less, even if it's already attached.)\nWhen you attach an Equipment to me, you may pay  to draw 1.",
-    "flavorText": "",
-    "spellSpeed": null,
-    "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/a5796125bdb0af8ceb60cd0c5c273c6417e0f7da-744x1039.png",
-    "thumbnailUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/a5796125bdb0af8ceb60cd0c5c273c6417e0f7da-744x1039.png",
-    "artist": "Unknown",
-    "championName": "Jax",
-    "isSignature": false
-  },
-  {
     "id": "sfd-119-221",
     "name": "Jax, Unrelenting",
     "set": "SFD",
@@ -9012,7 +8988,7 @@
     ],
     "rarity": "EPIC",
     "energyCost": 4,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 3,
     "keywords": [],
     "abilities": [],
@@ -9021,6 +8997,30 @@
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/e63ab3370a6e4ce4baddfba12ab92468f6cc9541-744x1039.png",
     "thumbnailUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/e63ab3370a6e4ce4baddfba12ab92468f6cc9541-744x1039.png",
+    "artist": "Unknown",
+    "championName": "Jax",
+    "isSignature": false
+  },
+  {
+    "id": "sfd-119a-221",
+    "name": "Jax, Unrelenting",
+    "set": "SFD",
+    "collectorNumber": "119",
+    "cardType": "UNIT",
+    "domains": [
+      "BODY"
+    ],
+    "rarity": "SHOWCASE",
+    "energyCost": 4,
+    "powerCost": 1,
+    "might": 3,
+    "keywords": [],
+    "abilities": [],
+    "text": "[Weaponmaster] (When you play me, you may [Equip] one of your Equipment to me for  less, even if it's already attached.)\nWhen you attach an Equipment to me, you may pay  to draw 1.",
+    "flavorText": "",
+    "spellSpeed": null,
+    "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/a5796125bdb0af8ceb60cd0c5c273c6417e0f7da-744x1039.png",
+    "thumbnailUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/a5796125bdb0af8ceb60cd0c5c273c6417e0f7da-744x1039.png",
     "artist": "Unknown",
     "championName": "Jax",
     "isSignature": false
@@ -9137,7 +9137,7 @@
     ],
     "rarity": "SHOWCASE",
     "energyCost": 4,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 4,
     "keywords": [
       {
@@ -9170,7 +9170,7 @@
     ],
     "rarity": "RARE",
     "energyCost": 4,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 4,
     "keywords": [
       {
@@ -9203,7 +9203,7 @@
     ],
     "rarity": "SHOWCASE",
     "energyCost": 3,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 4,
     "keywords": [
       {
@@ -9236,7 +9236,7 @@
     ],
     "rarity": "RARE",
     "energyCost": 3,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 4,
     "keywords": [
       {
@@ -9259,30 +9259,6 @@
     "isSignature": false
   },
   {
-    "id": "ogn-202a-298",
-    "name": "Jinx, Rebel",
-    "set": "OGN",
-    "collectorNumber": "202",
-    "cardType": "UNIT",
-    "domains": [
-      "CHAOS"
-    ],
-    "rarity": "SHOWCASE",
-    "energyCost": 5,
-    "powerCost": 0,
-    "might": 5,
-    "keywords": [],
-    "abilities": [],
-    "text": "When you discard one or more cards, ready me and give me +1 Might this turn.",
-    "flavorText": "",
-    "spellSpeed": null,
-    "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/da4c4f96081b4c0e151dba74a0ef6eae338478f0-744x1039.png",
-    "thumbnailUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/da4c4f96081b4c0e151dba74a0ef6eae338478f0-744x1039.png",
-    "artist": "Unknown",
-    "championName": "Jinx",
-    "isSignature": false
-  },
-  {
     "id": "ogn-202-298",
     "name": "Jinx, Rebel",
     "set": "OGN",
@@ -9293,7 +9269,7 @@
     ],
     "rarity": "EPIC",
     "energyCost": 5,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 5,
     "keywords": [],
     "abilities": [],
@@ -9302,6 +9278,30 @@
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/a7fe105f40df66525be51bd18e25506945a7b027-744x1039.png",
     "thumbnailUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/a7fe105f40df66525be51bd18e25506945a7b027-744x1039.png",
+    "artist": "Unknown",
+    "championName": "Jinx",
+    "isSignature": false
+  },
+  {
+    "id": "ogn-202a-298",
+    "name": "Jinx, Rebel",
+    "set": "OGN",
+    "collectorNumber": "202",
+    "cardType": "UNIT",
+    "domains": [
+      "CHAOS"
+    ],
+    "rarity": "SHOWCASE",
+    "energyCost": 5,
+    "powerCost": 1,
+    "might": 5,
+    "keywords": [],
+    "abilities": [],
+    "text": "When you discard one or more cards, ready me and give me +1 Might this turn.",
+    "flavorText": "",
+    "spellSpeed": null,
+    "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/da4c4f96081b4c0e151dba74a0ef6eae338478f0-744x1039.png",
+    "thumbnailUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/da4c4f96081b4c0e151dba74a0ef6eae338478f0-744x1039.png",
     "artist": "Unknown",
     "championName": "Jinx",
     "isSignature": false
@@ -9317,7 +9317,7 @@
     ],
     "rarity": "EPIC",
     "energyCost": 9,
-    "powerCost": 0,
+    "powerCost": 2,
     "might": 9,
     "keywords": [],
     "abilities": [],
@@ -9341,7 +9341,7 @@
     ],
     "rarity": "RARE",
     "energyCost": 6,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 6,
     "keywords": [
       {
@@ -9370,7 +9370,7 @@
     ],
     "rarity": "SHOWCASE",
     "energyCost": 6,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 6,
     "keywords": [
       {
@@ -9447,30 +9447,6 @@
     "isSignature": false
   },
   {
-    "id": "sfd-237-star-221",
-    "name": "Karma, Channeler",
-    "set": "SFD",
-    "collectorNumber": "237",
-    "cardType": "UNIT",
-    "domains": [
-      "ORDER"
-    ],
-    "rarity": "SHOWCASE",
-    "energyCost": 6,
-    "powerCost": 0,
-    "might": 6,
-    "keywords": [],
-    "abilities": [],
-    "text": "[Vision] (When you play me, look at the top card of your Main Deck. You may recycle it.)\nWhen you recycle one or more cards, buff a friendly unit. (If it doesn't have a buff, it gets a +1 Might buff. Runes aren't cards.)",
-    "flavorText": "",
-    "spellSpeed": null,
-    "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/2e2c1cb4016543e3288da2dac3ecc3faf8a98927-744x1039.png",
-    "thumbnailUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/2e2c1cb4016543e3288da2dac3ecc3faf8a98927-744x1039.png",
-    "artist": "Unknown",
-    "championName": "Karma",
-    "isSignature": false
-  },
-  {
     "id": "sfd-237-221",
     "name": "Karma, Channeler",
     "set": "SFD",
@@ -9481,7 +9457,7 @@
     ],
     "rarity": "SHOWCASE",
     "energyCost": 6,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 6,
     "keywords": [],
     "abilities": [],
@@ -9490,6 +9466,30 @@
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/ba0113d449813c94534ae0e74f3ef38f9b8010c2-744x1039.png",
     "thumbnailUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/ba0113d449813c94534ae0e74f3ef38f9b8010c2-744x1039.png",
+    "artist": "Unknown",
+    "championName": "Karma",
+    "isSignature": false
+  },
+  {
+    "id": "sfd-237-star-221",
+    "name": "Karma, Channeler",
+    "set": "SFD",
+    "collectorNumber": "237",
+    "cardType": "UNIT",
+    "domains": [
+      "ORDER"
+    ],
+    "rarity": "SHOWCASE",
+    "energyCost": 6,
+    "powerCost": 1,
+    "might": 6,
+    "keywords": [],
+    "abilities": [],
+    "text": "[Vision] (When you play me, look at the top card of your Main Deck. You may recycle it.)\nWhen you recycle one or more cards, buff a friendly unit. (If it doesn't have a buff, it gets a +1 Might buff. Runes aren't cards.)",
+    "flavorText": "",
+    "spellSpeed": null,
+    "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/2e2c1cb4016543e3288da2dac3ecc3faf8a98927-744x1039.png",
+    "thumbnailUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/2e2c1cb4016543e3288da2dac3ecc3faf8a98927-744x1039.png",
     "artist": "Unknown",
     "championName": "Karma",
     "isSignature": false
@@ -9505,7 +9505,7 @@
     ],
     "rarity": "RARE",
     "energyCost": 6,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 6,
     "keywords": [],
     "abilities": [],
@@ -9529,7 +9529,7 @@
     ],
     "rarity": "RARE",
     "energyCost": 3,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 3,
     "keywords": [
       {
@@ -9558,7 +9558,7 @@
     ],
     "rarity": "RARE",
     "energyCost": 4,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 3,
     "keywords": [
       {
@@ -9587,7 +9587,7 @@
     ],
     "rarity": "RARE",
     "energyCost": 6,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 6,
     "keywords": [
       {
@@ -9692,7 +9692,7 @@
     ],
     "rarity": "EPIC",
     "energyCost": 2,
-    "powerCost": 0,
+    "powerCost": 2,
     "might": null,
     "keywords": [],
     "abilities": [],
@@ -9716,7 +9716,7 @@
     ],
     "rarity": "EPIC",
     "energyCost": 5,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 5,
     "keywords": [],
     "abilities": [],
@@ -9740,7 +9740,7 @@
     ],
     "rarity": "SHOWCASE",
     "energyCost": 5,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 5,
     "keywords": [],
     "abilities": [],
@@ -9764,7 +9764,7 @@
     ],
     "rarity": "SHOWCASE",
     "energyCost": 4,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 4,
     "keywords": [],
     "abilities": [],
@@ -9788,7 +9788,7 @@
     ],
     "rarity": "RARE",
     "energyCost": 4,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 4,
     "keywords": [
       {
@@ -9817,7 +9817,7 @@
     ],
     "rarity": "RARE",
     "energyCost": 6,
-    "powerCost": 0,
+    "powerCost": 2,
     "might": null,
     "keywords": [],
     "abilities": [],
@@ -9841,7 +9841,7 @@
     ],
     "rarity": "UNCOMMON",
     "energyCost": 4,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 4,
     "keywords": [],
     "abilities": [],
@@ -9865,7 +9865,7 @@
     ],
     "rarity": "RARE",
     "energyCost": 3,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 1,
     "keywords": [
       {
@@ -9894,7 +9894,7 @@
     ],
     "rarity": "RARE",
     "energyCost": 3,
-    "powerCost": 0,
+    "powerCost": 2,
     "might": 5,
     "keywords": [
       {
@@ -9953,7 +9953,7 @@
     ],
     "rarity": "EPIC",
     "energyCost": 3,
-    "powerCost": 0,
+    "powerCost": 2,
     "might": null,
     "keywords": [],
     "abilities": [],
@@ -10001,7 +10001,7 @@
     ],
     "rarity": "RARE",
     "energyCost": 3,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": null,
     "keywords": [],
     "abilities": [],
@@ -10160,7 +10160,7 @@
     ],
     "rarity": "SHOWCASE",
     "energyCost": 5,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 5,
     "keywords": [
       {
@@ -10189,7 +10189,7 @@
     ],
     "rarity": "EPIC",
     "energyCost": 5,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 5,
     "keywords": [
       {
@@ -10319,7 +10319,7 @@
     "isSignature": false
   },
   {
-    "id": "ogn-238a-298",
+    "id": "ogn-238-298",
     "name": "Leona, Determined",
     "set": "OGN",
     "collectorNumber": "238",
@@ -10327,9 +10327,9 @@
     "domains": [
       "ORDER"
     ],
-    "rarity": "SHOWCASE",
+    "rarity": "RARE",
     "energyCost": 4,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 4,
     "keywords": [
       {
@@ -10341,8 +10341,8 @@
     "text": "[Shield] (+1 Might while I'm a defender.)\nWhen I attack, stun an enemy unit here. (It doesn't deal combat damage this turn.)",
     "flavorText": "",
     "spellSpeed": null,
-    "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/1ed0250f1d3bbbbde49b3ce1fc2e744e4da64baa-744x1039.png",
-    "thumbnailUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/1ed0250f1d3bbbbde49b3ce1fc2e744e4da64baa-744x1039.png",
+    "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/39a1e121031cfb4bdb009b071ed5d70411966cd9-744x1039.png",
+    "thumbnailUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/39a1e121031cfb4bdb009b071ed5d70411966cd9-744x1039.png",
     "artist": "Unknown",
     "championName": "Leona",
     "isSignature": false
@@ -10358,7 +10358,7 @@
     ],
     "rarity": "RARE",
     "energyCost": 4,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 4,
     "keywords": [
       {
@@ -10387,7 +10387,7 @@
     ],
     "rarity": "EPIC",
     "energyCost": 6,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 6,
     "keywords": [],
     "abilities": [],
@@ -10411,7 +10411,7 @@
     ],
     "rarity": "SHOWCASE",
     "energyCost": 6,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 6,
     "keywords": [],
     "abilities": [],
@@ -10494,7 +10494,7 @@
     ],
     "rarity": "EPIC",
     "energyCost": 2,
-    "powerCost": 0,
+    "powerCost": 2,
     "might": null,
     "keywords": [
       {
@@ -10581,7 +10581,7 @@
     ],
     "rarity": "RARE",
     "energyCost": 2,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": null,
     "keywords": [
       {
@@ -10877,7 +10877,7 @@
     ],
     "rarity": "RARE",
     "energyCost": 6,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 5,
     "keywords": [],
     "abilities": [],
@@ -10901,7 +10901,7 @@
     ],
     "rarity": "RARE",
     "energyCost": 5,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 4,
     "keywords": [
       {
@@ -10983,7 +10983,7 @@
     ],
     "rarity": "RARE",
     "energyCost": 6,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 5,
     "keywords": [],
     "abilities": [],
@@ -11007,7 +11007,7 @@
     ],
     "rarity": "COMMON",
     "energyCost": 8,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 8,
     "keywords": [],
     "abilities": [],
@@ -11217,7 +11217,7 @@
     ],
     "rarity": "EPIC",
     "energyCost": 12,
-    "powerCost": 0,
+    "powerCost": 3,
     "might": 12,
     "keywords": [],
     "abilities": [],
@@ -11241,7 +11241,7 @@
     ],
     "rarity": "SHOWCASE",
     "energyCost": 12,
-    "powerCost": 0,
+    "powerCost": 3,
     "might": 12,
     "keywords": [],
     "abilities": [],
@@ -11480,7 +11480,7 @@
     ],
     "rarity": "RARE",
     "energyCost": 7,
-    "powerCost": 0,
+    "powerCost": 2,
     "might": 7,
     "keywords": [],
     "abilities": [],
@@ -11553,7 +11553,7 @@
     ],
     "rarity": "EPIC",
     "energyCost": 3,
-    "powerCost": 0,
+    "powerCost": 2,
     "might": null,
     "keywords": [],
     "abilities": [],
@@ -11601,7 +11601,7 @@
     ],
     "rarity": "RARE",
     "energyCost": 4,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 4,
     "keywords": [],
     "abilities": [],
@@ -11625,7 +11625,7 @@
     ],
     "rarity": "SHOWCASE",
     "energyCost": 4,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 4,
     "keywords": [],
     "abilities": [],
@@ -11649,7 +11649,7 @@
     ],
     "rarity": "SHOWCASE",
     "energyCost": 5,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 5,
     "keywords": [
       {
@@ -11682,7 +11682,7 @@
     ],
     "rarity": "EPIC",
     "energyCost": 5,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 5,
     "keywords": [
       {
@@ -11788,7 +11788,7 @@
     ],
     "rarity": "EPIC",
     "energyCost": 3,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": null,
     "keywords": [],
     "abilities": [],
@@ -11836,7 +11836,7 @@
     ],
     "rarity": "UNCOMMON",
     "energyCost": 3,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 3,
     "keywords": [
       {
@@ -11994,7 +11994,7 @@
     ],
     "rarity": "EPIC",
     "energyCost": 4,
-    "powerCost": 0,
+    "powerCost": 3,
     "might": null,
     "keywords": [
       {
@@ -12076,7 +12076,7 @@
     ],
     "rarity": "RARE",
     "energyCost": 10,
-    "powerCost": 0,
+    "powerCost": 3,
     "might": 5,
     "keywords": [
       {
@@ -12109,7 +12109,7 @@
     ],
     "rarity": "RARE",
     "energyCost": 3,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 4,
     "keywords": [
       {
@@ -12138,7 +12138,7 @@
     ],
     "rarity": "RARE",
     "energyCost": 3,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 4,
     "keywords": [
       {
@@ -12246,7 +12246,7 @@
     ],
     "rarity": "RARE",
     "energyCost": 4,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 4,
     "keywords": [
       {
@@ -12275,7 +12275,7 @@
     ],
     "rarity": "UNCOMMON",
     "energyCost": 2,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": null,
     "keywords": [
       {
@@ -12329,7 +12329,7 @@
     ],
     "rarity": "EPIC",
     "energyCost": 4,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": null,
     "keywords": [
       {
@@ -12436,7 +12436,7 @@
     ],
     "rarity": "EPIC",
     "energyCost": 1,
-    "powerCost": 0,
+    "powerCost": 2,
     "might": null,
     "keywords": [],
     "abilities": [],
@@ -12556,7 +12556,7 @@
     ],
     "rarity": "SHOWCASE",
     "energyCost": 5,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 5,
     "keywords": [],
     "abilities": [],
@@ -12580,7 +12580,7 @@
     ],
     "rarity": "EPIC",
     "energyCost": 5,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 5,
     "keywords": [],
     "abilities": [],
@@ -12662,7 +12662,7 @@
     ],
     "rarity": "RARE",
     "energyCost": 5,
-    "powerCost": 0,
+    "powerCost": 2,
     "might": null,
     "keywords": [],
     "abilities": [],
@@ -12782,7 +12782,7 @@
     ],
     "rarity": "UNCOMMON",
     "energyCost": 6,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 5,
     "keywords": [],
     "abilities": [],
@@ -12912,7 +12912,7 @@
     ],
     "rarity": "RARE",
     "energyCost": 2,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": null,
     "keywords": [],
     "abilities": [],
@@ -13105,7 +13105,7 @@
     ],
     "rarity": "UNCOMMON",
     "energyCost": 3,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 3,
     "keywords": [],
     "abilities": [],
@@ -13129,7 +13129,7 @@
     ],
     "rarity": "UNCOMMON",
     "energyCost": 1,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": null,
     "keywords": [],
     "abilities": [],
@@ -13153,7 +13153,7 @@
     ],
     "rarity": "UNCOMMON",
     "energyCost": 3,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": null,
     "keywords": [],
     "abilities": [],
@@ -13177,7 +13177,7 @@
     ],
     "rarity": "EPIC",
     "energyCost": 8,
-    "powerCost": 0,
+    "powerCost": 3,
     "might": null,
     "keywords": [],
     "abilities": [],
@@ -13283,7 +13283,7 @@
     ],
     "rarity": "EPIC",
     "energyCost": 2,
-    "powerCost": 0,
+    "powerCost": 3,
     "might": null,
     "keywords": [
       {
@@ -13337,7 +13337,7 @@
     ],
     "rarity": "RARE",
     "energyCost": 4,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": null,
     "keywords": [],
     "abilities": [],
@@ -13361,7 +13361,7 @@
     ],
     "rarity": "UNCOMMON",
     "energyCost": 4,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 3,
     "keywords": [],
     "abilities": [],
@@ -13445,7 +13445,7 @@
     ],
     "rarity": "UNCOMMON",
     "energyCost": 4,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": null,
     "keywords": [],
     "abilities": [],
@@ -13469,7 +13469,7 @@
     ],
     "rarity": "RARE",
     "energyCost": 6,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": null,
     "keywords": [],
     "abilities": [],
@@ -13493,7 +13493,7 @@
     ],
     "rarity": "RARE",
     "energyCost": 5,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": null,
     "keywords": [],
     "abilities": [],
@@ -13517,7 +13517,7 @@
     ],
     "rarity": "COMMON",
     "energyCost": 1,
-    "powerCost": 0,
+    "powerCost": 2,
     "might": null,
     "keywords": [],
     "abilities": [],
@@ -13712,7 +13712,7 @@
     ],
     "rarity": "RARE",
     "energyCost": 4,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 4,
     "keywords": [
       {
@@ -13742,7 +13742,7 @@
     ],
     "rarity": "EPIC",
     "energyCost": 4,
-    "powerCost": 0,
+    "powerCost": 2,
     "might": null,
     "keywords": [],
     "abilities": [],
@@ -13841,7 +13841,7 @@
     ],
     "rarity": "RARE",
     "energyCost": 6,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 4,
     "keywords": [],
     "abilities": [],
@@ -14018,7 +14018,7 @@
     ],
     "rarity": "COMMON",
     "energyCost": 2,
-    "powerCost": 0,
+    "powerCost": 2,
     "might": null,
     "keywords": [],
     "abilities": [],
@@ -14300,7 +14300,7 @@
     ],
     "rarity": "SHOWCASE",
     "energyCost": 5,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 5,
     "keywords": [],
     "abilities": [],
@@ -14324,7 +14324,7 @@
     ],
     "rarity": "RARE",
     "energyCost": 5,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 5,
     "keywords": [],
     "abilities": [],
@@ -14349,7 +14349,7 @@
     ],
     "rarity": "EPIC",
     "energyCost": 2,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": null,
     "keywords": [],
     "abilities": [],
@@ -14477,7 +14477,7 @@
     ],
     "rarity": "SHOWCASE",
     "energyCost": 4,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 4,
     "keywords": [],
     "abilities": [],
@@ -14501,7 +14501,7 @@
     ],
     "rarity": "RARE",
     "energyCost": 4,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 4,
     "keywords": [],
     "abilities": [],
@@ -14573,7 +14573,7 @@
     ],
     "rarity": "RARE",
     "energyCost": 3,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 3,
     "keywords": [
       {
@@ -14606,7 +14606,7 @@
     ],
     "rarity": "SHOWCASE",
     "energyCost": 5,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 6,
     "keywords": [],
     "abilities": [],
@@ -14630,7 +14630,7 @@
     ],
     "rarity": "EPIC",
     "energyCost": 5,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 6,
     "keywords": [
       {
@@ -14659,7 +14659,7 @@
     ],
     "rarity": "RARE",
     "energyCost": 4,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 4,
     "keywords": [
       {
@@ -14700,7 +14700,7 @@
     ],
     "rarity": "SHOWCASE",
     "energyCost": 4,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 4,
     "keywords": [
       {
@@ -14770,7 +14770,7 @@
     ],
     "rarity": "RARE",
     "energyCost": 10,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 6,
     "keywords": [],
     "abilities": [],
@@ -14818,7 +14818,7 @@
     ],
     "rarity": "COMMON",
     "energyCost": 2,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": null,
     "keywords": [],
     "abilities": [],
@@ -14842,7 +14842,7 @@
     ],
     "rarity": "EPIC",
     "energyCost": 8,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 7,
     "keywords": [
       {
@@ -14871,7 +14871,7 @@
     ],
     "rarity": "SHOWCASE",
     "energyCost": 8,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 7,
     "keywords": [
       {
@@ -14901,7 +14901,7 @@
     ],
     "rarity": "EPIC",
     "energyCost": 2,
-    "powerCost": 0,
+    "powerCost": 2,
     "might": null,
     "keywords": [
       {
@@ -14954,7 +14954,7 @@
     ],
     "rarity": "COMMON",
     "energyCost": 6,
-    "powerCost": 0,
+    "powerCost": 2,
     "might": 6,
     "keywords": [],
     "abilities": [],
@@ -14978,7 +14978,7 @@
     ],
     "rarity": "UNCOMMON",
     "energyCost": 4,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": null,
     "keywords": [],
     "abilities": [],
@@ -15026,7 +15026,7 @@
     ],
     "rarity": "COMMON",
     "energyCost": 3,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 4,
     "keywords": [],
     "abilities": [],
@@ -15156,7 +15156,7 @@
     ],
     "rarity": "EPIC",
     "energyCost": 5,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 4,
     "keywords": [],
     "abilities": [],
@@ -15180,7 +15180,7 @@
     ],
     "rarity": "SHOWCASE",
     "energyCost": 5,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 4,
     "keywords": [],
     "abilities": [],
@@ -15204,7 +15204,7 @@
     ],
     "rarity": "COMMON",
     "energyCost": 2,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": null,
     "keywords": [],
     "abilities": [],
@@ -15228,7 +15228,7 @@
     ],
     "rarity": "RARE",
     "energyCost": 1,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": null,
     "keywords": [],
     "abilities": [],
@@ -15252,7 +15252,7 @@
     ],
     "rarity": "RARE",
     "energyCost": 2,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": null,
     "keywords": [],
     "abilities": [],
@@ -15329,7 +15329,7 @@
     ],
     "rarity": "UNCOMMON",
     "energyCost": 2,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": null,
     "keywords": [],
     "abilities": [],
@@ -15353,7 +15353,7 @@
     ],
     "rarity": "COMMON",
     "energyCost": 5,
-    "powerCost": 0,
+    "powerCost": 2,
     "might": 6,
     "keywords": [],
     "abilities": [],
@@ -15491,7 +15491,7 @@
     ],
     "rarity": "UNCOMMON",
     "energyCost": 5,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 5,
     "keywords": [
       {
@@ -15568,7 +15568,7 @@
     ],
     "rarity": "SHOWCASE",
     "energyCost": 0,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": null,
     "keywords": [
       {
@@ -15597,7 +15597,7 @@
     ],
     "rarity": "EPIC",
     "energyCost": 0,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": null,
     "keywords": [
       {
@@ -15626,7 +15626,7 @@
     ],
     "rarity": "SHOWCASE",
     "energyCost": 0,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": null,
     "keywords": [
       {
@@ -15655,7 +15655,7 @@
     ],
     "rarity": "EPIC",
     "energyCost": 0,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": null,
     "keywords": [
       {
@@ -15684,7 +15684,7 @@
     ],
     "rarity": "SHOWCASE",
     "energyCost": 0,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": null,
     "keywords": [
       {
@@ -15713,7 +15713,7 @@
     ],
     "rarity": "EPIC",
     "energyCost": 0,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": null,
     "keywords": [
       {
@@ -15742,7 +15742,7 @@
     ],
     "rarity": "SHOWCASE",
     "energyCost": 0,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": null,
     "keywords": [
       {
@@ -15771,7 +15771,7 @@
     ],
     "rarity": "EPIC",
     "energyCost": 0,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": null,
     "keywords": [
       {
@@ -15800,7 +15800,7 @@
     ],
     "rarity": "SHOWCASE",
     "energyCost": 0,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": null,
     "keywords": [
       {
@@ -15829,7 +15829,7 @@
     ],
     "rarity": "EPIC",
     "energyCost": 0,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": null,
     "keywords": [
       {
@@ -15848,35 +15848,6 @@
     "isSignature": false
   },
   {
-    "id": "ogn-245-298",
-    "name": "Seal of Unity",
-    "set": "OGN",
-    "collectorNumber": "245",
-    "cardType": "GEAR",
-    "domains": [
-      "ORDER"
-    ],
-    "rarity": "EPIC",
-    "energyCost": 0,
-    "powerCost": 0,
-    "might": null,
-    "keywords": [
-      {
-        "keyword": "REACTION",
-        "value": null
-      }
-    ],
-    "abilities": [],
-    "text": ": [Reaction] — [Add] . (Abilities that add resources can't be reacted to.)",
-    "flavorText": "",
-    "spellSpeed": null,
-    "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/e6fbd41d69bc0d235ea7993d2e9fa74e75e17dff-744x1039.png",
-    "thumbnailUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/e6fbd41d69bc0d235ea7993d2e9fa74e75e17dff-744x1039.png",
-    "artist": "Unknown",
-    "championName": null,
-    "isSignature": false
-  },
-  {
     "id": "sfd-238-221",
     "name": "Seal of Unity",
     "set": "SFD",
@@ -15887,7 +15858,7 @@
     ],
     "rarity": "SHOWCASE",
     "energyCost": 0,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": null,
     "keywords": [
       {
@@ -15901,6 +15872,35 @@
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/228dbde67ec37f9a0b28f81e40fce5a8fa7af56b-744x1039.png",
     "thumbnailUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/228dbde67ec37f9a0b28f81e40fce5a8fa7af56b-744x1039.png",
+    "artist": "Unknown",
+    "championName": null,
+    "isSignature": false
+  },
+  {
+    "id": "ogn-245-298",
+    "name": "Seal of Unity",
+    "set": "OGN",
+    "collectorNumber": "245",
+    "cardType": "GEAR",
+    "domains": [
+      "ORDER"
+    ],
+    "rarity": "EPIC",
+    "energyCost": 0,
+    "powerCost": 1,
+    "might": null,
+    "keywords": [
+      {
+        "keyword": "REACTION",
+        "value": null
+      }
+    ],
+    "abilities": [],
+    "text": ": [Reaction] — [Add] . (Abilities that add resources can't be reacted to.)",
+    "flavorText": "",
+    "spellSpeed": null,
+    "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/e6fbd41d69bc0d235ea7993d2e9fa74e75e17dff-744x1039.png",
+    "thumbnailUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/e6fbd41d69bc0d235ea7993d2e9fa74e75e17dff-744x1039.png",
     "artist": "Unknown",
     "championName": null,
     "isSignature": false
@@ -15988,7 +15988,7 @@
     ],
     "rarity": "SHOWCASE",
     "energyCost": 5,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 4,
     "keywords": [],
     "abilities": [],
@@ -16012,7 +16012,7 @@
     ],
     "rarity": "SHOWCASE",
     "energyCost": 5,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 4,
     "keywords": [],
     "abilities": [],
@@ -16021,30 +16021,6 @@
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/a13d5473e205cb9dd8123895c58ed6ac8f19e814-744x1039.png",
     "thumbnailUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/a13d5473e205cb9dd8123895c58ed6ac8f19e814-744x1039.png",
-    "artist": "Unknown",
-    "championName": "Sett",
-    "isSignature": false
-  },
-  {
-    "id": "ogn-164-298",
-    "name": "Sett, Brawler",
-    "set": "OGN",
-    "collectorNumber": "164",
-    "cardType": "UNIT",
-    "domains": [
-      "BODY"
-    ],
-    "rarity": "EPIC",
-    "energyCost": 5,
-    "powerCost": 0,
-    "might": 4,
-    "keywords": [],
-    "abilities": [],
-    "text": "When I'm played and when I conquer, buff me. (If I don't have a buff, I get a +1 Might buff.)\nSpend my buff: Give me +4 Might this turn.",
-    "flavorText": "",
-    "spellSpeed": null,
-    "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/00ddd4d478f2e49e18a60ed67f4d1452041b7da3-744x1039.png",
-    "thumbnailUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/00ddd4d478f2e49e18a60ed67f4d1452041b7da3-744x1039.png",
     "artist": "Unknown",
     "championName": "Sett",
     "isSignature": false
@@ -16060,7 +16036,7 @@
     ],
     "rarity": "SHOWCASE",
     "energyCost": 5,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 4,
     "keywords": [],
     "abilities": [],
@@ -16069,6 +16045,30 @@
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/26e65c15e8a1ce1a9cd60d96345c7916e67e00ac-744x1039.png",
     "thumbnailUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/26e65c15e8a1ce1a9cd60d96345c7916e67e00ac-744x1039.png",
+    "artist": "Unknown",
+    "championName": "Sett",
+    "isSignature": false
+  },
+  {
+    "id": "ogn-164-298",
+    "name": "Sett, Brawler",
+    "set": "OGN",
+    "collectorNumber": "164",
+    "cardType": "UNIT",
+    "domains": [
+      "BODY"
+    ],
+    "rarity": "EPIC",
+    "energyCost": 5,
+    "powerCost": 1,
+    "might": 4,
+    "keywords": [],
+    "abilities": [],
+    "text": "When I'm played and when I conquer, buff me. (If I don't have a buff, I get a +1 Might buff.)\nSpend my buff: Give me +4 Might this turn.",
+    "flavorText": "",
+    "spellSpeed": null,
+    "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/00ddd4d478f2e49e18a60ed67f4d1452041b7da3-744x1039.png",
+    "thumbnailUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/00ddd4d478f2e49e18a60ed67f4d1452041b7da3-744x1039.png",
     "artist": "Unknown",
     "championName": "Sett",
     "isSignature": false
@@ -16084,7 +16084,7 @@
     ],
     "rarity": "RARE",
     "energyCost": 4,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 5,
     "keywords": [
       {
@@ -16113,7 +16113,7 @@
     ],
     "rarity": "SHOWCASE",
     "energyCost": 4,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 5,
     "keywords": [
       {
@@ -16142,7 +16142,7 @@
     ],
     "rarity": "COMMON",
     "energyCost": 4,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 5,
     "keywords": [],
     "abilities": [],
@@ -16190,7 +16190,7 @@
     ],
     "rarity": "RARE",
     "energyCost": 2,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": null,
     "keywords": [
       {
@@ -16252,7 +16252,7 @@
     ],
     "rarity": "RARE",
     "energyCost": 3,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 3,
     "keywords": [
       {
@@ -16313,7 +16313,7 @@
     ],
     "rarity": "UNCOMMON",
     "energyCost": 2,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": null,
     "keywords": [
       {
@@ -16343,7 +16343,7 @@
     ],
     "rarity": "EPIC",
     "energyCost": 1,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": null,
     "keywords": [],
     "abilities": [],
@@ -16368,7 +16368,7 @@
     ],
     "rarity": "EPIC",
     "energyCost": 4,
-    "powerCost": 0,
+    "powerCost": 2,
     "might": null,
     "keywords": [],
     "abilities": [],
@@ -16416,7 +16416,7 @@
     ],
     "rarity": "UNCOMMON",
     "energyCost": 5,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 5,
     "keywords": [],
     "abilities": [],
@@ -16440,7 +16440,7 @@
     ],
     "rarity": "UNCOMMON",
     "energyCost": 6,
-    "powerCost": 0,
+    "powerCost": 2,
     "might": null,
     "keywords": [],
     "abilities": [],
@@ -16464,7 +16464,7 @@
     ],
     "rarity": "UNCOMMON",
     "energyCost": 2,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 1,
     "keywords": [],
     "abilities": [],
@@ -16489,7 +16489,7 @@
     ],
     "rarity": "EPIC",
     "energyCost": 2,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": null,
     "keywords": [
       {
@@ -16508,35 +16508,6 @@
     "isSignature": false
   },
   {
-    "id": "sfd-120a-221",
-    "name": "Sivir, Ambitious",
-    "set": "SFD",
-    "collectorNumber": "120",
-    "cardType": "UNIT",
-    "domains": [
-      "BODY"
-    ],
-    "rarity": "SHOWCASE",
-    "energyCost": 6,
-    "powerCost": 0,
-    "might": 7,
-    "keywords": [
-      {
-        "keyword": "DEFLECT",
-        "value": null
-      }
-    ],
-    "abilities": [],
-    "text": "[Deflect 2] (Opponents must pay  to choose me with a spell or Ability.)\nWhen I conquer after an attack, if you assigned 5 or more excess damage to enemy units, you may deal that much to an enemy unit.",
-    "flavorText": "",
-    "spellSpeed": null,
-    "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/484adbe28bafadf0ac37d7787c916013bd106793-744x1039.png",
-    "thumbnailUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/484adbe28bafadf0ac37d7787c916013bd106793-744x1039.png",
-    "artist": "Unknown",
-    "championName": "Sivir",
-    "isSignature": false
-  },
-  {
     "id": "sfd-120-221",
     "name": "Sivir, Ambitious",
     "set": "SFD",
@@ -16547,7 +16518,7 @@
     ],
     "rarity": "EPIC",
     "energyCost": 6,
-    "powerCost": 0,
+    "powerCost": 3,
     "might": 7,
     "keywords": [
       {
@@ -16566,6 +16537,35 @@
     "isSignature": false
   },
   {
+    "id": "sfd-120a-221",
+    "name": "Sivir, Ambitious",
+    "set": "SFD",
+    "collectorNumber": "120",
+    "cardType": "UNIT",
+    "domains": [
+      "BODY"
+    ],
+    "rarity": "SHOWCASE",
+    "energyCost": 6,
+    "powerCost": 3,
+    "might": 7,
+    "keywords": [
+      {
+        "keyword": "DEFLECT",
+        "value": null
+      }
+    ],
+    "abilities": [],
+    "text": "[Deflect 2] (Opponents must pay  to choose me with a spell or Ability.)\nWhen I conquer after an attack, if you assigned 5 or more excess damage to enemy units, you may deal that much to an enemy unit.",
+    "flavorText": "",
+    "spellSpeed": null,
+    "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/484adbe28bafadf0ac37d7787c916013bd106793-744x1039.png",
+    "thumbnailUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/484adbe28bafadf0ac37d7787c916013bd106793-744x1039.png",
+    "artist": "Unknown",
+    "championName": "Sivir",
+    "isSignature": false
+  },
+  {
     "id": "sfd-143-221",
     "name": "Sivir, Mercenary",
     "set": "SFD",
@@ -16576,7 +16576,7 @@
     ],
     "rarity": "RARE",
     "energyCost": 4,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 4,
     "keywords": [
       {
@@ -16609,7 +16609,7 @@
     ],
     "rarity": "SHOWCASE",
     "energyCost": 4,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 4,
     "keywords": [
       {
@@ -16642,7 +16642,7 @@
     ],
     "rarity": "COMMON",
     "energyCost": 8,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": null,
     "keywords": [],
     "abilities": [],
@@ -16690,7 +16690,7 @@
     ],
     "rarity": "COMMON",
     "energyCost": 2,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": null,
     "keywords": [],
     "abilities": [],
@@ -16714,7 +16714,7 @@
     ],
     "rarity": "COMMON",
     "energyCost": 2,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": null,
     "keywords": [
       {
@@ -16796,7 +16796,7 @@
     ],
     "rarity": "UNCOMMON",
     "energyCost": 5,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 4,
     "keywords": [],
     "abilities": [],
@@ -16868,7 +16868,7 @@
     ],
     "rarity": "RARE",
     "energyCost": 4,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 4,
     "keywords": [],
     "abilities": [],
@@ -16892,7 +16892,7 @@
     ],
     "rarity": "SHOWCASE",
     "energyCost": 4,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 4,
     "keywords": [],
     "abilities": [],
@@ -16916,7 +16916,7 @@
     ],
     "rarity": "RARE",
     "energyCost": 4,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 4,
     "keywords": [],
     "abilities": [],
@@ -16940,7 +16940,7 @@
     ],
     "rarity": "SHOWCASE",
     "energyCost": 4,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 4,
     "keywords": [],
     "abilities": [],
@@ -17012,7 +17012,7 @@
     ],
     "rarity": "RARE",
     "energyCost": 8,
-    "powerCost": 0,
+    "powerCost": 2,
     "might": 5,
     "keywords": [],
     "abilities": [],
@@ -17036,7 +17036,7 @@
     ],
     "rarity": "UNCOMMON",
     "energyCost": 4,
-    "powerCost": 0,
+    "powerCost": 2,
     "might": 4,
     "keywords": [],
     "abilities": [],
@@ -17061,7 +17061,7 @@
     ],
     "rarity": "EPIC",
     "energyCost": 2,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": null,
     "keywords": [
       {
@@ -17118,7 +17118,7 @@
     ],
     "rarity": "UNCOMMON",
     "energyCost": 2,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": null,
     "keywords": [
       {
@@ -17147,7 +17147,7 @@
     ],
     "rarity": "UNCOMMON",
     "energyCost": 4,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": null,
     "keywords": [
       {
@@ -17248,7 +17248,7 @@
     ],
     "rarity": "UNCOMMON",
     "energyCost": 4,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 3,
     "keywords": [],
     "abilities": [],
@@ -17296,7 +17296,7 @@
     ],
     "rarity": "UNCOMMON",
     "energyCost": 4,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 6,
     "keywords": [
       {
@@ -17378,7 +17378,7 @@
     ],
     "rarity": "COMMON",
     "energyCost": 3,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": null,
     "keywords": [
       {
@@ -17431,7 +17431,7 @@
     ],
     "rarity": "COMMON",
     "energyCost": 4,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 4,
     "keywords": [],
     "abilities": [],
@@ -17479,7 +17479,7 @@
     ],
     "rarity": "RARE",
     "energyCost": 3,
-    "powerCost": 0,
+    "powerCost": 2,
     "might": null,
     "keywords": [
       {
@@ -17513,7 +17513,7 @@
     ],
     "rarity": "EPIC",
     "energyCost": 6,
-    "powerCost": 0,
+    "powerCost": 2,
     "might": null,
     "keywords": [],
     "abilities": [],
@@ -17566,7 +17566,7 @@
     ],
     "rarity": "UNCOMMON",
     "energyCost": 3,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": null,
     "keywords": [],
     "abilities": [],
@@ -17643,7 +17643,7 @@
     ],
     "rarity": "UNCOMMON",
     "energyCost": 2,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": null,
     "keywords": [
       {
@@ -17730,7 +17730,7 @@
     ],
     "rarity": "EPIC",
     "energyCost": 4,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": null,
     "keywords": [],
     "abilities": [],
@@ -17754,7 +17754,7 @@
     ],
     "rarity": "EPIC",
     "energyCost": 3,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": null,
     "keywords": [],
     "abilities": [],
@@ -17853,7 +17853,7 @@
     ],
     "rarity": "RARE",
     "energyCost": 2,
-    "powerCost": 0,
+    "powerCost": 2,
     "might": null,
     "keywords": [],
     "abilities": [],
@@ -17925,7 +17925,7 @@
     ],
     "rarity": "RARE",
     "energyCost": 4,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 4,
     "keywords": [
       {
@@ -18029,30 +18029,6 @@
     "isSignature": false
   },
   {
-    "id": "sfd-230-221",
-    "name": "Teemo, Strategist",
-    "set": "SFD",
-    "collectorNumber": "230",
-    "cardType": "UNIT",
-    "domains": [
-      "MIND"
-    ],
-    "rarity": "SHOWCASE",
-    "energyCost": 2,
-    "powerCost": 0,
-    "might": 2,
-    "keywords": [],
-    "abilities": [],
-    "text": "[Hidden] (Hide now for  to react with later for .)\nWhen I defend or I'm played from [Hidden], reveal the top 5 cards of your Main Deck. Deal 1 to an enemy unit here for each card with [Hidden], then recycle them.",
-    "flavorText": "",
-    "spellSpeed": null,
-    "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/7f0962b840d228ad551fb9334fe9bdf76d209e7d-744x1039.png",
-    "thumbnailUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/7f0962b840d228ad551fb9334fe9bdf76d209e7d-744x1039.png",
-    "artist": "Unknown",
-    "championName": "Teemo",
-    "isSignature": false
-  },
-  {
     "id": "sfd-230-star-221",
     "name": "Teemo, Strategist",
     "set": "SFD",
@@ -18063,7 +18039,7 @@
     ],
     "rarity": "SHOWCASE",
     "energyCost": 2,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 2,
     "keywords": [],
     "abilities": [],
@@ -18077,25 +18053,25 @@
     "isSignature": false
   },
   {
-    "id": "ogn-121a-298",
+    "id": "sfd-230-221",
     "name": "Teemo, Strategist",
-    "set": "OGN",
-    "collectorNumber": "121",
+    "set": "SFD",
+    "collectorNumber": "230",
     "cardType": "UNIT",
     "domains": [
       "MIND"
     ],
     "rarity": "SHOWCASE",
     "energyCost": 2,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 2,
     "keywords": [],
     "abilities": [],
-    "text": "[Hidden] (Hide now for  to react with later for .)\nWhen I defend, choose an enemy unit here and reveal the top 5 cards of your Main Deck. Deal 1 to that unit for each card with [Hidden] revealed this way, then recycle the revealed cards.",
+    "text": "[Hidden] (Hide now for  to react with later for .)\nWhen I defend or I'm played from [Hidden], reveal the top 5 cards of your Main Deck. Deal 1 to an enemy unit here for each card with [Hidden], then recycle them.",
     "flavorText": "",
     "spellSpeed": null,
-    "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/0709ab02b75d9acc8f3c4037ec3a4140323150d8-744x1039.png",
-    "thumbnailUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/0709ab02b75d9acc8f3c4037ec3a4140323150d8-744x1039.png",
+    "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/7f0962b840d228ad551fb9334fe9bdf76d209e7d-744x1039.png",
+    "thumbnailUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/7f0962b840d228ad551fb9334fe9bdf76d209e7d-744x1039.png",
     "artist": "Unknown",
     "championName": "Teemo",
     "isSignature": false
@@ -18111,7 +18087,7 @@
     ],
     "rarity": "EPIC",
     "energyCost": 2,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 2,
     "keywords": [],
     "abilities": [],
@@ -18120,6 +18096,30 @@
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/b05f31bf744972983f61a9f5801b4ffd68fb9ebf-744x1039.png",
     "thumbnailUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/b05f31bf744972983f61a9f5801b4ffd68fb9ebf-744x1039.png",
+    "artist": "Unknown",
+    "championName": "Teemo",
+    "isSignature": false
+  },
+  {
+    "id": "ogn-121a-298",
+    "name": "Teemo, Strategist",
+    "set": "OGN",
+    "collectorNumber": "121",
+    "cardType": "UNIT",
+    "domains": [
+      "MIND"
+    ],
+    "rarity": "SHOWCASE",
+    "energyCost": 2,
+    "powerCost": 1,
+    "might": 2,
+    "keywords": [],
+    "abilities": [],
+    "text": "[Hidden] (Hide now for  to react with later for .)\nWhen I defend, choose an enemy unit here and reveal the top 5 cards of your Main Deck. Deal 1 to that unit for each card with [Hidden] revealed this way, then recycle the revealed cards.",
+    "flavorText": "",
+    "spellSpeed": null,
+    "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/0709ab02b75d9acc8f3c4037ec3a4140323150d8-744x1039.png",
+    "thumbnailUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/0709ab02b75d9acc8f3c4037ec3a4140323150d8-744x1039.png",
     "artist": "Unknown",
     "championName": "Teemo",
     "isSignature": false
@@ -18378,7 +18378,7 @@
     ],
     "rarity": "RARE",
     "energyCost": 6,
-    "powerCost": 0,
+    "powerCost": 2,
     "might": null,
     "keywords": [],
     "abilities": [],
@@ -18450,7 +18450,7 @@
     ],
     "rarity": "EPIC",
     "energyCost": 9,
-    "powerCost": 0,
+    "powerCost": 3,
     "might": null,
     "keywords": [],
     "abilities": [],
@@ -18522,7 +18522,7 @@
     ],
     "rarity": "UNCOMMON",
     "energyCost": 5,
-    "powerCost": 0,
+    "powerCost": 2,
     "might": null,
     "keywords": [],
     "abilities": [],
@@ -18546,7 +18546,7 @@
     ],
     "rarity": "RARE",
     "energyCost": 7,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 7,
     "keywords": [
       {
@@ -18576,7 +18576,7 @@
     ],
     "rarity": "EPIC",
     "energyCost": 2,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": null,
     "keywords": [
       {
@@ -18629,7 +18629,7 @@
     ],
     "rarity": "EPIC",
     "energyCost": 7,
-    "powerCost": 0,
+    "powerCost": 2,
     "might": 4,
     "keywords": [
       {
@@ -18659,7 +18659,7 @@
     ],
     "rarity": "EPIC",
     "energyCost": 8,
-    "powerCost": 0,
+    "powerCost": 2,
     "might": 7,
     "keywords": [],
     "abilities": [],
@@ -18707,7 +18707,7 @@
     ],
     "rarity": "EPIC",
     "energyCost": 10,
-    "powerCost": 0,
+    "powerCost": 4,
     "might": null,
     "keywords": [],
     "abilities": [],
@@ -18962,7 +18962,7 @@
     ],
     "rarity": "RARE",
     "energyCost": 8,
-    "powerCost": 0,
+    "powerCost": 2,
     "might": 9,
     "keywords": [],
     "abilities": [],
@@ -19010,7 +19010,7 @@
     ],
     "rarity": "RARE",
     "energyCost": 7,
-    "powerCost": 0,
+    "powerCost": 2,
     "might": 8,
     "keywords": [],
     "abilities": [],
@@ -19082,7 +19082,7 @@
     ],
     "rarity": "RARE",
     "energyCost": 6,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 6,
     "keywords": [
       {
@@ -19140,7 +19140,7 @@
     ],
     "rarity": "EPIC",
     "energyCost": 7,
-    "powerCost": 0,
+    "powerCost": 2,
     "might": null,
     "keywords": [],
     "abilities": [],
@@ -19164,7 +19164,7 @@
     ],
     "rarity": "COMMON",
     "energyCost": 5,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 5,
     "keywords": [
       {
@@ -19193,7 +19193,7 @@
     ],
     "rarity": "RARE",
     "energyCost": 6,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 5,
     "keywords": [],
     "abilities": [],
@@ -19217,7 +19217,7 @@
     ],
     "rarity": "UNCOMMON",
     "energyCost": 2,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": null,
     "keywords": [],
     "abilities": [],
@@ -19369,7 +19369,7 @@
     ],
     "rarity": "UNCOMMON",
     "energyCost": 1,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": null,
     "keywords": [
       {
@@ -19422,7 +19422,7 @@
     ],
     "rarity": "UNCOMMON",
     "energyCost": 7,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": null,
     "keywords": [],
     "abilities": [],
@@ -19446,7 +19446,7 @@
     ],
     "rarity": "COMMON",
     "energyCost": 6,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 5,
     "keywords": [],
     "abilities": [],
@@ -19470,7 +19470,7 @@
     ],
     "rarity": "COMMON",
     "energyCost": 3,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 3,
     "keywords": [
       {
@@ -19561,35 +19561,6 @@
     "isSignature": false
   },
   {
-    "id": "sfd-223-221",
-    "name": "Vayne, Hunter",
-    "set": "SFD",
-    "collectorNumber": "223",
-    "cardType": "UNIT",
-    "domains": [
-      "FURY"
-    ],
-    "rarity": "SHOWCASE",
-    "energyCost": 4,
-    "powerCost": 0,
-    "might": 2,
-    "keywords": [
-      {
-        "keyword": "ASSAULT",
-        "value": 3
-      }
-    ],
-    "abilities": [],
-    "text": "[Assault 3] (+3 Might while I'm an attacker.)\nIf an opponent controls a battlefield, I enter ready.\nWhen I conquer, you may pay  to return me to my owner's hand.",
-    "flavorText": "",
-    "spellSpeed": null,
-    "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/6f8caecc98cb5dae1b818677ef5baaaa4a5f7cb2-744x1039.png",
-    "thumbnailUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/6f8caecc98cb5dae1b818677ef5baaaa4a5f7cb2-744x1039.png",
-    "artist": "Unknown",
-    "championName": "Vayne",
-    "isSignature": false
-  },
-  {
     "id": "sfd-223-star-221",
     "name": "Vayne, Hunter",
     "set": "SFD",
@@ -19600,7 +19571,7 @@
     ],
     "rarity": "SHOWCASE",
     "energyCost": 4,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 2,
     "keywords": [
       {
@@ -19619,6 +19590,35 @@
     "isSignature": false
   },
   {
+    "id": "sfd-223-221",
+    "name": "Vayne, Hunter",
+    "set": "SFD",
+    "collectorNumber": "223",
+    "cardType": "UNIT",
+    "domains": [
+      "FURY"
+    ],
+    "rarity": "SHOWCASE",
+    "energyCost": 4,
+    "powerCost": 1,
+    "might": 2,
+    "keywords": [
+      {
+        "keyword": "ASSAULT",
+        "value": 3
+      }
+    ],
+    "abilities": [],
+    "text": "[Assault 3] (+3 Might while I'm an attacker.)\nIf an opponent controls a battlefield, I enter ready.\nWhen I conquer, you may pay  to return me to my owner's hand.",
+    "flavorText": "",
+    "spellSpeed": null,
+    "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/6f8caecc98cb5dae1b818677ef5baaaa4a5f7cb2-744x1039.png",
+    "thumbnailUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/6f8caecc98cb5dae1b818677ef5baaaa4a5f7cb2-744x1039.png",
+    "artist": "Unknown",
+    "championName": "Vayne",
+    "isSignature": false
+  },
+  {
     "id": "ogn-035-298",
     "name": "Vayne, Hunter",
     "set": "OGN",
@@ -19629,7 +19629,7 @@
     ],
     "rarity": "RARE",
     "energyCost": 4,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 2,
     "keywords": [
       {
@@ -19682,7 +19682,7 @@
     ],
     "rarity": "UNCOMMON",
     "energyCost": 4,
-    "powerCost": 0,
+    "powerCost": 2,
     "might": null,
     "keywords": [],
     "abilities": [],
@@ -19754,7 +19754,7 @@
     ],
     "rarity": "RARE",
     "energyCost": 5,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 5,
     "keywords": [],
     "abilities": [],
@@ -19778,7 +19778,7 @@
     ],
     "rarity": "RARE",
     "energyCost": 2,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 3,
     "keywords": [
       {
@@ -19865,7 +19865,7 @@
     ],
     "rarity": "RARE",
     "energyCost": 4,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 3,
     "keywords": [],
     "abilities": [],
@@ -19889,7 +19889,7 @@
     ],
     "rarity": "SHOWCASE",
     "energyCost": 4,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 3,
     "keywords": [],
     "abilities": [],
@@ -19913,7 +19913,7 @@
     ],
     "rarity": "EPIC",
     "energyCost": 4,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 4,
     "keywords": [],
     "abilities": [],
@@ -19937,7 +19937,7 @@
     ],
     "rarity": "SHOWCASE",
     "energyCost": 4,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 4,
     "keywords": [],
     "abilities": [],
@@ -19961,7 +19961,7 @@
     ],
     "rarity": "EPIC",
     "energyCost": 8,
-    "powerCost": 0,
+    "powerCost": 2,
     "might": 8,
     "keywords": [
       {
@@ -19990,7 +19990,7 @@
     ],
     "rarity": "SHOWCASE",
     "energyCost": 8,
-    "powerCost": 0,
+    "powerCost": 2,
     "might": 8,
     "keywords": [],
     "abilities": [],
@@ -20186,7 +20186,7 @@
     ],
     "rarity": "EPIC",
     "energyCost": 2,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": null,
     "keywords": [],
     "abilities": [],
@@ -20210,7 +20210,7 @@
     ],
     "rarity": "UNCOMMON",
     "energyCost": 3,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": null,
     "keywords": [],
     "abilities": [],
@@ -20309,7 +20309,7 @@
     ],
     "rarity": "EPIC",
     "energyCost": 10,
-    "powerCost": 0,
+    "powerCost": 2,
     "might": 9,
     "keywords": [
       {
@@ -20338,7 +20338,7 @@
     ],
     "rarity": "SHOWCASE",
     "energyCost": 10,
-    "powerCost": 0,
+    "powerCost": 2,
     "might": 9,
     "keywords": [
       {
@@ -20367,7 +20367,7 @@
     ],
     "rarity": "SHOWCASE",
     "energyCost": 12,
-    "powerCost": 0,
+    "powerCost": 2,
     "might": 10,
     "keywords": [
       {
@@ -20400,7 +20400,7 @@
     ],
     "rarity": "RARE",
     "energyCost": 12,
-    "powerCost": 0,
+    "powerCost": 2,
     "might": 10,
     "keywords": [
       {
@@ -20534,7 +20534,7 @@
     ],
     "rarity": "RARE",
     "energyCost": 6,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 5,
     "keywords": [],
     "abilities": [],
@@ -20587,7 +20587,7 @@
     ],
     "rarity": "UNCOMMON",
     "energyCost": 3,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": null,
     "keywords": [],
     "abilities": [],
@@ -20611,7 +20611,7 @@
     ],
     "rarity": "EPIC",
     "energyCost": 8,
-    "powerCost": 0,
+    "powerCost": 2,
     "might": 8,
     "keywords": [],
     "abilities": [],
@@ -20712,7 +20712,7 @@
     ],
     "rarity": "UNCOMMON",
     "energyCost": 3,
-    "powerCost": 0,
+    "powerCost": 2,
     "might": null,
     "keywords": [
       {
@@ -20842,7 +20842,7 @@
     ],
     "rarity": "RARE",
     "energyCost": 6,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 5,
     "keywords": [],
     "abilities": [],
@@ -20916,7 +20916,7 @@
     ],
     "rarity": "RARE",
     "energyCost": 3,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 4,
     "keywords": [
       {
@@ -20945,7 +20945,7 @@
     ],
     "rarity": "SHOWCASE",
     "energyCost": 6,
-    "powerCost": 0,
+    "powerCost": 2,
     "might": 6,
     "keywords": [],
     "abilities": [],
@@ -20969,7 +20969,7 @@
     ],
     "rarity": "RARE",
     "energyCost": 6,
-    "powerCost": 0,
+    "powerCost": 2,
     "might": 6,
     "keywords": [],
     "abilities": [],
@@ -20978,35 +20978,6 @@
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/1643a6c93626884c93363557e1a483642bda6c45-744x1039.png",
     "thumbnailUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/1643a6c93626884c93363557e1a483642bda6c45-744x1039.png",
-    "artist": "Unknown",
-    "championName": "Yasuo",
-    "isSignature": false
-  },
-  {
-    "id": "sfd-235-221",
-    "name": "Yasuo, Windrider",
-    "set": "SFD",
-    "collectorNumber": "235",
-    "cardType": "UNIT",
-    "domains": [
-      "CHAOS"
-    ],
-    "rarity": "SHOWCASE",
-    "energyCost": 5,
-    "powerCost": 0,
-    "might": 4,
-    "keywords": [
-      {
-        "keyword": "GANKING",
-        "value": null
-      }
-    ],
-    "abilities": [],
-    "text": "[Ganking] (I can move from battlefield to battlefield.)\nThe third time I move in a turn, you score 1 point.",
-    "flavorText": "",
-    "spellSpeed": null,
-    "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/74021c17acc45cf743609a825490a0e6dd7466b5-744x1039.png",
-    "thumbnailUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/74021c17acc45cf743609a825490a0e6dd7466b5-744x1039.png",
     "artist": "Unknown",
     "championName": "Yasuo",
     "isSignature": false
@@ -21022,7 +20993,7 @@
     ],
     "rarity": "EPIC",
     "energyCost": 5,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 4,
     "keywords": [
       {
@@ -21051,7 +21022,7 @@
     ],
     "rarity": "SHOWCASE",
     "energyCost": 5,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 4,
     "keywords": [
       {
@@ -21080,7 +21051,7 @@
     ],
     "rarity": "SHOWCASE",
     "energyCost": 5,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 4,
     "keywords": [
       {
@@ -21099,6 +21070,35 @@
     "isSignature": false
   },
   {
+    "id": "sfd-235-221",
+    "name": "Yasuo, Windrider",
+    "set": "SFD",
+    "collectorNumber": "235",
+    "cardType": "UNIT",
+    "domains": [
+      "CHAOS"
+    ],
+    "rarity": "SHOWCASE",
+    "energyCost": 5,
+    "powerCost": 1,
+    "might": 4,
+    "keywords": [
+      {
+        "keyword": "GANKING",
+        "value": null
+      }
+    ],
+    "abilities": [],
+    "text": "[Ganking] (I can move from battlefield to battlefield.)\nThe third time I move in a turn, you score 1 point.",
+    "flavorText": "",
+    "spellSpeed": null,
+    "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/74021c17acc45cf743609a825490a0e6dd7466b5-744x1039.png",
+    "thumbnailUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/74021c17acc45cf743609a825490a0e6dd7466b5-744x1039.png",
+    "artist": "Unknown",
+    "championName": "Yasuo",
+    "isSignature": false
+  },
+  {
     "id": "ogs-009-024",
     "name": "Yi, Honed",
     "set": "OGS",
@@ -21109,7 +21109,7 @@
     ],
     "rarity": "EPIC",
     "energyCost": 7,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 6,
     "keywords": [
       {
@@ -21138,7 +21138,7 @@
     ],
     "rarity": "RARE",
     "energyCost": 5,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 4,
     "keywords": [],
     "abilities": [],
@@ -21152,6 +21152,30 @@
     "isSignature": false
   },
   {
+    "id": "sfd-233-221",
+    "name": "Yone, Blademaster",
+    "set": "SFD",
+    "collectorNumber": "233",
+    "cardType": "UNIT",
+    "domains": [
+      "BODY"
+    ],
+    "rarity": "SHOWCASE",
+    "energyCost": 5,
+    "powerCost": 1,
+    "might": 5,
+    "keywords": [],
+    "abilities": [],
+    "text": "[Weaponmaster] (When you play me, you may [Equip] one of your Equipment to me for  less, even if it's already attached.)\nWhen I conquer an open battlefield, deal damage equal to my Might to an enemy unit in a base.",
+    "flavorText": "",
+    "spellSpeed": null,
+    "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/0bb6fd6e7d1e6fefeeccc82059bdae2eaa000730-744x1039.png",
+    "thumbnailUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/0bb6fd6e7d1e6fefeeccc82059bdae2eaa000730-744x1039.png",
+    "artist": "Unknown",
+    "championName": "Yone",
+    "isSignature": false
+  },
+  {
     "id": "sfd-116-221",
     "name": "Yone, Blademaster",
     "set": "SFD",
@@ -21162,7 +21186,7 @@
     ],
     "rarity": "RARE",
     "energyCost": 5,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 5,
     "keywords": [],
     "abilities": [],
@@ -21186,7 +21210,7 @@
     ],
     "rarity": "SHOWCASE",
     "energyCost": 5,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 5,
     "keywords": [],
     "abilities": [],
@@ -21195,30 +21219,6 @@
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/8b190a0e419af24797408f0df4c17b48e8d86e5f-744x1039.png",
     "thumbnailUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/8b190a0e419af24797408f0df4c17b48e8d86e5f-744x1039.png",
-    "artist": "Unknown",
-    "championName": "Yone",
-    "isSignature": false
-  },
-  {
-    "id": "sfd-233-221",
-    "name": "Yone, Blademaster",
-    "set": "SFD",
-    "collectorNumber": "233",
-    "cardType": "UNIT",
-    "domains": [
-      "BODY"
-    ],
-    "rarity": "SHOWCASE",
-    "energyCost": 5,
-    "powerCost": 0,
-    "might": 5,
-    "keywords": [],
-    "abilities": [],
-    "text": "[Weaponmaster] (When you play me, you may [Equip] one of your Equipment to me for  less, even if it's already attached.)\nWhen I conquer an open battlefield, deal damage equal to my Might to an enemy unit in a base.",
-    "flavorText": "",
-    "spellSpeed": null,
-    "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/0bb6fd6e7d1e6fefeeccc82059bdae2eaa000730-744x1039.png",
-    "thumbnailUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/0bb6fd6e7d1e6fefeeccc82059bdae2eaa000730-744x1039.png",
     "artist": "Unknown",
     "championName": "Yone",
     "isSignature": false
@@ -21258,7 +21258,7 @@
     ],
     "rarity": "RARE",
     "energyCost": 3,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 1,
     "keywords": [
       {
@@ -21335,7 +21335,7 @@
     ],
     "rarity": "UNCOMMON",
     "energyCost": 4,
-    "powerCost": 0,
+    "powerCost": 2,
     "might": 2,
     "keywords": [],
     "abilities": [],
@@ -21360,7 +21360,7 @@
     ],
     "rarity": "EPIC",
     "energyCost": 3,
-    "powerCost": 0,
+    "powerCost": 2,
     "might": null,
     "keywords": [],
     "abilities": [],
@@ -21384,7 +21384,7 @@
     ],
     "rarity": "UNCOMMON",
     "energyCost": 6,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 6,
     "keywords": [
       {
@@ -21437,7 +21437,7 @@
     ],
     "rarity": "RARE",
     "energyCost": 5,
-    "powerCost": 0,
+    "powerCost": 1,
     "might": 5,
     "keywords": [],
     "abilities": [],
