@@ -61,8 +61,9 @@ export function GameBoard() {
 
   useSoloTestMode();
 
-  // Track active player changes to run start-of-turn ABCD
-  const lastActiveRef = React.useRef<string | null>(null);
+  // Track turn number changes to run start-of-turn ABCD
+  // Only fires on actual turn changes (PASS_TURN), NOT during showdown priority passing
+  const lastTurnRef = React.useRef<string | null>(null); // "turnNumber-activePlayerIndex"
   const gameStartedRef = React.useRef(false);
   React.useEffect(() => {
     if (!boardState || boardState.phase !== 'PLAYING') return;
@@ -70,18 +71,23 @@ export function GameBoard() {
     const currentPlayerId = boardState.players[boardState.activePlayerIndex]?.id;
     if (!currentPlayerId) return;
 
+    // Don't run ABCD during showdown — showdown just passes priority, not turns
+    if (boardState.showdown) return;
+
+    const turnKey = `${boardState.turnNumber}-${boardState.activePlayerIndex}`;
+
     // First time game starts
     if (!gameStartedRef.current) {
       gameStartedRef.current = true;
-      lastActiveRef.current = currentPlayerId;
+      lastTurnRef.current = turnKey;
       // Turn 1, Player 1: Channel 2 runes, no draw
       dispatchBoardAction({ type: 'DRAW_RUNE', playerId: currentPlayerId, count: 2 });
       return;
     }
 
-    // Active player changed — run start-of-turn for the new active player
-    if (lastActiveRef.current !== currentPlayerId) {
-      lastActiveRef.current = currentPlayerId;
+    // Turn actually changed — run start-of-turn for the new active player
+    if (lastTurnRef.current !== turnKey) {
+      lastTurnRef.current = turnKey;
       const player = boardState.players[boardState.activePlayerIndex]!;
 
       // A — Awaken: Ready all cards
@@ -111,7 +117,7 @@ export function GameBoard() {
         dispatchBoardAction({ type: 'DRAW_CARD', playerId: player.id, count: 1 });
       }
     }
-  }, [boardState?.phase, boardState?.activePlayerIndex, boardState?.turnNumber]);
+  }, [boardState?.phase, boardState?.activePlayerIndex, boardState?.turnNumber, boardState?.showdown]);
 
   const sensors = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 5 } }));
   const { setPreviewCard } = useGameStore();
