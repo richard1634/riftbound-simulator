@@ -843,9 +843,12 @@ export function GameBoard() {
               {sd.phase === 'RESOLVING' && (
                 <button style={s.reactBtn} onClick={() => {
                   const cardDefs = useGameStore.getState().cardDefs;
+                  // Read LATEST state (after chain/spell effects applied)
+                  const currentState = useGameStore.getState().boardState;
+                  if (!currentState) return;
 
-                  // Step 1: Apply combat damage
-                  const combatActions = resolveCombatFn(boardState, sd.battlefieldId, sd.attackingPlayerId, cardDefs);
+                  // Step 1: Apply combat damage using latest state (includes spell damage)
+                  const combatActions = resolveCombatFn(currentState, sd.battlefieldId, sd.attackingPlayerId, cardDefs);
                   for (const a of combatActions) dispatchBoardAction(a as any);
 
                   // Step 2: Wait for state to update, then check deaths and cleanup

@@ -55,11 +55,15 @@ export function resolveCombat(
     const shieldMatch = [...card.keywords, ...card.gearKeywords].find(k => k.startsWith('SHIELD'));
     if (shieldMatch) effectiveMight += parseInt(shieldMatch.split(' ')[1] ?? '1', 10);
 
-    const damageToApply = Math.min(remainingAttackDamage, effectiveMight);
-    actions.push({
-      type: 'SET_DAMAGE', playerId: attackingPlayerId,
-      cardInstanceId: defId, damage: card.damage + damageToApply,
-    });
+    // Apply enough damage to kill this unit, then move remaining to next
+    const remainingHealth = Math.max(0, effectiveMight - card.damage);
+    const damageToApply = Math.min(remainingAttackDamage, remainingHealth);
+    if (damageToApply > 0) {
+      actions.push({
+        type: 'SET_DAMAGE', playerId: attackingPlayerId,
+        cardInstanceId: defId, damage: card.damage + damageToApply,
+      });
+    }
     remainingAttackDamage -= damageToApply;
   }
 
@@ -87,11 +91,14 @@ export function resolveCombat(
     const assaultMatch = [...card.keywords, ...card.gearKeywords].find(k => k.startsWith('ASSAULT'));
     if (assaultMatch) effectiveMight += parseInt(assaultMatch.split(' ')[1] ?? '1', 10);
 
-    const damageToApply = Math.min(remainingDefendDamage, effectiveMight);
-    actions.push({
-      type: 'SET_DAMAGE', playerId: defendingPlayerId,
-      cardInstanceId: atkId, damage: card.damage + damageToApply,
-    });
+    const remainingHealth = Math.max(0, effectiveMight - card.damage);
+    const damageToApply = Math.min(remainingDefendDamage, remainingHealth);
+    if (damageToApply > 0) {
+      actions.push({
+        type: 'SET_DAMAGE', playerId: defendingPlayerId,
+        cardInstanceId: atkId, damage: card.damage + damageToApply,
+      });
+    }
     remainingDefendDamage -= damageToApply;
   }
 
