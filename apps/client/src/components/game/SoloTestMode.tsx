@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import type { BoardAction } from '@riftbound/shared';
 import { useGameStore } from '../../state/gameStore.js';
 import { SmartBot, executeBotAction } from './SmartBot.js';
 
@@ -108,6 +109,65 @@ export function useSoloTestMode() {
     return () => clearInterval(interval);
   }, [isSolo, boardState?.activePlayerIndex, boardState?.gameStarted, botPlayerId, soloMode]);
 
-  // Manual mode — no bot needed
-  // Bot also handles showdown responses (when chain is active, not implemented yet in this hook)
+  // Bot responds when it gets chain priority (opponent played a spell and passed priority)
+  const chainPriorityPlayerId = useGameStore(s => s.chainPriorityPlayerId);
+  useEffect(() => {
+    if (!isSolo || soloMode !== 'bot' || !boardState) return;
+    if (!chainPriorityPlayerId || chainPriorityPlayerId !== botPlayerId) return;
+    if (!botRef.current) return;
+
+    const timer = setTimeout(() => {
+      const state = useGameStore.getState().boardState;
+      if (!state) return;
+      const bot = botRef.current;
+      if (!bot) return;
+
+      // Bot decides whether to respond to the chain
+      // For now, get the chain cards from GameBoard — we pass empty and let bot check for counters
+      const action = bot.chooseAction(state, [{ cardId: 'unknown', targets: [] }]);
+      const dispatchBoardAction = useGameStore.getState().dispatchBoardAction;
+
+      if (action && action.type === 'PLAY_SPELL') {
+        const cardDefs = useGameStore.getState().cardDefs;
+        executeBotAction(action, botPlayerId, state, dispatchBoardAction as (a: BoardAction) => void, cardDefs);
+      }
+
+      // Bot passes priority back (whether it played a reaction or not)
+      // This is handled by the chain UI — we need to simulate clicking "Pass Priority"
+      // The chain priority system uses consecutivePasses — bot needs to pass
+      // Since we can't directly access GameBoard's local state, dispatch a custom approach:
+      // Just set chainPriority back to the human player
+      const humanIdx = state.players.findIndex(p => p.id !== botPlayerId);
+      const humanId = state.players[humanIdx]?.id ?? '';
+      useGameStore.setState({ chainPriorityPlayerId: humanId });
+    }, 1500);
+
+    return () => clearTimeout(timer);
+  }, [isSolo, soloMode, chainPriorityPlayerId, botPlayerId]);
+
+  // Bot responds to showdowns when defender
+  useEffect(() => {
+    if (!isSolo || soloMode !== 'bot' || !boardState) return;
+    if (!boardState.showdown) return;
+
+    const sd = boardState.showdown;
+    // Bot is defender and it's DECLARED phase — bot should respond
+    if (sd.defendingPlayerId === botPlayerId && sd.phase === 'DECLARED') {
+      const timer = setTimeout(() => {
+        const dispatchBoardAction = useGameStore.getState().dispatchBoardAction;
+        // Bot passes on showdown response (basic behavior)
+        dispatchBoardAction({ type: 'RESPOND_SHOWDOWN', playerId: botPlayerId, pass: true });
+      }, 1500);
+      return () => clearTimeout(timer);
+    }
+
+    // Bot is attacker and it's RESPONDING phase — bot should pass
+    if (sd.attackingPlayerId === botPlayerId && sd.phase === 'RESPONDING') {
+      const timer = setTimeout(() => {
+        const dispatchBoardAction = useGameStore.getState().dispatchBoardAction;
+        dispatchBoardAction({ type: 'RESPOND_SHOWDOWN', playerId: botPlayerId, pass: true });
+      }, 1500);
+      return () => clearTimeout(timer);
+    }
+  }, [isSolo, soloMode, boardState?.showdown?.phase, botPlayerId]);
 }
