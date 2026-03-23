@@ -10,6 +10,7 @@ import { CardPreview } from './cards/CardPreview.js';
 import { CardContextMenu } from './cards/CardContextMenu.js';
 import { useSoloTestMode } from './SoloTestMode.js';
 import { parseSpellEffects, totalTargetsNeeded, isCounterSpell, parseInnateKeywords } from '../../data/spellParser.js';
+import { resolveCombat as resolveCombatFn, postCombatCleanup as postCombatCleanupFn } from '../../data/combat.js';
 
 function parseDropZoneId(id: string): { playerId: string; zone: Zone; battlefieldId?: string } | null {
   if (id.startsWith('bf-')) {
@@ -297,20 +298,21 @@ export function GameBoard() {
       toIndex,
     });
 
-    // Auto-declare showdown when moving to a contested battlefield
-    if (target.battlefieldId && !boardState.showdown) {
-      const bf = boardState.battlefields.find(b => b.id === target.battlefieldId);
-      if (bf) {
-        const opponentId = boardState.players.find(p => p.id !== cardOwnerId)?.id;
-        const enemyUnitsOnBf = bf.units.filter(id => boardState.cards[id]?.ownerId === opponentId);
-        if (enemyUnitsOnBf.length > 0) {
-          setTimeout(() => {
-            dispatchBoardAction({
-              type: 'DECLARE_SHOWDOWN', playerId: cardOwnerId, battlefieldId: target.battlefieldId!,
-            });
-          }, 100);
+    // Auto-declare showdown when a unit enters a battlefield with enemy units
+    if (target.battlefieldId && !boardState.showdown && def?.cardType === 'UNIT') {
+      setTimeout(() => {
+        const updatedState = useGameStore.getState().boardState;
+        if (!updatedState || updatedState.showdown) return;
+        const bf = updatedState.battlefields.find(b => b.id === target.battlefieldId);
+        if (!bf) return;
+        const myUnits = bf.units.filter(id => updatedState.cards[id]?.ownerId === cardOwnerId);
+        const enemyUnits = bf.units.filter(id => updatedState.cards[id]?.ownerId !== cardOwnerId);
+        if (myUnits.length > 0 && enemyUnits.length > 0) {
+          dispatchBoardAction({
+            type: 'DECLARE_SHOWDOWN', playerId: cardOwnerId, battlefieldId: target.battlefieldId!,
+          });
         }
-      }
+      }, 200);
     }
 
     // Auto-exhaust cards on any movement (played from hand or moved between zones)
@@ -744,21 +746,59 @@ export function GameBoard() {
           </button>
         </div>
 
-        {/* Showdown bar */}
-        {boardState.showdown && (
-          <div style={s.showdownBar}>
-            SHOWDOWN!
-            {boardState.showdown.defendingPlayerId === myPlayer.id && boardState.showdown.phase === 'DECLARED' && (
-              <>
-                <button style={s.reactBtn} onClick={() => dispatchBoardAction({ type: 'RESPOND_SHOWDOWN', playerId: myPlayer.id, pass: false })}>React</button>
-                <button style={s.passBtn} onClick={() => dispatchBoardAction({ type: 'RESPOND_SHOWDOWN', playerId: myPlayer.id, pass: true })}>Pass</button>
-              </>
-            )}
-            {boardState.showdown.phase === 'RESOLVING' && isMyTurn && (
-              <button style={s.reactBtn} onClick={() => dispatchBoardAction({ type: 'RESOLVE_SHOWDOWN', playerId: myPlayer.id })}>Resolve</button>
-            )}
-          </div>
-        )}
+        {/* Showdown bar with priority passing */}
+        {boardState.showdown && (() => {
+          const sd = boardState.showdown;
+          const attackerName = boardState.players.find(p => p.id === sd.attackingPlayerId)?.name ?? '?';
+          const defenderName = boardState.players.find(p => p.id === sd.defendingPlayerId)?.name ?? '?';
+          const bfDef = getCardDef(boardState.battlefields.find(b => b.id === sd.battlefieldId)?.definitionId ?? '');
+
+          return (
+            <div style={s.showdownBar}>
+              <span>SHOWDOWN at {bfDef?.name ?? sd.battlefieldId} — {attackerName} vs {defenderName}</span>
+              <span style={s.showdownPhase}>{sd.phase}</span>
+
+              {sd.phase === 'DECLARED' && (
+                <>
+                  <span style={s.showdownPriority}>{defenderName} may respond</span>
+                  <button style={s.reactBtn} onClick={() => dispatchBoardAction({
+                    type: 'RESPOND_SHOWDOWN', playerId: sd.defendingPlayerId, pass: false,
+                  })}>React ({defenderName})</button>
+                  <button style={s.passBtn} onClick={() => dispatchBoardAction({
+                    type: 'RESPOND_SHOWDOWN', playerId: sd.defendingPlayerId, pass: true,
+                  })}>Pass</button>
+                </>
+              )}
+
+              {sd.phase === 'RESPONDING' && (
+                <>
+                  <span style={s.showdownPriority}>{attackerName} may respond</span>
+                  <button style={s.reactBtn} onClick={() => dispatchBoardAction({
+                    type: 'RESPOND_SHOWDOWN', playerId: sd.attackingPlayerId, pass: false,
+                  })}>React ({attackerName})</button>
+                  <button style={s.passBtn} onClick={() => dispatchBoardAction({
+                    type: 'RESPOND_SHOWDOWN', playerId: sd.attackingPlayerId, pass: true,
+                  })}>Pass</button>
+                </>
+              )}
+
+              {sd.phase === 'RESOLVING' && (
+                <button style={s.reactBtn} onClick={() => {
+                  const cardDefs = useGameStore.getState().cardDefs;
+                  const combatActions = resolveCombatFn(boardState, sd.battlefieldId, sd.attackingPlayerId, cardDefs);
+                  for (const a of combatActions) dispatchBoardAction(a as any);
+                  setTimeout(() => {
+                    const postState = useGameStore.getState().boardState;
+                    if (!postState) return;
+                    const cleanup = postCombatCleanupFn(postState, sd.battlefieldId, sd.attackingPlayerId, cardDefs);
+                    for (const a of cleanup) dispatchBoardAction(a as any);
+                    dispatchBoardAction({ type: 'RESOLVE_SHOWDOWN', playerId: sd.attackingPlayerId });
+                  }, 300);
+                }}>Resolve Combat</button>
+              )}
+            </div>
+          );
+        })()}
 
         {/* Board content */}
         <div style={s.mainContent}>
@@ -1270,7 +1310,9 @@ const s: Record<string, React.CSSProperties> = {
   endTurnBtn: { padding: '6px 18px', borderRadius: 6, border: 'none', cursor: 'pointer', background: '#e94560', color: 'white', fontWeight: 700, fontSize: 13 },
   undoBtn: { padding: '5px 10px', borderRadius: 6, border: '1px solid #333', cursor: 'pointer', background: '#0f3460', color: '#aaa', fontSize: 11 },
 
-  showdownBar: { padding: '8px 16px', background: '#8e44ad', color: 'white', fontSize: 14, fontWeight: 700, display: 'flex', alignItems: 'center', gap: 12, justifyContent: 'center', flexShrink: 0 },
+  showdownBar: { padding: '8px 16px', background: '#8e44ad', color: 'white', fontSize: 13, fontWeight: 700, display: 'flex', alignItems: 'center', gap: 10, justifyContent: 'center', flexShrink: 0, flexWrap: 'wrap' as const },
+  showdownPhase: { background: 'rgba(0,0,0,0.3)', padding: '2px 8px', borderRadius: 4, fontSize: 10 },
+  showdownPriority: { fontSize: 11, opacity: 0.8 },
   reactBtn: { padding: '5px 14px', borderRadius: 6, border: 'none', cursor: 'pointer', background: '#e94560', color: 'white', fontWeight: 700, fontSize: 13 },
   passBtn: { padding: '5px 14px', borderRadius: 6, border: '1px solid rgba(255,255,255,0.3)', cursor: 'pointer', background: 'transparent', color: 'white', fontSize: 12 },
   showdownBtn: { padding: '3px 10px', borderRadius: 4, border: 'none', cursor: 'pointer', background: '#e94560', color: 'white', fontWeight: 700, fontSize: 11 },

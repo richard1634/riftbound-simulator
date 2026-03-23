@@ -76,6 +76,7 @@ export function PlayerArea({ player, boardState }: PlayerAreaProps) {
   const championCard = boardState.cards[player.championInstanceId];
   const championOnField = championCard && (championCard.zone === Zone.FIELD || championCard.zone === Zone.BASE);
   const championInHand = championCard && championCard.zone === Zone.HAND;
+  const championDead = championCard && championCard.zone === Zone.GRAVEYARD;
 
   const handleLegendTap = () => {
     dispatchBoardAction({
@@ -124,7 +125,12 @@ export function PlayerArea({ player, boardState }: PlayerAreaProps) {
         <div style={st.slot}>
           <div style={st.slotLabel}>CHAMPION</div>
           <div
-            style={{ ...st.slotCard, borderColor: championOnField ? '#27ae60' : championInHand ? '#f39c12' : '#444', cursor: 'pointer' }}
+            style={{
+              ...st.slotCard,
+              borderColor: championDead ? '#e74c3c' : championOnField ? '#27ae60' : championInHand ? '#f39c12' : '#444',
+              cursor: 'pointer',
+              ...(championDead ? { filter: 'grayscale(100%) brightness(0.3)' } : {}),
+            }}
             onMouseEnter={(e) => {
               const rect = e.currentTarget.getBoundingClientRect();
               setPreviewCard(player.championInstanceId, rect.left + rect.width / 2, rect.top + rect.height / 2);
@@ -133,9 +139,10 @@ export function PlayerArea({ player, boardState }: PlayerAreaProps) {
           >
             {championDef?.imageUrl
               ? <img src={imgUrl(championDef)} alt={championDef.name}
-                  style={{ ...st.slotImg, ...(championOnField ? { opacity: 0.25 } : {}) }} draggable={false} />
+                  style={{ ...st.slotImg, ...(championOnField || championDead ? { opacity: championDead ? 0.4 : 0.25 } : {}) }} draggable={false} />
               : <div style={st.slotPlaceholder}>Champ</div>}
-            {championOnField && <div style={st.inPlayBadge}>ON FIELD</div>}
+            {championDead && <div style={st.deadBadge}>DEAD</div>}
+            {championOnField && !championDead && <div style={st.inPlayBadge}>ON FIELD</div>}
             {championInHand && <div style={{ ...st.inPlayBadge, background: 'rgba(243,156,18,0.8)' }}>IN HAND</div>}
           </div>
         </div>
@@ -235,6 +242,12 @@ const st: Record<string, React.CSSProperties> = {
     position: 'absolute' as const, top: '50%', left: '50%', transform: 'translate(-50%, -50%) rotate(-90deg)',
     background: 'rgba(0,0,0,0.7)', color: '#e94560', padding: '3px 10px',
     borderRadius: 4, fontSize: 10, fontWeight: 700, letterSpacing: 1,
+  },
+  deadBadge: {
+    position: 'absolute' as const, top: '50%', left: '50%', transform: 'translate(-50%, -50%)',
+    background: 'rgba(231,76,60,0.9)', color: 'white', padding: '6px 14px',
+    borderRadius: 6, fontSize: 14, fontWeight: 900, letterSpacing: 2,
+    border: '2px solid rgba(255,255,255,0.4)',
   },
   emptyLabel: { fontSize: 9, color: 'rgba(255,255,255,0.8)', fontStyle: 'italic' },
 };
