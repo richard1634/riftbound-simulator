@@ -50,15 +50,15 @@ export function getEffectiveStats(
     ? baseMight + card.mightModifier + card.gearMightBonus
     : null;
 
-  // Combine all keywords: from definition + manually added + from gear
+  // Combine all keywords: from definition + manually added + from gear (deduplicated)
   const definitionKeywords = baseStats.keywords.map(k =>
     k.value !== null ? `${k.keyword} ${k.value}` : k.keyword,
   );
-  const allKeywords = [
+  const allKeywords = [...new Set([
     ...definitionKeywords,
     ...card.keywords,
     ...card.gearKeywords,
-  ];
+  ])];
 
   const remainingHealth = effectiveMight !== null
     ? effectiveMight - card.damage

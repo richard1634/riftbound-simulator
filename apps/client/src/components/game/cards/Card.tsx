@@ -260,7 +260,14 @@ const cardStyles: Record<string, React.CSSProperties> = {
   },
   small: { width: 70, height: 98 },
   medium: { width: 170, height: 238 },
-  exhausted: { transform: 'rotate(90deg)', transformOrigin: 'center center' },
+  exhausted: {
+    transform: 'rotate(90deg)',
+    transformOrigin: 'center center',
+    // Compensate for the width/height swap when rotated
+    // Card is taller than wide, so rotation makes it wider — add horizontal margin
+    marginLeft: 20, marginRight: 20,
+    marginTop: -20, marginBottom: -20,
+  },
   back: { overflow: 'hidden' },
   backImg: { width: '100%', height: '100%', objectFit: 'cover', display: 'block' },
   image: { width: '100%', height: '100%', objectFit: 'cover', display: 'block' },
