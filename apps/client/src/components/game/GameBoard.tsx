@@ -799,7 +799,6 @@ export function GameBoard() {
           <div style={{ flex: 1 }} />
           {isMyTurn && <button style={s.endTurnBtn} onClick={() => handleEndTurn()}>End Turn</button>}
           {!isMyTurn && <span style={s.waitLabel}>Waiting...</span>}
-          <button style={s.undoBtn} onClick={undo}>Undo</button>
           <button style={{ ...s.undoBtn, ...(devMode ? { background: '#e94560', color: 'white' } : {}) }}
             onClick={toggleDevMode}>
             {devMode ? 'DEV ON' : 'DEV'}
@@ -1021,7 +1020,10 @@ export function GameBoard() {
           <div style={s.bfRow}>
             {/* Game log — left of battlefields */}
             <div style={s.logPanelInline}>
-              <div style={s.logTitle}>Game Log</div>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 4 }}>
+                <div style={s.logTitle}>Game Log</div>
+                <button style={s.undoBtn} onClick={undo}>Undo</button>
+              </div>
               {boardState.log.slice(-10).map((entry, i) => (
                 <div key={i} style={s.logEntry}>{entry.message}</div>
               ))}
@@ -1145,7 +1147,7 @@ export function GameBoard() {
               <div style={s.chainControls}>
                 <button style={s.passPriorityBtn} onClick={() => {
                   if (consecutivePasses >= 1) {
-                    // Both passed — resolve
+                    // Both passed — auto-resolve
                     resolveChain();
                     setConsecutivePasses(0);
                   } else {
@@ -1155,9 +1157,6 @@ export function GameBoard() {
                   }
                 }}>
                   Pass Priority ({boardState.players[chainPriority]?.name}'s turn)
-                </button>
-                <button style={s.resolveBtn} onClick={() => { resolveChain(); setConsecutivePasses(0); }}>
-                  Resolve Chain
                 </button>
               </div>
             )}
