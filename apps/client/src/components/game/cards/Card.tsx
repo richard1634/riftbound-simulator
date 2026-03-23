@@ -1,8 +1,67 @@
 import React from 'react';
 import type { FreePlayCardInstance, CardStats } from '@riftbound/shared';
 import { getEffectiveStats } from '@riftbound/shared';
-import { CardStatus } from '@riftbound/engine';
+import { CardStatus, Zone } from '@riftbound/engine';
+import type { CardDefinition } from '@riftbound/engine';
 import { useGameStore } from '../../../state/gameStore.js';
+
+interface CardAbility {
+  label: string;
+  description: string;
+  type: 'ACCELERATE' | 'EXHAUST_ABILITY' | 'READY_ABILITY';
+}
+
+function parseCardAbilities(text: string): CardAbility[] {
+  const abilities: CardAbility[] = [];
+
+  // Accelerate — already handled at play time, but show button if exhausted
+  if (/\[Accelerate\]/i.test(text)) {
+    abilities.push({ label: '⚡ Ready', description: 'Accelerate: Pay extra to enter ready', type: 'ACCELERATE' });
+  }
+
+  // Legend/unit activated ability: "X: [Action] — effect" or ": effect"
+  if (/:\s*\[Action\]|,\s*:/i.test(text)) {
+    const desc = text.match(/:\s*(?:\[Action\]\s*—?\s*)?(.{10,60})/i);
+    abilities.push({
+      label: '⚡ Ability',
+      description: desc ? desc[1]!.trim() : 'Activate ability',
+      type: 'EXHAUST_ABILITY',
+    });
+  }
+
+  return abilities;
+}
+
+function handleAbilityClick(ability: CardAbility, card: any, def: CardDefinition) {
+  const store = useGameStore.getState();
+  const { dispatchBoardAction, boardState } = store;
+  if (!boardState) return;
+
+  const myId = boardState.players[boardState.activePlayerIndex]?.id;
+  if (card.ownerId !== myId && !store.devMode) return;
+
+  switch (ability.type) {
+    case 'ACCELERATE': {
+      // Ready an exhausted unit (Accelerate allows paying to enter ready)
+      if (card.status === 'EXHAUSTED') {
+        dispatchBoardAction({ type: 'UNTAP_CARD', playerId: card.ownerId, cardInstanceId: card.instanceId });
+      }
+      break;
+    }
+    case 'EXHAUST_ABILITY': {
+      // Exhaust the card to use its ability
+      if (card.status !== 'READY') {
+        alert('Card must be ready to use its ability.');
+        return;
+      }
+      dispatchBoardAction({ type: 'TAP_CARD', playerId: card.ownerId, cardInstanceId: card.instanceId });
+      // The actual effect needs to be handled manually or through targeting
+      // For now, just exhaust and show a message
+      console.log(`Activated ability on ${def.name}: ${ability.description}`);
+      break;
+    }
+  }
+}
 
 interface CardProps {
   card: FreePlayCardInstance;
@@ -98,20 +157,55 @@ export function Card({ card, small, medium, hideImage, onClick, onDoubleClick, o
         <div style={cardStyles.gearBadge}>{card.attachments.length} gear</div>
       )}
 
-      {stats.allKeywords.length > 0 && !small && (
-        <div style={cardStyles.keywordBar}>
-          {stats.allKeywords.slice(0, 3).map((k, i) => (
-            <span key={i} style={cardStyles.keywordTag}>{k}</span>
-          ))}
+      {/* Ability buttons — for activated abilities on the card */}
+      {def.text && !small && card.zone !== Zone.HAND && card.zone !== Zone.DECK && (() => {
+        const abilities = parseCardAbilities(def.text);
+        if (abilities.length === 0) return null;
+        return (
+          <div style={cardStyles.abilityBar}>
+            {abilities.map((ab, i) => (
+              <button
+                key={i}
+                style={cardStyles.abilityBtn}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  handleAbilityClick(ab, card, def);
+                }}
+                title={ab.description}
+              >
+                {ab.label}
+              </button>
+            ))}
+          </div>
+        );
+      })()}
+
+      {/* Keyword tokens — always visible */}
+      {stats.allKeywords.length > 0 && (
+        <div style={cardStyles.tokenBar}>
+          {stats.allKeywords.map((k, i) => {
+            const tokenStyle = getTokenStyle(k);
+            return <span key={i} style={{ ...cardStyles.token, ...tokenStyle }}>{getTokenLabel(k)}</span>;
+          })}
         </div>
       )}
 
+      {/* Status markers */}
       {card.statusMarkers.length > 0 && (
         <div style={cardStyles.statusBar}>
-          {card.statusMarkers.map((m, i) => (
-            <span key={i} style={cardStyles.statusTag}>{m}</span>
-          ))}
+          {card.statusMarkers.map((m, i) => {
+            const markerStyle = getMarkerStyle(m);
+            return <span key={i} style={{ ...cardStyles.statusToken, ...markerStyle }}>{m}</span>;
+          })}
         </div>
+      )}
+
+      {/* Buff indicator */}
+      {stats.mightModifier > 0 && (
+        <div style={cardStyles.buffBadge}>BUFFED +{stats.mightModifier}</div>
+      )}
+      {stats.mightModifier < 0 && (
+        <div style={cardStyles.debuffBadge}>-{Math.abs(stats.mightModifier)}</div>
       )}
 
       {Object.keys(card.counters).length > 0 && (
@@ -125,6 +219,36 @@ export function Card({ card, small, medium, hideImage, onClick, onDoubleClick, o
       {stats.isLethal && <div style={cardStyles.lethalOverlay}>DEAD</div>}
     </div>
   );
+}
+
+// Token display helpers
+function getTokenLabel(keyword: string): string {
+  if (keyword.startsWith('ASSAULT')) return '⚔ ' + keyword.replace('ASSAULT ', '');
+  if (keyword.startsWith('SHIELD')) return '🛡 ' + keyword.replace('SHIELD ', '');
+  if (keyword === 'TANK') return '🪨 TANK';
+  if (keyword === 'DEFLECT') return '↩ DEFLECT';
+  if (keyword === 'GANKING') return '🗡 GANK';
+  if (keyword === 'ACCELERATE') return '⚡ ACCEL';
+  return keyword;
+}
+
+function getTokenStyle(keyword: string): React.CSSProperties {
+  if (keyword.startsWith('ASSAULT')) return { background: '#c0392b' };
+  if (keyword.startsWith('SHIELD')) return { background: '#2980b9' };
+  if (keyword === 'TANK') return { background: '#7f8c8d' };
+  if (keyword === 'DEFLECT') return { background: '#8e44ad' };
+  if (keyword === 'GANKING') return { background: '#d35400' };
+  if (keyword === 'ACCELERATE') return { background: '#f39c12' };
+  return { background: '#555' };
+}
+
+function getMarkerStyle(marker: string): React.CSSProperties {
+  if (marker === 'STUNNED') return { background: '#e74c3c', color: 'white' };
+  if (marker === 'TEMPORARY') return { background: '#95a5a6', color: 'white' };
+  if (marker === 'SHIELDED') return { background: '#3498db', color: 'white' };
+  if (marker === 'MARKED') return { background: '#e67e22', color: 'white' };
+  if (marker === 'SILENCED') return { background: '#7f8c8d', color: 'white' };
+  return { background: '#555', color: 'white' };
 }
 
 const cardStyles: Record<string, React.CSSProperties> = {
@@ -158,30 +282,59 @@ const cardStyles: Record<string, React.CSSProperties> = {
     fontSize: 12, fontWeight: 700, color: 'white', background: '#e74c3c',
     border: '2px solid rgba(255,255,255,0.4)',
   },
+  abilityBar: {
+    position: 'absolute', left: 0, right: 0, top: '50%', transform: 'translateY(-50%)',
+    display: 'flex', gap: 3, padding: '2px 4px', justifyContent: 'center',
+    pointerEvents: 'auto' as const, zIndex: 15,
+  },
+  abilityBtn: {
+    padding: '3px 8px', fontSize: 9, fontWeight: 700,
+    background: 'rgba(52,152,219,0.9)', color: 'white',
+    border: '1px solid rgba(255,255,255,0.4)', borderRadius: 4,
+    cursor: 'pointer', whiteSpace: 'nowrap' as const,
+    boxShadow: '0 2px 6px rgba(0,0,0,0.4)',
+  },
   gearBadge: {
-    position: 'absolute', bottom: 24, right: 2, background: '#f39c12', borderRadius: 4,
-    padding: '1px 4px', fontSize: 9, fontWeight: 600, color: '#000',
+    position: 'absolute', bottom: 28, right: 3, background: '#f39c12', borderRadius: 4,
+    padding: '1px 5px', fontSize: 9, fontWeight: 700, color: '#000',
+    border: '1px solid rgba(255,255,255,0.3)',
   },
-  keywordBar: {
+  tokenBar: {
     position: 'absolute', bottom: 0, left: 0, right: 0, display: 'flex',
-    gap: 2, padding: 2, flexWrap: 'wrap', background: 'rgba(0,0,0,0.7)',
+    gap: 2, padding: 3, flexWrap: 'wrap', background: 'rgba(0,0,0,0.8)',
+    justifyContent: 'center',
   },
-  keywordTag: {
-    background: '#0f3460', borderRadius: 3, padding: '0 3px', fontSize: 8, color: '#8af',
+  token: {
+    borderRadius: 4, padding: '2px 5px', fontSize: 9, fontWeight: 700,
+    color: 'white', letterSpacing: 0.5, whiteSpace: 'nowrap' as const,
+    border: '1px solid rgba(255,255,255,0.3)',
   },
   statusBar: {
-    position: 'absolute', top: 26, left: 0, right: 0, display: 'flex',
-    gap: 2, padding: 2, flexWrap: 'wrap',
+    position: 'absolute', top: 34, left: 0, right: 0, display: 'flex',
+    gap: 3, padding: 3, flexWrap: 'wrap', justifyContent: 'center',
   },
-  statusTag: {
-    background: '#e74c3c', borderRadius: 3, padding: '0 3px', fontSize: 8, color: 'white', fontWeight: 600,
+  statusToken: {
+    borderRadius: 4, padding: '2px 6px', fontSize: 9, fontWeight: 800,
+    letterSpacing: 0.5, border: '1px solid rgba(255,255,255,0.3)',
+    animation: 'targetPulse 2s ease-in-out infinite',
+  },
+  buffBadge: {
+    position: 'absolute', left: 3, bottom: 28, background: '#27ae60',
+    borderRadius: 4, padding: '1px 5px', fontSize: 8, fontWeight: 700,
+    color: 'white', border: '1px solid rgba(255,255,255,0.3)',
+  },
+  debuffBadge: {
+    position: 'absolute', left: 3, bottom: 28, background: '#e74c3c',
+    borderRadius: 4, padding: '1px 5px', fontSize: 8, fontWeight: 700,
+    color: 'white', border: '1px solid rgba(255,255,255,0.3)',
   },
   counterBar: {
-    position: 'absolute', bottom: 16, left: 0, right: 0, display: 'flex',
+    position: 'absolute', bottom: 20, left: 0, right: 0, display: 'flex',
     gap: 2, padding: 2, flexWrap: 'wrap', background: 'rgba(0,0,0,0.6)',
+    justifyContent: 'center',
   },
   counterTag: {
-    background: '#8e44ad', borderRadius: 3, padding: '0 3px', fontSize: 8, color: 'white',
+    background: '#8e44ad', borderRadius: 3, padding: '1px 4px', fontSize: 8, color: 'white',
   },
   lethalOverlay: {
     position: 'absolute', inset: 0, background: 'rgba(231,76,60,0.6)', display: 'flex',

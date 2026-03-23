@@ -297,8 +297,24 @@ export function GameBoard() {
       toIndex,
     });
 
-    // Auto-exhaust cards when played to field/base or moved to battlefield
-    if ((isFromHand && isToPlayArea) || target.battlefieldId) {
+    // Auto-declare showdown when moving to a contested battlefield
+    if (target.battlefieldId && !boardState.showdown) {
+      const bf = boardState.battlefields.find(b => b.id === target.battlefieldId);
+      if (bf) {
+        const opponentId = boardState.players.find(p => p.id !== cardOwnerId)?.id;
+        const enemyUnitsOnBf = bf.units.filter(id => boardState.cards[id]?.ownerId === opponentId);
+        if (enemyUnitsOnBf.length > 0) {
+          setTimeout(() => {
+            dispatchBoardAction({
+              type: 'DECLARE_SHOWDOWN', playerId: cardOwnerId, battlefieldId: target.battlefieldId!,
+            });
+          }, 100);
+        }
+      }
+    }
+
+    // Auto-exhaust cards on any movement (played from hand or moved between zones)
+    if (isToPlayArea || target.battlefieldId || target.zone === Zone.FIELD) {
       dispatchBoardAction({
         type: 'TAP_CARD', playerId: cardOwnerId, cardInstanceId: cardId,
       });
