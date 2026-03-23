@@ -9,7 +9,7 @@ import { Card } from './cards/Card.js';
 import { CardPreview } from './cards/CardPreview.js';
 import { CardContextMenu } from './cards/CardContextMenu.js';
 import { useSoloTestMode } from './SoloTestMode.js';
-import { parseSpellEffects, totalTargetsNeeded, isCounterSpell } from '../../data/spellParser.js';
+import { parseSpellEffects, totalTargetsNeeded, isCounterSpell, parseInnateKeywords } from '../../data/spellParser.js';
 
 function parseDropZoneId(id: string): { playerId: string; zone: Zone; battlefieldId?: string } | null {
   if (id.startsWith('bf-')) {
@@ -210,6 +210,24 @@ export function GameBoard() {
       dispatchBoardAction({
         type: 'TAP_CARD', playerId: cardOwnerId, cardInstanceId: cardId,
       });
+
+      // Auto-apply innate keywords from the card's text
+      if (def?.text && def.cardType === 'UNIT') {
+        const innateKeywords = parseInnateKeywords(def.text);
+        for (const kw of innateKeywords) {
+          dispatchBoardAction({
+            type: 'ADD_KEYWORD', playerId: cardOwnerId,
+            cardInstanceId: cardId, keyword: kw,
+          });
+        }
+
+        // Accelerate: if paid for, enter ready instead of exhausted
+        if (innateKeywords.includes('ACCELERATE')) {
+          dispatchBoardAction({
+            type: 'UNTAP_CARD', playerId: cardOwnerId, cardInstanceId: cardId,
+          });
+        }
+      }
     }
   }, [boardState, playerIndex, dispatchBoardAction, getCardDef]);
 
@@ -228,8 +246,6 @@ export function GameBoard() {
         break;
       }
       case 'BUFF_MIGHT':
-      case 'ASSAULT':
-      case 'SHIELD':
         dispatchBoardAction({
           type: 'SET_MIGHT_MODIFIER', playerId: spellOwnerId,
           cardInstanceId: targetId, modifier: tgt.mightModifier + effect.amount,
@@ -239,6 +255,64 @@ export function GameBoard() {
         dispatchBoardAction({
           type: 'SET_MIGHT_MODIFIER', playerId: spellOwnerId,
           cardInstanceId: targetId, modifier: tgt.mightModifier - effect.amount,
+        });
+        break;
+      case 'DOUBLE_MIGHT': {
+        const currentMight = (tgtDef?.might ?? 0) + tgt.mightModifier + tgt.gearMightBonus;
+        dispatchBoardAction({
+          type: 'SET_MIGHT_MODIFIER', playerId: spellOwnerId,
+          cardInstanceId: targetId, modifier: tgt.mightModifier + currentMight,
+        });
+        break;
+      }
+      case 'ASSAULT':
+        dispatchBoardAction({
+          type: 'SET_MIGHT_MODIFIER', playerId: spellOwnerId,
+          cardInstanceId: targetId, modifier: tgt.mightModifier + effect.amount,
+        });
+        dispatchBoardAction({
+          type: 'ADD_KEYWORD', playerId: spellOwnerId,
+          cardInstanceId: targetId, keyword: `ASSAULT ${effect.amount}`,
+        });
+        break;
+      case 'SHIELD':
+        dispatchBoardAction({
+          type: 'ADD_KEYWORD', playerId: spellOwnerId,
+          cardInstanceId: targetId, keyword: `SHIELD ${effect.amount}`,
+        });
+        break;
+      case 'TANK':
+        dispatchBoardAction({
+          type: 'ADD_KEYWORD', playerId: spellOwnerId,
+          cardInstanceId: targetId, keyword: 'TANK',
+        });
+        break;
+      case 'DEFLECT':
+        dispatchBoardAction({
+          type: 'ADD_KEYWORD', playerId: spellOwnerId,
+          cardInstanceId: targetId, keyword: 'DEFLECT',
+        });
+        break;
+      case 'GANKING':
+        dispatchBoardAction({
+          type: 'ADD_KEYWORD', playerId: spellOwnerId,
+          cardInstanceId: targetId, keyword: 'GANKING',
+        });
+        break;
+      case 'STUN':
+        dispatchBoardAction({
+          type: 'ADD_STATUS_MARKER', playerId: spellOwnerId,
+          cardInstanceId: targetId, marker: 'STUNNED',
+        });
+        // Exhaust the stunned unit
+        dispatchBoardAction({
+          type: 'TAP_CARD', playerId: spellOwnerId, cardInstanceId: targetId,
+        });
+        break;
+      case 'TEMPORARY':
+        dispatchBoardAction({
+          type: 'ADD_STATUS_MARKER', playerId: spellOwnerId,
+          cardInstanceId: targetId, marker: 'TEMPORARY',
         });
         break;
       case 'KILL':
@@ -273,27 +347,65 @@ export function GameBoard() {
         const tgt = latestState?.cards[targetId];
         if (!tgt) continue;
 
-        // Reverse the effect
         switch (effect.type) {
-          case 'DAMAGE':
+          case 'DAMAGE': {
             const amount = effect.amount === -1 ? 0 : effect.amount;
             dispatchBoardAction({
               type: 'SET_DAMAGE', playerId: spellCard.ownerId,
               cardInstanceId: targetId, damage: Math.max(0, tgt.damage - amount),
             });
             break;
+          }
           case 'BUFF_MIGHT':
-          case 'ASSAULT':
-          case 'SHIELD':
+          case 'DOUBLE_MIGHT':
             dispatchBoardAction({
               type: 'SET_MIGHT_MODIFIER', playerId: spellCard.ownerId,
               cardInstanceId: targetId, modifier: tgt.mightModifier - effect.amount,
+            });
+            break;
+          case 'ASSAULT':
+            dispatchBoardAction({
+              type: 'SET_MIGHT_MODIFIER', playerId: spellCard.ownerId,
+              cardInstanceId: targetId, modifier: tgt.mightModifier - effect.amount,
+            });
+            dispatchBoardAction({
+              type: 'REMOVE_KEYWORD', playerId: spellCard.ownerId,
+              cardInstanceId: targetId, keyword: `ASSAULT ${effect.amount}`,
+            });
+            break;
+          case 'SHIELD':
+            dispatchBoardAction({
+              type: 'REMOVE_KEYWORD', playerId: spellCard.ownerId,
+              cardInstanceId: targetId, keyword: `SHIELD ${effect.amount}`,
             });
             break;
           case 'DEBUFF_MIGHT':
             dispatchBoardAction({
               type: 'SET_MIGHT_MODIFIER', playerId: spellCard.ownerId,
               cardInstanceId: targetId, modifier: tgt.mightModifier + effect.amount,
+            });
+            break;
+          case 'STUN':
+            dispatchBoardAction({
+              type: 'REMOVE_STATUS_MARKER', playerId: spellCard.ownerId,
+              cardInstanceId: targetId, marker: 'STUNNED',
+            });
+            dispatchBoardAction({
+              type: 'UNTAP_CARD', playerId: spellCard.ownerId, cardInstanceId: targetId,
+            });
+            break;
+          case 'TANK':
+          case 'DEFLECT':
+          case 'GANKING':
+            dispatchBoardAction({
+              type: 'REMOVE_KEYWORD', playerId: spellCard.ownerId,
+              cardInstanceId: targetId, keyword: effect.type,
+            });
+            break;
+          case 'TEMPORARY':
+            dispatchBoardAction({
+              type: 'REMOVE_STATUS_MARKER', playerId: spellCard.ownerId,
+              cardInstanceId: targetId, marker: 'TEMPORARY',
             });
             break;
         }
@@ -345,16 +457,32 @@ export function GameBoard() {
             });
           }
         } else {
-          // Unit survived — clear damage and temporary buffs/debuffs
-          // Gear bonuses (gearMightBonus) persist, only manual modifiers reset
-          if (card.damage > 0 || card.mightModifier !== 0) {
+          // Unit survived — clear damage and temporary effects
+          // Gear bonuses (gearMightBonus, gearKeywords) persist
+          if (card.damage > 0) {
             dispatchBoardAction({
               type: 'SET_DAMAGE', playerId: card.ownerId,
               cardInstanceId: id, damage: 0,
             });
+          }
+          if (card.mightModifier !== 0) {
             dispatchBoardAction({
               type: 'SET_MIGHT_MODIFIER', playerId: card.ownerId,
               cardInstanceId: id, modifier: 0,
+            });
+          }
+          // Clear temporary keywords (spell-granted, not innate or gear)
+          for (const kw of card.keywords) {
+            dispatchBoardAction({
+              type: 'REMOVE_KEYWORD', playerId: card.ownerId,
+              cardInstanceId: id, keyword: kw,
+            });
+          }
+          // Clear stun marker
+          if (card.statusMarkers.includes('STUNNED')) {
+            dispatchBoardAction({
+              type: 'REMOVE_STATUS_MARKER', playerId: card.ownerId,
+              cardInstanceId: id, marker: 'STUNNED',
             });
           }
         }
