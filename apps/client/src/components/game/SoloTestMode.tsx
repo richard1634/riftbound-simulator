@@ -80,6 +80,9 @@ export function useSoloTestMode() {
         return;
       }
 
+      // Don't take turn actions during a showdown — the showdown effect handles that
+      if (state.showdown) return;
+
       const chainCards: any[] = []; // Bot doesn't track chain cards — uses empty for normal turns
       const action = bot.chooseAction(state, chainCards);
 
@@ -132,45 +135,34 @@ export function useSoloTestMode() {
         executeBotAction(action, botPlayerId, state, dispatchBoardAction as (a: BoardAction) => void, cardDefs);
       }
 
-      // Bot passes priority back (whether it played a reaction or not)
-      // This is handled by the chain UI — we need to simulate clicking "Pass Priority"
-      // The chain priority system uses consecutivePasses — bot needs to pass
-      // Since we can't directly access GameBoard's local state, dispatch a custom approach:
-      // Just set chainPriority back to the human player
-      const humanIdx = state.players.findIndex(p => p.id !== botPlayerId);
-      const humanId = state.players[humanIdx]?.id ?? '';
-      useGameStore.setState({ chainPriorityPlayerId: humanId });
+      // Signal GameBoard to process a chain pass (bot can't access local chain state directly)
+      useGameStore.setState(s => ({ botChainPassCounter: s.botChainPassCounter + 1 }));
     }, 1500);
 
     return () => clearTimeout(timer);
   }, [isSolo, soloMode, chainPriorityPlayerId, botPlayerId]);
 
-  // Bot responds to showdowns — handles all phases where bot has priority
+  // Bot responds to showdowns — acts whenever it has priority
   useEffect(() => {
     if (!isSolo || soloMode !== 'bot' || !boardState) return;
     if (!boardState.showdown) return;
+    if (boardState.showdown.phase === 'RESOLVING') return;
 
-    const sd = boardState.showdown;
-    let botShouldAct = false;
+    // Check if bot has priority
+    const botIdx = boardState.players.findIndex(p => p.id === botPlayerId);
+    if (boardState.priorityPlayerIndex !== botIdx) return;
 
-    // Bot is defender in DECLARED phase — bot responds
-    if (sd.defendingPlayerId === botPlayerId && sd.phase === 'DECLARED') botShouldAct = true;
-    // Bot is attacker in RESPONDING phase — bot responds
-    if (sd.attackingPlayerId === botPlayerId && sd.phase === 'RESPONDING') botShouldAct = true;
-
-    if (botShouldAct) {
-      const timer = setTimeout(() => {
-        const currentState = useGameStore.getState().boardState;
-        if (!currentState?.showdown) return;
-        const dispatchBoardAction = useGameStore.getState().dispatchBoardAction;
-        // Bot passes (basic behavior — could play reaction spells here in future)
-        dispatchBoardAction({
-          type: 'RESPOND_SHOWDOWN',
-          playerId: botPlayerId,
-          pass: true,
-        });
-      }, 1500);
-      return () => clearTimeout(timer);
-    }
-  }, [isSolo, soloMode, boardState?.showdown?.phase, botPlayerId]);
+    const timer = setTimeout(() => {
+      const currentState = useGameStore.getState().boardState;
+      if (!currentState?.showdown || currentState.showdown.phase === 'RESOLVING') return;
+      const dispatchBoardAction = useGameStore.getState().dispatchBoardAction;
+      // Bot passes (basic behavior — could play reaction spells here in future)
+      dispatchBoardAction({
+        type: 'RESPOND_SHOWDOWN',
+        playerId: botPlayerId,
+        pass: true,
+      });
+    }, 1500);
+    return () => clearTimeout(timer);
+  }, [isSolo, soloMode, boardState?.showdown?.phase, boardState?.showdown?.consecutivePasses, boardState?.priorityPlayerIndex, botPlayerId]);
 }

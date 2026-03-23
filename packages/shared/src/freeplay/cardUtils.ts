@@ -22,6 +22,8 @@ export interface EffectiveCardStats {
   gearMightBonus: number;
   /** Total effective might = base + modifier + gearBonus. Null for non-units. */
   effectiveMight: number | null;
+  /** Bonus from ASSAULT/SHIELD keywords (combat-only, not in effectiveMight). */
+  keywordMightBonus: number;
   /** Current damage on this card. */
   damage: number;
   /** Remaining health = effectiveMight - damage. Null for non-units. */
@@ -60,6 +62,16 @@ export function getEffectiveStats(
     ...card.gearKeywords,
   ])];
 
+  // Combat-only keyword bonuses (Assault/Shield)
+  let keywordMightBonus = 0;
+  for (const kw of allKeywords) {
+    if (kw.startsWith('ASSAULT')) {
+      keywordMightBonus += parseInt(kw.split(' ')[1] ?? '1', 10);
+    } else if (kw.startsWith('SHIELD')) {
+      keywordMightBonus += parseInt(kw.split(' ')[1] ?? '1', 10);
+    }
+  }
+
   const remainingHealth = effectiveMight !== null
     ? effectiveMight - card.damage
     : null;
@@ -71,6 +83,7 @@ export function getEffectiveStats(
     mightModifier: card.mightModifier,
     gearMightBonus: card.gearMightBonus,
     effectiveMight,
+    keywordMightBonus,
     damage: card.damage,
     remainingHealth,
     allKeywords,

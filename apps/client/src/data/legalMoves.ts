@@ -301,7 +301,7 @@ export function getBattlefieldMight(
       }
     }
 
-    total += might;
+    total += Math.max(0, might);
   }
 
   return total;

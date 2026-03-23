@@ -138,4 +138,5 @@ export interface ShowdownState {
   readonly attackingPlayerId: string;
   readonly defendingPlayerId: string;
   readonly phase: 'DECLARED' | 'RESPONDING' | 'RESOLVING';
+  readonly consecutivePasses: number;
 }

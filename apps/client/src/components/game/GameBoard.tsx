@@ -9,8 +9,9 @@ import { Card } from './cards/Card.js';
 import { CardPreview } from './cards/CardPreview.js';
 import { CardContextMenu } from './cards/CardContextMenu.js';
 import { useSoloTestMode } from './SoloTestMode.js';
-import { parseSpellEffects, totalTargetsNeeded, isCounterSpell, parseInnateKeywords } from '../../data/spellParser.js';
-import { resolveCombat as resolveCombatFn } from '../../data/combat.js';
+import { parseSpellEffects, totalTargetsNeeded, isCounterSpell, parseInnateKeywords, parseUnitETBEffects } from '../../data/spellParser.js';
+import type { SpellEffect } from '../../data/spellParser.js';
+import { resolveCombat as resolveCombatFn, postCombatCleanup } from '../../data/combat.js';
 
 function parseDropZoneId(id: string): { playerId: string; zone: Zone; battlefieldId?: string } | null {
   if (id.startsWith('bf-')) {
@@ -31,10 +32,31 @@ function parseDropZoneId(id: string): { playerId: string; zone: Zone; battlefiel
   return { playerId, zone };
 }
 
+// Helper to get a card's display name
+function cardName(cardId: string): string {
+  const state = useGameStore.getState().boardState;
+  const card = state?.cards[cardId];
+  if (!card) return cardId;
+  const def = useGameStore.getState().cardDefs.get(card.definitionId);
+  return def?.name ?? cardId;
+}
+
+// Helper to get a player's name by id
+function playerName(playerId: string): string {
+  const state = useGameStore.getState().boardState;
+  return state?.players.find(p => p.id === playerId)?.name ?? playerId;
+}
+
 export function GameBoard() {
   const { boardState, dispatchBoardAction, playerIndex, undo, getCardDef, devMode, toggleDevMode } = useGameStore();
   const [activeDragId, setActiveDragId] = React.useState<string | null>(null);
   const [mulliganSelection, setMulliganSelection] = React.useState<Set<string>>(new Set());
+
+  // Client-side game log for spell/chain/combat events
+  const [clientLog, setClientLog] = React.useState<string[]>([]);
+  const gameLog = React.useCallback((msg: string) => {
+    setClientLog(prev => [...prev.slice(-50), msg]);
+  }, []);
 
   // Spell chain + targeting state
   const [chainCards, setChainCards] = React.useState<{
@@ -60,6 +82,142 @@ export function GameBoard() {
   };
 
   useSoloTestMode();
+
+  // React to bot playing a spell — add it to the chain and give priority to human
+  const botSpellPlayed = useGameStore(s => s.botSpellPlayed);
+  React.useEffect(() => {
+    if (!botSpellPlayed || !boardState) return;
+    // Clear the signal immediately so it doesn't re-fire
+    useGameStore.setState({ botSpellPlayed: null });
+
+    const { cardId, targets, ownerId } = botSpellPlayed;
+    const spellDef = getCardDef(boardState.cards[cardId]?.definitionId ?? '');
+    const effects = spellDef?.text ? parseSpellEffects(spellDef.text) : [];
+    const targetsNeeded = totalTargetsNeeded(effects);
+    const pendingTargets = Math.max(0, targetsNeeded - targets.length);
+
+    // Add bot's spell to the chain
+    const targetNames = targets.map(t => cardName(t)).join(', ');
+    gameLog(`🤖 ${playerName(ownerId)} plays ${cardName(cardId)}${targetNames ? ` → ${targetNames}` : ''} to chain`);
+    setChainCards(prev => [...prev, { cardId, targets, pendingTargets, ownerId }]);
+    setConsecutivePasses(0);
+
+    // Apply effects eagerly (same as human spells) so they're visible immediately
+    // If countered later, resolveChain will reverse them
+    const aoeEffects = effects.filter(e => e.aoeScope);
+    const autoEffects = effects.filter(e => e.targets === 0 && !e.aoeScope);
+    const targetedEffects = effects.filter(e => e.targets > 0 && !e.aoeScope);
+
+    for (const effect of aoeEffects) {
+      applyAoeEffect(effect, ownerId);
+    }
+    for (const effect of autoEffects) {
+      if (effect.type === 'DRAW') {
+        dispatchBoardAction({ type: 'DRAW_CARD', playerId: ownerId, count: effect.amount });
+      }
+    }
+    let tIdx = 0;
+    for (const effect of targetedEffects) {
+      for (let t = 0; t < effect.targets; t++) {
+        const targetId = targets[tIdx];
+        tIdx++;
+        if (!targetId) continue;
+        const freshState = useGameStore.getState().boardState;
+        const tgt = freshState?.cards[targetId];
+        if (!tgt) continue;
+        const tgtDef = getCardDef(tgt.definitionId);
+        applyEffect(effect, targetId, tgt, tgtDef, ownerId);
+        gameLog(`  → ${effect.description} on ${cardName(targetId)}`);
+      }
+    }
+
+    // Give priority to the human player to react
+    const humanIdx = boardState.players.findIndex(p => p.id !== ownerId);
+    if (humanIdx !== -1) {
+      setChainPriority(humanIdx);
+    }
+  }, [botSpellPlayed]);
+
+  // React to bot passing chain priority — auto-resolve since bot declined to respond
+  const botChainPassCounter = useGameStore(s => s.botChainPassCounter);
+  const botPassRef = React.useRef(botChainPassCounter);
+  React.useEffect(() => {
+    if (botChainPassCounter === botPassRef.current) return;
+    botPassRef.current = botChainPassCounter;
+
+    if (chainCards.length === 0) return;
+
+    // Bot passed — no pending targets means top of chain can resolve
+    const hasPending = chainCards.some(c => c.pendingTargets > 0);
+    if (!hasPending) {
+      resolveTopOfChain();
+    } else {
+      // Still needs targets — pass priority back to human
+      const otherIdx = chainPriority === 0 ? 1 : 0;
+      setChainPriority(otherIdx);
+      setConsecutivePasses(prev => prev + 1);
+    }
+  }, [botChainPassCounter]);
+
+  // Auto-resolve showdown when human is winning and bot has already passed
+  React.useEffect(() => {
+    if (!boardState?.showdown) return;
+    const sd = boardState.showdown;
+
+    // Auto-resolve combat when RESOLVING phase is reached
+    if (sd.phase === 'RESOLVING') {
+      gameLog(`⚔️ Showdown RESOLVING at ${sd.battlefieldId} — ${playerName(sd.attackingPlayerId)} vs ${playerName(sd.defendingPlayerId)}`);
+
+      // Clear any remaining chain spells (effects already applied eagerly)
+      if (chainCards.length > 0) {
+        gameLog(`  ⛓️ Clearing ${chainCards.length} chain spell(s)...`);
+        setChainCards([]);
+        setTargetArrow(null);
+        useGameStore.setState({ chainPriorityPlayerId: null });
+      }
+
+      const cardDefs = useGameStore.getState().cardDefs;
+
+      // Small delay to let chain resolution apply, then run combat
+      setTimeout(() => {
+        const currentState = useGameStore.getState().boardState;
+        if (!currentState) return;
+
+        // Apply combat damage
+        gameLog(`  💥 Applying combat damage...`);
+        const combatActions = resolveCombatFn(currentState, sd.battlefieldId, sd.attackingPlayerId, cardDefs);
+        for (const a of combatActions) {
+          if ((a as any).type === 'SET_DAMAGE') {
+            const unit = currentState.cards[(a as any).cardInstanceId];
+            gameLog(`    ${cardName((a as any).cardInstanceId)} (${playerName(unit?.ownerId ?? '')}) takes ${(a as any).damage - (unit?.damage ?? 0)} damage → ${(a as any).damage} total`);
+          }
+          dispatchBoardAction(a as any);
+        }
+
+        // Wait for state update, then cleanup deaths and conquer
+        setTimeout(() => {
+          const postState = useGameStore.getState().boardState;
+          if (!postState) return;
+          const cleanupActions = postCombatCleanup(postState, sd.battlefieldId, sd.attackingPlayerId, cardDefs);
+          for (const a of cleanupActions) {
+            if ((a as any).type === 'MOVE_CARD' && (a as any).toZone?.zone === Zone.GRAVEYARD) {
+              gameLog(`    💀 ${cardName((a as any).cardInstanceId)} dies`);
+            } else if ((a as any).type === 'SET_BATTLEFIELD_CONTROL') {
+              gameLog(`    🏴 ${playerName((a as any).controlledBy)} conquers ${(a as any).battlefieldId}!`);
+            } else if ((a as any).type === 'SET_SCORE') {
+              gameLog(`    ⭐ ${playerName((a as any).targetPlayerId)} scores! (${(a as any).score} points)`);
+            }
+            dispatchBoardAction(a as any);
+          }
+          gameLog(`  ✅ Showdown resolved`);
+          dispatchBoardAction({ type: 'RESOLVE_SHOWDOWN', playerId: sd.attackingPlayerId });
+        }, 500);
+      }, chainCards.length > 0 ? 200 : 0);
+      return;
+    }
+
+    // Human must manually pass priority — no auto-pass
+  }, [boardState?.showdown?.phase, boardState?.showdown?.consecutivePasses, boardState?.priorityPlayerIndex]);
 
   // Track turn number changes to run start-of-turn ABCD
   // Only fires on actual turn changes (PASS_TURN), NOT during showdown priority passing
@@ -141,8 +299,21 @@ export function GameBoard() {
       return; // Only spells to chain allowed during showdown
     }
 
-    // During chain, only the priority player can act, and only with reaction spells
-    if (chainCards.length > 0 && draggedCard) {
+    // During showdown, only the priority player can play spells
+    if (boardState.showdown && boardState.showdown.phase !== 'RESOLVING' && draggedCard) {
+      const priorityPlayerId = boardState.players[boardState.priorityPlayerIndex]?.id;
+      if (draggedCard.ownerId !== priorityPlayerId) return;
+
+      if (overId === 'chain-zone') {
+        const spellDef = getCardDef(draggedCard.definitionId);
+        if (spellDef && spellDef.cardType !== 'SPELL') {
+          alert('Only spells can be played during a showdown!');
+          return;
+        }
+      }
+    }
+    // During chain (outside showdown), only the priority player can act
+    else if (chainCards.length > 0 && draggedCard) {
       const priorityPlayerId = boardState.players[chainPriority]?.id;
       if (draggedCard.ownerId !== priorityPlayerId) return;
 
@@ -195,23 +366,65 @@ export function GameBoard() {
       const effects = chainSpellDef?.text ? parseSpellEffects(chainSpellDef.text) : [];
       const targetsNeeded = totalTargetsNeeded(effects);
       const cardOwnerIdx = boardState.players.findIndex(p => p.id === card.ownerId);
-      const opponentIdx = cardOwnerIdx === 0 ? 1 : 0;
 
-      // Add to chain
+      // Add to chain — caster keeps priority to play more spells before passing
+      gameLog(`🃏 ${playerName(card.ownerId)} plays ${cardName(cardId)} to chain`);
       setChainCards(prev => [...prev, {
         cardId, targets: [], pendingTargets: targetsNeeded, ownerId: card.ownerId,
       }]);
       setConsecutivePasses(0);
-      setChainPriority(opponentIdx);
+      setChainPriority(cardOwnerIdx);
 
-      // If needs targets, enter targeting mode — apply effects immediately on target select
-      if (targetsNeeded > 0) {
-        let remaining = targetsNeeded;
+      // During a showdown, notify board state that a reaction was played (resets consecutive passes)
+      if (boardState.showdown && boardState.showdown.phase !== 'RESOLVING') {
+        dispatchBoardAction({
+          type: 'RESPOND_SHOWDOWN', playerId: card.ownerId, pass: false,
+        });
+      }
+
+      // EAGER APPLICATION: Effects apply immediately on target select.
+      // The spell stays on the chain so the opponent can react (play counters).
+      // If countered, resolveChain will reverse the effects.
+      const aoeEffects = effects.filter(e => e.aoeScope);
+      const autoEffects = effects.filter(e => e.targets === 0 && !e.aoeScope);
+      const targetedEffects = effects.filter(e => e.targets > 0 && !e.aoeScope);
+      const targetedCount = targetedEffects.reduce((sum, e) => sum + e.targets, 0);
+
+      // Apply AoE effects immediately
+      for (const effect of aoeEffects) {
+        applyAoeEffect(effect, card.ownerId);
+      }
+
+      // Apply non-targeted effects immediately (Draw, etc.)
+      for (const effect of autoEffects) {
+        if (effect.type === 'DRAW') {
+          dispatchBoardAction({ type: 'DRAW_CARD', playerId: card.ownerId, count: effect.amount });
+        }
+      }
+
+      // Enter targeting mode — apply effects immediately on target select
+      if (targetedCount > 0) {
+        let remaining = targetedCount;
         let effectIdx = 0;
         setTimeout(() => {
           setTargetingSpell(cardId);
           useGameStore.setState({
             onTargetSelect: (targetCardId: string) => {
+              // Validate target location
+              const currentState = useGameStore.getState().boardState;
+              const tgt = currentState?.cards[targetCardId];
+              if (tgt && targetedEffects[effectIdx]) {
+                const reqLoc = targetedEffects[effectIdx]!.targetLocation;
+                if (reqLoc === 'BATTLEFIELD' && !tgt.battlefieldId) {
+                  alert('This spell can only target units at a battlefield!');
+                  return;
+                }
+                if (reqLoc === 'BASE' && tgt.battlefieldId) {
+                  alert('This spell can only target units in a base!');
+                  return;
+                }
+              }
+
               remaining--;
               setChainCards(prev => prev.map(c => {
                 if (c.cardId !== cardId) return c;
@@ -219,13 +432,14 @@ export function GameBoard() {
               }));
               setTargetArrow({ fromId: cardId, toId: targetCardId });
 
-              // Apply the effect immediately so damage/buff shows right away
-              const currentState = useGameStore.getState().boardState;
-              const tgt = currentState?.cards[targetCardId];
-              if (tgt && effects[effectIdx]) {
-                const effect = effects[effectIdx]!;
-                const tgtDef = getCardDef(tgt.definitionId);
-                applyEffect(effect, targetCardId, tgt, tgtDef, card.ownerId);
+              // Apply effect immediately so buff/damage shows right away
+              const freshState = useGameStore.getState().boardState;
+              const freshTgt = freshState?.cards[targetCardId];
+              if (freshTgt && targetedEffects[effectIdx]) {
+                const effect = targetedEffects[effectIdx]!;
+                const tgtDef = getCardDef(freshTgt.definitionId);
+                applyEffect(effect, targetCardId, freshTgt, tgtDef, card.ownerId);
+                gameLog(`  → ${effect.description} on ${cardName(targetCardId)}`);
               }
               effectIdx++;
 
@@ -236,13 +450,6 @@ export function GameBoard() {
             }
           });
         }, 100);
-      } else {
-        // No targets — apply non-targeted effects immediately (like Draw)
-        for (const effect of effects) {
-          if (effect.type === 'DRAW') {
-            dispatchBoardAction({ type: 'DRAW_CARD', playerId: card.ownerId, count: effect.amount });
-          }
-        }
       }
       return;
     }
@@ -355,7 +562,8 @@ export function GameBoard() {
       toIndex,
     });
 
-    // Auto-declare showdown when a unit enters a battlefield with enemy units
+    // Auto-declare showdown when a unit enters any battlefield (empty or contested)
+    // Opponent gets a chance to respond with spells before combat/conquest resolves
     if (target.battlefieldId && !boardState.showdown && def?.cardType === 'UNIT') {
       setTimeout(() => {
         const updatedState = useGameStore.getState().boardState;
@@ -363,8 +571,8 @@ export function GameBoard() {
         const bf = updatedState.battlefields.find(b => b.id === target.battlefieldId);
         if (!bf) return;
         const myUnits = bf.units.filter(id => updatedState.cards[id]?.ownerId === cardOwnerId);
-        const enemyUnits = bf.units.filter(id => updatedState.cards[id]?.ownerId !== cardOwnerId);
-        if (myUnits.length > 0 && enemyUnits.length > 0) {
+        if (myUnits.length > 0) {
+          gameLog(`⚔️ Showdown declared at ${target.battlefieldId} by ${playerName(cardOwnerId)} (${cardName(cardId)} entered)`);
           dispatchBoardAction({
             type: 'DECLARE_SHOWDOWN', playerId: cardOwnerId, battlefieldId: target.battlefieldId!,
           });
@@ -389,6 +597,59 @@ export function GameBoard() {
         }
 
         // Accelerate: card enters exhausted, player must click ACCEL token to pay and ready
+
+        // ETB triggers: "When you play me, [effect]" — only when played from hand
+        // Use setTimeout to ensure the board state has updated with the unit's new zone
+        if (isFromHand) {
+          setTimeout(() => {
+            const etbEffects = parseUnitETBEffects(def!.text);
+            const validEtb = etbEffects.filter(e => e.type !== 'OTHER');
+            if (validEtb.length > 0) {
+              gameLog(`🎯 ETB: ${cardName(cardId)} — ${validEtb.map(e => e.description).join(', ')}`);
+            }
+            if (validEtb.length === 0) return;
+
+            const etbAoe = validEtb.filter(e => e.aoeScope);
+            const etbAuto = validEtb.filter(e => e.targets === 0 && !e.aoeScope);
+            const etbTargeted = validEtb.filter(e => e.targets > 0 && !e.aoeScope);
+            const etbTargetCount = etbTargeted.reduce((sum, e) => sum + e.targets, 0);
+
+            // Apply AoE ETBs
+            for (const effect of etbAoe) {
+              applyAoeEffect(effect, cardOwnerId);
+            }
+
+            // Apply non-targeted ETBs
+            for (const effect of etbAuto) {
+              if (effect.type === 'DRAW') {
+                dispatchBoardAction({ type: 'DRAW_CARD', playerId: cardOwnerId, count: effect.amount });
+              }
+            }
+
+            // Targeted ETBs: enter targeting mode
+            if (etbTargetCount > 0) {
+              let remaining = etbTargetCount;
+              let effectIdx = 0;
+              setTargetingSpell(cardId);
+              useGameStore.setState({
+                onTargetSelect: (targetCardId: string) => {
+                  remaining--;
+                  const currentState = useGameStore.getState().boardState;
+                  const tgt = currentState?.cards[targetCardId];
+                  if (tgt && etbTargeted[effectIdx]) {
+                    const tgtDef = getCardDef(tgt.definitionId);
+                    applyEffect(etbTargeted[effectIdx]!, targetCardId, tgt, tgtDef, cardOwnerId);
+                  }
+                  effectIdx++;
+                  if (remaining <= 0) {
+                    setTargetingSpell(null);
+                    useGameStore.setState({ onTargetSelect: null });
+                  }
+                }
+              });
+            }
+          }, 150);
+        }
       }
     }
   }, [boardState, playerIndex, dispatchBoardAction, getCardDef]);
@@ -413,12 +674,21 @@ export function GameBoard() {
           cardInstanceId: targetId, modifier: tgt.mightModifier + effect.amount,
         });
         break;
-      case 'DEBUFF_MIGHT':
+      case 'DEBUFF_MIGHT': {
+        let newModifier = tgt.mightModifier - effect.amount;
+        if (effect.minimumMight != null && tgtDef) {
+          const baseMight = tgtDef.might ?? 0;
+          const effectiveAfter = baseMight + newModifier + tgt.gearMightBonus;
+          if (effectiveAfter < effect.minimumMight) {
+            newModifier = effect.minimumMight - baseMight - tgt.gearMightBonus;
+          }
+        }
         dispatchBoardAction({
           type: 'SET_MIGHT_MODIFIER', playerId: spellOwnerId,
-          cardInstanceId: targetId, modifier: tgt.mightModifier - effect.amount,
+          cardInstanceId: targetId, modifier: newModifier,
         });
         break;
+      }
       case 'DOUBLE_MIGHT': {
         const currentMight = (tgtDef?.might ?? 0) + tgt.mightModifier + tgt.gearMightBonus;
         dispatchBoardAction({
@@ -428,10 +698,8 @@ export function GameBoard() {
         break;
       }
       case 'ASSAULT':
-        dispatchBoardAction({
-          type: 'SET_MIGHT_MODIFIER', playerId: spellOwnerId,
-          cardInstanceId: targetId, modifier: tgt.mightModifier + effect.amount,
-        });
+        // Assault is a combat-only keyword bonus (+X while attacking)
+        // Don't add to mightModifier — that would double-count in combat
         dispatchBoardAction({
           type: 'ADD_KEYWORD', playerId: spellOwnerId,
           cardInstanceId: targetId, keyword: `ASSAULT ${effect.amount}`,
@@ -483,6 +751,18 @@ export function GameBoard() {
           toZone: { playerId: tgt.ownerId, zone: Zone.GRAVEYARD },
         });
         break;
+      case 'BOUNCE_HAND':
+        dispatchBoardAction({
+          type: 'MOVE_CARD', playerId: tgt.ownerId, cardInstanceId: targetId,
+          toZone: { playerId: tgt.ownerId, zone: Zone.HAND },
+        });
+        break;
+      case 'RECALL_BASE':
+        dispatchBoardAction({
+          type: 'MOVE_CARD', playerId: tgt.ownerId, cardInstanceId: targetId,
+          toZone: { playerId: tgt.ownerId, zone: Zone.FIELD },
+        });
+        break;
       case 'DRAW':
         dispatchBoardAction({
           type: 'DRAW_CARD', playerId: spellOwnerId, count: effect.amount,
@@ -491,7 +771,42 @@ export function GameBoard() {
     }
   };
 
-  // Reverse a spell's effects (when countered)
+  // Apply an AoE effect to all matching units based on scope
+  const applyAoeEffect = (effect: SpellEffect, spellOwnerId: string, battlefieldId?: string) => {
+    const currentState = useGameStore.getState().boardState;
+    if (!currentState) return;
+
+    // If BF-scoped and no BF provided, try to use the showdown battlefield
+    let bfId = battlefieldId;
+    if (!bfId && effect.aoeScope?.endsWith('_AT_BF')) {
+      bfId = currentState.showdown?.battlefieldId;
+    }
+
+    for (const [id, card] of Object.entries(currentState.cards)) {
+      if (card.zone !== Zone.FIELD && card.zone !== Zone.BASE) continue;
+      const def = getCardDef(card.definitionId);
+      if (!def || def.cardType !== 'UNIT') continue;
+
+      const isOwn = card.ownerId === spellOwnerId;
+      const isAtBf = bfId ? card.battlefieldId === bfId : true;
+
+      let match = false;
+      switch (effect.aoeScope) {
+        case 'ALL_FRIENDLY': match = isOwn; break;
+        case 'ALL_ENEMY': match = !isOwn; break;
+        case 'ALL_UNITS': match = true; break;
+        case 'ALL_ENEMY_AT_BF': match = !isOwn && isAtBf; break;
+        case 'ALL_FRIENDLY_AT_BF': match = isOwn && isAtBf; break;
+        case 'ALL_UNITS_AT_BF': match = isAtBf; break;
+      }
+
+      if (match) {
+        applyEffect(effect, id, card, def, spellOwnerId);
+      }
+    }
+  };
+
+  // Reverse a countered spell's already-applied effects
   const reverseSpellEffects = (entry: typeof chainCards[0]) => {
     const spellCard = boardState?.cards[entry.cardId];
     if (!spellCard) return;
@@ -500,11 +815,11 @@ export function GameBoard() {
 
     let effectIdx = 0;
     for (const effect of effects) {
+      if (effect.aoeScope || effect.targets === 0) continue; // AoE/auto effects are harder to reverse — skip for now
       for (let t = 0; t < effect.targets; t++) {
         const targetId = entry.targets[effectIdx];
         effectIdx++;
         if (!targetId) continue;
-
         const latestState = useGameStore.getState().boardState;
         const tgt = latestState?.cards[targetId];
         if (!tgt) continue;
@@ -512,93 +827,73 @@ export function GameBoard() {
         switch (effect.type) {
           case 'DAMAGE': {
             const amount = effect.amount === -1 ? 0 : effect.amount;
-            dispatchBoardAction({
-              type: 'SET_DAMAGE', playerId: spellCard.ownerId,
-              cardInstanceId: targetId, damage: Math.max(0, tgt.damage - amount),
-            });
+            dispatchBoardAction({ type: 'SET_DAMAGE', playerId: spellCard.ownerId, cardInstanceId: targetId, damage: Math.max(0, tgt.damage - amount) });
             break;
           }
           case 'BUFF_MIGHT':
-          case 'DOUBLE_MIGHT':
-            dispatchBoardAction({
-              type: 'SET_MIGHT_MODIFIER', playerId: spellCard.ownerId,
-              cardInstanceId: targetId, modifier: tgt.mightModifier - effect.amount,
-            });
-            break;
-          case 'ASSAULT':
-            dispatchBoardAction({
-              type: 'SET_MIGHT_MODIFIER', playerId: spellCard.ownerId,
-              cardInstanceId: targetId, modifier: tgt.mightModifier - effect.amount,
-            });
-            dispatchBoardAction({
-              type: 'REMOVE_KEYWORD', playerId: spellCard.ownerId,
-              cardInstanceId: targetId, keyword: `ASSAULT ${effect.amount}`,
-            });
-            break;
-          case 'SHIELD':
-            dispatchBoardAction({
-              type: 'REMOVE_KEYWORD', playerId: spellCard.ownerId,
-              cardInstanceId: targetId, keyword: `SHIELD ${effect.amount}`,
-            });
+            dispatchBoardAction({ type: 'SET_MIGHT_MODIFIER', playerId: spellCard.ownerId, cardInstanceId: targetId, modifier: tgt.mightModifier - effect.amount });
             break;
           case 'DEBUFF_MIGHT':
-            dispatchBoardAction({
-              type: 'SET_MIGHT_MODIFIER', playerId: spellCard.ownerId,
-              cardInstanceId: targetId, modifier: tgt.mightModifier + effect.amount,
-            });
+            dispatchBoardAction({ type: 'SET_MIGHT_MODIFIER', playerId: spellCard.ownerId, cardInstanceId: targetId, modifier: tgt.mightModifier + effect.amount });
+            break;
+          case 'ASSAULT':
+            dispatchBoardAction({ type: 'REMOVE_KEYWORD', playerId: spellCard.ownerId, cardInstanceId: targetId, keyword: `ASSAULT ${effect.amount}` });
+            break;
+          case 'SHIELD':
+            dispatchBoardAction({ type: 'REMOVE_KEYWORD', playerId: spellCard.ownerId, cardInstanceId: targetId, keyword: `SHIELD ${effect.amount}` });
             break;
           case 'STUN':
-            dispatchBoardAction({
-              type: 'REMOVE_STATUS_MARKER', playerId: spellCard.ownerId,
-              cardInstanceId: targetId, marker: 'STUNNED',
-            });
-            dispatchBoardAction({
-              type: 'UNTAP_CARD', playerId: spellCard.ownerId, cardInstanceId: targetId,
-            });
+            dispatchBoardAction({ type: 'REMOVE_STATUS_MARKER', playerId: spellCard.ownerId, cardInstanceId: targetId, marker: 'STUNNED' });
+            dispatchBoardAction({ type: 'UNTAP_CARD', playerId: spellCard.ownerId, cardInstanceId: targetId });
             break;
-          case 'TANK':
-          case 'DEFLECT':
-          case 'GANKING':
-            dispatchBoardAction({
-              type: 'REMOVE_KEYWORD', playerId: spellCard.ownerId,
-              cardInstanceId: targetId, keyword: effect.type,
-            });
-            break;
-          case 'TEMPORARY':
-            dispatchBoardAction({
-              type: 'REMOVE_STATUS_MARKER', playerId: spellCard.ownerId,
-              cardInstanceId: targetId, marker: 'TEMPORARY',
-            });
+          case 'TANK': case 'DEFLECT': case 'GANKING':
+            dispatchBoardAction({ type: 'REMOVE_KEYWORD', playerId: spellCard.ownerId, cardInstanceId: targetId, keyword: effect.type });
             break;
         }
       }
     }
   };
 
-  // Resolve chain — effects already applied, just handle counters and death
-  const resolveChain = () => {
-    if (!boardState) return;
+  // Resolve the TOP spell on the chain (LIFO — last played resolves first).
+  // Effects were already applied eagerly. If top spell is a counter, reverse the countered spell.
+  // After resolving, both spells leave the chain and priority reopens.
+  // When chain is empty, do a death check cleanup.
+  const resolveTopOfChain = () => {
+    if (!boardState || chainCards.length === 0) return;
 
-    // Check for counter spells — LIFO, last spell resolves first
-    const toResolve = [...chainCards].reverse();
-    for (const entry of toResolve) {
-      const spellCard = boardState.cards[entry.cardId];
-      if (!spellCard) continue;
-      const spellDef = getCardDef(spellCard.definitionId);
-      const effects = spellDef?.text ? parseSpellEffects(spellDef.text) : [];
+    const topEntry = chainCards[chainCards.length - 1]!;
+    const spellCard = boardState.cards[topEntry.cardId];
+    const spellDef = spellCard ? getCardDef(spellCard.definitionId) : null;
+    const effects = spellDef?.text ? parseSpellEffects(spellDef.text) : [];
 
-      if (isCounterSpell(effects)) {
-        // Counter targets another spell in the chain — reverse that spell's effects
-        for (const targetId of entry.targets) {
-          const counteredEntry = chainCards.find(e => e.cardId === targetId);
-          if (counteredEntry) {
-            reverseSpellEffects(counteredEntry);
-          }
-        }
+    if (isCounterSpell(effects)) {
+      // Counter spell: reverse the countered spell's effects and remove BOTH from chain
+      const counteredCardId = topEntry.targets[0]; // counter targets a spell card
+      const counteredEntry = chainCards.find(e => e.cardId === counteredCardId);
+      if (counteredEntry) {
+        gameLog(`🚫 ${cardName(topEntry.cardId)} counters ${cardName(counteredCardId!)} — reversing effects`);
+        reverseSpellEffects(counteredEntry);
+        // Remove both the counter and the countered spell
+        setChainCards(prev => prev.filter(e => e.cardId !== topEntry.cardId && e.cardId !== counteredCardId));
+      } else {
+        // Counter target not found — just remove the counter
+        gameLog(`✅ ${cardName(topEntry.cardId)} resolves (counter — no valid target)`);
+        setChainCards(prev => prev.filter(e => e.cardId !== topEntry.cardId));
       }
+    } else {
+      // Normal spell: effects already applied eagerly, just remove from chain
+      gameLog(`✅ ${cardName(topEntry.cardId)} resolves`);
+      setChainCards(prev => prev.slice(0, -1));
     }
 
-    // Check for dead units, then clean up survivors
+    setTargetArrow(null);
+    setConsecutivePasses(0);
+  };
+
+  // Check if chain is now empty — if so, run death check cleanup
+  React.useEffect(() => {
+    if (chainCards.length > 0) return;
+    // Chain just became empty — do cleanup
     setTimeout(() => {
       const finalState = useGameStore.getState().boardState;
       if (!finalState) return;
@@ -610,85 +905,70 @@ export function GameBoard() {
 
         const effectiveMight = (def.might ?? 0) + card.mightModifier + card.gearMightBonus;
 
-        if (card.damage >= effectiveMight && effectiveMight > 0) {
-          // Unit is dead — move to graveyard
+        if (effectiveMight <= 0 || card.damage >= effectiveMight) {
           if (card.zone === Zone.FIELD || card.zone === Zone.BASE) {
+            gameLog(`💀 ${cardName(id)} dies (${card.damage} damage, ${effectiveMight} effective might)`);
             dispatchBoardAction({
               type: 'MOVE_CARD', playerId: card.ownerId, cardInstanceId: id,
               toZone: { playerId: card.ownerId, zone: Zone.GRAVEYARD },
             });
           }
-        } else {
-          // Unit survived — clear damage and temporary effects
-          // Gear bonuses (gearMightBonus, gearKeywords) persist
-          if (card.damage > 0) {
-            dispatchBoardAction({
-              type: 'SET_DAMAGE', playerId: card.ownerId,
-              cardInstanceId: id, damage: 0,
-            });
-          }
-          if (card.mightModifier !== 0) {
-            dispatchBoardAction({
-              type: 'SET_MIGHT_MODIFIER', playerId: card.ownerId,
-              cardInstanceId: id, modifier: 0,
-            });
-          }
-          // Clear temporary keywords (spell-granted, not innate or gear)
-          for (const kw of card.keywords) {
-            dispatchBoardAction({
-              type: 'REMOVE_KEYWORD', playerId: card.ownerId,
-              cardInstanceId: id, keyword: kw,
-            });
-          }
-          // Clear stun marker
-          if (card.statusMarkers.includes('STUNNED')) {
-            dispatchBoardAction({
-              type: 'REMOVE_STATUS_MARKER', playerId: card.ownerId,
-              cardInstanceId: id, marker: 'STUNNED',
-            });
-          }
         }
       }
     }, 100);
-
-    setChainCards([]);
-    setTargetArrow(null);
-    setConsecutivePasses(0);
     useGameStore.setState({ chainPriorityPlayerId: null });
-  };
+  }, [chainCards.length === 0]);
 
   // End turn: cleanup current player, then pass (useEffect handles start-of-turn for next player)
   const handleEndTurn = () => {
     if (!boardState) return;
     const currentPlayer = boardState.players[boardState.activePlayerIndex]!;
 
-    // End of turn cleanup: heal damage, clear temp effects
-    for (const cardId of currentPlayer.field) {
-      const card = boardState.cards[cardId];
-      if (!card) continue;
-      if (card.damage > 0) {
-        dispatchBoardAction({ type: 'SET_DAMAGE', playerId: currentPlayer.id, cardInstanceId: cardId, damage: 0 });
-      }
-      if (card.mightModifier !== 0) {
-        dispatchBoardAction({ type: 'SET_MIGHT_MODIFIER', playerId: currentPlayer.id, cardInstanceId: cardId, modifier: 0 });
-      }
-      for (const kw of card.keywords) {
-        dispatchBoardAction({ type: 'REMOVE_KEYWORD', playerId: currentPlayer.id, cardInstanceId: cardId, keyword: kw });
-      }
-      if (card.statusMarkers.includes('STUNNED')) {
-        dispatchBoardAction({ type: 'REMOVE_STATUS_MARKER', playerId: currentPlayer.id, cardInstanceId: cardId, marker: 'STUNNED' });
-      }
-      if (card.statusMarkers.includes('TEMPORARY')) {
-        dispatchBoardAction({
-          type: 'MOVE_CARD', playerId: currentPlayer.id, cardInstanceId: cardId,
-          toZone: { playerId: currentPlayer.id, zone: Zone.GRAVEYARD },
-        });
+    // End of turn cleanup: heal damage, clear "this turn" effects for ALL units
+    // Per rules: damage clears and temp effects expire at end of each turn
+    for (const player of boardState.players) {
+      for (const cardId of [...player.field, ...player.base]) {
+        const card = boardState.cards[cardId];
+        if (!card) continue;
+        if (card.damage > 0) {
+          dispatchBoardAction({ type: 'SET_DAMAGE', playerId: card.ownerId, cardInstanceId: cardId, damage: 0 });
+        }
+        if (card.mightModifier !== 0) {
+          dispatchBoardAction({ type: 'SET_MIGHT_MODIFIER', playerId: card.ownerId, cardInstanceId: cardId, modifier: 0 });
+        }
+        for (const kw of card.keywords) {
+          dispatchBoardAction({ type: 'REMOVE_KEYWORD', playerId: card.ownerId, cardInstanceId: cardId, keyword: kw });
+        }
+        if (card.statusMarkers.includes('STUNNED')) {
+          dispatchBoardAction({ type: 'REMOVE_STATUS_MARKER', playerId: card.ownerId, cardInstanceId: cardId, marker: 'STUNNED' });
+        }
+        if (card.statusMarkers.includes('TEMPORARY')) {
+          dispatchBoardAction({
+            type: 'MOVE_CARD', playerId: card.ownerId, cardInstanceId: cardId,
+            toZone: { playerId: card.ownerId, zone: Zone.GRAVEYARD },
+          });
+        }
       }
     }
 
     // Pass turn — the useEffect watching activePlayerIndex will handle ABCD for next player
     dispatchBoardAction({ type: 'PASS_TURN', playerId: currentPlayer.id });
   };
+
+  // Spacebar to end turn
+  React.useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.code !== 'Space') return;
+      // Don't trigger if typing in an input or if it's not our turn
+      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
+      if (!boardState || boardState.activePlayerIndex !== playerIndex) return;
+      if (boardState.showdown) return; // Don't end turn during showdown
+      e.preventDefault();
+      handleEndTurn();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [boardState?.activePlayerIndex, boardState?.showdown, playerIndex]);
 
   if (!boardState) return <div style={s.loading}>Loading...</div>;
 
@@ -813,17 +1093,14 @@ export function GameBoard() {
           let isYourPriority = false;
 
           if (showdown) {
-            if (showdown.phase === 'DECLARED') {
-              const defName = boardState.players.find(p => p.id === showdown.defendingPlayerId)?.name ?? '?';
-              priorityMessage = `${defName} — You may play Reaction spells or Pass`;
-              isYourPriority = showdown.defendingPlayerId === myPlayer.id;
-            } else if (showdown.phase === 'RESPONDING') {
-              const atkName = boardState.players.find(p => p.id === showdown.attackingPlayerId)?.name ?? '?';
-              priorityMessage = `${atkName} — You may respond or Pass`;
-              isYourPriority = showdown.attackingPlayerId === myPlayer.id;
-            } else if (showdown.phase === 'RESOLVING') {
+            if (showdown.phase === 'RESOLVING') {
               priorityMessage = 'Both players passed — Combat resolving!';
               isYourPriority = true;
+            } else {
+              const prioName = boardState.players[boardState.priorityPlayerIndex]?.name ?? '?';
+              const prioId = boardState.players[boardState.priorityPlayerIndex]?.id ?? '';
+              priorityMessage = `${prioName} — You may play spells or Pass`;
+              isYourPriority = prioId === myPlayer.id;
             }
           } else if (chainPriorityId && chainCards.length > 0) {
             const prioName = boardState.players.find(p => p.id === chainPriorityId)?.name ?? '?';
@@ -856,11 +1133,11 @@ export function GameBoard() {
           const defenderName = boardState.players.find(p => p.id === sd.defendingPlayerId)?.name ?? '?';
           const bfDef = getCardDef(boardState.battlefields.find(b => b.id === sd.battlefieldId)?.definitionId ?? '');
 
-          // Determine who has priority
-          const priorityPlayer = sd.phase === 'DECLARED' ? defenderName
-            : sd.phase === 'RESPONDING' ? attackerName : 'Resolving...';
-          const priorityPlayerId = sd.phase === 'DECLARED' ? sd.defendingPlayerId
-            : sd.phase === 'RESPONDING' ? sd.attackingPlayerId : '';
+          // Determine who has priority from board state
+          const priorityPlayer = sd.phase === 'RESOLVING' ? 'Resolving...'
+            : boardState.players[boardState.priorityPlayerIndex]?.name ?? '?';
+          const priorityPlayerId = sd.phase === 'RESOLVING' ? ''
+            : boardState.players[boardState.priorityPlayerIndex]?.id ?? '';
 
           return (
             <div style={s.showdownBanner}>
@@ -872,9 +1149,6 @@ export function GameBoard() {
               {(sd.phase === 'DECLARED' || sd.phase === 'RESPONDING') && (
                 <div style={s.showdownActions}>
                   <span style={s.showdownPriorityText}>Priority: {priorityPlayer}</span>
-                  <button style={s.showdownReactBtn} onClick={() => dispatchBoardAction({
-                    type: 'RESPOND_SHOWDOWN', playerId: priorityPlayerId, pass: false,
-                  })}>Play Reaction</button>
                   <button style={s.showdownPassBtn} onClick={() => dispatchBoardAction({
                     type: 'RESPOND_SHOWDOWN', playerId: priorityPlayerId, pass: true,
                   })}>Pass Priority</button>
@@ -882,67 +1156,7 @@ export function GameBoard() {
               )}
 
               {sd.phase === 'RESOLVING' && (
-                <button style={s.reactBtn} onClick={() => {
-                  const cardDefs = useGameStore.getState().cardDefs;
-                  // Read LATEST state (after chain/spell effects applied)
-                  const currentState = useGameStore.getState().boardState;
-                  if (!currentState) return;
-
-                  // Step 1: Apply combat damage using latest state (includes spell damage)
-                  const combatActions = resolveCombatFn(currentState, sd.battlefieldId, sd.attackingPlayerId, cardDefs);
-                  for (const a of combatActions) dispatchBoardAction(a as any);
-
-                  // Step 2: Wait for state to update, then check deaths and cleanup
-                  setTimeout(() => {
-                    const postState = useGameStore.getState().boardState;
-                    if (!postState) return;
-
-                    const bf = postState.battlefields.find(b => b.id === sd.battlefieldId);
-                    if (!bf) return;
-
-                    let attackersAlive = 0;
-                    let defendersAlive = 0;
-
-                    // Check each unit — kill if damage >= effective might
-                    for (const unitId of [...bf.units]) {
-                      const card = postState.cards[unitId];
-                      if (!card) continue;
-                      const def = cardDefs.get(card.definitionId);
-                      if (!def || def.might === null) continue;
-
-                      const effectiveMight = (def.might ?? 0) + card.mightModifier + card.gearMightBonus;
-
-                      if (card.damage >= effectiveMight && effectiveMight > 0) {
-                        // Dead
-                        dispatchBoardAction({
-                          type: 'MOVE_CARD', playerId: card.ownerId, cardInstanceId: unitId,
-                          toZone: { playerId: card.ownerId, zone: Zone.GRAVEYARD },
-                        } as any);
-                      } else {
-                        // Alive — heal and clear temp effects
-                        if (card.damage > 0) dispatchBoardAction({ type: 'SET_DAMAGE', playerId: card.ownerId, cardInstanceId: unitId, damage: 0 } as any);
-                        if (card.mightModifier !== 0) dispatchBoardAction({ type: 'SET_MIGHT_MODIFIER', playerId: card.ownerId, cardInstanceId: unitId, modifier: 0 } as any);
-                        for (const kw of card.keywords) dispatchBoardAction({ type: 'REMOVE_KEYWORD', playerId: card.ownerId, cardInstanceId: unitId, keyword: kw } as any);
-                        if (card.statusMarkers.includes('STUNNED')) dispatchBoardAction({ type: 'REMOVE_STATUS_MARKER', playerId: card.ownerId, cardInstanceId: unitId, marker: 'STUNNED' } as any);
-
-                        if (card.ownerId === sd.attackingPlayerId) attackersAlive++;
-                        else defendersAlive++;
-                      }
-                    }
-
-                    // Conquest: if all defenders dead, attacker conquers
-                    if (defendersAlive === 0 && attackersAlive > 0) {
-                      dispatchBoardAction({ type: 'SET_BATTLEFIELD_CONTROL', playerId: sd.attackingPlayerId, battlefieldId: sd.battlefieldId, controlledBy: sd.attackingPlayerId } as any);
-                      const attacker = postState.players.find(p => p.id === sd.attackingPlayerId);
-                      if (attacker) {
-                        dispatchBoardAction({ type: 'SET_SCORE', playerId: sd.attackingPlayerId, targetPlayerId: sd.attackingPlayerId, score: attacker.score + 1 } as any);
-                      }
-                    }
-
-                    // End showdown
-                    dispatchBoardAction({ type: 'RESOLVE_SHOWDOWN', playerId: sd.attackingPlayerId });
-                  }, 500);
-                }}>Resolve Combat</button>
+                <span style={{ fontSize: 13, opacity: 0.8 }}>Resolving combat...</span>
               )}
             </div>
           );
@@ -1024,8 +1238,11 @@ export function GameBoard() {
                 <div style={s.logTitle}>Game Log</div>
                 <button style={s.undoBtn} onClick={undo}>Undo</button>
               </div>
-              {boardState.log.slice(-10).map((entry, i) => (
-                <div key={i} style={s.logEntry}>{entry.message}</div>
+              {[
+                ...boardState.log.slice(-10).map(e => e.message),
+                ...clientLog.slice(-15),
+              ].slice(-20).map((msg, i) => (
+                <div key={i} style={s.logEntry}>{msg}</div>
               ))}
             </div>
 
@@ -1067,7 +1284,7 @@ export function GameBoard() {
                           type: 'SET_BATTLEFIELD_CONTROL', playerId: myPlayer.id, battlefieldId: bf.id,
                           controlledBy: bf.controlledBy === myPlayer.id ? null : myPlayer.id,
                         })}>{bf.controlledBy === myPlayer.id ? 'Release' : 'Claim'}</button>
-                        {isMyTurn && !boardState.showdown && myUnits.length > 0 && oppUnits.length > 0 && (
+                        {isMyTurn && !boardState.showdown && myUnits.length > 0 && (
                           <button style={s.showdownBtn} onClick={() => dispatchBoardAction({
                             type: 'DECLARE_SHOWDOWN', playerId: myPlayer.id, battlefieldId: bf.id,
                           })}>Showdown!</button>
@@ -1143,13 +1360,12 @@ export function GameBoard() {
             </DropZone>
 
             {/* Chain controls — just Pass Priority + Resolve */}
-            {chainCards.length > 0 && !targetingSpell && (
+            {chainCards.length > 0 && !targetingSpell && !boardState.showdown && (
               <div style={s.chainControls}>
                 <button style={s.passPriorityBtn} onClick={() => {
                   if (consecutivePasses >= 1) {
-                    // Both passed — auto-resolve
-                    resolveChain();
-                    setConsecutivePasses(0);
+                    // Both passed — resolve top spell on chain
+                    resolveTopOfChain();
                   } else {
                     const otherIdx = chainPriority === 0 ? 1 : 0;
                     setChainPriority(otherIdx);
@@ -1476,11 +1692,6 @@ const s: Record<string, React.CSSProperties> = {
   showdownInfo: { fontSize: 13, opacity: 0.9, marginBottom: 8 },
   showdownActions: { display: 'flex', gap: 10, justifyContent: 'center', alignItems: 'center' },
   showdownPriorityText: { fontSize: 13, fontWeight: 700, background: 'rgba(0,0,0,0.3)', padding: '4px 12px', borderRadius: 6 },
-  showdownReactBtn: {
-    padding: '6px 16px', fontSize: 12, fontWeight: 700,
-    background: '#e94560', color: 'white', border: 'none', borderRadius: 6,
-    cursor: 'pointer',
-  },
   showdownPassBtn: {
     padding: '6px 16px', fontSize: 12, fontWeight: 600,
     background: 'rgba(255,255,255,0.15)', color: 'white',

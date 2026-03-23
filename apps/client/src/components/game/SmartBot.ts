@@ -2,7 +2,7 @@ import type { BoardState, BoardAction } from '@riftbound/shared';
 import { Zone } from '@riftbound/engine';
 import type { CardDefinition } from '@riftbound/engine';
 import { getLegalMoves, getBattlefieldMight, type LegalMove } from '../../data/legalMoves.js';
-import { parseSpellEffects, isCounterSpell, parseInnateKeywords } from '../../data/spellParser.js';
+import { parseSpellEffects, isCounterSpell, parseInnateKeywords, parseUnitETBEffects } from '../../data/spellParser.js';
 // combat resolution now handled by GameBoard showdown UI, not bot
 import { useGameStore } from '../../state/gameStore.js';
 
@@ -181,7 +181,7 @@ export class SmartBot {
       }
     }
 
-    // 5. Play damage spells on enemy units
+    // 5. Play damage spells on enemy units (respecting targetLocation)
     const spellMoves = moves.filter(m => m.type === 'PLAY_SPELL');
     for (const sm of spellMoves) {
       const card = boardState.cards[sm.cardId!];
@@ -189,21 +189,25 @@ export class SmartBot {
       const def = this.cardDefs.get(card.definitionId);
       if (!def?.text) continue;
       const effects = parseSpellEffects(def.text);
-      const hasDamage = effects.some(e => e.type === 'DAMAGE');
-      if (hasDamage) {
-        // Find an enemy unit to target
+      const damageEffect = effects.find(e => e.type === 'DAMAGE' && e.targets > 0);
+      if (damageEffect) {
+        // Find an enemy unit that matches the spell's targetLocation
         const oppId = boardState.players.find(p => p.id !== this.botPlayerId)?.id ?? '';
         const oppPlayer = boardState.players.find(p => p.id === oppId);
         if (!oppPlayer) continue;
-        const enemyUnits = oppPlayer.field.filter(id => {
+        const allEnemyUnits = [...oppPlayer.field, ...oppPlayer.base];
+        const validTargets = allEnemyUnits.filter(id => {
           const c = boardState.cards[id];
-          return c && c.zone === Zone.FIELD;
+          if (!c) return false;
+          if (damageEffect.targetLocation === 'BATTLEFIELD') return !!c.battlefieldId;
+          if (damageEffect.targetLocation === 'BASE') return !c.battlefieldId && c.zone === Zone.BASE;
+          return true; // ANY
         });
-        if (enemyUnits.length > 0) {
+        if (validTargets.length > 0) {
           return {
             type: 'PLAY_SPELL',
             cardId: sm.cardId!,
-            targetCardId: enemyUnits[0],
+            targetCardId: validTargets[0],
             energyRunes: sm.runeIdsForEnergy ?? [],
             powerRune: sm.runeIdForPower,
           };
@@ -262,22 +266,69 @@ export function executeBotAction(
         for (const kw of keywords) {
           dispatchBoardAction({ type: 'ADD_KEYWORD', playerId: botPlayerId, cardInstanceId: action.cardId, keyword: kw });
         }
-        // Accelerate: pay 1 extra energy to enter ready
+        // Accelerate: pay 1 energy (exhaust rune) + 1 power (recycle domain-matching rune)
         if (keywords.includes('ACCELERATE')) {
-          // Check if bot has a ready rune to pay
           const latestState = useGameStore.getState().boardState ?? boardState;
           const botPlayer = latestState.players?.find((p: any) => p.id === botPlayerId);
+          const cardDomains = def?.domains ?? [];
           if (botPlayer) {
-            const readyRune = botPlayer.runePool.find((id: string) => {
+            const readyRunes = botPlayer.runePool.filter((id: string) => {
               const r = latestState.cards[id];
               return r && r.status === 'READY';
             });
-            if (readyRune) {
-              dispatchBoardAction({ type: 'TAP_CARD', playerId: botPlayerId, cardInstanceId: readyRune });
+            // Find domain-matching rune for power (recycle)
+            const domainRune = readyRunes.find((id: string) => {
+              const r = latestState.cards[id];
+              if (!r) return false;
+              const runeDef = cardDefs.get(r.definitionId);
+              return runeDef?.domains?.some((d: any) => cardDomains.includes(d));
+            });
+            // Find another rune for energy (exhaust)
+            const energyRune = readyRunes.find((id: string) => id !== domainRune);
+            if (domainRune && energyRune) {
+              dispatchBoardAction({ type: 'TAP_CARD', playerId: botPlayerId, cardInstanceId: energyRune });
+              dispatchBoardAction({ type: 'RECYCLE_RUNE', playerId: botPlayerId, runeInstanceId: domainRune });
               dispatchBoardAction({ type: 'UNTAP_CARD', playerId: botPlayerId, cardInstanceId: action.cardId });
             }
-            // If can't pay, unit stays exhausted
+            // If can't pay both, unit stays exhausted
           }
+        }
+
+        // ETB triggers — route through chain so human can react
+        const etbEffects = parseUnitETBEffects(def.text);
+        const validEtb = etbEffects.filter(e => e.type !== 'OTHER');
+        if (validEtb.length > 0) {
+          // Pick targets for targeted ETBs
+          const targets: string[] = [];
+          for (const effect of validEtb) {
+            if (effect.targets > 0 && !effect.aoeScope) {
+              const latestState2 = useGameStore.getState().boardState ?? boardState;
+              const oppId = latestState2.players.find((p: any) => p.id !== botPlayerId)?.id ?? '';
+              const oppPlayer = latestState2.players.find((p: any) => p.id === oppId);
+              if (oppPlayer && (effect.type === 'DAMAGE' || effect.type === 'DEBUFF_MIGHT' || effect.type === 'KILL' || effect.type === 'STUN')) {
+                const enemies = [...oppPlayer.field, ...oppPlayer.base].filter((id: string) => {
+                  const c = latestState2.cards[id];
+                  if (!c) return false;
+                  if (effect.targetLocation === 'BATTLEFIELD') return !!c.battlefieldId;
+                  if (effect.targetLocation === 'BASE') return !c.battlefieldId;
+                  return true;
+                });
+                if (enemies.length > 0) targets.push(enemies[0]!);
+              } else if (effect.type === 'BUFF_MIGHT') {
+                const botPlayer2 = latestState2.players.find((p: any) => p.id === botPlayerId);
+                if (botPlayer2) {
+                  const friendlies = botPlayer2.field.filter((id: string) => latestState2.cards[id] && id !== action.cardId);
+                  if (friendlies.length > 0) targets.push(friendlies[0]!);
+                }
+              }
+            }
+          }
+
+          // Signal ETB to chain — GameBoard adds it and gives human priority to react
+          // We use the unit's cardId as the "spell" on the chain (its ETB ability)
+          useGameStore.setState({
+            botSpellPlayed: { cardId: action.cardId, targets, ownerId: botPlayerId },
+          });
         }
       }
       break;
@@ -290,53 +341,26 @@ export function executeBotAction(
       for (const runeId of action.energyRunes) {
         dispatchBoardAction({ type: 'TAP_CARD', playerId: botPlayerId, cardInstanceId: runeId });
       }
-      // Move to graveyard
+      // Move spell to graveyard (it shows in the chain visually)
       dispatchBoardAction({
         type: 'MOVE_CARD', playerId: botPlayerId, cardInstanceId: action.cardId,
         toZone: { playerId: botPlayerId, zone: Zone.GRAVEYARD },
       });
-      // Apply effects to target
-      if (action.targetCardId) {
-        const card = boardState.cards[action.cardId];
-        const def = card ? cardDefs.get(card.definitionId) : null;
-        if (def?.text) {
-          const effects = parseSpellEffects(def.text);
-          const tgt = boardState.cards[action.targetCardId];
-          for (const effect of effects) {
-            if (effect.targets === 0) continue;
-            switch (effect.type) {
-              case 'DAMAGE':
-                if (tgt) dispatchBoardAction({
-                  type: 'SET_DAMAGE', playerId: botPlayerId,
-                  cardInstanceId: action.targetCardId, damage: tgt.damage + effect.amount,
-                });
-                break;
-              case 'BUFF_MIGHT':
-              case 'ASSAULT':
-                if (tgt) dispatchBoardAction({
-                  type: 'SET_MIGHT_MODIFIER', playerId: botPlayerId,
-                  cardInstanceId: action.targetCardId, modifier: tgt.mightModifier + effect.amount,
-                });
-                break;
-              case 'DEBUFF_MIGHT':
-                if (tgt) dispatchBoardAction({
-                  type: 'SET_MIGHT_MODIFIER', playerId: botPlayerId,
-                  cardInstanceId: action.targetCardId, modifier: tgt.mightModifier - effect.amount,
-                });
-                break;
-              case 'STUN':
-                dispatchBoardAction({ type: 'ADD_STATUS_MARKER', playerId: botPlayerId, cardInstanceId: action.targetCardId, marker: 'STUNNED' });
-                dispatchBoardAction({ type: 'TAP_CARD', playerId: botPlayerId, cardInstanceId: action.targetCardId });
-                break;
-              case 'KILL':
-                if (tgt) dispatchBoardAction({
-                  type: 'MOVE_CARD', playerId: tgt.ownerId, cardInstanceId: action.targetCardId,
-                  toZone: { playerId: tgt.ownerId, zone: Zone.GRAVEYARD },
-                });
-                break;
-            }
-          }
-        }
+
+      // Add spell to chain via store signal — GameBoard picks this up,
+      // adds it to chainCards, and gives priority to the human to react.
+      // Effects are deferred until chain resolution (same as human spells).
+      const targets = action.targetCardId ? [action.targetCardId] : [];
+      useGameStore.setState({
+        botSpellPlayed: { cardId: action.cardId, targets, ownerId: botPlayerId },
+      });
+
+      // During a showdown, also notify board state (resets consecutive passes)
+      const currentState = useGameStore.getState().boardState;
+      if (currentState?.showdown && currentState.showdown.phase !== 'RESOLVING') {
+        dispatchBoardAction({
+          type: 'RESPOND_SHOWDOWN', playerId: botPlayerId, pass: false,
+        });
       }
       break;
     }
@@ -346,6 +370,14 @@ export function executeBotAction(
         toZone: { playerId: botPlayerId, zone: Zone.FIELD, battlefieldId: action.battlefieldId },
       });
       dispatchBoardAction({ type: 'TAP_CARD', playerId: botPlayerId, cardInstanceId: action.cardId });
+      // Auto-declare showdown when bot moves a unit to any battlefield
+      setTimeout(() => {
+        const st = useGameStore.getState().boardState;
+        if (!st || st.showdown) return;
+        dispatchBoardAction({
+          type: 'DECLARE_SHOWDOWN', playerId: botPlayerId, battlefieldId: action.battlefieldId,
+        });
+      }, 200);
       break;
     }
     case 'DECLARE_SHOWDOWN': {
@@ -366,3 +398,4 @@ export function executeBotAction(
     }
   }
 }
+

@@ -35,6 +35,8 @@ export interface GameStore {
   contextMenuCardId: string | null;
   onTargetSelect: ((cardId: string) => void) | null;
   chainPriorityPlayerId: string | null;
+  botChainPassCounter: number;
+  botSpellPlayed: { cardId: string; targets: string[]; ownerId: string } | null;
   soloMode: 'bot' | 'manual';
   gameMode: 'enforced' | 'free';
   devMode: boolean;
@@ -117,6 +119,8 @@ export const useGameStore = create<GameStore>((set, get) => ({
   contextMenuCardId: null,
   onTargetSelect: null,
   chainPriorityPlayerId: null,
+  botChainPassCounter: 0,
+  botSpellPlayed: null,
   soloMode: 'bot',
   gameMode: 'enforced',
   devMode: false,

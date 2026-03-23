@@ -586,6 +586,9 @@ function handleMulligan(state: BoardState, action: BoardAction & { type: 'MULLIG
 }
 
 function handleDeclareShowdown(state: BoardState, action: BoardAction & { type: 'DECLARE_SHOWDOWN' }): BoardState {
+  // Only one showdown at a time
+  if (state.showdown) return state;
+
   const playerIdx = getPlayerIndex(state, action.playerId);
   const otherIdx = playerIdx === 0 ? 1 : 0;
 
@@ -594,36 +597,49 @@ function handleDeclareShowdown(state: BoardState, action: BoardAction & { type: 
     attackingPlayerId: action.playerId,
     defendingPlayerId: state.players[otherIdx]!.id,
     phase: 'DECLARED' as const,
+    consecutivePasses: 0,
   };
 
   let newState: BoardState = {
     ...state,
     showdown,
-    priorityPlayerIndex: otherIdx, // defender gets priority to respond
+    priorityPlayerIndex: playerIdx, // attacker gets priority first
   };
 
-  return addLog(newState, playerIdx, `SHOWDOWN declared at ${action.battlefieldId}! ${state.players[otherIdx]!.name} may respond.`);
+  return addLog(newState, playerIdx, `SHOWDOWN declared at ${action.battlefieldId}! ${state.players[playerIdx]!.name} has priority.`);
 }
 
 function handleRespondShowdown(state: BoardState, action: BoardAction & { type: 'RESPOND_SHOWDOWN' }): BoardState {
   if (!state.showdown) return state;
   const playerIdx = getPlayerIndex(state, action.playerId);
+  const otherIdx = playerIdx === 0 ? 1 : 0;
 
   if (action.pass) {
-    // Defender passes — move to resolving
+    const newPasses = state.showdown.consecutivePasses + 1;
+
+    // Both players passed consecutively — move to resolving
+    if (newPasses >= 2) {
+      let newState: BoardState = {
+        ...state,
+        showdown: { ...state.showdown, phase: 'RESOLVING', consecutivePasses: newPasses },
+        priorityPlayerIndex: state.activePlayerIndex,
+      };
+      return addLog(newState, playerIdx, `${state.players[playerIdx]!.name} passes — showdown resolving.`);
+    }
+
+    // One player passed — give priority to the other player to react or also pass
     let newState: BoardState = {
       ...state,
-      showdown: { ...state.showdown, phase: 'RESOLVING' },
-      priorityPlayerIndex: state.activePlayerIndex,
+      showdown: { ...state.showdown, phase: 'RESPONDING', consecutivePasses: newPasses },
+      priorityPlayerIndex: otherIdx,
     };
-    return addLog(newState, playerIdx, `${state.players[playerIdx]!.name} passes — showdown resolving.`);
+    return addLog(newState, playerIdx, `${state.players[playerIdx]!.name} passes priority.`);
   } else {
-    // Defender played a reaction — priority goes back to attacker
-    const attackerIdx = getPlayerIndex(state, state.showdown.attackingPlayerId);
+    // Player played a reaction — reset consecutive passes, priority to other player
     let newState: BoardState = {
       ...state,
-      showdown: { ...state.showdown, phase: 'RESPONDING' },
-      priorityPlayerIndex: attackerIdx,
+      showdown: { ...state.showdown, phase: 'RESPONDING', consecutivePasses: 0 },
+      priorityPlayerIndex: otherIdx,
     };
     return addLog(newState, playerIdx, `${state.players[playerIdx]!.name} responds to showdown!`);
   }

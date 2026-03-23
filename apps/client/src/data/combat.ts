@@ -145,8 +145,8 @@ export function postCombatCleanup(
       if (assaultMatch) effectiveMight += parseInt(assaultMatch.split(' ')[1] ?? '1', 10);
     }
 
-    if (card.damage >= effectiveMight && effectiveMight > 0) {
-      // Dead — move to graveyard
+    if (effectiveMight <= 0 || card.damage >= effectiveMight) {
+      // Dead — move to graveyard (0 or negative might = auto-dead)
       actions.push({
         type: 'MOVE_CARD', playerId: card.ownerId, cardInstanceId: unitId,
         toZone: { playerId: card.ownerId, zone: Zone.GRAVEYARD },

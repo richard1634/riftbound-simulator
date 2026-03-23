@@ -28,7 +28,7 @@ function OverlappingCards({ cards, size }: {
   );
 }
 
-/** Rune pool — 2 rows of up to 6, uses CSS flex shrink to handle tight space */
+/** Rune pool — tiny cards, exhausted runes overlap to save space */
 function RunePoolCards({ cards, onRecycle }: { cards: any[]; onRecycle: (id: string) => void }) {
   if (cards.length === 0) return null;
 
@@ -37,27 +37,30 @@ function RunePoolCards({ cards, onRecycle }: { cards: any[]; onRecycle: (id: str
   const row2 = cards.slice(COLS);
 
   const renderCard = (c: any) => c && (
-    <div key={c.instanceId} style={{ position: 'relative', flexShrink: 1, minWidth: 30 }}>
-      <DraggableCard card={c} small />
+    <div key={c.instanceId} style={{
+      position: 'relative', flexShrink: 1, minWidth: 20,
+      // Exhausted runes overlap by using negative margin
+      marginRight: c.status === 'EXHAUSTED' ? -15 : 0,
+    }}>
+      <DraggableCard card={c} tiny />
       <button
         onClick={(e) => { e.stopPropagation(); onRecycle(c.instanceId); }}
         title="Recycle to rune deck"
         style={{
-          position: 'absolute', bottom: 4, left: '50%', transform: 'translateX(-50%)',
-          padding: '2px 8px', fontSize: 8, fontWeight: 700,
+          position: 'absolute', bottom: 2, left: '50%', transform: 'translateX(-50%)',
+          padding: '1px 5px', fontSize: 7, fontWeight: 700,
           background: 'rgba(142,68,173,0.85)', color: 'white',
-          border: '1px solid rgba(255,255,255,0.7)', borderRadius: 4,
-          cursor: 'pointer', backdropFilter: 'blur(2px)',
-          zIndex: 10,
+          border: '1px solid rgba(255,255,255,0.5)', borderRadius: 3,
+          cursor: 'pointer', zIndex: 10,
         }}
       >Recycle</button>
     </div>
   );
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 4, overflow: 'hidden' }}>
-      <div style={{ display: 'flex', gap: 4 }}>{row1.map(renderCard)}</div>
-      {row2.length > 0 && <div style={{ display: 'flex', gap: 4 }}>{row2.map(renderCard)}</div>}
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 2, overflow: 'visible' }}>
+      <div style={{ display: 'flex', gap: 2, alignItems: 'center' }}>{row1.map(renderCard)}</div>
+      {row2.length > 0 && <div style={{ display: 'flex', gap: 2, alignItems: 'center' }}>{row2.map(renderCard)}</div>}
     </div>
   );
 }

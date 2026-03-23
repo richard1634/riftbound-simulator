@@ -8,10 +8,11 @@ interface DraggableCardProps {
   card: FreePlayCardInstance;
   small?: boolean;
   medium?: boolean;
+  tiny?: boolean;
   hideImage?: boolean;
 }
 
-export function DraggableCard({ card, small, medium, hideImage }: DraggableCardProps) {
+export function DraggableCard({ card, small, medium, tiny, hideImage }: DraggableCardProps) {
   const { openContextMenu, dispatchBoardAction, boardState, playerIndex } = useGameStore();
   const devMode = useGameStore(s => s.devMode);
   const onTargetSelect = useGameStore(s => s.onTargetSelect);
@@ -70,6 +71,7 @@ export function DraggableCard({ card, small, medium, hideImage }: DraggableCardP
         card={card}
         small={small}
         medium={medium}
+        tiny={tiny}
         hideImage={hideImage}
         onClick={handleClick}
         onContextMenu={handleContextMenu}

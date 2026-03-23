@@ -40,22 +40,43 @@ function handleAccelerateClick(card: any, _def: CardDefinition) {
   const activeId = boardState.players[boardState.activePlayerIndex]?.id;
   if (card.ownerId !== activeId && !store.devMode) return;
 
-  // Accelerate costs 1 energy (exhaust a ready rune)
+  // Accelerate costs 1 energy (exhaust a rune) + 1 power (recycle a domain-matching rune)
   const owner = boardState.players.find((p: any) => p.id === card.ownerId);
   if (!owner) return;
+
+  const cardDef = store.cardDefs.get(card.definitionId);
+  const cardDomains = cardDef?.domains ?? [];
 
   const readyRunes = owner.runePool.filter((id: string) => {
     const r = boardState.cards[id];
     return r && r.status === 'READY';
   });
 
-  if (readyRunes.length < 1) {
-    alert('Not enough energy to Accelerate! Need 1 ready rune.');
+  // Find a domain-matching rune for power cost (recycle)
+  const domainRune = readyRunes.find((id: string) => {
+    const r = boardState.cards[id];
+    if (!r) return false;
+    const runeDef = store.cardDefs.get(r.definitionId);
+    return runeDef?.domains?.some((d: any) => cardDomains.includes(d));
+  });
+
+  // Find a different rune for energy cost (exhaust) — prefer non-domain rune
+  const energyRune = readyRunes.find((id: string) => id !== domainRune);
+
+  if (!domainRune) {
+    alert(`Not enough power to Accelerate! Need a ${cardDomains.join('/')} rune to recycle.`);
+    return;
+  }
+  if (!energyRune) {
+    alert('Not enough energy to Accelerate! Need 1 additional ready rune to exhaust.');
     return;
   }
 
-  // Auto-exhaust 1 rune for the cost
-  dispatchBoardAction({ type: 'TAP_CARD', playerId: card.ownerId, cardInstanceId: readyRunes[0]! });
+  // Pay energy: exhaust a rune
+  dispatchBoardAction({ type: 'TAP_CARD', playerId: card.ownerId, cardInstanceId: energyRune });
+
+  // Pay power: recycle a domain-matching rune
+  dispatchBoardAction({ type: 'RECYCLE_RUNE', playerId: card.ownerId, runeInstanceId: domainRune });
 
   // Ready the unit
   dispatchBoardAction({ type: 'UNTAP_CARD', playerId: card.ownerId, cardInstanceId: card.instanceId });
@@ -96,6 +117,7 @@ interface CardProps {
   card: FreePlayCardInstance;
   small?: boolean;
   medium?: boolean;
+  tiny?: boolean;
   hideImage?: boolean; // for opponent's hand (show card back)
   onClick?: (e: React.MouseEvent) => void;
   onDoubleClick?: (e: React.MouseEvent) => void;
@@ -103,14 +125,14 @@ interface CardProps {
   style?: React.CSSProperties;
 }
 
-export function Card({ card, small, medium, hideImage, onClick, onDoubleClick, onContextMenu, style }: CardProps) {
+export function Card({ card, small, medium, tiny, hideImage, onClick, onDoubleClick, onContextMenu, style }: CardProps) {
   const { getCardDef, setPreviewCard, onTargetSelect } = useGameStore();
   const def = getCardDef(card.definitionId);
 
   if (!def || card.faceDown || hideImage) {
     return (
       <div
-        style={{ ...cardStyles.base, ...(small ? cardStyles.small : medium ? cardStyles.medium : {}), ...cardStyles.back, ...style }}
+        style={{ ...cardStyles.base, ...(tiny ? cardStyles.tiny : small ? cardStyles.small : medium ? cardStyles.medium : {}), ...cardStyles.back, ...style }}
         onClick={onClick}
         onDoubleClick={onDoubleClick}
         onContextMenu={onContextMenu}
@@ -133,7 +155,7 @@ export function Card({ card, small, medium, hideImage, onClick, onDoubleClick, o
       data-card-id={card.instanceId}
       style={{
         ...cardStyles.base,
-        ...(small ? cardStyles.small : medium ? cardStyles.medium : {}),
+        ...(tiny ? cardStyles.tiny : small ? cardStyles.small : medium ? cardStyles.medium : {}),
         ...(isExhausted ? cardStyles.exhausted : {}),
         ...style,
       }}
@@ -167,14 +189,15 @@ export function Card({ card, small, medium, hideImage, onClick, onDoubleClick, o
         <div style={cardStyles.energyBadge}>{def.energyCost}</div>
       )}
 
-      {/* Might - top right */}
+      {/* Might - top right (includes keyword combat bonuses like Assault/Shield) */}
       {stats.effectiveMight !== null && (
         <div style={{
           ...cardStyles.mightBadge,
-          background: stats.gearMightBonus > 0 || stats.mightModifier > 0 ? '#27ae60'
+          background: stats.keywordMightBonus > 0 ? '#c0392b'
+            : stats.gearMightBonus > 0 || stats.mightModifier > 0 ? '#27ae60'
             : stats.mightModifier < 0 ? '#e74c3c' : '#3498db',
         }}>
-          {stats.effectiveMight}
+          {stats.effectiveMight + stats.keywordMightBonus}
         </div>
       )}
 
@@ -224,8 +247,8 @@ export function Card({ card, small, medium, hideImage, onClick, onDoubleClick, o
                     e.stopPropagation();
                     handleAccelerateClick(card, def);
                   }}
-                  title="Pay 1 energy to ready this unit"
-                >⚡ READY (1E)</button>
+                  title="Pay 1 energy + recycle 1 domain rune to ready this unit"
+                >⚡ READY (1E+1P)</button>
               );
             }
             return <span key={i} style={{ ...cardStyles.token, ...tokenStyle }}>{getTokenLabel(k)}</span>;
@@ -301,14 +324,14 @@ const cardStyles: Record<string, React.CSSProperties> = {
     transition: 'transform 0.15s',
     userSelect: 'none',
   },
+  tiny: { width: 55, height: 77 },
   small: { width: 90, height: 126 },
   medium: { width: 170, height: 238 },
   exhausted: {
     transform: 'rotate(90deg)',
     transformOrigin: 'center center',
-    // Compensate: 180x252 rotated = 252 wide, 180 tall. Diff = 72px, half = 36px
-    marginLeft: 36, marginRight: 36,
-    marginTop: -36, marginBottom: -36,
+    marginLeft: 18, marginRight: 18,
+    marginTop: -18, marginBottom: -18,
   },
   back: { overflow: 'hidden' },
   backImg: { width: '100%', height: '100%', objectFit: 'cover', display: 'block' },
@@ -344,7 +367,7 @@ const cardStyles: Record<string, React.CSSProperties> = {
     boxShadow: '0 2px 6px rgba(0,0,0,0.4)',
   },
   gearBadge: {
-    position: 'absolute', bottom: 28, right: 3, background: '#f39c12', borderRadius: 4,
+    position: 'absolute', bottom: '15%', right: 3, background: '#f39c12', borderRadius: 4,
     padding: '1px 5px', fontSize: 9, fontWeight: 700, color: '#000',
     border: '1px solid rgba(255,255,255,0.3)',
   },
@@ -355,8 +378,8 @@ const cardStyles: Record<string, React.CSSProperties> = {
     padding: '3px 8px',
   },
   tokenBar: {
-    position: 'absolute', bottom: 0, left: 0, right: 0, display: 'flex',
-    gap: 2, padding: 3, flexWrap: 'wrap', background: 'rgba(0,0,0,0.8)',
+    position: 'absolute', bottom: '25%', left: 0, right: 0, display: 'flex',
+    gap: 2, padding: 3, flexWrap: 'wrap', background: 'rgba(0,0,0,0.7)',
     justifyContent: 'center',
   },
   token: {
@@ -365,7 +388,7 @@ const cardStyles: Record<string, React.CSSProperties> = {
     border: '1px solid rgba(255,255,255,0.3)',
   },
   statusBar: {
-    position: 'absolute', top: 34, left: 0, right: 0, display: 'flex',
+    position: 'absolute', top: '35%', left: 0, right: 0, display: 'flex',
     gap: 3, padding: 3, flexWrap: 'wrap', justifyContent: 'center',
   },
   statusToken: {
@@ -374,17 +397,17 @@ const cardStyles: Record<string, React.CSSProperties> = {
     animation: 'targetPulse 2s ease-in-out infinite',
   },
   buffBadge: {
-    position: 'absolute', left: 3, bottom: 28, background: '#27ae60',
+    position: 'absolute', left: 3, bottom: '15%', background: '#27ae60',
     borderRadius: 4, padding: '1px 5px', fontSize: 8, fontWeight: 700,
     color: 'white', border: '1px solid rgba(255,255,255,0.3)',
   },
   debuffBadge: {
-    position: 'absolute', left: 3, bottom: 28, background: '#e74c3c',
+    position: 'absolute', left: 3, bottom: '15%', background: '#e74c3c',
     borderRadius: 4, padding: '1px 5px', fontSize: 8, fontWeight: 700,
     color: 'white', border: '1px solid rgba(255,255,255,0.3)',
   },
   counterBar: {
-    position: 'absolute', bottom: 20, left: 0, right: 0, display: 'flex',
+    position: 'absolute', bottom: '45%', left: 0, right: 0, display: 'flex',
     gap: 2, padding: 2, flexWrap: 'wrap', background: 'rgba(0,0,0,0.6)',
     justifyContent: 'center',
   },
