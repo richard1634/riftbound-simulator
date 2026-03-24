@@ -1,4 +1,5 @@
 import { CardType, Domain, Keyword, Rarity, SpellSpeed } from '../types/enums.js';
+import type { StructuredAbility } from '../effects/types.js';
 
 /**
  * Static card definition — describes a card template from the card database.
@@ -39,6 +40,9 @@ export interface CardDefinition {
   // Champion-specific
   readonly championName: string | null;
   readonly isSignature: boolean;
+
+  // Structured effects (replaces text-based parsing)
+  readonly structuredAbilities?: readonly StructuredAbility[];
 }
 
 /**

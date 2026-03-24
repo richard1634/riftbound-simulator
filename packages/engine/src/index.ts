@@ -55,10 +55,52 @@ export type {
   CardDefinition,
   KeywordInstance,
   AbilityDefinition,
-  AbilityCost,
+  AbilityCost as LegacyAbilityCost,
   EffectDefinition,
 } from './cards/types.js';
 export { CardRegistry } from './cards/registry.js';
+
+// Effects (structured effect resolution engine)
+export {
+  RIFTBOUND_KEYWORDS,
+  SELF_TARGET,
+  NO_TARGET,
+  singleTarget,
+  aoeTarget,
+  upToTarget,
+} from './effects/index.js';
+
+export type {
+  StructuredAbility, StructuredEffect, TriggerType, TargetSpec,
+  TargetType, TargetLocation, AoeScope, TargetFilter,
+  EffectCondition, ScalingExpr, AdditionalCost, RiftboundKeyword,
+  DamageEffect, BuffMightEffect, DebuffMightEffect, DoubleMightEffect,
+  HealEffect, KillEffect, StunEffect, ExhaustEffect, ReadyEffect, BonusDamageEffect,
+  BounceHandEffect, RecallBaseEffect, MoveEffect,
+  DrawEffect, DiscardEffect, CounterEffect, BanishEffect,
+  PredictEffect, VisionEffect, RevealEffect,
+  GrantKeywordEffect, RemoveKeywordEffect, AddStatusEffect, RemoveStatusEffect,
+  AddBuffEffect, SpendBuffEffect,
+  ChannelRuneEffect, ReadyRuneEffect, RecycleRuneEffect, GainXpEffect, ScoreEffect, CostModifierEffect,
+  CreateUnitTokenEffect, CreateGearTokenEffect, CreateBattlefieldTokenEffect, AttachEquipmentEffect,
+  AuraEffect, TransformEffect,
+  SequenceEffect, ConditionalEffect, RepeatEffect, ChooseEffect, ChooseOption, ReplacementEffect,
+  ManualEffect,
+  AbilityCost as EffectAbilityCost,
+} from './effects/index.js';
+
+export type { EffectContext } from './effects/index.js';
+export { createEffectContext } from './effects/index.js';
+
+export type { EffectResult, PendingTargetRequest, PendingChoiceRequest } from './effects/index.js';
+export { emptyResult, actionsResult, mergeResults } from './effects/index.js';
+
+export { resolveAbility, resolveEffectList, findAbilitiesForTrigger, resolveEffect } from './effects/index.js';
+export { resolveTargets, expandAoeTargets, getValidTargets } from './effects/index.js';
+export { evaluateScaling, resolveAmount } from './effects/index.js';
+export { evaluateCondition } from './effects/index.js';
+
+export type { ResolverBoardState, ResolverPlayerState, ResolverCardInstance, ResolverBattlefieldState, ResolverAction } from './effects/board-types.js';
 
 // State helpers
 export {

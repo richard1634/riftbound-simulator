@@ -1,0 +1,595 @@
+import { Zone, CardStatus } from '../types/enums.js';
+import type { ResolverAction } from './board-types.js';
+import type {
+  StructuredEffect,
+  DamageEffect, BuffMightEffect, DebuffMightEffect, DoubleMightEffect,
+  HealEffect, KillEffect, StunEffect, ExhaustEffect, ReadyEffect,
+  BounceHandEffect, RecallBaseEffect, MoveEffect,
+  DrawEffect, DiscardEffect, CounterEffect, BanishEffect,
+  GrantKeywordEffect, RemoveKeywordEffect, AddStatusEffect, RemoveStatusEffect,
+  AddBuffEffect, SpendBuffEffect,
+  ChannelRuneEffect, ReadyRuneEffect, ScoreEffect,
+  CreateUnitTokenEffect, CreateGearTokenEffect,
+  SequenceEffect, ConditionalEffect, RepeatEffect, ChooseEffect,
+} from './types.js';
+import type { EffectContext } from './context.js';
+import type { EffectResult } from './result.js';
+import { actionsResult, emptyResult, mergeResults } from './result.js';
+import { resolveTargets } from './targeting.js';
+import { resolveAmount, evaluateScaling } from './scaling.js';
+import { evaluateCondition } from './conditions.js';
+
+// ════════════════════════════════════════════════════════════════════
+// Main resolver dispatch
+// ════════════════════════════════════════════════════════════════════
+
+export function resolveEffect(effect: StructuredEffect, ctx: EffectContext): EffectResult {
+  switch (effect.type) {
+    // Combat
+    case 'DAMAGE': return resolveDamage(effect, ctx);
+    case 'BUFF_MIGHT': return resolveBuffMight(effect, ctx);
+    case 'DEBUFF_MIGHT': return resolveDebuffMight(effect, ctx);
+    case 'DOUBLE_MIGHT': return resolveDoubleMight(effect, ctx);
+    case 'HEAL': return resolveHeal(effect, ctx);
+    case 'KILL': return resolveKill(effect, ctx);
+    case 'STUN': return resolveStun(effect, ctx);
+    case 'EXHAUST': return resolveExhaust(effect, ctx);
+    case 'READY': return resolveReady(effect, ctx);
+    case 'BONUS_DAMAGE': return emptyResult(); // Tracked as state, not action
+
+    // Movement
+    case 'BOUNCE_HAND': return resolveBounceHand(effect, ctx);
+    case 'RECALL_BASE': return resolveRecallBase(effect, ctx);
+    case 'MOVE': return resolveMove(effect, ctx);
+
+    // Card flow
+    case 'DRAW': return resolveDraw(effect, ctx);
+    case 'DISCARD': return resolveDiscard(effect, ctx);
+    case 'COUNTER': return resolveCounter(effect, ctx);
+    case 'BANISH': return resolveBanish(effect, ctx);
+    case 'PREDICT': return emptyResult(); // UI-driven
+    case 'VISION': return emptyResult(); // UI-driven
+    case 'REVEAL': return emptyResult(); // UI-driven
+
+    // Keywords & status
+    case 'GRANT_KEYWORD': return resolveGrantKeyword(effect, ctx);
+    case 'REMOVE_KEYWORD': return resolveRemoveKeyword(effect, ctx);
+    case 'ADD_STATUS': return resolveAddStatus(effect, ctx);
+    case 'REMOVE_STATUS': return resolveRemoveStatus(effect, ctx);
+    case 'ADD_BUFF': return resolveAddBuff(effect, ctx);
+    case 'SPEND_BUFF': return resolveSpendBuff(effect, ctx);
+
+    // Resources
+    case 'CHANNEL_RUNE': return resolveChannelRune(effect, ctx);
+    case 'READY_RUNE': return resolveReadyRune(effect, ctx);
+    case 'RECYCLE_RUNE': return emptyResult(); // Handled by cost system
+    case 'GAIN_XP': return emptyResult(); // XP tracked externally
+    case 'SCORE': return resolveScore(effect, ctx);
+    case 'COST_MODIFIER': return emptyResult(); // Tracked as state
+
+    // Creation
+    case 'CREATE_UNIT_TOKEN': return resolveCreateUnitToken(effect, ctx);
+    case 'CREATE_GEAR_TOKEN': return resolveCreateGearToken(effect, ctx);
+    case 'CREATE_BATTLEFIELD_TOKEN': return emptyResult(); // Special handling needed
+    case 'ATTACH_EQUIPMENT': return emptyResult(); // UI-driven
+
+    // Persistent
+    case 'AURA': return emptyResult(); // Computed as derived state
+    case 'TRANSFORM': return emptyResult(); // Complex state change
+
+    // Composite
+    case 'SEQUENCE': return resolveSequence(effect, ctx);
+    case 'CONDITIONAL': return resolveConditional(effect, ctx);
+    case 'REPEAT': return resolveRepeat(effect, ctx);
+    case 'CHOOSE': return resolveChoose(effect, ctx);
+    case 'REPLACEMENT': return emptyResult(); // Registered as state-based check
+
+    // Fallback
+    case 'MANUAL': return actionsResult([], [`Manual: ${effect.description}`]);
+
+    default:
+      return emptyResult();
+  }
+}
+
+// ════════════════════════════════════════════════════════════════════
+// Combat handlers
+// ════════════════════════════════════════════════════════════════════
+
+function resolveDamage(effect: DamageEffect, ctx: EffectContext): EffectResult {
+  const targets = resolveTargets(effect.target, ctx);
+  const totalAmount = resolveAmount(effect.amount, ctx);
+  const actions: ResolverAction[] = [];
+  const log: string[] = [];
+
+  if (effect.splitAmong && targets.length > 0) {
+    const perTarget = Math.floor(totalAmount / targets.length);
+    for (const targetId of targets) {
+      const card = ctx.boardState.cards[targetId];
+      if (!card) continue;
+      actions.push({
+        type: 'SET_DAMAGE', playerId: ctx.sourceOwnerId,
+        cardInstanceId: targetId, damage: card.damage + perTarget,
+      });
+    }
+    log.push(`Deal ${totalAmount} damage split among ${targets.length} targets`);
+  } else {
+    for (const targetId of targets) {
+      const card = ctx.boardState.cards[targetId];
+      if (!card) continue;
+      actions.push({
+        type: 'SET_DAMAGE', playerId: ctx.sourceOwnerId,
+        cardInstanceId: targetId, damage: card.damage + totalAmount,
+      });
+    }
+    log.push(`Deal ${totalAmount} damage to ${targets.length} target(s)`);
+  }
+
+  return actionsResult(actions, log);
+}
+
+function resolveBuffMight(effect: BuffMightEffect, ctx: EffectContext): EffectResult {
+  const targets = resolveTargets(effect.target, ctx);
+  const amount = resolveAmount(effect.amount, ctx);
+  const actions: ResolverAction[] = [];
+
+  for (const targetId of targets) {
+    const card = ctx.boardState.cards[targetId];
+    if (!card) continue;
+    actions.push({
+      type: 'SET_MIGHT_MODIFIER', playerId: ctx.sourceOwnerId,
+      cardInstanceId: targetId, modifier: card.mightModifier + amount,
+    });
+  }
+
+  return actionsResult(actions, [`+${amount} Might to ${targets.length} target(s)`]);
+}
+
+function resolveDebuffMight(effect: DebuffMightEffect, ctx: EffectContext): EffectResult {
+  const targets = resolveTargets(effect.target, ctx);
+  const amount = resolveAmount(effect.amount, ctx);
+  const actions: ResolverAction[] = [];
+
+  for (const targetId of targets) {
+    const card = ctx.boardState.cards[targetId];
+    if (!card) continue;
+    const def = ctx.cardDefs.get(card.definitionId);
+
+    let newModifier = card.mightModifier - amount;
+    if (effect.minimumMight != null && def) {
+      const baseMight = def.might ?? 0;
+      const effectiveAfter = baseMight + newModifier + card.gearMightBonus;
+      if (effectiveAfter < effect.minimumMight) {
+        newModifier = effect.minimumMight - baseMight - card.gearMightBonus;
+      }
+    }
+
+    actions.push({
+      type: 'SET_MIGHT_MODIFIER', playerId: ctx.sourceOwnerId,
+      cardInstanceId: targetId, modifier: newModifier,
+    });
+  }
+
+  return actionsResult(actions, [`-${amount} Might to ${targets.length} target(s)`]);
+}
+
+function resolveDoubleMight(effect: DoubleMightEffect, ctx: EffectContext): EffectResult {
+  const targets = resolveTargets(effect.target, ctx);
+  const actions: ResolverAction[] = [];
+
+  for (const targetId of targets) {
+    const card = ctx.boardState.cards[targetId];
+    if (!card) continue;
+    const def = ctx.cardDefs.get(card.definitionId);
+    const currentMight = (def?.might ?? 0) + card.mightModifier + card.gearMightBonus;
+    actions.push({
+      type: 'SET_MIGHT_MODIFIER', playerId: ctx.sourceOwnerId,
+      cardInstanceId: targetId, modifier: card.mightModifier + currentMight,
+    });
+  }
+
+  return actionsResult(actions, [`Double Might`]);
+}
+
+function resolveHeal(effect: HealEffect, ctx: EffectContext): EffectResult {
+  const targets = resolveTargets(effect.target, ctx);
+  const actions: ResolverAction[] = [];
+
+  for (const targetId of targets) {
+    const card = ctx.boardState.cards[targetId];
+    if (!card || card.damage <= 0) continue;
+    const newDamage = effect.amount === 0 ? 0 : Math.max(0, card.damage - effect.amount);
+    actions.push({
+      type: 'SET_DAMAGE', playerId: ctx.sourceOwnerId,
+      cardInstanceId: targetId, damage: newDamage,
+    });
+  }
+
+  return actionsResult(actions, [`Heal ${targets.length} target(s)`]);
+}
+
+function resolveKill(effect: KillEffect, ctx: EffectContext): EffectResult {
+  const targets = resolveTargets(effect.target, ctx);
+  const actions: ResolverAction[] = [];
+
+  for (const targetId of targets) {
+    const card = ctx.boardState.cards[targetId];
+    if (!card) continue;
+    actions.push({
+      type: 'MOVE_CARD', playerId: card.ownerId,
+      cardInstanceId: targetId,
+      toZone: { playerId: card.ownerId, zone: Zone.GRAVEYARD },
+    });
+  }
+
+  return actionsResult(actions, [`Kill ${targets.length} target(s)`]);
+}
+
+function resolveStun(effect: StunEffect, ctx: EffectContext): EffectResult {
+  const targets = resolveTargets(effect.target, ctx);
+  const actions: ResolverAction[] = [];
+
+  for (const targetId of targets) {
+    actions.push({
+      type: 'ADD_STATUS_MARKER', playerId: ctx.sourceOwnerId,
+      cardInstanceId: targetId, marker: 'STUNNED',
+    });
+    actions.push({
+      type: 'TAP_CARD', playerId: ctx.sourceOwnerId,
+      cardInstanceId: targetId,
+    });
+  }
+
+  return actionsResult(actions, [`Stun ${targets.length} target(s)`]);
+}
+
+function resolveExhaust(effect: ExhaustEffect, ctx: EffectContext): EffectResult {
+  const targets = resolveTargets(effect.target, ctx);
+  const actions: ResolverAction[] = targets.map(targetId => ({
+    type: 'TAP_CARD' as const, playerId: ctx.sourceOwnerId, cardInstanceId: targetId,
+  }));
+  return actionsResult(actions);
+}
+
+function resolveReady(effect: ReadyEffect, ctx: EffectContext): EffectResult {
+  const targets = resolveTargets(effect.target, ctx);
+  const actions: ResolverAction[] = targets.map(targetId => ({
+    type: 'UNTAP_CARD' as const, playerId: ctx.sourceOwnerId, cardInstanceId: targetId,
+  }));
+  return actionsResult(actions);
+}
+
+// ════════════════════════════════════════════════════════════════════
+// Movement handlers
+// ════════════════════════════════════════════════════════════════════
+
+function resolveBounceHand(effect: BounceHandEffect, ctx: EffectContext): EffectResult {
+  const targets = resolveTargets(effect.target, ctx);
+  const actions: ResolverAction[] = [];
+
+  for (const targetId of targets) {
+    const card = ctx.boardState.cards[targetId];
+    if (!card) continue;
+    actions.push({
+      type: 'MOVE_CARD', playerId: card.ownerId,
+      cardInstanceId: targetId,
+      toZone: { playerId: card.ownerId, zone: Zone.HAND },
+    });
+  }
+
+  return actionsResult(actions, [`Return ${targets.length} to hand`]);
+}
+
+function resolveRecallBase(effect: RecallBaseEffect, ctx: EffectContext): EffectResult {
+  const targets = resolveTargets(effect.target, ctx);
+  const actions: ResolverAction[] = [];
+
+  for (const targetId of targets) {
+    const card = ctx.boardState.cards[targetId];
+    if (!card) continue;
+    actions.push({
+      type: 'MOVE_CARD', playerId: card.ownerId,
+      cardInstanceId: targetId,
+      toZone: { playerId: card.ownerId, zone: Zone.FIELD },
+    });
+  }
+
+  return actionsResult(actions, [`Recall ${targets.length} to base`]);
+}
+
+function resolveMove(effect: MoveEffect, ctx: EffectContext): EffectResult {
+  const targets = resolveTargets(effect.target, ctx);
+  const actions: ResolverAction[] = [];
+
+  for (const targetId of targets) {
+    const card = ctx.boardState.cards[targetId];
+    if (!card) continue;
+    const zone = effect.destination === 'BASE' ? Zone.FIELD
+      : effect.destination === 'HAND' ? Zone.HAND
+      : effect.destination === 'GRAVEYARD' ? Zone.GRAVEYARD
+      : effect.destination === 'DECK' ? Zone.DECK
+      : Zone.FIELD;
+
+    actions.push({
+      type: 'MOVE_CARD', playerId: card.ownerId,
+      cardInstanceId: targetId,
+      toZone: {
+        playerId: card.ownerId,
+        zone,
+        battlefieldId: effect.destinationBattlefieldId ?? undefined,
+      },
+    });
+  }
+
+  return actionsResult(actions);
+}
+
+// ════════════════════════════════════════════════════════════════════
+// Card flow handlers
+// ════════════════════════════════════════════════════════════════════
+
+function resolveDraw(effect: DrawEffect, ctx: EffectContext): EffectResult {
+  const count = resolveAmount(effect.count, ctx);
+  const actions: ResolverAction[] = [];
+
+  if (effect.player === 'CONTROLLER' || effect.player === 'BOTH') {
+    actions.push({ type: 'DRAW_CARD', playerId: ctx.sourceOwnerId, count });
+  }
+  if (effect.player === 'OPPONENT' || effect.player === 'BOTH') {
+    const oppId = ctx.boardState.players.find(p => p.id !== ctx.sourceOwnerId)?.id;
+    if (oppId) actions.push({ type: 'DRAW_CARD', playerId: oppId, count });
+  }
+
+  return actionsResult(actions, [`Draw ${count}`]);
+}
+
+function resolveDiscard(effect: DiscardEffect, _ctx: EffectContext): EffectResult {
+  // Discard is UI-driven (player picks cards) — return empty for now
+  return actionsResult([], [`Discard ${effect.count}`]);
+}
+
+function resolveCounter(_effect: CounterEffect, _ctx: EffectContext): EffectResult {
+  // Counter is handled by the chain system, not the effect resolver
+  return actionsResult([], ['Counter a spell']);
+}
+
+function resolveBanish(effect: BanishEffect, ctx: EffectContext): EffectResult {
+  const targets = resolveTargets(effect.target, ctx);
+  const actions: ResolverAction[] = [];
+
+  for (const targetId of targets) {
+    actions.push({
+      type: 'REMOVE_CARD', playerId: ctx.sourceOwnerId,
+      cardInstanceId: targetId,
+    });
+  }
+
+  return actionsResult(actions, [`Banish ${targets.length} target(s)`]);
+}
+
+// ════════════════════════════════════════════════════════════════════
+// Keyword & status handlers
+// ════════════════════════════════════════════════════════════════════
+
+function resolveGrantKeyword(effect: GrantKeywordEffect, ctx: EffectContext): EffectResult {
+  const targets = resolveTargets(effect.target, ctx);
+  const keyword = effect.value != null ? `${effect.keyword} ${effect.value}` : effect.keyword;
+  const actions: ResolverAction[] = targets.map(targetId => ({
+    type: 'ADD_KEYWORD' as const,
+    playerId: ctx.sourceOwnerId,
+    cardInstanceId: targetId,
+    keyword,
+  }));
+  return actionsResult(actions, [`Grant ${keyword}`]);
+}
+
+function resolveRemoveKeyword(effect: RemoveKeywordEffect, ctx: EffectContext): EffectResult {
+  const targets = resolveTargets(effect.target, ctx);
+  const actions: ResolverAction[] = targets.map(targetId => ({
+    type: 'REMOVE_KEYWORD' as const,
+    playerId: ctx.sourceOwnerId,
+    cardInstanceId: targetId,
+    keyword: effect.keyword,
+  }));
+  return actionsResult(actions);
+}
+
+function resolveAddStatus(effect: AddStatusEffect, ctx: EffectContext): EffectResult {
+  const targets = resolveTargets(effect.target, ctx);
+  const actions: ResolverAction[] = targets.map(targetId => ({
+    type: 'ADD_STATUS_MARKER' as const,
+    playerId: ctx.sourceOwnerId,
+    cardInstanceId: targetId,
+    marker: effect.marker,
+  }));
+  return actionsResult(actions);
+}
+
+function resolveRemoveStatus(effect: RemoveStatusEffect, ctx: EffectContext): EffectResult {
+  const targets = resolveTargets(effect.target, ctx);
+  const actions: ResolverAction[] = targets.map(targetId => ({
+    type: 'REMOVE_STATUS_MARKER' as const,
+    playerId: ctx.sourceOwnerId,
+    cardInstanceId: targetId,
+    marker: effect.marker,
+  }));
+  return actionsResult(actions);
+}
+
+function resolveAddBuff(effect: AddBuffEffect, ctx: EffectContext): EffectResult {
+  const targets = resolveTargets(effect.target, ctx);
+  const actions: ResolverAction[] = [];
+  for (const targetId of targets) {
+    const card = ctx.boardState.cards[targetId];
+    if (!card) continue;
+    // Only add buff if not already buffed
+    if (card.mightModifier <= 0) {
+      actions.push({
+        type: 'SET_MIGHT_MODIFIER', playerId: ctx.sourceOwnerId,
+        cardInstanceId: targetId, modifier: card.mightModifier + 1,
+      });
+    }
+  }
+  return actionsResult(actions, ['Add buff']);
+}
+
+function resolveSpendBuff(effect: SpendBuffEffect, ctx: EffectContext): EffectResult {
+  const targets = resolveTargets(effect.target, ctx);
+  const actions: ResolverAction[] = [];
+  for (const targetId of targets) {
+    const card = ctx.boardState.cards[targetId];
+    if (!card || card.mightModifier <= 0) continue;
+    const spent = effect.count === 'ALL' ? card.mightModifier : Math.min(effect.count, card.mightModifier);
+    actions.push({
+      type: 'SET_MIGHT_MODIFIER', playerId: ctx.sourceOwnerId,
+      cardInstanceId: targetId, modifier: card.mightModifier - spent,
+    });
+  }
+  return actionsResult(actions, ['Spend buff']);
+}
+
+// ════════════════════════════════════════════════════════════════════
+// Resource handlers
+// ════════════════════════════════════════════════════════════════════
+
+function resolveChannelRune(effect: ChannelRuneEffect, ctx: EffectContext): EffectResult {
+  const actions: ResolverAction[] = [{
+    type: 'DRAW_RUNE', playerId: ctx.sourceOwnerId, count: effect.count,
+  }];
+  // If exhausted, tap the channeled runes after drawing
+  // (this is handled by the game flow, not individual actions)
+  return actionsResult(actions, [`Channel ${effect.count} rune(s)`]);
+}
+
+function resolveReadyRune(effect: ReadyRuneEffect, ctx: EffectContext): EffectResult {
+  const player = ctx.boardState.players.find(p => p.id === ctx.sourceOwnerId);
+  if (!player) return emptyResult();
+
+  const exhaustedRunes = player.runePool.filter(id => {
+    const card = ctx.boardState.cards[id];
+    return card && card.status === CardStatus.EXHAUSTED;
+  });
+
+  const count = Math.min(effect.count, exhaustedRunes.length);
+  const actions: ResolverAction[] = exhaustedRunes.slice(0, count).map(id => ({
+    type: 'UNTAP_CARD' as const, playerId: ctx.sourceOwnerId, cardInstanceId: id,
+  }));
+
+  return actionsResult(actions, [`Ready ${count} rune(s)`]);
+}
+
+function resolveScore(effect: ScoreEffect, ctx: EffectContext): EffectResult {
+  const amount = resolveAmount(effect.amount, ctx);
+  const targetPlayerId = effect.player === 'CONTROLLER' ? ctx.sourceOwnerId
+    : ctx.boardState.players.find(p => p.id !== ctx.sourceOwnerId)?.id;
+  if (!targetPlayerId) return emptyResult();
+
+  const player = ctx.boardState.players.find(p => p.id === targetPlayerId);
+  if (!player) return emptyResult();
+
+  const actions: ResolverAction[] = [{
+    type: 'SET_SCORE',
+    playerId: ctx.sourceOwnerId,
+    targetPlayerId,
+    score: player.score + amount,
+  }];
+
+  return actionsResult(actions, [`Score ${amount} point(s)`]);
+}
+
+// ════════════════════════════════════════════════════════════════════
+// Creation handlers
+// ════════════════════════════════════════════════════════════════════
+
+function resolveCreateUnitToken(effect: CreateUnitTokenEffect, ctx: EffectContext): EffectResult {
+  const count = resolveAmount(effect.count, ctx);
+  const actions: ResolverAction[] = [];
+
+  const zone = effect.destination === 'BASE' ? Zone.FIELD : Zone.FIELD;
+  const battlefieldId = effect.destination === 'HERE' ? (ctx.battlefieldId ?? undefined) : undefined;
+
+  for (let i = 0; i < count; i++) {
+    // We need a token definition ID — use a convention like "token-{name}-{might}"
+    const tokenDefId = `token-${effect.tokenName.toLowerCase().replace(/\s+/g, '-')}-${effect.might}`;
+    actions.push({
+      type: 'CREATE_TOKEN',
+      playerId: ctx.sourceOwnerId,
+      definitionId: tokenDefId,
+      toZone: { playerId: ctx.sourceOwnerId, zone, battlefieldId },
+    });
+  }
+
+  return actionsResult(actions, [`Create ${count} ${effect.tokenName} token(s)`]);
+}
+
+function resolveCreateGearToken(effect: CreateGearTokenEffect, ctx: EffectContext): EffectResult {
+  const actions: ResolverAction[] = [];
+
+  for (let i = 0; i < effect.count; i++) {
+    const tokenDefId = `token-${effect.tokenName.toLowerCase().replace(/\s+/g, '-')}`;
+    actions.push({
+      type: 'CREATE_TOKEN',
+      playerId: ctx.sourceOwnerId,
+      definitionId: tokenDefId,
+      toZone: { playerId: ctx.sourceOwnerId, zone: Zone.FIELD },
+    });
+  }
+
+  return actionsResult(actions, [`Create ${effect.count} ${effect.tokenName} token(s)`]);
+}
+
+// ════════════════════════════════════════════════════════════════════
+// Composite handlers
+// ════════════════════════════════════════════════════════════════════
+
+function resolveSequence(effect: SequenceEffect, ctx: EffectContext): EffectResult {
+  const results: EffectResult[] = [];
+  for (const step of effect.steps) {
+    const result = resolveEffect(step, ctx);
+    results.push(result);
+    // If a step needs targets, stop and return the pending request
+    if (result.pendingTargets || result.pendingChoice) {
+      return mergeResults(...results);
+    }
+  }
+  return mergeResults(...results);
+}
+
+function resolveConditional(effect: ConditionalEffect, ctx: EffectContext): EffectResult {
+  const conditionMet = evaluateCondition(effect.condition, ctx);
+  const branch = conditionMet ? effect.then : effect.else;
+  if (!branch) return emptyResult();
+
+  const results: EffectResult[] = [];
+  for (const step of branch) {
+    results.push(resolveEffect(step, ctx));
+  }
+  return mergeResults(...results);
+}
+
+function resolveRepeat(effect: RepeatEffect, ctx: EffectContext): EffectResult {
+  const count = evaluateScaling(effect.count, ctx);
+  const results: EffectResult[] = [];
+
+  for (let i = 0; i < count; i++) {
+    for (const step of effect.effects) {
+      results.push(resolveEffect(step, ctx));
+    }
+  }
+
+  return mergeResults(...results);
+}
+
+function resolveChoose(effect: ChooseEffect, ctx: EffectContext): EffectResult {
+  // Return a pending choice for the UI to resolve
+  return {
+    actions: [],
+    pendingTargets: null,
+    pendingChoice: {
+      options: effect.options,
+      uniquePerTurn: effect.uniquePerTurn,
+      alreadyChosen: ctx.chosenThisTurn,
+    },
+    log: ['Choose one'],
+  };
+}
