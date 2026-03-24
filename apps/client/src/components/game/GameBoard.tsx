@@ -12,6 +12,7 @@ import { useSoloTestMode } from './SoloTestMode.js';
 import { parseSpellEffects, totalTargetsNeeded, isCounterSpell, parseInnateKeywords, parseUnitETBEffects } from '../../data/spellParser.js';
 import type { SpellEffect } from '../../data/spellParser.js';
 import { resolveCombat as resolveCombatFn, postCombatCleanup } from '../../data/combat.js';
+import { resolveCardEffects, hasStructuredAbilities } from '../../data/effectBridge.js';
 
 function parseDropZoneId(id: string): { playerId: string; zone: Zone; battlefieldId?: string } | null {
   if (id.startsWith('bf-')) {
@@ -663,121 +664,117 @@ export function GameBoard() {
         type: 'TAP_CARD', playerId: cardOwnerId, cardInstanceId: cardId,
       });
 
-      // Auto-apply innate keywords from the card's text
+      // Apply innate keywords + ETB effects via structured engine or legacy parser
       if (def?.text && def.cardType === 'UNIT') {
-        const innateKeywords = parseInnateKeywords(def.text);
-        for (const kw of innateKeywords) {
-          dispatchBoardAction({
-            type: 'ADD_KEYWORD', playerId: cardOwnerId,
-            cardInstanceId: cardId, keyword: kw,
+        const cardDefs = useGameStore.getState().cardDefs;
+
+        // ── Apply innate keywords (ALWAYS trigger) ──
+        if (hasStructuredAbilities(cardDefs, def.id, 'ALWAYS')) {
+          const kwResult = resolveCardEffects({
+            boardState: useGameStore.getState().boardState!,
+            cardDefs, sourceCardId: cardId, sourceOwnerId: cardOwnerId,
+            triggerKind: 'ALWAYS',
           });
+          for (const action of kwResult.actions) dispatchBoardAction(action);
+        } else {
+          // Legacy: parse keywords from text
+          const innateKeywords = parseInnateKeywords(def.text);
+          for (const kw of innateKeywords) {
+            dispatchBoardAction({ type: 'ADD_KEYWORD', playerId: cardOwnerId, cardInstanceId: cardId, keyword: kw });
+          }
         }
 
-        // Accelerate: card enters exhausted, player must click ACCEL token to pay and ready
-
-        // ETB triggers: "When you play me, [effect]" — only when played from hand
+        // ── ETB triggers — only when played from hand ──
         if (isFromHand) {
           try {
-            const etbEffects = parseUnitETBEffects(def!.text);
-            const validEtb = etbEffects.filter(e => e.type !== 'OTHER');
-            if (validEtb.length > 0) {
-              gameLog(`ETB: ${def!.name} — ${validEtb.map(e => e.description).join(', ')}`);
+            const currentState = useGameStore.getState().boardState!;
 
-              // Apply AoE ETBs
-              for (const effect of validEtb.filter(e => e.aoeScope)) {
-                const currentState = useGameStore.getState().boardState;
-                if (!currentState) continue;
-                for (const [uid, ucard] of Object.entries(currentState.cards)) {
-                  if (ucard.zone !== Zone.FIELD && ucard.zone !== Zone.BASE) continue;
-                  const udef = getCardDef(ucard.definitionId);
-                  if (!udef || udef.cardType !== 'UNIT') continue;
-                  const isOwn = ucard.ownerId === cardOwnerId;
-                  let match = false;
-                  switch (effect.aoeScope) {
-                    case 'ALL_FRIENDLY': match = isOwn; break;
-                    case 'ALL_ENEMY': match = !isOwn; break;
-                    case 'ALL_UNITS': match = true; break;
-                    case 'ALL_ENEMY_AT_BF': match = !isOwn; break;
-                    case 'ALL_FRIENDLY_AT_BF': match = isOwn; break;
-                    case 'ALL_UNITS_AT_BF': match = true; break;
-                  }
-                  if (match) {
-                    if (effect.type === 'DEBUFF_MIGHT') {
-                      let newMod = ucard.mightModifier - effect.amount;
-                      if (effect.minimumMight != null) {
-                        const baseMight = udef.might ?? 0;
-                        if (baseMight + newMod + ucard.gearMightBonus < effect.minimumMight) {
-                          newMod = effect.minimumMight - baseMight - ucard.gearMightBonus;
-                        }
-                      }
-                      dispatchBoardAction({ type: 'SET_MIGHT_MODIFIER', playerId: cardOwnerId, cardInstanceId: uid, modifier: newMod });
-                    } else if (effect.type === 'BUFF_MIGHT') {
-                      dispatchBoardAction({ type: 'SET_MIGHT_MODIFIER', playerId: cardOwnerId, cardInstanceId: uid, modifier: ucard.mightModifier + effect.amount });
-                    } else if (effect.type === 'DAMAGE') {
-                      const amt = effect.amount === -1 ? (udef.might ?? 0) + ucard.mightModifier + ucard.gearMightBonus : effect.amount;
-                      dispatchBoardAction({ type: 'SET_DAMAGE', playerId: cardOwnerId, cardInstanceId: uid, damage: ucard.damage + amt });
-                    } else if (effect.type === 'STUN') {
-                      dispatchBoardAction({ type: 'ADD_STATUS_MARKER', playerId: cardOwnerId, cardInstanceId: uid, marker: 'STUNNED' });
-                      dispatchBoardAction({ type: 'TAP_CARD', playerId: cardOwnerId, cardInstanceId: uid });
-                    }
-                  }
-                }
+            if (hasStructuredAbilities(cardDefs, def.id, 'ETB')) {
+              // New engine path
+              const result = resolveCardEffects({
+                boardState: currentState, cardDefs,
+                sourceCardId: cardId, sourceOwnerId: cardOwnerId,
+                triggerKind: 'ETB',
+              });
+
+              if (result.log.length > 0) {
+                gameLog(`ETB: ${def.name} — ${result.log.join(', ')}`);
               }
 
-              // Apply non-targeted ETBs (draw, etc)
-              for (const effect of validEtb.filter(e => e.targets === 0 && !e.aoeScope)) {
-                if (effect.type === 'DRAW') {
-                  dispatchBoardAction({ type: 'DRAW_CARD', playerId: cardOwnerId, count: effect.amount });
-                }
+              // Dispatch all auto-resolved actions
+              for (const action of result.actions) {
+                dispatchBoardAction(action);
               }
 
-              // Targeted ETBs: enter targeting mode
-              const etbTargeted = validEtb.filter(e => e.targets > 0 && !e.aoeScope);
-              const etbTargetCount = etbTargeted.reduce((sum, e) => sum + e.targets, 0);
-              if (etbTargetCount > 0) {
-                let remaining = etbTargetCount;
-                let effectIdx = 0;
+              // If engine needs targets, enter targeting mode
+              if (result.needsTargets) {
                 setTargetingSpell(cardId);
+                let remaining = result.remainingTargets;
                 useGameStore.setState({
                   onTargetSelect: (targetCardId: string) => {
                     remaining--;
-                    const cs = useGameStore.getState().boardState;
-                    const tgt = cs?.cards[targetCardId];
-                    if (tgt && etbTargeted[effectIdx]) {
-                      const tgtDef = getCardDef(tgt.definitionId);
-                      const eff = etbTargeted[effectIdx]!;
-                      if (eff.type === 'DEBUFF_MIGHT') {
-                        let nm = tgt.mightModifier - eff.amount;
-                        if (eff.minimumMight != null && tgtDef) {
-                          if ((tgtDef.might ?? 0) + nm + tgt.gearMightBonus < eff.minimumMight) {
-                            nm = eff.minimumMight - (tgtDef.might ?? 0) - tgt.gearMightBonus;
-                          }
-                        }
-                        dispatchBoardAction({ type: 'SET_MIGHT_MODIFIER', playerId: cardOwnerId, cardInstanceId: targetCardId, modifier: nm });
-                      } else if (eff.type === 'BUFF_MIGHT') {
-                        dispatchBoardAction({ type: 'SET_MIGHT_MODIFIER', playerId: cardOwnerId, cardInstanceId: targetCardId, modifier: tgt.mightModifier + eff.amount });
-                      } else if (eff.type === 'DAMAGE') {
-                        const amt = eff.amount === -1 ? (tgtDef?.might ?? 0) + tgt.mightModifier + tgt.gearMightBonus : eff.amount;
-                        dispatchBoardAction({ type: 'SET_DAMAGE', playerId: cardOwnerId, cardInstanceId: targetCardId, damage: tgt.damage + amt });
-                      } else if (eff.type === 'STUN') {
-                        dispatchBoardAction({ type: 'ADD_STATUS_MARKER', playerId: cardOwnerId, cardInstanceId: targetCardId, marker: 'STUNNED' });
-                        dispatchBoardAction({ type: 'TAP_CARD', playerId: cardOwnerId, cardInstanceId: targetCardId });
-                      } else if (eff.type === 'KILL') {
-                        dispatchBoardAction({ type: 'MOVE_CARD', playerId: tgt.ownerId, cardInstanceId: targetCardId, toZone: { playerId: tgt.ownerId, zone: Zone.GRAVEYARD } });
-                      }
+                    // Re-resolve with the selected target
+                    const freshState = useGameStore.getState().boardState!;
+                    const targetResult = resolveCardEffects({
+                      boardState: freshState, cardDefs,
+                      sourceCardId: cardId, sourceOwnerId: cardOwnerId,
+                      triggerKind: 'ETB',
+                      selectedTargets: [targetCardId],
+                    });
+                    for (const action of targetResult.actions) {
+                      dispatchBoardAction(action);
                     }
-                    effectIdx++;
                     if (remaining <= 0) {
                       setTargetingSpell(null);
                       useGameStore.setState({ onTargetSelect: null });
                     }
-                  }
+                  },
                 });
+              }
+            } else {
+              // Legacy: parse ETB from text
+              const etbEffects = parseUnitETBEffects(def!.text);
+              const validEtb = etbEffects.filter(e => e.type !== 'OTHER');
+              if (validEtb.length > 0) {
+                gameLog(`ETB: ${def!.name} — ${validEtb.map(e => e.description).join(', ')}`);
+                // Legacy inline effect application (kept for cards without structured data)
+                for (const effect of validEtb) {
+                  if (effect.aoeScope) {
+                    applyAoeEffect(effect, cardOwnerId);
+                  } else if (effect.targets === 0) {
+                    if (effect.type === 'DRAW') {
+                      dispatchBoardAction({ type: 'DRAW_CARD', playerId: cardOwnerId, count: effect.amount });
+                    }
+                  }
+                }
+                // Targeted legacy ETBs
+                const etbTargeted = validEtb.filter(e => e.targets > 0 && !e.aoeScope);
+                const etbTargetCount = etbTargeted.reduce((sum, e) => sum + e.targets, 0);
+                if (etbTargetCount > 0) {
+                  let remaining = etbTargetCount;
+                  let effectIdx = 0;
+                  setTargetingSpell(cardId);
+                  useGameStore.setState({
+                    onTargetSelect: (targetCardId: string) => {
+                      remaining--;
+                      const cs = useGameStore.getState().boardState;
+                      const tgt = cs?.cards[targetCardId];
+                      if (tgt && etbTargeted[effectIdx]) {
+                        const tgtDef = getCardDef(tgt.definitionId);
+                        applyEffect(etbTargeted[effectIdx]!, targetCardId, tgt, tgtDef, cardOwnerId);
+                      }
+                      effectIdx++;
+                      if (remaining <= 0) {
+                        setTargetingSpell(null);
+                        useGameStore.setState({ onTargetSelect: null });
+                      }
+                    },
+                  });
+                }
               }
             }
           } catch (err) {
             console.error('[ETB ERROR]', err);
-            alert('ETB error: ' + (err as Error).message);
           }
         }
       }
