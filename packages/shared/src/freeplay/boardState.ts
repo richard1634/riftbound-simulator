@@ -22,6 +22,7 @@ export interface BoardState {
   readonly turnNumber: number;
   readonly phase: GamePhase;
   readonly showdown: ShowdownState | null;     // non-null when a showdown is active
+  readonly retreat: RetreatState | null;       // non-null when a retreat is declared
 
   // ── Game start flow ──
   readonly gameStarted: boolean;              // false during setup phases
@@ -137,6 +138,20 @@ export interface ShowdownState {
   readonly battlefieldId: string;
   readonly attackingPlayerId: string;
   readonly defendingPlayerId: string;
+  readonly phase: 'DECLARED' | 'RESPONDING' | 'RESOLVING';
+  readonly consecutivePasses: number;
+}
+
+/**
+ * Active retreat declaration state.
+ * When a player retreats a unit from a battlefield, the opponent gets
+ * a response window (priority) to play reaction spells before the
+ * unit actually leaves.
+ */
+export interface RetreatState {
+  readonly unitInstanceId: string;
+  readonly battlefieldId: string;
+  readonly playerId: string;          // who is retreating
   readonly phase: 'DECLARED' | 'RESPONDING' | 'RESOLVING';
   readonly consecutivePasses: number;
 }

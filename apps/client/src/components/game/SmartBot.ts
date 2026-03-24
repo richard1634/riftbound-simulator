@@ -362,6 +362,12 @@ export function executeBotAction(
           type: 'RESPOND_SHOWDOWN', playerId: botPlayerId, pass: false,
         });
       }
+      // During a retreat, also notify board state (resets consecutive passes)
+      if (currentState?.retreat && currentState.retreat.phase !== 'RESOLVING') {
+        dispatchBoardAction({
+          type: 'RESPOND_RETREAT', playerId: botPlayerId, pass: false,
+        });
+      }
       break;
     }
     case 'MOVE_TO_BATTLEFIELD': {

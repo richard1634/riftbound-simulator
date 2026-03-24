@@ -219,6 +219,29 @@ export function GameBoard() {
     // Human must manually pass priority — no auto-pass
   }, [boardState?.showdown?.phase, boardState?.showdown?.consecutivePasses, boardState?.priorityPlayerIndex]);
 
+  // Auto-resolve retreat when RESOLVING phase is reached
+  React.useEffect(() => {
+    if (!boardState?.retreat) return;
+    const rt = boardState.retreat;
+
+    if (rt.phase === 'RESOLVING') {
+      const unitName = cardName(rt.unitInstanceId);
+      gameLog(`Retreat RESOLVING — ${unitName} leaves the battlefield`);
+
+      // Clear any remaining chain spells
+      if (chainCards.length > 0) {
+        setChainCards([]);
+        setTargetArrow(null);
+        useGameStore.setState({ chainPriorityPlayerId: null });
+      }
+
+      setTimeout(() => {
+        dispatchBoardAction({ type: 'RESOLVE_RETREAT', playerId: rt.playerId });
+        gameLog(`Retreat resolved — ${unitName} returned to base`);
+      }, chainCards.length > 0 ? 200 : 0);
+    }
+  }, [boardState?.retreat?.phase, boardState?.retreat?.consecutivePasses, boardState?.priorityPlayerIndex]);
+
   // Track turn number changes to run start-of-turn ABCD
   // Only fires on actual turn changes (PASS_TURN), NOT during showdown priority passing
   const lastTurnRef = React.useRef<string | null>(null); // "turnNumber-activePlayerIndex"
@@ -229,8 +252,8 @@ export function GameBoard() {
     const currentPlayerId = boardState.players[boardState.activePlayerIndex]?.id;
     if (!currentPlayerId) return;
 
-    // Don't run ABCD during showdown — showdown just passes priority, not turns
-    if (boardState.showdown) return;
+    // Don't run ABCD during showdown/retreat — those just pass priority, not turns
+    if (boardState.showdown || boardState.retreat) return;
 
     const turnKey = `${boardState.turnNumber}-${boardState.activePlayerIndex}`;
 
@@ -294,9 +317,9 @@ export function GameBoard() {
 
     const gameMode = useGameStore.getState().gameMode;
 
-    // In enforced mode, block non-spell plays during showdown
-    if (gameMode === 'enforced' && boardState.showdown && overId !== 'chain-zone') {
-      return; // Only spells to chain allowed during showdown
+    // In enforced mode, block non-spell plays during showdown or retreat
+    if (gameMode === 'enforced' && (boardState.showdown || boardState.retreat) && overId !== 'chain-zone') {
+      return; // Only spells to chain allowed during showdown/retreat
     }
 
     // During showdown, only the priority player can play spells
@@ -308,6 +331,19 @@ export function GameBoard() {
         const spellDef = getCardDef(draggedCard.definitionId);
         if (spellDef && spellDef.cardType !== 'SPELL') {
           alert('Only spells can be played during a showdown!');
+          return;
+        }
+      }
+    }
+    // During retreat, only the priority player can play spells
+    else if (boardState.retreat && boardState.retreat.phase !== 'RESOLVING' && draggedCard) {
+      const priorityPlayerId = boardState.players[boardState.priorityPlayerIndex]?.id;
+      if (draggedCard.ownerId !== priorityPlayerId) return;
+
+      if (overId === 'chain-zone') {
+        const spellDef = getCardDef(draggedCard.definitionId);
+        if (spellDef && spellDef.cardType !== 'SPELL') {
+          alert('Only spells can be played during a retreat!');
           return;
         }
       }
@@ -338,7 +374,7 @@ export function GameBoard() {
       const card = boardState.cards[cardId];
       if (!card) return;
 
-      // Check energy cost for spells too
+      // Check rune cost for spells (energyCost is total, powerCost is domain-matching subset)
       const spellDef = getCardDef(card.definitionId);
       if (spellDef && spellDef.energyCost > 0) {
         const cardOwner = boardState.players.find(p => p.id === card.ownerId)!;
@@ -347,11 +383,34 @@ export function GameBoard() {
           return r && r.status === 'READY';
         });
         if (readyRunes.length < spellDef.energyCost) {
-          alert(`Not enough energy! ${cardOwner.name} needs ${spellDef.energyCost}, has ${readyRunes.length} ready runes.`);
+          alert(`Not enough runes! ${cardOwner.name} needs ${spellDef.energyCost}, has ${readyRunes.length} ready runes.`);
           return;
         }
-        for (let i = 0; i < spellDef.energyCost; i++) {
-          dispatchBoardAction({ type: 'TAP_CARD', playerId: card.ownerId, cardInstanceId: readyRunes[i]! });
+        // Power cost: recycle domain-matching runes
+        const spellPowerCost = spellDef.powerCost ?? 0;
+        if (spellPowerCost > 0) {
+          const spellDomains = spellDef.domains ?? [];
+          const matchingRunes = readyRunes.filter(id => {
+            const r = boardState.cards[id];
+            const rDef = r ? getCardDef(r.definitionId) : null;
+            return rDef?.domains?.some((d: string) => spellDomains.includes(d as any));
+          });
+          if (matchingRunes.length < spellPowerCost) {
+            alert(`Not enough matching power runes! Need ${spellPowerCost} ${spellDomains.join('/')} rune(s).`);
+            return;
+          }
+          for (let i = 0; i < spellPowerCost; i++) {
+            dispatchBoardAction({ type: 'RECYCLE_RUNE', playerId: card.ownerId, runeInstanceId: matchingRunes[i]! });
+          }
+        }
+        // Energy cost: exhaust remaining runes (energyCost - powerCost)
+        const spellEnergyOnly = spellDef.energyCost - spellPowerCost;
+        const updatedRunes = useGameStore.getState().boardState?.players.find(p => p.id === card.ownerId)?.runePool.filter(id => {
+          const r = useGameStore.getState().boardState?.cards[id];
+          return r && r.status === 'READY';
+        }) ?? [];
+        for (let i = 0; i < spellEnergyOnly && i < updatedRunes.length; i++) {
+          dispatchBoardAction({ type: 'TAP_CARD', playerId: card.ownerId, cardInstanceId: updatedRunes[i]! });
         }
       }
 
@@ -379,6 +438,13 @@ export function GameBoard() {
       if (boardState.showdown && boardState.showdown.phase !== 'RESOLVING') {
         dispatchBoardAction({
           type: 'RESPOND_SHOWDOWN', playerId: card.ownerId, pass: false,
+        });
+      }
+
+      // During a retreat, notify board state that a reaction was played (resets consecutive passes)
+      if (boardState.retreat && boardState.retreat.phase !== 'RESOLVING') {
+        dispatchBoardAction({
+          type: 'RESPOND_RETREAT', playerId: card.ownerId, pass: false,
         });
       }
 
@@ -485,10 +551,10 @@ export function GameBoard() {
         return r && r.status === 'READY';
       });
 
-      // Total runes needed: energy + power (power runes get recycled, not just exhausted)
-      const totalRunesNeeded = def.energyCost + def.powerCost;
+      // energyCost is the TOTAL rune cost. powerCost is how many must match the card's domain.
+      const totalRunesNeeded = def.energyCost;
       if (readyRunes.length < totalRunesNeeded) {
-        alert(`Not enough runes! ${cardOwner.name} needs ${def.energyCost} energy + ${def.powerCost} power, has ${readyRunes.length} ready runes.`);
+        alert(`Not enough runes! ${cardOwner.name} needs ${def.energyCost} total (${def.powerCost} power), has ${readyRunes.length} ready runes.`);
         return;
       }
 
@@ -523,6 +589,8 @@ export function GameBoard() {
       }
 
       // Energy cost: exhaust remaining ready runes (after recycling power runes)
+      // Only exhaust (energyCost - powerCost) runes since power runes were recycled
+      const energyOnly = def.energyCost - def.powerCost;
       const updatedState = useGameStore.getState().boardState;
       if (updatedState) {
         const updatedOwner = updatedState.players.find(p => p.id === card!.ownerId)!;
@@ -530,7 +598,7 @@ export function GameBoard() {
           const r = updatedState.cards[id];
           return r && r.status === 'READY';
         });
-        for (let i = 0; i < def.energyCost && i < stillReady.length; i++) {
+        for (let i = 0; i < energyOnly && i < stillReady.length; i++) {
           dispatchBoardAction({ type: 'TAP_CARD', playerId: card!.ownerId, cardInstanceId: stillReady[i]! });
         }
       }
@@ -556,6 +624,15 @@ export function GameBoard() {
     // Dragging to rune deck puts card on top (index 0)
     const cardOwnerId = card?.ownerId ?? myId;
     const toIndex = target.zone === Zone.RUNE_DECK ? 0 : undefined;
+
+    // In enforced mode, dragging a unit OFF a battlefield triggers a retreat declaration
+    if (gameMode === 'enforced' && card?.battlefieldId && !target.battlefieldId && def?.cardType === 'UNIT') {
+      dispatchBoardAction({
+        type: 'DECLARE_RETREAT', playerId: cardOwnerId, cardInstanceId: cardId,
+      });
+      return;
+    }
+
     dispatchBoardAction({
       type: 'MOVE_CARD', playerId: cardOwnerId, cardInstanceId: cardId,
       toZone: { playerId: target.playerId, zone: target.zone, battlefieldId: target.battlefieldId },
@@ -599,56 +676,109 @@ export function GameBoard() {
         // Accelerate: card enters exhausted, player must click ACCEL token to pay and ready
 
         // ETB triggers: "When you play me, [effect]" — only when played from hand
-        // Use setTimeout to ensure the board state has updated with the unit's new zone
         if (isFromHand) {
-          setTimeout(() => {
+          try {
             const etbEffects = parseUnitETBEffects(def!.text);
             const validEtb = etbEffects.filter(e => e.type !== 'OTHER');
             if (validEtb.length > 0) {
-              gameLog(`🎯 ETB: ${cardName(cardId)} — ${validEtb.map(e => e.description).join(', ')}`);
-            }
-            if (validEtb.length === 0) return;
+              gameLog(`ETB: ${def!.name} — ${validEtb.map(e => e.description).join(', ')}`);
 
-            const etbAoe = validEtb.filter(e => e.aoeScope);
-            const etbAuto = validEtb.filter(e => e.targets === 0 && !e.aoeScope);
-            const etbTargeted = validEtb.filter(e => e.targets > 0 && !e.aoeScope);
-            const etbTargetCount = etbTargeted.reduce((sum, e) => sum + e.targets, 0);
-
-            // Apply AoE ETBs
-            for (const effect of etbAoe) {
-              applyAoeEffect(effect, cardOwnerId);
-            }
-
-            // Apply non-targeted ETBs
-            for (const effect of etbAuto) {
-              if (effect.type === 'DRAW') {
-                dispatchBoardAction({ type: 'DRAW_CARD', playerId: cardOwnerId, count: effect.amount });
-              }
-            }
-
-            // Targeted ETBs: enter targeting mode
-            if (etbTargetCount > 0) {
-              let remaining = etbTargetCount;
-              let effectIdx = 0;
-              setTargetingSpell(cardId);
-              useGameStore.setState({
-                onTargetSelect: (targetCardId: string) => {
-                  remaining--;
-                  const currentState = useGameStore.getState().boardState;
-                  const tgt = currentState?.cards[targetCardId];
-                  if (tgt && etbTargeted[effectIdx]) {
-                    const tgtDef = getCardDef(tgt.definitionId);
-                    applyEffect(etbTargeted[effectIdx]!, targetCardId, tgt, tgtDef, cardOwnerId);
+              // Apply AoE ETBs
+              for (const effect of validEtb.filter(e => e.aoeScope)) {
+                const currentState = useGameStore.getState().boardState;
+                if (!currentState) continue;
+                for (const [uid, ucard] of Object.entries(currentState.cards)) {
+                  if (ucard.zone !== Zone.FIELD && ucard.zone !== Zone.BASE) continue;
+                  const udef = getCardDef(ucard.definitionId);
+                  if (!udef || udef.cardType !== 'UNIT') continue;
+                  const isOwn = ucard.ownerId === cardOwnerId;
+                  let match = false;
+                  switch (effect.aoeScope) {
+                    case 'ALL_FRIENDLY': match = isOwn; break;
+                    case 'ALL_ENEMY': match = !isOwn; break;
+                    case 'ALL_UNITS': match = true; break;
+                    case 'ALL_ENEMY_AT_BF': match = !isOwn; break;
+                    case 'ALL_FRIENDLY_AT_BF': match = isOwn; break;
+                    case 'ALL_UNITS_AT_BF': match = true; break;
                   }
-                  effectIdx++;
-                  if (remaining <= 0) {
-                    setTargetingSpell(null);
-                    useGameStore.setState({ onTargetSelect: null });
+                  if (match) {
+                    if (effect.type === 'DEBUFF_MIGHT') {
+                      let newMod = ucard.mightModifier - effect.amount;
+                      if (effect.minimumMight != null) {
+                        const baseMight = udef.might ?? 0;
+                        if (baseMight + newMod + ucard.gearMightBonus < effect.minimumMight) {
+                          newMod = effect.minimumMight - baseMight - ucard.gearMightBonus;
+                        }
+                      }
+                      dispatchBoardAction({ type: 'SET_MIGHT_MODIFIER', playerId: cardOwnerId, cardInstanceId: uid, modifier: newMod });
+                    } else if (effect.type === 'BUFF_MIGHT') {
+                      dispatchBoardAction({ type: 'SET_MIGHT_MODIFIER', playerId: cardOwnerId, cardInstanceId: uid, modifier: ucard.mightModifier + effect.amount });
+                    } else if (effect.type === 'DAMAGE') {
+                      const amt = effect.amount === -1 ? (udef.might ?? 0) + ucard.mightModifier + ucard.gearMightBonus : effect.amount;
+                      dispatchBoardAction({ type: 'SET_DAMAGE', playerId: cardOwnerId, cardInstanceId: uid, damage: ucard.damage + amt });
+                    } else if (effect.type === 'STUN') {
+                      dispatchBoardAction({ type: 'ADD_STATUS_MARKER', playerId: cardOwnerId, cardInstanceId: uid, marker: 'STUNNED' });
+                      dispatchBoardAction({ type: 'TAP_CARD', playerId: cardOwnerId, cardInstanceId: uid });
+                    }
                   }
                 }
-              });
+              }
+
+              // Apply non-targeted ETBs (draw, etc)
+              for (const effect of validEtb.filter(e => e.targets === 0 && !e.aoeScope)) {
+                if (effect.type === 'DRAW') {
+                  dispatchBoardAction({ type: 'DRAW_CARD', playerId: cardOwnerId, count: effect.amount });
+                }
+              }
+
+              // Targeted ETBs: enter targeting mode
+              const etbTargeted = validEtb.filter(e => e.targets > 0 && !e.aoeScope);
+              const etbTargetCount = etbTargeted.reduce((sum, e) => sum + e.targets, 0);
+              if (etbTargetCount > 0) {
+                let remaining = etbTargetCount;
+                let effectIdx = 0;
+                setTargetingSpell(cardId);
+                useGameStore.setState({
+                  onTargetSelect: (targetCardId: string) => {
+                    remaining--;
+                    const cs = useGameStore.getState().boardState;
+                    const tgt = cs?.cards[targetCardId];
+                    if (tgt && etbTargeted[effectIdx]) {
+                      const tgtDef = getCardDef(tgt.definitionId);
+                      const eff = etbTargeted[effectIdx]!;
+                      if (eff.type === 'DEBUFF_MIGHT') {
+                        let nm = tgt.mightModifier - eff.amount;
+                        if (eff.minimumMight != null && tgtDef) {
+                          if ((tgtDef.might ?? 0) + nm + tgt.gearMightBonus < eff.minimumMight) {
+                            nm = eff.minimumMight - (tgtDef.might ?? 0) - tgt.gearMightBonus;
+                          }
+                        }
+                        dispatchBoardAction({ type: 'SET_MIGHT_MODIFIER', playerId: cardOwnerId, cardInstanceId: targetCardId, modifier: nm });
+                      } else if (eff.type === 'BUFF_MIGHT') {
+                        dispatchBoardAction({ type: 'SET_MIGHT_MODIFIER', playerId: cardOwnerId, cardInstanceId: targetCardId, modifier: tgt.mightModifier + eff.amount });
+                      } else if (eff.type === 'DAMAGE') {
+                        const amt = eff.amount === -1 ? (tgtDef?.might ?? 0) + tgt.mightModifier + tgt.gearMightBonus : eff.amount;
+                        dispatchBoardAction({ type: 'SET_DAMAGE', playerId: cardOwnerId, cardInstanceId: targetCardId, damage: tgt.damage + amt });
+                      } else if (eff.type === 'STUN') {
+                        dispatchBoardAction({ type: 'ADD_STATUS_MARKER', playerId: cardOwnerId, cardInstanceId: targetCardId, marker: 'STUNNED' });
+                        dispatchBoardAction({ type: 'TAP_CARD', playerId: cardOwnerId, cardInstanceId: targetCardId });
+                      } else if (eff.type === 'KILL') {
+                        dispatchBoardAction({ type: 'MOVE_CARD', playerId: tgt.ownerId, cardInstanceId: targetCardId, toZone: { playerId: tgt.ownerId, zone: Zone.GRAVEYARD } });
+                      }
+                    }
+                    effectIdx++;
+                    if (remaining <= 0) {
+                      setTargetingSpell(null);
+                      useGameStore.setState({ onTargetSelect: null });
+                    }
+                  }
+                });
+              }
             }
-          }, 150);
+          } catch (err) {
+            console.error('[ETB ERROR]', err);
+            alert('ETB error: ' + (err as Error).message);
+          }
         }
       }
     }
@@ -801,6 +931,7 @@ export function GameBoard() {
       }
 
       if (match) {
+        gameLog(`  AoE ${effect.type}: ${def.name} (${effect.amount})`);
         applyEffect(effect, id, card, def, spellOwnerId);
       }
     }
@@ -962,13 +1093,13 @@ export function GameBoard() {
       // Don't trigger if typing in an input or if it's not our turn
       if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
       if (!boardState || boardState.activePlayerIndex !== playerIndex) return;
-      if (boardState.showdown) return; // Don't end turn during showdown
+      if (boardState.showdown || boardState.retreat) return; // Don't end turn during showdown/retreat
       e.preventDefault();
       handleEndTurn();
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [boardState?.activePlayerIndex, boardState?.showdown, playerIndex]);
+  }, [boardState?.activePlayerIndex, boardState?.showdown, boardState?.retreat, playerIndex]);
 
   if (!boardState) return <div style={s.loading}>Loading...</div>;
 
@@ -1102,6 +1233,17 @@ export function GameBoard() {
               priorityMessage = `${prioName} — You may play spells or Pass`;
               isYourPriority = prioId === myPlayer.id;
             }
+          } else if (boardState.retreat) {
+            const retreat = boardState.retreat;
+            if (retreat.phase === 'RESOLVING') {
+              priorityMessage = 'Both players passed — Retreat resolving!';
+              isYourPriority = true;
+            } else {
+              const prioName = boardState.players[boardState.priorityPlayerIndex]?.name ?? '?';
+              const prioId = boardState.players[boardState.priorityPlayerIndex]?.id ?? '';
+              priorityMessage = `${prioName} — Respond to retreat or Pass`;
+              isYourPriority = prioId === myPlayer.id;
+            }
           } else if (chainPriorityId && chainCards.length > 0) {
             const prioName = boardState.players.find(p => p.id === chainPriorityId)?.name ?? '?';
             priorityMessage = `${prioName} has priority — Play Reaction spells or Pass`;
@@ -1157,6 +1299,41 @@ export function GameBoard() {
 
               {sd.phase === 'RESOLVING' && (
                 <span style={{ fontSize: 13, opacity: 0.8 }}>Resolving combat...</span>
+              )}
+            </div>
+          );
+        })()}
+
+        {/* RETREAT — response window banner */}
+        {boardState.retreat && (() => {
+          const rt = boardState.retreat;
+          const retreatingPlayerName = boardState.players.find(p => p.id === rt.playerId)?.name ?? '?';
+          const unitDef = getCardDef(boardState.cards[rt.unitInstanceId]?.definitionId ?? '');
+          const bfDef = getCardDef(boardState.battlefields.find(b => b.id === rt.battlefieldId)?.definitionId ?? '');
+
+          const priorityPlayer = rt.phase === 'RESOLVING' ? 'Resolving...'
+            : boardState.players[boardState.priorityPlayerIndex]?.name ?? '?';
+          const priorityPlayerId = rt.phase === 'RESOLVING' ? ''
+            : boardState.players[boardState.priorityPlayerIndex]?.id ?? '';
+
+          return (
+            <div style={{ ...s.showdownBanner, background: 'linear-gradient(135deg, #2c3e50 0%, #34495e 100%)' }}>
+              <div style={s.showdownTitle}>RETREAT</div>
+              <div style={s.showdownInfo}>
+                {retreatingPlayerName} retreats {unitDef?.name ?? '?'} from {bfDef?.name ?? rt.battlefieldId}
+              </div>
+
+              {(rt.phase === 'DECLARED' || rt.phase === 'RESPONDING') && (
+                <div style={s.showdownActions}>
+                  <span style={s.showdownPriorityText}>Priority: {priorityPlayer}</span>
+                  <button style={s.showdownPassBtn} onClick={() => dispatchBoardAction({
+                    type: 'RESPOND_RETREAT', playerId: priorityPlayerId, pass: true,
+                  })}>Pass Priority</button>
+                </div>
+              )}
+
+              {rt.phase === 'RESOLVING' && (
+                <span style={{ fontSize: 13, opacity: 0.8 }}>Retreat resolving...</span>
               )}
             </div>
           );

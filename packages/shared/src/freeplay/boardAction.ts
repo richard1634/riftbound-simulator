@@ -40,7 +40,10 @@ export type BoardAction =
   | ResolveShowdownAction
   | PassPriorityAction
   | ChooseBattlefieldAction
-  | RecycleRuneAction;
+  | RecycleRuneAction
+  | DeclareRetreatAction
+  | RespondRetreatAction
+  | ResolveRetreatAction;
 
 export interface MoveCardAction {
   readonly type: 'MOVE_CARD';
@@ -282,6 +285,26 @@ export interface RecycleRuneAction {
   readonly type: 'RECYCLE_RUNE';
   readonly playerId: string;
   readonly runeInstanceId: string;
+}
+
+/** Declare retreat: announce intent to pull a unit off a battlefield. Opponent gets priority to respond. */
+export interface DeclareRetreatAction {
+  readonly type: 'DECLARE_RETREAT';
+  readonly playerId: string;
+  readonly cardInstanceId: string;
+}
+
+/** Respond to a retreat declaration (play a reaction or pass). */
+export interface RespondRetreatAction {
+  readonly type: 'RESPOND_RETREAT';
+  readonly playerId: string;
+  readonly pass: boolean;
+}
+
+/** Resolve the retreat (unit leaves the battlefield). */
+export interface ResolveRetreatAction {
+  readonly type: 'RESOLVE_RETREAT';
+  readonly playerId: string;
 }
 
 /**

@@ -129,6 +129,7 @@ export function createInitialBoard(
     turnNumber: 1,
     phase: 'BATTLEFIELD_SELECT' as const,
     showdown: null,
+    retreat: null,
     gameStarted: false,
     mulligansComplete: [false, false],
     battlefieldsChosen: [false, false],

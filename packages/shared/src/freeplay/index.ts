@@ -8,6 +8,7 @@ export type {
   PlayerZoneKey,
   GamePhase,
   ShowdownState,
+  RetreatState,
 } from './boardState.js';
 
 export type {
@@ -46,6 +47,9 @@ export type {
   PassPriorityAction,
   ChooseBattlefieldAction,
   RecycleRuneAction,
+  DeclareRetreatAction,
+  RespondRetreatAction,
+  ResolveRetreatAction,
   EphemeralAction,
 } from './boardAction.js';
 

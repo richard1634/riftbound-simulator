@@ -58,6 +58,9 @@ function applyBoardAction(state: BoardState, action: BoardAction): BoardState {
     case 'PASS_PRIORITY': return handlePassPriority(state);
     case 'CHOOSE_BATTLEFIELD': return handleChooseBattlefield(state, action);
     case 'RECYCLE_RUNE': return handleRecycleRune(state, action);
+    case 'DECLARE_RETREAT': return handleDeclareRetreat(state, action);
+    case 'RESPOND_RETREAT': return handleRespondRetreat(state, action);
+    case 'RESOLVE_RETREAT': return handleResolveRetreat(state);
     default: return state;
   }
 }
@@ -502,6 +505,7 @@ function handlePassTurn(state: BoardState, action: BoardAction & { type: 'PASS_T
     turnNumber: nextTurn,
     phase: 'PLAYING',
     showdown: null,
+    retreat: null,
   };
 
   const nextPlayer = state.players[nextPlayerIndex]!;
@@ -727,4 +731,98 @@ function handleRecycleRune(state: BoardState, action: BoardAction & { type: 'REC
   });
 
   return addLog(newState, playerIdx, `${player.name} recycled a rune.`);
+}
+
+// ── Retreat handlers ──
+
+function handleDeclareRetreat(state: BoardState, action: BoardAction & { type: 'DECLARE_RETREAT' }): BoardState {
+  // Can't declare retreat during an active showdown or another retreat
+  if (state.showdown || state.retreat) return state;
+
+  const card = state.cards[action.cardInstanceId];
+  if (!card || !card.battlefieldId) return state;
+
+  const playerIdx = getPlayerIndex(state, action.playerId);
+  const otherIdx = playerIdx === 0 ? 1 : 0;
+
+  const retreat = {
+    unitInstanceId: action.cardInstanceId,
+    battlefieldId: card.battlefieldId,
+    playerId: action.playerId,
+    phase: 'DECLARED' as const,
+    consecutivePasses: 0,
+  };
+
+  let newState: BoardState = {
+    ...state,
+    retreat,
+    priorityPlayerIndex: otherIdx, // opponent gets priority to respond first
+  };
+
+  return addLog(newState, playerIdx, `${state.players[playerIdx]!.name} declares retreat from ${card.battlefieldId}. ${state.players[otherIdx]!.name} has priority to respond.`);
+}
+
+function handleRespondRetreat(state: BoardState, action: BoardAction & { type: 'RESPOND_RETREAT' }): BoardState {
+  if (!state.retreat) return state;
+  const playerIdx = getPlayerIndex(state, action.playerId);
+  const otherIdx = playerIdx === 0 ? 1 : 0;
+
+  if (action.pass) {
+    const newPasses = state.retreat.consecutivePasses + 1;
+
+    // Both players passed consecutively — retreat resolves
+    if (newPasses >= 2) {
+      let newState: BoardState = {
+        ...state,
+        retreat: { ...state.retreat, phase: 'RESOLVING', consecutivePasses: newPasses },
+        priorityPlayerIndex: state.activePlayerIndex,
+      };
+      return addLog(newState, playerIdx, `${state.players[playerIdx]!.name} passes — retreat resolving.`);
+    }
+
+    // One player passed — give priority to the other
+    let newState: BoardState = {
+      ...state,
+      retreat: { ...state.retreat, phase: 'RESPONDING', consecutivePasses: newPasses },
+      priorityPlayerIndex: otherIdx,
+    };
+    return addLog(newState, playerIdx, `${state.players[playerIdx]!.name} passes priority.`);
+  } else {
+    // Player played a reaction — reset consecutive passes, priority to other player
+    let newState: BoardState = {
+      ...state,
+      retreat: { ...state.retreat, phase: 'RESPONDING', consecutivePasses: 0 },
+      priorityPlayerIndex: otherIdx,
+    };
+    return addLog(newState, playerIdx, `${state.players[playerIdx]!.name} responds to retreat!`);
+  }
+}
+
+function handleResolveRetreat(state: BoardState): BoardState {
+  if (!state.retreat) return state;
+
+  const card = state.cards[state.retreat.unitInstanceId];
+  if (!card) {
+    // Card no longer exists (maybe killed by a reaction) — just clear retreat
+    return { ...state, retreat: null, priorityPlayerIndex: state.activePlayerIndex };
+  }
+
+  const playerIdx = getPlayerIndex(state, state.retreat.playerId);
+
+  // Move unit from battlefield back to field (not hand — field is the off-battlefield zone)
+  let newState = removeFromCurrentZone(state, card);
+  newState = updateCard(newState, card.instanceId, {
+    zone: Zone.FIELD,
+    battlefieldId: null,
+  });
+  newState = addToZone(newState, newState.cards[card.instanceId]!, card.ownerId, Zone.FIELD, null);
+
+  // Clear retreat state
+  newState = {
+    ...newState,
+    retreat: null,
+    priorityPlayerIndex: state.activePlayerIndex,
+  };
+
+  return addLog(newState, playerIdx, `Unit retreated from battlefield.`);
 }

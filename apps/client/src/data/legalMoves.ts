@@ -7,7 +7,7 @@ import type { CardDefinition } from '@riftbound/engine';
  */
 export interface LegalMove {
   type: 'PLAY_UNIT' | 'PLAY_SPELL' | 'PLAY_CHAMPION' | 'MOVE_TO_BATTLEFIELD' |
-        'MOVE_FROM_BATTLEFIELD' | 'DECLARE_SHOWDOWN' | 'TAP_RUNE' | 'RECYCLE_RUNE' |
+        'DECLARE_RETREAT' | 'DECLARE_SHOWDOWN' | 'TAP_RUNE' | 'RECYCLE_RUNE' |
         'PASS_TURN' | 'PASS_PRIORITY';
   cardId?: string;
   targetBattlefieldId?: string;
@@ -46,6 +46,11 @@ export function getLegalMoves(
     moves.push({ type: 'PASS_TURN', description: 'End turn' });
   }
 
+  // During active retreat: only reaction spells and pass priority (same as chain)
+  if (boardState.retreat && boardState.retreat.phase !== 'RESOLVING') {
+    inChain = true;
+  }
+
   // If not active player and not in chain, no other moves
   if (!isActivePlayer && !inChain) return moves;
 
@@ -65,10 +70,12 @@ export function getLegalMoves(
   };
 
   // Check if a card is affordable
+  // In Riftbound, energyCost is the TOTAL rune cost. powerCost is how many of those
+  // must match the card's domain (recycled instead of exhausted).
   const canAfford = (def: CardDefinition): { affordable: boolean; energyRunes: string[]; powerRune: string | null } => {
-    const energyNeeded = def.energyCost ?? 0;
+    const totalNeeded = def.energyCost ?? 0;
     const powerNeeded = def.powerCost ?? 0;
-    const totalNeeded = energyNeeded + powerNeeded;
+    const energyOnly = totalNeeded - powerNeeded; // runes that just get exhausted
 
     if (readyRuneCount < totalNeeded) return { affordable: false, energyRunes: [], powerRune: null };
 
@@ -84,13 +91,13 @@ export function getLegalMoves(
       powerRune = matchingRunes[0] ?? null;
     }
 
-    // Remaining runes for energy
+    // Remaining runes for energy (exhausted, not recycled)
     const availableForEnergy = readyRunes.filter(id => id !== powerRune);
-    if (availableForEnergy.length < energyNeeded) return { affordable: false, energyRunes: [], powerRune: null };
+    if (availableForEnergy.length < energyOnly) return { affordable: false, energyRunes: [], powerRune: null };
 
     return {
       affordable: true,
-      energyRunes: availableForEnergy.slice(0, energyNeeded),
+      energyRunes: availableForEnergy.slice(0, energyOnly),
       powerRune,
     };
   };
@@ -129,7 +136,7 @@ export function getLegalMoves(
     if (!affordable) continue;
 
     moves.push({
-      type: 'PLAY_UNIT', cardId, description: `Play ${def.name} (${def.energyCost}E${def.powerCost ? '+' + def.powerCost + 'P' : ''})`,
+      type: 'PLAY_UNIT', cardId, description: `Play ${def.name} (${def.energyCost}${def.powerCost ? ' [' + def.powerCost + 'P]' : ''})`,
       energyCost: def.energyCost, powerCost: def.powerCost,
       runeIdsForEnergy: energyRunes, runeIdForPower: powerRune ?? undefined,
     });
@@ -213,14 +220,14 @@ export function getLegalMoves(
     if (!def) continue;
 
     moves.push({
-      type: 'MOVE_FROM_BATTLEFIELD', cardId,
+      type: 'DECLARE_RETREAT', cardId,
       description: `Retreat ${def.name} from ${card.battlefieldId}`,
     });
   }
 
   // Declare showdown
   const opponentId = boardState.players.find(p => p.id !== playerId)?.id;
-  if (opponentId && !boardState.showdown) {
+  if (opponentId && !boardState.showdown && !boardState.retreat) {
     for (const bf of boardState.battlefields) {
       const myUnits = bf.units.filter(id => boardState.cards[id]?.ownerId === playerId);
       const oppUnits = bf.units.filter(id => boardState.cards[id]?.ownerId === opponentId);

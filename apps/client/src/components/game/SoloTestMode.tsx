@@ -80,8 +80,8 @@ export function useSoloTestMode() {
         return;
       }
 
-      // Don't take turn actions during a showdown — the showdown effect handles that
-      if (state.showdown) return;
+      // Don't take turn actions during a showdown or retreat — those effects handle priority separately
+      if (state.showdown || state.retreat) return;
 
       const chainCards: any[] = []; // Bot doesn't track chain cards — uses empty for normal turns
       const action = bot.chooseAction(state, chainCards);
@@ -165,4 +165,28 @@ export function useSoloTestMode() {
     }, 1500);
     return () => clearTimeout(timer);
   }, [isSolo, soloMode, boardState?.showdown?.phase, boardState?.showdown?.consecutivePasses, boardState?.priorityPlayerIndex, botPlayerId]);
+
+  // Bot responds to retreats — acts whenever it has priority
+  useEffect(() => {
+    if (!isSolo || soloMode !== 'bot' || !boardState) return;
+    if (!boardState.retreat) return;
+    if (boardState.retreat.phase === 'RESOLVING') return;
+
+    // Check if bot has priority
+    const botIdx = boardState.players.findIndex(p => p.id === botPlayerId);
+    if (boardState.priorityPlayerIndex !== botIdx) return;
+
+    const timer = setTimeout(() => {
+      const currentState = useGameStore.getState().boardState;
+      if (!currentState?.retreat || currentState.retreat.phase === 'RESOLVING') return;
+      const dispatchBoardAction = useGameStore.getState().dispatchBoardAction;
+      // Bot passes (basic behavior — could play reaction spells here in future)
+      dispatchBoardAction({
+        type: 'RESPOND_RETREAT',
+        playerId: botPlayerId,
+        pass: true,
+      });
+    }, 1500);
+    return () => clearTimeout(timer);
+  }, [isSolo, soloMode, boardState?.retreat?.phase, boardState?.retreat?.consecutivePasses, boardState?.priorityPlayerIndex, botPlayerId]);
 }
