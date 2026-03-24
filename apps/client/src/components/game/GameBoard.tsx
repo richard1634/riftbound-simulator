@@ -370,6 +370,7 @@ export function GameBoard() {
       if (draggedCard && draggedCard.ownerId !== activePlayerId) return;
     }
 
+
     // Dropping into the chain zone — play spell to chain
     if (overId === 'chain-zone') {
       const card = boardState.cards[cardId];
@@ -689,7 +690,8 @@ export function GameBoard() {
           try {
             const currentState = useGameStore.getState().boardState!;
 
-            if (hasStructuredAbilities(cardDefs, def.id, 'ETB')) {
+            const hasEngine = hasStructuredAbilities(cardDefs, def.id, 'ETB');
+            if (hasEngine) {
               // New engine path
               const result = resolveCardEffects({
                 boardState: currentState, cardDefs,
@@ -699,6 +701,8 @@ export function GameBoard() {
 
               if (result.log.length > 0) {
                 gameLog(`ETB: ${def.name} — ${result.log.join(', ')}`);
+              } else if (result.actions.length > 0) {
+                gameLog(`ETB: ${def.name} — ${result.actions.length} action(s)`);
               }
 
               // Dispatch all auto-resolved actions
@@ -1609,7 +1613,8 @@ export function GameBoard() {
                                   const rr = updState.cards[rid];
                                   return rr && rr.status === 'READY';
                                 });
-                                for (let i = 0; i < def.energyCost && i < ready.length; i++) {
+                                const eOnly = def.energyCost - def.powerCost;
+                                for (let i = 0; i < eOnly && i < ready.length; i++) {
                                   dispatchBoardAction({ type: 'TAP_CARD', playerId: pp.cardOwnerId, cardInstanceId: ready[i]! });
                                 }
                               }
@@ -1620,14 +1625,46 @@ export function GameBoard() {
                               toZone: { playerId: pp.target.playerId, zone: pp.target.zone, battlefieldId: pp.target.battlefieldId },
                             });
                             dispatchBoardAction({ type: 'TAP_CARD', playerId: pp.cardOwnerId, cardInstanceId: pp.cardId });
-                            // Apply innate keywords
+                            // Apply innate keywords + ETB via engine or legacy
                             if (def?.text && def.cardType === 'UNIT') {
-                              const innate = parseInnateKeywords(def.text);
-                              for (const kw of innate) {
-                                dispatchBoardAction({ type: 'ADD_KEYWORD', playerId: pp.cardOwnerId, cardInstanceId: pp.cardId, keyword: kw });
+                              const freshCardDefs = useGameStore.getState().cardDefs;
+
+                              // Keywords
+                              if (hasStructuredAbilities(freshCardDefs, def.id, 'ALWAYS')) {
+                                const kwResult = resolveCardEffects({
+                                  boardState: useGameStore.getState().boardState!,
+                                  cardDefs: freshCardDefs, sourceCardId: pp.cardId,
+                                  sourceOwnerId: pp.cardOwnerId, triggerKind: 'ALWAYS',
+                                });
+                                for (const a of kwResult.actions) dispatchBoardAction(a);
+                              } else {
+                                const innate = parseInnateKeywords(def.text);
+                                for (const kw of innate) {
+                                  dispatchBoardAction({ type: 'ADD_KEYWORD', playerId: pp.cardOwnerId, cardInstanceId: pp.cardId, keyword: kw });
+                                }
                               }
-                              if (innate.includes('ACCELERATE')) {
-                                dispatchBoardAction({ type: 'UNTAP_CARD', playerId: pp.cardOwnerId, cardInstanceId: pp.cardId });
+
+                              // ETB
+                              if (hasStructuredAbilities(freshCardDefs, def.id, 'ETB')) {
+                                const etbResult = resolveCardEffects({
+                                  boardState: useGameStore.getState().boardState!,
+                                  cardDefs: freshCardDefs, sourceCardId: pp.cardId,
+                                  sourceOwnerId: pp.cardOwnerId, triggerKind: 'ETB',
+                                });
+                                for (const a of etbResult.actions) dispatchBoardAction(a);
+                                if (etbResult.log.length > 0) {
+                                  gameLog(`ETB: ${def.name} — ${etbResult.log.join(', ')}`);
+                                }
+                              } else {
+                                // Legacy ETB
+                                const etbEffects = parseUnitETBEffects(def.text);
+                                const validEtb = etbEffects.filter(e => e.type !== 'OTHER');
+                                for (const effect of validEtb) {
+                                  if (effect.aoeScope) applyAoeEffect(effect, pp.cardOwnerId);
+                                  else if (effect.targets === 0 && effect.type === 'DRAW') {
+                                    dispatchBoardAction({ type: 'DRAW_CARD', playerId: pp.cardOwnerId, count: effect.amount });
+                                  }
+                                }
                               }
                             }
                           } else {
