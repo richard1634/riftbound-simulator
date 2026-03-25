@@ -541,13 +541,13 @@ export function GameBoard() {
           alert('Only spells can be played during a showdown!');
           return;
         }
-        if (spellDef.spellSpeed !== 'REACTION' && spellDef.spellSpeed !== 'ACTION') {
-          alert('Only Reaction or Action spells can be played during a showdown!');
+        if (spellDef.spellSpeed !== 'REACTION') {
+          alert('Only Reaction spells can be played during a showdown!');
           return;
         }
       }
     }
-    // During retreat, only the priority player can play Reaction/Action spells
+    // During retreat, only the priority player can play Reaction spells
     else if (boardState.retreat && boardState.retreat.phase !== 'RESOLVING' && draggedCard) {
       const priorityPlayerId = boardState.players[boardState.priorityPlayerIndex]?.id;
       if (draggedCard.ownerId !== priorityPlayerId) return;
@@ -558,8 +558,8 @@ export function GameBoard() {
           alert('Only spells can be played during a retreat!');
           return;
         }
-        if (spellDef.spellSpeed !== 'REACTION' && spellDef.spellSpeed !== 'ACTION') {
-          alert('Only Reaction or Action spells can be played during a retreat!');
+        if (spellDef.spellSpeed !== 'REACTION') {
+          alert('Only Reaction spells can be played during a retreat!');
           return;
         }
       }
@@ -1463,7 +1463,7 @@ export function GameBoard() {
     const inRetreat = !!boardState.retreat && boardState.retreat.phase !== 'RESOLVING';
     const opponentChainActive = !isMyTurn && chainCards.length > 0;
 
-    // During showdown/retreat: only Reaction + Action spells are playable
+    // During showdown/retreat: only Reaction spells are playable
     if (inShowdown || inRetreat) {
       const playable = new Set<string>();
       for (const id of myPlayer.hand) {
@@ -1471,7 +1471,7 @@ export function GameBoard() {
         if (!c) continue;
         const d = getCardDef(c.definitionId);
         if (!d) continue;
-        if (d.cardType === 'SPELL' && (d.spellSpeed === 'REACTION' || d.spellSpeed === 'ACTION')) {
+        if (d.cardType === 'SPELL' && d.spellSpeed === 'REACTION') {
           playable.add(id);
         }
       }
@@ -2513,6 +2513,7 @@ function HandFan({ cards, playableIds }: { cards: any[]; playableIds?: Set<strin
 /** Renders cards on a battlefield half — uses regular size cards, overlaps when crowded */
 function BattlefieldCards({ cardIds, boardState }: { cardIds: string[]; boardState: any }) {
   const count = cardIds.length;
+  const [hoveredIdx, setHoveredIdx] = React.useState<number | null>(null);
   if (count === 0) return null;
 
   const CARD_W = 90;
@@ -2520,10 +2521,11 @@ function BattlefieldCards({ cardIds, boardState }: { cardIds: string[]; boardSta
   const MAX_WIDTH = 500;
   const gap = 6;
   const totalNatural = count * (CARD_W + gap);
+  // Ensure minimum offset shows the might badge (top-right corner) — at least 45px
   const offset = totalNatural > MAX_WIDTH
-    ? Math.max(30, (MAX_WIDTH - CARD_W) / Math.max(count - 1, 1))
+    ? Math.max(45, (MAX_WIDTH - CARD_W) / Math.max(count - 1, 1))
     : CARD_W + gap;
-  const containerWidth = Math.min(totalNatural, MAX_WIDTH);
+  const containerWidth = Math.min(totalNatural, count * offset + CARD_W);
 
   return (
     <div style={{ position: 'relative', height: CARD_H, width: '100%', display: 'flex', justifyContent: 'center' }}>
@@ -2532,12 +2534,18 @@ function BattlefieldCards({ cardIds, boardState }: { cardIds: string[]; boardSta
           const c = boardState.cards[id];
           if (!c) return null;
           return (
-            <div key={id} style={{
-              position: 'absolute',
-              left: i * offset,
-              top: 0,
-              zIndex: i,
-            }}>
+            <div key={id}
+              onMouseEnter={() => setHoveredIdx(i)}
+              onMouseLeave={() => setHoveredIdx(null)}
+              style={{
+                position: 'absolute',
+                left: i * offset,
+                top: 0,
+                zIndex: hoveredIdx === i ? 100 : i,
+                transition: 'transform 0.15s ease, z-index 0s',
+                transform: hoveredIdx === i ? 'scale(1.08) translateY(-4px)' : 'none',
+                filter: hoveredIdx === i ? 'drop-shadow(0 4px 12px rgba(0,0,0,0.6))' : 'none',
+              }}>
               <DraggableCard card={c} small />
             </div>
           );
