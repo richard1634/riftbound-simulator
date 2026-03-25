@@ -810,10 +810,12 @@ function handleResolveRetreat(state: BoardState): BoardState {
   const playerIdx = getPlayerIndex(state, state.retreat.playerId);
 
   // Move unit from battlefield back to field (not hand — field is the off-battlefield zone)
+  // Reset to READY since it's leaving combat
   let newState = removeFromCurrentZone(state, card);
   newState = updateCard(newState, card.instanceId, {
     zone: Zone.FIELD,
     battlefieldId: null,
+    status: CardStatus.READY,
   });
   newState = addToZone(newState, newState.cards[card.instanceId]!, card.ownerId, Zone.FIELD, null);
 

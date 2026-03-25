@@ -62,15 +62,10 @@ export function getEffectiveStats(
     ...card.gearKeywords,
   ])];
 
-  // Combat-only keyword bonuses (Assault/Shield)
-  let keywordMightBonus = 0;
-  for (const kw of allKeywords) {
-    if (kw.startsWith('ASSAULT')) {
-      keywordMightBonus += parseInt(kw.split(' ')[1] ?? '1', 10);
-    } else if (kw.startsWith('SHIELD')) {
-      keywordMightBonus += parseInt(kw.split(' ')[1] ?? '1', 10);
-    }
-  }
+  // Combat-only keyword bonuses — these are contextual:
+  // Assault adds damage when attacking, Shield adds HP when defending.
+  // Neither should inflate the card's displayed might; combat.ts applies them.
+  const keywordMightBonus = 0;
 
   const remainingHealth = effectiveMight !== null
     ? effectiveMight - card.damage

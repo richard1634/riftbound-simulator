@@ -25,13 +25,13 @@ export function resolveCombat(
 
   if (attackerUnits.length === 0 || defenderUnits.length === 0) return actions;
 
-  // Calculate total might for each side
-  const attackerMight = getBattlefieldMight(boardState, battlefieldId, attackingPlayerId, cardDefs, true);
-  const defenderMight = getBattlefieldMight(boardState, battlefieldId, defendingPlayerId, cardDefs, false);
+  // Calculate combat damage for each side
+  // Assault adds to attacker's damage output; defenders deal base might only (Shield is defensive HP, not damage)
+  const attackerDamage = getBattlefieldMight(boardState, battlefieldId, attackingPlayerId, cardDefs, true);
+  const defenderDamage = getBattlefieldMight(boardState, battlefieldId, defendingPlayerId, cardDefs, false);
 
-  // Apply damage to defenders from attackers
-  // Sort defenders: Tank units must take damage first
-  const sortedDefenders = [...defenderUnits].sort((a, b) => {
+  // Sort helper: Tank units take damage first
+  const sortByTank = (a: string, b: string) => {
     const cardA = boardState.cards[a];
     const cardB = boardState.cards[b];
     const aIsTank = cardA && ([...cardA.keywords, ...cardA.gearKeywords].some(k => k === 'TANK'));
@@ -39,24 +39,33 @@ export function resolveCombat(
     if (aIsTank && !bIsTank) return -1;
     if (!aIsTank && bIsTank) return 1;
     return 0;
-  });
+  };
+
+  // Helper: get a unit's HP (base might + modifiers + Shield when defending)
+  const getUnitHP = (unitId: string, isDefending: boolean): number => {
+    const card = boardState.cards[unitId];
+    if (!card) return 0;
+    const def = cardDefs.get(card.definitionId);
+    if (!def) return 0;
+    let hp = getEffectiveMight(card, def);
+    if (isDefending) {
+      const shieldMatch = [...card.keywords, ...card.gearKeywords].find(k => k.startsWith('SHIELD'));
+      if (shieldMatch) hp += parseInt(shieldMatch.split(' ')[1] ?? '1', 10);
+    }
+    return hp;
+  };
 
   // Distribute attacker's damage across defenders (Tank first, then others)
-  let remainingAttackDamage = attackerMight;
+  // Defenders use Shield for HP
+  const sortedDefenders = [...defenderUnits].sort(sortByTank);
+  let remainingAttackDamage = attackerDamage;
   for (const defId of sortedDefenders) {
     if (remainingAttackDamage <= 0) break;
     const card = boardState.cards[defId];
     if (!card) continue;
-    const def = cardDefs.get(card.definitionId);
-    if (!def) continue;
 
-    let effectiveMight = getEffectiveMight(card, def);
-    // Shield bonus for defenders
-    const shieldMatch = [...card.keywords, ...card.gearKeywords].find(k => k.startsWith('SHIELD'));
-    if (shieldMatch) effectiveMight += parseInt(shieldMatch.split(' ')[1] ?? '1', 10);
-
-    // Apply enough damage to kill this unit, then move remaining to next
-    const remainingHealth = Math.max(0, effectiveMight - card.damage);
+    const hp = getUnitHP(defId, true);
+    const remainingHealth = Math.max(0, hp - card.damage);
     const damageToApply = Math.min(remainingAttackDamage, remainingHealth);
     if (damageToApply > 0) {
       actions.push({
@@ -67,31 +76,17 @@ export function resolveCombat(
     remainingAttackDamage -= damageToApply;
   }
 
-  // Apply damage to attackers from defenders
-  const sortedAttackers = [...attackerUnits].sort((a, b) => {
-    const cardA = boardState.cards[a];
-    const cardB = boardState.cards[b];
-    const aIsTank = cardA && ([...cardA.keywords, ...cardA.gearKeywords].some(k => k === 'TANK'));
-    const bIsTank = cardB && ([...cardB.keywords, ...cardB.gearKeywords].some(k => k === 'TANK'));
-    if (aIsTank && !bIsTank) return -1;
-    if (!aIsTank && bIsTank) return 1;
-    return 0;
-  });
-
-  let remainingDefendDamage = defenderMight;
+  // Distribute defender's damage across attackers (Tank first, then others)
+  // Attackers do NOT get Assault for HP — Assault is offense only
+  const sortedAttackers = [...attackerUnits].sort(sortByTank);
+  let remainingDefendDamage = defenderDamage;
   for (const atkId of sortedAttackers) {
     if (remainingDefendDamage <= 0) break;
     const card = boardState.cards[atkId];
     if (!card) continue;
-    const def = cardDefs.get(card.definitionId);
-    if (!def) continue;
 
-    let effectiveMight = getEffectiveMight(card, def);
-    // Assault bonus for attackers
-    const assaultMatch = [...card.keywords, ...card.gearKeywords].find(k => k.startsWith('ASSAULT'));
-    if (assaultMatch) effectiveMight += parseInt(assaultMatch.split(' ')[1] ?? '1', 10);
-
-    const remainingHealth = Math.max(0, effectiveMight - card.damage);
+    const hp = getUnitHP(atkId, false);
+    const remainingHealth = Math.max(0, hp - card.damage);
     const damageToApply = Math.min(remainingDefendDamage, remainingHealth);
     if (damageToApply > 0) {
       actions.push({
@@ -134,15 +129,10 @@ export function postCombatCleanup(
     if (!def || def.might === null) continue;
 
     let effectiveMight = getEffectiveMight(card, def);
-    // Add shield for defenders
+    // Shield adds to defender HP (survive more damage), Assault does NOT add to attacker HP
     if (card.ownerId === defendingPlayerId) {
       const shieldMatch = [...card.keywords, ...card.gearKeywords].find(k => k.startsWith('SHIELD'));
       if (shieldMatch) effectiveMight += parseInt(shieldMatch.split(' ')[1] ?? '1', 10);
-    }
-    // Add assault for attackers
-    if (card.ownerId === attackingPlayerId) {
-      const assaultMatch = [...card.keywords, ...card.gearKeywords].find(k => k.startsWith('ASSAULT'));
-      if (assaultMatch) effectiveMight += parseInt(assaultMatch.split(' ')[1] ?? '1', 10);
     }
 
     if (effectiveMight <= 0 || card.damage >= effectiveMight) {

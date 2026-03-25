@@ -11,7 +11,8 @@ import { CardContextMenu } from './cards/CardContextMenu.js';
 import { useSoloTestMode } from './SoloTestMode.js';
 import { parseSpellEffects, totalTargetsNeeded, isCounterSpell, parseInnateKeywords, parseUnitETBEffects } from '../../data/spellParser.js';
 import type { SpellEffect } from '../../data/spellParser.js';
-import { resolveCombat as resolveCombatFn, postCombatCleanup } from '../../data/combat.js';
+import { postCombatCleanup } from '../../data/combat.js';
+import { getEffectiveMight, getBattlefieldMight } from '../../data/legalMoves.js';
 import { resolveCardEffects, hasStructuredAbilities } from '../../data/effectBridge.js';
 
 function parseDropZoneId(id: string): { playerId: string; zone: Zone; battlefieldId?: string } | null {
@@ -75,6 +76,30 @@ export function GameBoard() {
   const [chainPriority, setChainPriorityRaw] = React.useState<number>(0);
   const [consecutivePasses, setConsecutivePasses] = React.useState(0);
 
+  // Deck peek & graveyard viewer state
+  const [deckPeek, setDeckPeek] = React.useState<{
+    playerId: string;
+    revealed: string[];   // card instance IDs revealed so far
+    maxPeek: number;      // max cards to peek (1 for Vision, 3 for Stacked Deck, etc)
+    mode: 'browse' | 'vision' | 'pick1'; // browse = free draw/recycle, vision = may recycle top, pick1 = pick 1 draw rest recycle
+  } | null>(null);
+  const [graveyardView, setGraveyardView] = React.useState<{
+    playerId: string;
+    filter?: string; // optional cardType filter like 'SPELL', 'GEAR'
+    selectMode?: 'return-to-hand'; // if set, clicking a card returns it to hand
+  } | null>(null);
+
+  // Combat damage assignment state
+  const [damageAssignment, setDamageAssignment] = React.useState<{
+    battlefieldId: string;
+    attackingPlayerId: string;
+    phase: 'attacker' | 'defender'; // who is assigning damage
+    assigningPlayerId: string; // the player currently assigning
+    totalDamage: number;
+    targets: { unitId: string; name: string; hp: number; assigned: number }[];
+    onComplete: (assignments: Record<string, number>) => void;
+  } | null>(null);
+
   // Sync chain priority to store so DraggableCard can read it
   const setChainPriority = (idx: number) => {
     setChainPriorityRaw(idx);
@@ -83,6 +108,73 @@ export function GameBoard() {
   };
 
   useSoloTestMode();
+
+  // ── Priority state: who has priority right now? ──
+  const priorityState = React.useMemo<'yours' | 'theirs' | null>(() => {
+    if (!boardState) return null;
+    const myId = boardState.players[0]?.id; // player 0 is always "me" in this component
+
+    // Showdown priority
+    if (boardState.showdown && boardState.showdown.phase !== 'RESOLVING') {
+      return boardState.players[boardState.priorityPlayerIndex]?.id === myId ? 'yours' : 'theirs';
+    }
+    // Retreat priority
+    if (boardState.retreat && boardState.retreat.phase !== 'RESOLVING') {
+      return boardState.players[boardState.priorityPlayerIndex]?.id === myId ? 'yours' : 'theirs';
+    }
+    // Chain priority
+    const chainPriorityId = useGameStore.getState().chainPriorityPlayerId;
+    if (chainPriorityId && chainCards.length > 0) {
+      return chainPriorityId === myId ? 'yours' : 'theirs';
+    }
+    return null;
+  }, [boardState?.showdown?.phase, boardState?.retreat?.phase, boardState?.priorityPlayerIndex, chainCards.length]);
+
+  // ── Spacebar to pass priority ──
+  React.useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.code !== 'Space') return;
+      // Don't fire if typing in an input
+      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
+      if (!boardState) return;
+      e.preventDefault();
+
+      const myId = boardState.players[0]?.id;
+
+      // Showdown: pass priority
+      if (boardState.showdown && boardState.showdown.phase !== 'RESOLVING') {
+        const prioId = boardState.players[boardState.priorityPlayerIndex]?.id;
+        if (prioId === myId) {
+          dispatchBoardAction({ type: 'RESPOND_SHOWDOWN', playerId: prioId, pass: true });
+          return;
+        }
+      }
+
+      // Retreat: pass priority
+      if (boardState.retreat && boardState.retreat.phase !== 'RESOLVING') {
+        const prioId = boardState.players[boardState.priorityPlayerIndex]?.id;
+        if (prioId === myId) {
+          dispatchBoardAction({ type: 'RESPOND_RETREAT', playerId: prioId, pass: true });
+          return;
+        }
+      }
+
+      // Chain: pass priority
+      const chainPriorityId = useGameStore.getState().chainPriorityPlayerId;
+      if (chainPriorityId === myId && chainCards.length > 0 && !targetingSpell) {
+        if (consecutivePasses >= 1) {
+          resolveTopOfChain();
+        } else {
+          const otherIdx = chainPriority === 0 ? 1 : 0;
+          setChainPriority(otherIdx);
+          setConsecutivePasses(prev => prev + 1);
+        }
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [boardState?.showdown?.phase, boardState?.retreat?.phase, boardState?.priorityPlayerIndex, chainCards.length, consecutivePasses, chainPriority, targetingSpell]);
 
   // React to bot playing a spell — add it to the chain and give priority to human
   const botSpellPlayed = useGameStore(s => s.botSpellPlayed);
@@ -179,23 +271,33 @@ export function GameBoard() {
 
       const cardDefs = useGameStore.getState().cardDefs;
 
-      // Small delay to let chain resolution apply, then run combat
-      setTimeout(() => {
-        const currentState = useGameStore.getState().boardState;
-        if (!currentState) return;
-
-        // Apply combat damage
+      // Helper: apply damage assignments and then run cleanup
+      const applyDamageAndCleanup = (
+        attackerAssignments: Record<string, number>, // attacker's damage → defender units
+        defenderAssignments: Record<string, number>, // defender's damage → attacker units
+      ) => {
+        const state = useGameStore.getState().boardState;
+        if (!state) return;
         gameLog(`  💥 Applying combat damage...`);
-        const combatActions = resolveCombatFn(currentState, sd.battlefieldId, sd.attackingPlayerId, cardDefs);
-        for (const a of combatActions) {
-          if ((a as any).type === 'SET_DAMAGE') {
-            const unit = currentState.cards[(a as any).cardInstanceId];
-            gameLog(`    ${cardName((a as any).cardInstanceId)} (${playerName(unit?.ownerId ?? '')}) takes ${(a as any).damage - (unit?.damage ?? 0)} damage → ${(a as any).damage} total`);
-          }
-          dispatchBoardAction(a as any);
+
+        // Apply attacker's damage to defenders
+        for (const [unitId, dmg] of Object.entries(attackerAssignments)) {
+          if (dmg <= 0) continue;
+          const card = state.cards[unitId];
+          if (!card) continue;
+          gameLog(`    ${cardName(unitId)} takes ${dmg} damage`);
+          dispatchBoardAction({ type: 'SET_DAMAGE', playerId: sd.attackingPlayerId, cardInstanceId: unitId, damage: card.damage + dmg });
+        }
+        // Apply defender's damage to attackers
+        for (const [unitId, dmg] of Object.entries(defenderAssignments)) {
+          if (dmg <= 0) continue;
+          const card = state.cards[unitId];
+          if (!card) continue;
+          gameLog(`    ${cardName(unitId)} takes ${dmg} damage`);
+          dispatchBoardAction({ type: 'SET_DAMAGE', playerId: sd.defendingPlayerId, cardInstanceId: unitId, damage: card.damage + dmg });
         }
 
-        // Wait for state update, then cleanup deaths and conquer
+        // Cleanup deaths and conquer
         setTimeout(() => {
           const postState = useGameStore.getState().boardState;
           if (!postState) return;
@@ -213,6 +315,109 @@ export function GameBoard() {
           gameLog(`  ✅ Showdown resolved`);
           dispatchBoardAction({ type: 'RESOLVE_SHOWDOWN', playerId: sd.attackingPlayerId });
         }, 500);
+      };
+
+      // Helper to get unit HP
+      const getUnitHP = (unitId: string, isDefending: boolean): number => {
+        const state = useGameStore.getState().boardState;
+        if (!state) return 0;
+        const card = state.cards[unitId];
+        if (!card) return 0;
+        const def = cardDefs.get(card.definitionId);
+        if (!def) return 0;
+        let hp = getEffectiveMight(card, def);
+        if (isDefending) {
+          const shieldMatch = [...card.keywords, ...card.gearKeywords].find(k => k.startsWith('SHIELD'));
+          if (shieldMatch) hp += parseInt(shieldMatch.split(' ')[1] ?? '1', 10);
+        }
+        return Math.max(0, hp - card.damage);
+      };
+
+      // Small delay to let chain resolution apply, then run combat
+      setTimeout(() => {
+        const currentState = useGameStore.getState().boardState;
+        if (!currentState) return;
+        const bf = currentState.battlefields.find(b => b.id === sd.battlefieldId);
+        if (!bf) return;
+
+        const defenderUnits = bf.units.filter(id => currentState.cards[id]?.ownerId === sd.defendingPlayerId);
+        const attackerUnits = bf.units.filter(id => currentState.cards[id]?.ownerId === sd.attackingPlayerId);
+        const attackerDamage = getBattlefieldMight(currentState, sd.battlefieldId, sd.attackingPlayerId, cardDefs, true);
+        const defenderDamage = getBattlefieldMight(currentState, sd.battlefieldId, sd.defendingPlayerId, cardDefs, false);
+
+        // If only 1 target on each side, or no combat, auto-resolve
+        if (defenderUnits.length <= 1 && attackerUnits.length <= 1) {
+          // Auto-assign: all damage to the single target
+          const atkAssign: Record<string, number> = {};
+          const defAssign: Record<string, number> = {};
+          if (defenderUnits.length === 1) atkAssign[defenderUnits[0]!] = attackerDamage;
+          if (attackerUnits.length === 1) defAssign[attackerUnits[0]!] = defenderDamage;
+          applyDamageAndCleanup(atkAssign, defAssign);
+          return;
+        }
+
+        // Multiple units on at least one side — ask attacker to assign damage first
+        const startAttackerAssignment = () => {
+          if (defenderUnits.length <= 1) {
+            // Only 1 defender — auto-assign attacker damage, then ask defender
+            const atkAssign: Record<string, number> = {};
+            if (defenderUnits.length === 1) atkAssign[defenderUnits[0]!] = attackerDamage;
+            startDefenderAssignment(atkAssign);
+            return;
+          }
+
+          const targets = defenderUnits.map(id => ({
+            unitId: id,
+            name: cardName(id),
+            hp: getUnitHP(id, true),
+            assigned: 0,
+          }));
+
+          setDamageAssignment({
+            battlefieldId: sd.battlefieldId,
+            attackingPlayerId: sd.attackingPlayerId,
+            phase: 'attacker',
+            assigningPlayerId: sd.attackingPlayerId,
+            totalDamage: attackerDamage,
+            targets,
+            onComplete: (assignments) => {
+              setDamageAssignment(null);
+              startDefenderAssignment(assignments);
+            },
+          });
+        };
+
+        const startDefenderAssignment = (attackerAssignments: Record<string, number>) => {
+          if (attackerUnits.length <= 1) {
+            // Only 1 attacker — auto-assign defender damage
+            const defAssign: Record<string, number> = {};
+            if (attackerUnits.length === 1) defAssign[attackerUnits[0]!] = defenderDamage;
+            applyDamageAndCleanup(attackerAssignments, defAssign);
+            return;
+          }
+
+          const targets = attackerUnits.map(id => ({
+            unitId: id,
+            name: cardName(id),
+            hp: getUnitHP(id, false),
+            assigned: 0,
+          }));
+
+          setDamageAssignment({
+            battlefieldId: sd.battlefieldId,
+            attackingPlayerId: sd.attackingPlayerId,
+            phase: 'defender',
+            assigningPlayerId: sd.defendingPlayerId,
+            totalDamage: defenderDamage,
+            targets,
+            onComplete: (assignments) => {
+              setDamageAssignment(null);
+              applyDamageAndCleanup(attackerAssignments, assignments);
+            },
+          });
+        };
+
+        startAttackerAssignment();
       }, chainCards.length > 0 ? 200 : 0);
       return;
     }
@@ -270,6 +475,8 @@ export function GameBoard() {
     // Turn actually changed — run start-of-turn for the new active player
     if (lastTurnRef.current !== turnKey) {
       lastTurnRef.current = turnKey;
+      // Reset cards-played-this-turn counters for both players
+      useGameStore.setState({ cardsPlayedThisTurn: {} });
       const player = boardState.players[boardState.activePlayerIndex]!;
 
       // A — Awaken: Ready all cards
@@ -378,14 +585,28 @@ export function GameBoard() {
 
       // Check rune cost for spells (energyCost is total, powerCost is domain-matching subset)
       const spellDef = getCardDef(card.definitionId);
-      if (spellDef && spellDef.energyCost > 0) {
+      if (spellDef && (spellDef.energyCost > 0 || spellDef.powerCost > 0)) {
         const cardOwner = boardState.players.find(p => p.id === card.ownerId)!;
         const readyRunes = cardOwner.runePool.filter(id => {
           const r = boardState.cards[id];
           return r && r.status === 'READY';
         });
-        if (readyRunes.length < spellDef.energyCost) {
-          alert(`Not enough runes! ${cardOwner.name} needs ${spellDef.energyCost}, has ${readyRunes.length} ready runes.`);
+
+        // Legion discount for spells
+        let spellLegionDiscount = 0;
+        const spellHasLegion = spellDef.keywords?.some((k: any) => k.keyword === 'LEGION' || k === 'LEGION');
+        if (spellHasLegion) {
+          const played = useGameStore.getState().cardsPlayedThisTurn[card.ownerId] ?? 0;
+          if (played > 0 && spellDef.text) {
+            const costMatch = spellDef.text.match(/cost(\s+)less/i);
+            if (costMatch) spellLegionDiscount = Math.max(1, costMatch[1]?.length ?? 1);
+          }
+        }
+        const spellEffectiveEnergy = Math.max(0, spellDef.energyCost - spellLegionDiscount);
+
+        const totalRuneCost = Math.max(spellEffectiveEnergy, spellDef.powerCost ?? 0);
+        if (readyRunes.length < totalRuneCost) {
+          alert(`Not enough runes! ${cardOwner.name} needs ${totalRuneCost} total (${spellDef.powerCost ?? 0} power), has ${readyRunes.length} ready runes.`);
           return;
         }
         // Power cost: recycle domain-matching runes
@@ -405,8 +626,8 @@ export function GameBoard() {
             dispatchBoardAction({ type: 'RECYCLE_RUNE', playerId: card.ownerId, runeInstanceId: matchingRunes[i]! });
           }
         }
-        // Energy cost: exhaust remaining runes (energyCost - powerCost)
-        const spellEnergyOnly = spellDef.energyCost - spellPowerCost;
+        // Energy cost: exhaust remaining runes (total - powerCost already recycled)
+        const spellEnergyOnly = Math.max(0, spellEffectiveEnergy - spellPowerCost);
         const updatedRunes = useGameStore.getState().boardState?.players.find(p => p.id === card.ownerId)?.runePool.filter(id => {
           const r = useGameStore.getState().boardState?.cards[id];
           return r && r.status === 'READY';
@@ -421,6 +642,12 @@ export function GameBoard() {
         type: 'MOVE_CARD', playerId: card.ownerId, cardInstanceId: cardId,
         toZone: { playerId: card.ownerId, zone: Zone.GRAVEYARD },
       });
+
+      // Track cards played from hand (for Legion keyword)
+      {
+        const prev = useGameStore.getState().cardsPlayedThisTurn;
+        useGameStore.setState({ cardsPlayedThisTurn: { ...prev, [card.ownerId]: (prev[card.ownerId] ?? 0) + 1 } });
+      }
 
       // Parse spell effects
       const chainSpellDef = getCardDef(card.definitionId);
@@ -467,6 +694,26 @@ export function GameBoard() {
       for (const effect of autoEffects) {
         if (effect.type === 'DRAW') {
           dispatchBoardAction({ type: 'DRAW_CARD', playerId: card.ownerId, count: effect.amount });
+        }
+      }
+
+      // "Look at top N cards" spell effects — open deck peek
+      const spellText = chainSpellDef?.text ?? '';
+      const lookMatch = spellText.match(/[Ll]ook at the top (\d+|two|three|four|five) cards?/i);
+      if (lookMatch) {
+        const wordToNum: Record<string, number> = { two: 2, three: 3, four: 4, five: 5 };
+        const peekCount = wordToNum[lookMatch[1]!.toLowerCase()] ?? (parseInt(lookMatch[1]!, 10) || 3);
+        const peekPlayer = useGameStore.getState().boardState?.players.find(p => p.id === card.ownerId);
+        if (peekPlayer && peekPlayer.deck.length > 0) {
+          const topCards = peekPlayer.deck.slice(0, Math.min(peekCount, peekPlayer.deck.length));
+          const isPick1 = /put 1 into your hand|draw it/i.test(spellText);
+          setDeckPeek({
+            playerId: card.ownerId,
+            revealed: topCards,
+            maxPeek: peekCount,
+            mode: isPick1 ? 'pick1' : 'browse',
+          });
+          gameLog(`Look at top ${topCards.length} cards of deck`);
         }
       }
 
@@ -553,15 +800,34 @@ export function GameBoard() {
         return r && r.status === 'READY';
       });
 
+      // Legion discount: if this card has LEGION and player has played another card this turn
+      let legionDiscount = 0;
+      const hasLegion = def.keywords?.some((k: any) => k.keyword === 'LEGION' || k === 'LEGION');
+      if (hasLegion) {
+        const played = useGameStore.getState().cardsPlayedThisTurn[card!.ownerId] ?? 0;
+        if (played > 0 && def.text) {
+          // Parse discount from text: "I cost  less" — count spaces between "cost" and "less"
+          const costMatch = def.text.match(/cost\s+less/i);
+          if (costMatch) {
+            const spaces = def.text.match(/cost(\s+)less/i)?.[1]?.length ?? 0;
+            legionDiscount = Math.max(1, spaces); // at least 1 if pattern matches
+          }
+        }
+      }
+
+      const effectiveEnergyCost = Math.max(0, def.energyCost - legionDiscount);
+      const effectivePowerCost = def.powerCost;
+
       // energyCost is the TOTAL rune cost. powerCost is how many must match the card's domain.
-      const totalRunesNeeded = def.energyCost;
+      const totalRunesNeeded = effectiveEnergyCost;
       if (readyRunes.length < totalRunesNeeded) {
-        alert(`Not enough runes! ${cardOwner.name} needs ${def.energyCost} total (${def.powerCost} power), has ${readyRunes.length} ready runes.`);
+        const discountNote = legionDiscount > 0 ? ` (Legion -${legionDiscount})` : '';
+        alert(`Not enough runes! ${cardOwner.name} needs ${effectiveEnergyCost}${discountNote} total (${effectivePowerCost} power), has ${readyRunes.length} ready runes.`);
         return;
       }
 
       // Power cost: need to recycle runes matching the card's domain
-      if (def.powerCost > 0) {
+      if (effectivePowerCost > 0) {
         const cardDomains = def.domains ?? [];
         const matchingRunes = readyRunes.filter(id => {
           const r = boardState.cards[id];
@@ -590,9 +856,13 @@ export function GameBoard() {
         }
       }
 
+      if (legionDiscount > 0) {
+        gameLog(`Legion active! ${def.name} costs ${effectiveEnergyCost} instead of ${def.energyCost}`);
+      }
+
       // Energy cost: exhaust remaining ready runes (after recycling power runes)
-      // Only exhaust (energyCost - powerCost) runes since power runes were recycled
-      const energyOnly = def.energyCost - def.powerCost;
+      // Only exhaust (effectiveEnergyCost - powerCost) runes since power runes were recycled
+      const energyOnly = Math.max(0, effectiveEnergyCost - def.powerCost);
       const updatedState = useGameStore.getState().boardState;
       if (updatedState) {
         const updatedOwner = updatedState.players.find(p => p.id === card!.ownerId)!;
@@ -641,14 +911,23 @@ export function GameBoard() {
       toIndex,
     });
 
-    // Auto-declare showdown when a unit enters any battlefield (empty or contested)
-    // Opponent gets a chance to respond with spells before combat/conquest resolves
+    // Track cards played from hand (for Legion keyword)
+    if (isFromHand && isToPlayArea) {
+      const prev = useGameStore.getState().cardsPlayedThisTurn;
+      useGameStore.setState({ cardsPlayedThisTurn: { ...prev, [cardOwnerId]: (prev[cardOwnerId] ?? 0) + 1 } });
+    }
+
+    // Auto-declare showdown when a unit ATTACKS a battlefield (enters one not controlled by them)
+    // Defending (entering your own battlefield) does NOT trigger a showdown
     if (target.battlefieldId && !boardState.showdown && def?.cardType === 'UNIT') {
       setTimeout(() => {
         const updatedState = useGameStore.getState().boardState;
         if (!updatedState || updatedState.showdown) return;
         const bf = updatedState.battlefields.find(b => b.id === target.battlefieldId);
         if (!bf) return;
+        // Only declare showdown if the player is attacking (doesn't control this battlefield)
+        const isAttacking = bf.controlledBy !== cardOwnerId;
+        if (!isAttacking) return; // Reinforcing/defending — no showdown
         const myUnits = bf.units.filter(id => updatedState.cards[id]?.ownerId === cardOwnerId);
         if (myUnits.length > 0) {
           gameLog(`⚔️ Showdown declared at ${target.battlefieldId} by ${playerName(cardOwnerId)} (${cardName(cardId)} entered)`);
@@ -659,8 +938,11 @@ export function GameBoard() {
       }, 200);
     }
 
-    // Auto-exhaust cards on any movement (played from hand or moved between zones)
-    if (isToPlayArea || target.battlefieldId || target.zone === Zone.FIELD) {
+    // Auto-exhaust cards on movement — but NOT when staying in the same zone (e.g. base to base rearranging)
+    const stayingInBase = !isFromHand && !card?.battlefieldId && !target.battlefieldId
+      && (card?.zone === Zone.FIELD || card?.zone === Zone.BASE)
+      && (target.zone === Zone.FIELD || target.zone === Zone.BASE);
+    if ((isToPlayArea || target.battlefieldId || target.zone === Zone.FIELD) && !stayingInBase) {
       dispatchBoardAction({
         type: 'TAP_CARD', playerId: cardOwnerId, cardInstanceId: cardId,
       });
@@ -779,6 +1061,49 @@ export function GameBoard() {
             }
           } catch (err) {
             console.error('[ETB ERROR]', err);
+          }
+
+          // Vision keyword: look at top card of deck, may recycle it
+          const hasVision = def.keywords?.some((k: any) => k.keyword === 'VISION' || k === 'VISION')
+            || def.text?.includes('[Vision]');
+          if (hasVision) {
+            const visionPlayer = useGameStore.getState().boardState?.players.find(p => p.id === cardOwnerId);
+            if (visionPlayer && visionPlayer.deck.length > 0) {
+              const topCard = visionPlayer.deck[0]!;
+              setDeckPeek({ playerId: cardOwnerId, revealed: [topCard], maxPeek: 1, mode: 'vision' });
+              gameLog(`Vision: ${def.name} — peek at top card of deck`);
+            }
+          }
+
+          // "Return a [type] from your trash to hand" ETB (Annie, Aspiring Engineer, etc.)
+          if (def.text) {
+            const trashMatch = def.text.match(/return a (spell|gear|unit) from your trash to your hand/i);
+            if (trashMatch) {
+              const cardType = trashMatch[1]!.toUpperCase();
+              setGraveyardView({ playerId: cardOwnerId, filter: cardType, selectMode: 'return-to-hand' });
+              gameLog(`ETB: ${def.name} — choose a ${trashMatch[1]} from graveyard`);
+            }
+          }
+
+          // "Look at top N cards" ETB for units (e.g. Ivern, Ornn)
+          if (!hasVision && def.text) {
+            const etbLookMatch = def.text.match(/[Ww]hen you play me.*?look at the top (\d+|two|three|four|five) cards?/i);
+            if (etbLookMatch) {
+              const wordToNum: Record<string, number> = { two: 2, three: 3, four: 4, five: 5 };
+              const peekCount = wordToNum[etbLookMatch[1]!.toLowerCase()] ?? (parseInt(etbLookMatch[1]!, 10) || 3);
+              const peekPlayer = useGameStore.getState().boardState?.players.find(p => p.id === cardOwnerId);
+              if (peekPlayer && peekPlayer.deck.length > 0) {
+                const topCards = peekPlayer.deck.slice(0, Math.min(peekCount, peekPlayer.deck.length));
+                const isPick1 = /reveal a .+ from among them and draw it/i.test(def.text);
+                setDeckPeek({
+                  playerId: cardOwnerId,
+                  revealed: topCards,
+                  maxPeek: peekCount,
+                  mode: isPick1 ? 'pick1' : 'browse',
+                });
+                gameLog(`ETB: ${def.name} — look at top ${topCards.length} cards`);
+              }
+            }
           }
         }
       }
@@ -1110,6 +1435,46 @@ export function GameBoard() {
   const isMyTurn = boardState.activePlayerIndex === playerIndex;
   const activeDragCard = activeDragId ? boardState.cards[activeDragId] : null;
 
+  // Compute which hand cards are playable (for dimming non-playable ones)
+  const playableCardIds = React.useMemo(() => {
+    const all = new Set(myPlayer.hand);
+    const inShowdown = !!boardState.showdown && boardState.showdown.phase !== 'RESOLVING';
+    const inRetreat = !!boardState.retreat && boardState.retreat.phase !== 'RESOLVING';
+    const opponentChainActive = !isMyTurn && chainCards.length > 0;
+
+    // During showdown/retreat: only Reaction + Action spells are playable
+    if (inShowdown || inRetreat) {
+      const playable = new Set<string>();
+      for (const id of myPlayer.hand) {
+        const c = boardState.cards[id];
+        if (!c) continue;
+        const d = getCardDef(c.definitionId);
+        if (!d) continue;
+        if (d.cardType === 'SPELL' && (d.spellSpeed === 'REACTION' || d.spellSpeed === 'ACTION')) {
+          playable.add(id);
+        }
+      }
+      return playable;
+    }
+
+    // During opponent's turn when they've played spells: only Reaction spells
+    if (opponentChainActive) {
+      const playable = new Set<string>();
+      for (const id of myPlayer.hand) {
+        const c = boardState.cards[id];
+        if (!c) continue;
+        const d = getCardDef(c.definitionId);
+        if (!d) continue;
+        if (d.cardType === 'SPELL' && d.spellSpeed === 'REACTION') {
+          playable.add(id);
+        }
+      }
+      return playable;
+    }
+
+    return all; // all playable on your turn normally
+  }, [boardState.showdown?.phase, boardState.retreat?.phase, isMyTurn, chainCards.length, myPlayer.hand]);
+
   // ── Battlefield Selection Phase ──
   if (boardState.phase === 'BATTLEFIELD_SELECT' && !boardState.battlefieldsChosen[playerIndex]) {
     // Get this player's 3 battlefield options from their deck
@@ -1184,6 +1549,14 @@ export function GameBoard() {
           0%, 100% { border-color: rgba(233,69,96,0.3); }
           50% { border-color: rgba(233,69,96,1); }
         }
+        @keyframes priorityGlow {
+          0%, 100% { box-shadow: 0 0 6px rgba(255,255,255,0.2); border-color: rgba(255,255,255,0.3); }
+          50% { box-shadow: 0 0 18px rgba(255,255,255,0.5), 0 0 35px rgba(255,255,255,0.15); border-color: rgba(255,255,255,0.8); }
+        }
+        @keyframes showdownBorder {
+          0%, 100% { box-shadow: inset 0 0 30px rgba(200,40,40,0.2), inset 0 0 60px rgba(200,40,40,0.05); border-color: rgba(200,40,40,0.4); }
+          50% { box-shadow: inset 0 0 50px rgba(200,40,40,0.35), inset 0 0 100px rgba(200,40,40,0.1); border-color: rgba(200,40,40,0.7); }
+        }
         .targeting-mode { cursor: crosshair !important; }
         .targeting-mode * { cursor: crosshair !important; }
         .targeting-mode [data-card-id] {
@@ -1195,8 +1568,22 @@ export function GameBoard() {
           box-shadow: 0 0 20px rgba(233,69,96,0.6);
           z-index: 50;
         }
+        .priority-yours [data-card-id] {
+          animation: priorityGlow 2.5s ease-in-out infinite;
+        }
+        .priority-waiting [data-card-id] {
+          opacity: 0.5;
+          filter: brightness(0.7);
+        }
+        .showdown-active {
+          border: 3px solid rgba(200,40,40,0.4);
+          animation: showdownBorder 3s ease-in-out infinite;
+        }
       `}</style>
-      <div style={s.board} className={targetingSpell ? 'targeting-mode' : ''}>
+      <div style={s.board} className={[
+        targetingSpell ? 'targeting-mode' : '',
+        boardState.showdown ? 'showdown-active' : '',
+      ].filter(Boolean).join(' ')}>
         {/* Turn bar */}
         <div style={s.turnBar}>
           <span style={s.turnLabel}>Turn {boardState.turnNumber}</span>
@@ -1265,72 +1652,59 @@ export function GameBoard() {
               <span style={s.priorityMessage}>
                 {isYourPriority ? 'YOUR PRIORITY — ' : ''}{priorityMessage}
               </span>
+              {isYourPriority && <span style={s.priorityHint}>[SPACE] to pass</span>}
             </div>
           );
         })()}
 
-        {/* SHOWDOWN — prominent full-width banner */}
+        {/* SHOWDOWN — compact floating pill (screen border glows red via .showdown-active) */}
         {boardState.showdown && (() => {
           const sd = boardState.showdown;
           const attackerName = boardState.players.find(p => p.id === sd.attackingPlayerId)?.name ?? '?';
           const defenderName = boardState.players.find(p => p.id === sd.defendingPlayerId)?.name ?? '?';
           const bfDef = getCardDef(boardState.battlefields.find(b => b.id === sd.battlefieldId)?.definitionId ?? '');
-
-          // Determine who has priority from board state
-          const priorityPlayer = sd.phase === 'RESOLVING' ? 'Resolving...'
-            : boardState.players[boardState.priorityPlayerIndex]?.name ?? '?';
           const priorityPlayerId = sd.phase === 'RESOLVING' ? ''
             : boardState.players[boardState.priorityPlayerIndex]?.id ?? '';
+          const isMyPriority = priorityPlayerId === myPlayer.id;
 
           return (
-            <div style={s.showdownBanner}>
-              <div style={s.showdownTitle}>⚔️ SHOWDOWN ⚔️</div>
-              <div style={s.showdownInfo}>
-                {bfDef?.name ?? sd.battlefieldId} — {attackerName} (ATK) vs {defenderName} (DEF)
-              </div>
-
-              {(sd.phase === 'DECLARED' || sd.phase === 'RESPONDING') && (
-                <div style={s.showdownActions}>
-                  <span style={s.showdownPriorityText}>Priority: {priorityPlayer}</span>
-                  <button style={s.showdownPassBtn} onClick={() => dispatchBoardAction({
-                    type: 'RESPOND_SHOWDOWN', playerId: priorityPlayerId, pass: true,
-                  })}>Pass Priority</button>
-                </div>
+            <div style={s.showdownPill}>
+              <span style={s.showdownPillIcon}>SHOWDOWN</span>
+              <span style={s.showdownPillDetail}>
+                {bfDef?.name ?? sd.battlefieldId} — {attackerName} vs {defenderName}
+              </span>
+              {(sd.phase === 'DECLARED' || sd.phase === 'RESPONDING') && isMyPriority && (
+                <button style={s.showdownPillPass} onClick={() => dispatchBoardAction({
+                  type: 'RESPOND_SHOWDOWN', playerId: priorityPlayerId, pass: true,
+                })}>Pass [SPACE]</button>
               )}
-
               {sd.phase === 'RESOLVING' && (
-                <span style={{ fontSize: 13, opacity: 0.8 }}>Resolving combat...</span>
+                <span style={s.showdownPillResolving}>Resolving...</span>
               )}
             </div>
           );
         })()}
 
-        {/* RETREAT — response window banner */}
+        {/* RETREAT — compact pill */}
         {boardState.retreat && (() => {
           const rt = boardState.retreat;
           const retreatingPlayerName = boardState.players.find(p => p.id === rt.playerId)?.name ?? '?';
           const unitDef = getCardDef(boardState.cards[rt.unitInstanceId]?.definitionId ?? '');
           const bfDef = getCardDef(boardState.battlefields.find(b => b.id === rt.battlefieldId)?.definitionId ?? '');
-
-          const priorityPlayer = rt.phase === 'RESOLVING' ? 'Resolving...'
-            : boardState.players[boardState.priorityPlayerIndex]?.name ?? '?';
           const priorityPlayerId = rt.phase === 'RESOLVING' ? ''
             : boardState.players[boardState.priorityPlayerIndex]?.id ?? '';
+          const isMyPriority = priorityPlayerId === myPlayer.id;
 
           return (
-            <div style={{ ...s.showdownBanner, background: 'linear-gradient(135deg, #2c3e50 0%, #34495e 100%)' }}>
-              <div style={s.showdownTitle}>RETREAT</div>
-              <div style={s.showdownInfo}>
+            <div style={{ ...s.showdownPill, background: 'rgba(44,62,80,0.95)' }}>
+              <span style={s.showdownPillIcon}>RETREAT</span>
+              <span style={s.showdownPillDetail}>
                 {retreatingPlayerName} retreats {unitDef?.name ?? '?'} from {bfDef?.name ?? rt.battlefieldId}
-              </div>
-
-              {(rt.phase === 'DECLARED' || rt.phase === 'RESPONDING') && (
-                <div style={s.showdownActions}>
-                  <span style={s.showdownPriorityText}>Priority: {priorityPlayer}</span>
-                  <button style={s.showdownPassBtn} onClick={() => dispatchBoardAction({
-                    type: 'RESPOND_RETREAT', playerId: priorityPlayerId, pass: true,
-                  })}>Pass Priority</button>
-                </div>
+              </span>
+              {(rt.phase === 'DECLARED' || rt.phase === 'RESPONDING') && isMyPriority && (
+                <button style={s.showdownPillPass} onClick={() => dispatchBoardAction({
+                  type: 'RESPOND_RETREAT', playerId: priorityPlayerId, pass: true,
+                })}>Pass [SPACE]</button>
               )}
 
               {rt.phase === 'RESOLVING' && (
@@ -1350,7 +1724,10 @@ export function GameBoard() {
           <div style={s.oppHandRow}>
             {devMode && (
               <div style={s.oppHandPiles}>
-                <div style={s.oppSmallPile} onClick={() => dispatchBoardAction({ type: 'DRAW_CARD', playerId: oppPlayer.id, count: 1 })} title="Draw for opponent">
+                <div style={s.oppSmallPile} onClick={() => {
+                  if (useGameStore.getState().gameMode === 'enforced') return;
+                  dispatchBoardAction({ type: 'DRAW_CARD', playerId: oppPlayer.id, count: 1 });
+                }} title={useGameStore.getState().gameMode === 'enforced' ? 'Draws are automatic in enforced mode' : 'Draw for opponent'}>
                   <img src="https://cardgamer.com/wp-content/uploads/2025/06/riftbound-blue-cards-1024x576.jpg" alt="Deck" style={s.pileImg} draggable={false} />
                   <div style={s.pileOverlay}>
                     <span style={s.oppPileCount}>{oppPlayer.deck.length}</span>
@@ -1358,10 +1735,15 @@ export function GameBoard() {
                   </div>
                 </div>
                 <DropZone id={`${oppPlayer.id}-graveyard`} style={s.oppSmallPile}>
-                  <img src="https://cardgamer.com/wp-content/uploads/2025/06/riftbound-blue-cards-1024x576.jpg" alt="GY" style={s.pileImg} draggable={false} />
-                  <div style={s.pileOverlay}>
-                    <span style={s.oppPileCount}>{oppPlayer.graveyard.length}</span>
-                    <span style={s.oppPileLabel}>GY</span>
+                  <div style={{ width: '100%', height: '100%', cursor: 'pointer' }}
+                    onClick={() => setGraveyardView({ playerId: oppPlayer.id })}
+                    title="View opponent graveyard"
+                  >
+                    <img src="https://cardgamer.com/wp-content/uploads/2025/06/riftbound-blue-cards-1024x576.jpg" alt="GY" style={s.pileImg} draggable={false} />
+                    <div style={s.pileOverlay}>
+                      <span style={s.oppPileCount}>{oppPlayer.graveyard.length}</span>
+                      <span style={s.oppPileLabel}>GY</span>
+                    </div>
                   </div>
                 </DropZone>
               </div>
@@ -1722,14 +2104,31 @@ export function GameBoard() {
       </div>
 
       {/* Hand + deck/graveyard — fixed to bottom of viewport */}
-      <div style={{ ...s.handWrapper, ...(isMyTurn ? {} : s.handDisabled) }}>
+      <div
+        style={{ ...s.handWrapper, ...((isMyTurn || priorityState === 'yours') ? {} : s.handDisabled) }}
+        className={priorityState === 'yours' ? 'priority-yours' : priorityState === 'theirs' ? 'priority-waiting' : ''}
+      >
         <DropZone id={`${myPlayer.id}-hand`} style={s.handZone}>
-          <HandFan cards={myPlayer.hand.map(id => boardState.cards[id]).filter(Boolean)} />
+          <HandFan cards={myPlayer.hand.map(id => boardState.cards[id]).filter(Boolean)} playableIds={playableCardIds} />
         </DropZone>
 
         {/* Deck + Graveyard to the right of the hand fan */}
         <div style={s.handSidePiles}>
-          <div style={s.handPile} onClick={() => dispatchBoardAction({ type: 'DRAW_CARD', playerId: myPlayer.id, count: 1 })} title="Draw">
+          <div style={{ ...s.handPile, cursor: 'pointer' }}
+            onClick={() => {
+              if (useGameStore.getState().gameMode === 'enforced') {
+                // In enforced mode, open peek UI instead of drawing
+                setDeckPeek({ playerId: myPlayer.id, revealed: [], maxPeek: myPlayer.deck.length, mode: 'browse' });
+              } else {
+                dispatchBoardAction({ type: 'DRAW_CARD', playerId: myPlayer.id, count: 1 });
+              }
+            }}
+            onContextMenu={(e) => {
+              e.preventDefault();
+              setDeckPeek({ playerId: myPlayer.id, revealed: [], maxPeek: myPlayer.deck.length, mode: 'browse' });
+            }}
+            title={useGameStore.getState().gameMode === 'enforced' ? 'Click to peek at deck' : 'Click to draw, right-click to peek'}
+          >
             <img src="https://cardgamer.com/wp-content/uploads/2025/06/riftbound-blue-cards-1024x576.jpg" alt="Deck" style={s.pileImg} draggable={false} />
             <div style={s.pileOverlay}>
               <span style={s.handPileCount}>{myPlayer.deck.length}</span>
@@ -1737,10 +2136,15 @@ export function GameBoard() {
             </div>
           </div>
           <DropZone id={`${myPlayer.id}-graveyard`} style={s.handGraveyardPile}>
-            <img src="https://cardgamer.com/wp-content/uploads/2025/06/riftbound-blue-cards-1024x576.jpg" alt="GY" style={s.pileImg} draggable={false} />
-            <div style={s.pileOverlay}>
-              <span style={s.handPileCount}>{myPlayer.graveyard.length}</span>
-              <span style={s.handPileLabel}>GY</span>
+            <div style={{ width: '100%', height: '100%', cursor: 'pointer' }}
+              onClick={() => setGraveyardView({ playerId: myPlayer.id })}
+              title="View graveyard"
+            >
+              <img src="https://cardgamer.com/wp-content/uploads/2025/06/riftbound-blue-cards-1024x576.jpg" alt="GY" style={s.pileImg} draggable={false} />
+              <div style={s.pileOverlay}>
+                <span style={s.handPileCount}>{myPlayer.graveyard.length}</span>
+                <span style={s.handPileLabel}>GY</span>
+              </div>
             </div>
           </DropZone>
         </div>
@@ -1749,13 +2153,267 @@ export function GameBoard() {
       <DragOverlay>{activeDragCard ? <Card card={activeDragCard} /> : null}</DragOverlay>
       <CardPreview />
       <CardContextMenu />
+
+      {/* ── Deck Peek Overlay ── */}
+      {deckPeek && (() => {
+        const peekPlayer = boardState.players.find(p => p.id === deckPeek.playerId);
+        if (!peekPlayer) return null;
+        const deckCards = peekPlayer.deck;
+        const canPeekMore = deckPeek.revealed.length < deckPeek.maxPeek && deckPeek.revealed.length < deckCards.length;
+        const imgSrc = (defId: string) => {
+          const d = getCardDef(defId);
+          return d?.imageUrl ? d.imageUrl + (d.imageUrl.includes('?') ? '&w=200' : '?w=200') : '';
+        };
+
+        return (
+          <div style={s.peekOverlay} onClick={() => setDeckPeek(null)}>
+            <div style={s.peekPanel} onClick={e => e.stopPropagation()}>
+              <div style={s.peekHeader}>
+                <span style={s.peekTitle}>
+                  {deckPeek.mode === 'vision' ? 'Vision — Top of Deck' :
+                   deckPeek.mode === 'pick1' ? 'Pick 1 to Draw' :
+                   `Deck (${deckCards.length} cards)`}
+                </span>
+                <button style={s.peekCloseBtn} onClick={() => setDeckPeek(null)}>Close</button>
+              </div>
+
+              {/* Revealed cards */}
+              <div style={s.peekCards}>
+                {deckPeek.revealed.length === 0 && (
+                  <div style={s.peekEmpty}>No cards revealed yet. Click "Peek" to see the top card.</div>
+                )}
+                {deckPeek.revealed.map((cardId) => {
+                  const c = boardState.cards[cardId];
+                  if (!c) return null;
+                  const cDef = getCardDef(c.definitionId);
+                  return (
+                    <div key={cardId} style={s.peekCardSlot}>
+                      <div style={s.peekCardImg}>
+                        <img src={imgSrc(c.definitionId)} alt={cDef?.name ?? '?'} style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: 6 }} />
+                      </div>
+                      <div style={s.peekCardName}>{cDef?.name ?? '?'}</div>
+                      <div style={s.peekCardMeta}>{cDef?.cardType} {cDef?.energyCost ? `(${cDef.energyCost}E)` : ''}</div>
+                      <div style={s.peekCardActions}>
+                        {deckPeek.mode === 'pick1' ? (
+                          <button style={s.peekDrawBtn} onClick={() => {
+                            dispatchBoardAction({ type: 'DRAW_CARD', playerId: deckPeek.playerId, count: 1 });
+                            // Recycle the rest (they're still on top of deck after the draw, but we need to recycle from top)
+                            // The picked card was at index i in the revealed list. Cards above it were already drawn/recycled.
+                            // Actually: revealed cards are the top N of the deck in order. We draw the top card.
+                            // To "pick" card at index i: first recycle i cards, then draw 1, then recycle remaining.
+                            const remaining = deckPeek.revealed.filter(id => id !== cardId);
+                            // Move remaining to bottom of deck (recycle)
+                            for (const rId of remaining) {
+                              dispatchBoardAction({ type: 'MOVE_CARD', playerId: deckPeek.playerId, cardInstanceId: rId,
+                                toZone: { playerId: deckPeek.playerId, zone: Zone.HAND } });
+                            }
+                            // Now move them from hand to bottom of deck
+                            setTimeout(() => {
+                              for (const rId of remaining) {
+                                dispatchBoardAction({ type: 'MOVE_CARD', playerId: deckPeek.playerId, cardInstanceId: rId,
+                                  toZone: { playerId: deckPeek.playerId, zone: Zone.DECK } });
+                              }
+                            }, 50);
+                            dispatchBoardAction({ type: 'MOVE_CARD', playerId: deckPeek.playerId, cardInstanceId: cardId,
+                              toZone: { playerId: deckPeek.playerId, zone: Zone.HAND } });
+                            gameLog(`Picked ${cDef?.name ?? '?'} from top ${deckPeek.revealed.length}, recycled the rest`);
+                            setDeckPeek(null);
+                          }}>Draw This</button>
+                        ) : (
+                          <>
+                            <button style={s.peekDrawBtn} onClick={() => {
+                              dispatchBoardAction({ type: 'MOVE_CARD', playerId: deckPeek.playerId, cardInstanceId: cardId,
+                                toZone: { playerId: deckPeek.playerId, zone: Zone.HAND } });
+                              gameLog(`Drew ${cDef?.name ?? '?'} from deck peek`);
+                              setDeckPeek(prev => prev ? { ...prev, revealed: prev.revealed.filter(id => id !== cardId) } : null);
+                            }}>Draw</button>
+                            <button style={s.peekRecycleBtn} onClick={() => {
+                              // Move to bottom of deck (recycle = put on bottom)
+                              dispatchBoardAction({ type: 'MOVE_CARD', playerId: deckPeek.playerId, cardInstanceId: cardId,
+                                toZone: { playerId: deckPeek.playerId, zone: Zone.DECK } });
+                              gameLog(`Recycled ${cDef?.name ?? '?'} to bottom of deck`);
+                              setDeckPeek(prev => prev ? { ...prev, revealed: prev.revealed.filter(id => id !== cardId) } : null);
+                            }}>Recycle</button>
+                          </>
+                        )}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              {/* Peek button */}
+              <div style={s.peekFooter}>
+                {canPeekMore && (
+                  <button style={s.peekBtn} onClick={() => {
+                    const currentDeck = useGameStore.getState().boardState?.players.find(p => p.id === deckPeek.playerId)?.deck ?? [];
+                    // Next card to reveal = top of deck that hasn't been revealed yet
+                    const alreadyRevealed = new Set(deckPeek.revealed);
+                    const nextCard = currentDeck.find(id => !alreadyRevealed.has(id));
+                    if (nextCard) {
+                      setDeckPeek(prev => prev ? { ...prev, revealed: [...prev.revealed, nextCard] } : null);
+                    }
+                  }}>
+                    Peek ({deckPeek.revealed.length}/{Math.min(deckPeek.maxPeek, deckCards.length)})
+                  </button>
+                )}
+                {deckPeek.mode === 'vision' && deckPeek.revealed.length > 0 && (
+                  <button style={s.peekCloseBtn} onClick={() => {
+                    gameLog('Vision: left card on top of deck');
+                    setDeckPeek(null);
+                  }}>Leave on Top</button>
+                )}
+              </div>
+            </div>
+          </div>
+        );
+      })()}
+
+      {/* ── Graveyard Viewer Overlay ── */}
+      {graveyardView && (() => {
+        const gvPlayer = boardState.players.find(p => p.id === graveyardView.playerId);
+        if (!gvPlayer) return null;
+        const isMyGraveyard = graveyardView.playerId === myPlayer.id;
+        const gyCards = gvPlayer.graveyard.map(id => boardState.cards[id]).filter((c): c is NonNullable<typeof c> => !!c);
+        const filteredCards = graveyardView.filter
+          ? gyCards.filter(c => getCardDef(c.definitionId)?.cardType === graveyardView.filter)
+          : gyCards;
+        const imgSrc = (defId: string) => {
+          const d = getCardDef(defId);
+          return d?.imageUrl ? d.imageUrl + (d.imageUrl.includes('?') ? '&w=200' : '?w=200') : '';
+        };
+
+        return (
+          <div style={s.peekOverlay} onClick={() => setGraveyardView(null)}>
+            <div style={{ ...s.peekPanel, maxWidth: 700, maxHeight: '80vh' }} onClick={e => e.stopPropagation()}>
+              <div style={s.peekHeader}>
+                <span style={s.peekTitle}>
+                  {isMyGraveyard ? 'Your' : `${gvPlayer.name}'s`} Graveyard ({gyCards.length} cards)
+                  {graveyardView.filter && ` — ${graveyardView.filter}s only`}
+                </span>
+                <button style={s.peekCloseBtn} onClick={() => setGraveyardView(null)}>Close</button>
+              </div>
+              <div style={s.gyGrid}>
+                {filteredCards.length === 0 && (
+                  <div style={s.peekEmpty}>Graveyard is empty.</div>
+                )}
+                {filteredCards.map(c => {
+                  const cDef = getCardDef(c.definitionId);
+                  return (
+                    <div key={c.instanceId} style={s.gyCard}
+                      onMouseEnter={(e) => {
+                        const rect = e.currentTarget.getBoundingClientRect();
+                        setPreviewCard(c.instanceId, rect.left + rect.width / 2, rect.top);
+                      }}
+                      onMouseLeave={() => setPreviewCard(null)}
+                    >
+                      <img src={imgSrc(c.definitionId)} alt={cDef?.name ?? '?'} style={s.gyCardImg} />
+                      <div style={s.gyCardName}>{cDef?.name ?? '?'}</div>
+                      <div style={s.gyCardType}>{cDef?.cardType} {cDef?.energyCost ? `${cDef.energyCost}E` : ''}</div>
+                      {isMyGraveyard && (
+                        <button style={s.gyReturnBtn} onClick={() => {
+                          dispatchBoardAction({
+                            type: 'MOVE_CARD', playerId: graveyardView.playerId, cardInstanceId: c.instanceId,
+                            toZone: { playerId: graveyardView.playerId, zone: Zone.HAND },
+                          });
+                          gameLog(`Returned ${cDef?.name ?? '?'} from graveyard to hand`);
+                        }}>To Hand</button>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        );
+      })()}
+
+      {/* ── Damage Assignment Overlay ── */}
+      {damageAssignment && (() => {
+        const da = damageAssignment;
+        const remaining = da.totalDamage - da.targets.reduce((sum, t) => sum + t.assigned, 0);
+        const imgSrc = (unitId: string) => {
+          const c = boardState.cards[unitId];
+          const d = c ? getCardDef(c.definitionId) : null;
+          return d?.imageUrl ? d.imageUrl + (d.imageUrl.includes('?') ? '&w=200' : '?w=200') : '';
+        };
+
+        return (
+          <div style={s.peekOverlay}>
+            <div style={{ ...s.peekPanel, maxWidth: 650 }}>
+              <div style={s.peekHeader}>
+                <span style={{ ...s.peekTitle, color: '#e94560' }}>
+                  {da.phase === 'attacker' ? 'Assign Attack Damage' : 'Assign Defense Damage'}
+                  {' — '}{playerName(da.assigningPlayerId)}
+                </span>
+                <span style={{ fontSize: 14, fontWeight: 700, color: remaining > 0 ? '#e94560' : '#27ae60' }}>
+                  {remaining} damage left
+                </span>
+              </div>
+              <div style={{ fontSize: 12, color: '#888', textAlign: 'center' }}>
+                Click + / - to distribute {da.totalDamage} total damage across enemy units. Tank units must be assigned damage first.
+              </div>
+              <div style={s.peekCards}>
+                {da.targets.map((t, i) => (
+                  <div key={t.unitId} style={{ ...s.peekCardSlot, width: 140 }}>
+                    <div style={s.peekCardImg}>
+                      <img src={imgSrc(t.unitId)} alt={t.name} style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: 6 }} />
+                    </div>
+                    <div style={s.peekCardName}>{t.name}</div>
+                    <div style={s.peekCardMeta}>HP: {t.hp}</div>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 4 }}>
+                      <button style={s.dmgBtn} onClick={() => {
+                        setDamageAssignment(prev => {
+                          if (!prev) return null;
+                          const targets = [...prev.targets];
+                          if (targets[i]!.assigned > 0) {
+                            targets[i] = { ...targets[i]!, assigned: targets[i]!.assigned - 1 };
+                          }
+                          return { ...prev, targets };
+                        });
+                      }}>-</button>
+                      <span style={{ fontSize: 18, fontWeight: 800, color: t.assigned >= t.hp ? '#e94560' : '#fff', minWidth: 30, textAlign: 'center' }}>
+                        {t.assigned}
+                      </span>
+                      <button style={s.dmgBtn} onClick={() => {
+                        setDamageAssignment(prev => {
+                          if (!prev) return null;
+                          const currRemaining = prev.totalDamage - prev.targets.reduce((sum, x) => sum + x.assigned, 0);
+                          if (currRemaining <= 0) return prev;
+                          const targets = [...prev.targets];
+                          targets[i] = { ...targets[i]!, assigned: targets[i]!.assigned + 1 };
+                          return { ...prev, targets };
+                        });
+                      }}>+</button>
+                    </div>
+                    {t.assigned >= t.hp && <div style={{ fontSize: 10, color: '#e94560', fontWeight: 700 }}>LETHAL</div>}
+                  </div>
+                ))}
+              </div>
+              <div style={s.peekFooter}>
+                <button
+                  style={{ ...s.peekBtn, background: remaining === 0 ? '#27ae60' : '#e94560' }}
+                  onClick={() => {
+                    const assignments: Record<string, number> = {};
+                    for (const t of da.targets) assignments[t.unitId] = t.assigned;
+                    da.onComplete(assignments);
+                  }}
+                >
+                  {remaining === 0 ? 'Confirm Damage' : `Confirm (${remaining} unassigned)`}
+                </button>
+              </div>
+            </div>
+          </div>
+        );
+      })()}
+
     </DndContext>
   );
 }
 
 /** Single card in the hand fan — pops up and straightens on hover */
-function HandCard({ card, angle, rise, overlap, zIndex }: {
-  card: any; angle: number; rise: number; overlap: number; zIndex: number;
+function HandCard({ card, angle, rise, overlap, zIndex, dimmed }: {
+  card: any; angle: number; rise: number; overlap: number; zIndex: number; dimmed?: boolean;
 }) {
   const [hovered, setHovered] = React.useState(false);
 
@@ -1764,15 +2422,17 @@ function HandCard({ card, angle, rise, overlap, zIndex }: {
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       style={{
-        transform: hovered
+        transform: hovered && !dimmed
           ? `translateY(${-rise - 80}px) rotate(0deg) scale(1.08)`
           : `translateY(${-rise}px) rotate(${angle}deg)`,
         transformOrigin: 'bottom center',
         transition: 'transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), margin 0.2s ease, z-index 0s',
         marginLeft: overlap,
-        zIndex: hovered ? 100 : zIndex,
+        zIndex: hovered && !dimmed ? 100 : zIndex,
         position: 'relative',
-        filter: hovered ? 'drop-shadow(0 8px 20px rgba(233,69,96,0.4))' : 'none',
+        filter: dimmed ? 'brightness(0.4) saturate(0.3)'
+          : hovered ? 'drop-shadow(0 8px 20px rgba(233,69,96,0.4))' : 'none',
+        pointerEvents: dimmed ? 'none' : 'auto',
       }}
     >
       <DraggableCard card={card} />
@@ -1781,7 +2441,7 @@ function HandCard({ card, angle, rise, overlap, zIndex }: {
 }
 
 /** Hand fan — cards arranged in a loose arc, bottom portion hidden off screen */
-function HandFan({ cards }: { cards: any[] }) {
+function HandFan({ cards, playableIds }: { cards: any[]; playableIds?: Set<string> }) {
   const count = cards.length;
   if (count === 0) return null;
 
@@ -1821,6 +2481,7 @@ function HandFan({ cards }: { cards: any[] }) {
             rise={rise}
             overlap={i === 0 ? 0 : -overlap}
             zIndex={i}
+            dimmed={playableIds ? !playableIds.has(c.instanceId) : false}
           />
         );
       })}
@@ -1893,21 +2554,21 @@ const s: Record<string, React.CSSProperties> = {
   },
   priorityIcon: { fontSize: 20 },
   priorityMessage: { letterSpacing: 0.5 },
-  showdownBanner: {
-    padding: '12px 20px', background: 'linear-gradient(135deg, #8e44ad, #c0392b)',
-    color: 'white', flexShrink: 0, textAlign: 'center' as const,
-    borderBottom: '3px solid #e74c3c',
-    animation: 'reactGlow 2s ease-in-out infinite',
+  priorityHint: { fontSize: 11, opacity: 0.8, background: 'rgba(0,0,0,0.3)', padding: '2px 8px', borderRadius: 4, marginLeft: 8 },
+  showdownPill: {
+    display: 'flex', alignItems: 'center', gap: 10,
+    padding: '6px 16px', background: 'rgba(142,68,173,0.95)',
+    color: 'white', flexShrink: 0, borderRadius: 8,
+    margin: '4px 8px', boxShadow: '0 2px 12px rgba(0,0,0,0.4)',
   },
-  showdownTitle: { fontSize: 20, fontWeight: 900, letterSpacing: 3, marginBottom: 4 },
-  showdownInfo: { fontSize: 13, opacity: 0.9, marginBottom: 8 },
-  showdownActions: { display: 'flex', gap: 10, justifyContent: 'center', alignItems: 'center' },
-  showdownPriorityText: { fontSize: 13, fontWeight: 700, background: 'rgba(0,0,0,0.3)', padding: '4px 12px', borderRadius: 6 },
-  showdownPassBtn: {
-    padding: '6px 16px', fontSize: 12, fontWeight: 600,
+  showdownPillIcon: { fontSize: 12, fontWeight: 900, letterSpacing: 2, textTransform: 'uppercase' as const },
+  showdownPillDetail: { fontSize: 12, opacity: 0.9, flex: 1 },
+  showdownPillPass: {
+    padding: '4px 12px', fontSize: 11, fontWeight: 600,
     background: 'rgba(255,255,255,0.15)', color: 'white',
-    border: '1px solid rgba(255,255,255,0.4)', borderRadius: 6, cursor: 'pointer',
+    border: '1px solid rgba(255,255,255,0.4)', borderRadius: 4, cursor: 'pointer',
   },
+  showdownPillResolving: { fontSize: 12, opacity: 0.7, fontStyle: 'italic' as const },
   reactBtn: { padding: '5px 14px', borderRadius: 6, border: 'none', cursor: 'pointer', background: '#e94560', color: 'white', fontWeight: 700, fontSize: 13 },
   passBtn: { padding: '5px 14px', borderRadius: 6, border: '1px solid rgba(255,255,255,0.3)', cursor: 'pointer', background: 'transparent', color: 'white', fontSize: 12 },
   showdownBtn: { padding: '3px 10px', borderRadius: 4, border: 'none', cursor: 'pointer', background: '#e94560', color: 'white', fontWeight: 700, fontSize: 11 },
@@ -2106,4 +2767,78 @@ const s: Record<string, React.CSSProperties> = {
   mulliganCard: { position: 'relative', cursor: 'pointer', borderRadius: 10, padding: 4, border: '3px solid transparent', transition: 'border-color 0.15s' },
   mulliganSelected: { borderColor: '#e74c3c' },
   mulliganX: { position: 'absolute', inset: 0, background: 'rgba(231,76,60,0.5)', borderRadius: 8, display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'white', fontWeight: 800, fontSize: 14 },
+
+  // Deck peek & graveyard viewer
+  peekOverlay: {
+    position: 'fixed' as const, inset: 0, background: 'rgba(0,0,0,0.75)',
+    display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 400,
+  },
+  peekPanel: {
+    background: '#16213e', borderRadius: 16, padding: 20, minWidth: 320, maxWidth: 600,
+    border: '2px solid #3498db', boxShadow: '0 8px 32px rgba(52,152,219,0.3)',
+    display: 'flex', flexDirection: 'column' as const, gap: 16, maxHeight: '80vh',
+  },
+  peekHeader: {
+    display: 'flex', justifyContent: 'space-between', alignItems: 'center',
+  },
+  peekTitle: { fontSize: 16, fontWeight: 700, color: '#3498db' },
+  peekCloseBtn: {
+    padding: '4px 14px', borderRadius: 6, border: '1px solid rgba(255,255,255,0.3)',
+    background: 'transparent', color: '#fff', cursor: 'pointer', fontSize: 12,
+  },
+  peekCards: {
+    display: 'flex', gap: 12, flexWrap: 'wrap' as const, justifyContent: 'center',
+    overflowY: 'auto' as const, maxHeight: '50vh',
+  },
+  peekEmpty: { color: '#666', fontSize: 13, textAlign: 'center' as const, padding: 20 },
+  peekCardSlot: {
+    display: 'flex', flexDirection: 'column' as const, alignItems: 'center', gap: 6, width: 130,
+  },
+  peekCardImg: {
+    width: 120, height: 168, borderRadius: 6, overflow: 'hidden' as const,
+    border: '2px solid rgba(255,255,255,0.3)', background: '#111',
+  },
+  peekCardName: { fontSize: 11, fontWeight: 700, color: '#fff', textAlign: 'center' as const },
+  peekCardMeta: { fontSize: 9, color: '#888' },
+  peekCardActions: { display: 'flex', gap: 4 },
+  peekDrawBtn: {
+    padding: '3px 10px', borderRadius: 4, border: 'none', cursor: 'pointer',
+    background: '#27ae60', color: '#fff', fontWeight: 700, fontSize: 10,
+  },
+  peekRecycleBtn: {
+    padding: '3px 10px', borderRadius: 4, border: 'none', cursor: 'pointer',
+    background: '#e67e22', color: '#fff', fontWeight: 700, fontSize: 10,
+  },
+  peekFooter: { display: 'flex', gap: 10, justifyContent: 'center' },
+  peekBtn: {
+    padding: '6px 20px', borderRadius: 6, border: 'none', cursor: 'pointer',
+    background: '#3498db', color: '#fff', fontWeight: 700, fontSize: 13,
+  },
+
+  // Graveyard grid
+  gyGrid: {
+    display: 'flex', flexWrap: 'wrap' as const, gap: 10, justifyContent: 'center',
+    overflowY: 'auto' as const, maxHeight: '60vh', padding: '4px 0',
+  },
+  gyCard: {
+    display: 'flex', flexDirection: 'column' as const, alignItems: 'center', gap: 4,
+    width: 100, cursor: 'default',
+  },
+  gyCardImg: {
+    width: 90, height: 126, objectFit: 'cover' as const, borderRadius: 6,
+    border: '2px solid rgba(255,255,255,0.2)',
+  },
+  gyCardName: { fontSize: 9, fontWeight: 700, color: '#fff', textAlign: 'center' as const, lineHeight: '1.2' },
+  gyCardType: { fontSize: 8, color: '#888' },
+  gyReturnBtn: {
+    padding: '2px 8px', borderRadius: 3, border: 'none', cursor: 'pointer',
+    background: '#8e44ad', color: '#fff', fontWeight: 700, fontSize: 9,
+  },
+
+  // Damage assignment
+  dmgBtn: {
+    width: 28, height: 28, borderRadius: '50%', border: '2px solid rgba(255,255,255,0.4)',
+    background: 'rgba(255,255,255,0.1)', color: '#fff', fontWeight: 800, fontSize: 16,
+    cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center',
+  },
 };

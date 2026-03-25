@@ -288,7 +288,7 @@ export function getBattlefieldMight(
 
     let might = getEffectiveMight(card, def);
 
-    // Assault bonus when attacking
+    // Assault bonus when attacking (adds to damage dealt)
     if (attacking) {
       const assaultMatch = [...card.keywords, ...card.gearKeywords]
         .find(k => k.startsWith('ASSAULT'));
@@ -298,15 +298,8 @@ export function getBattlefieldMight(
       }
     }
 
-    // Shield bonus when defending
-    if (!attacking) {
-      const shieldMatch = [...card.keywords, ...card.gearKeywords]
-        .find(k => k.startsWith('SHIELD'));
-      if (shieldMatch) {
-        const val = parseInt(shieldMatch.split(' ')[1] ?? '1', 10);
-        might += val;
-      }
-    }
+    // Note: Shield is NOT included here — it's a defensive HP bonus, not damage dealt.
+    // Shield is applied in combat.ts when calculating unit HP for damage distribution.
 
     total += Math.max(0, might);
   }

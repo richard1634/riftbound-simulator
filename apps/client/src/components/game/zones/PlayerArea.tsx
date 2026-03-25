@@ -4,6 +4,7 @@ import { Zone } from '@riftbound/engine';
 import { DropZone } from './DropZone.js';
 import { DraggableCard } from './DraggableCard.js';
 import { useGameStore } from '../../../state/gameStore.js';
+import { parseSpellEffects } from '../../../data/spellParser.js';
 
 interface PlayerAreaProps {
   player: FreePlayPlayerState;
@@ -18,7 +19,7 @@ function OverlappingCards({ cards, size }: {
   const s = size ?? 'full';
 
   return (
-    <div style={{ display: 'flex', gap: 6, overflow: 'hidden', alignItems: 'flex-start' }}>
+    <div style={{ display: 'flex', gap: 6, overflow: 'visible', alignItems: 'flex-start', padding: '20px 0' }}>
       {cards.map((c) => c && (
         <div key={c.instanceId} style={{ flexShrink: 1, minWidth: 30 }}>
           <DraggableCard card={c} small={s === 'small'} medium={s === 'medium'} />
@@ -89,6 +90,117 @@ export function PlayerArea({ player, boardState }: PlayerAreaProps) {
     });
   };
 
+  // Parse legend activated ability from text
+  const legendAbility = React.useMemo(() => {
+    if (!legendDef?.text) return null;
+    const text = legendDef.text;
+
+    // Pattern: ", : <effect>" — exhaust + activate
+    // Pattern: ": <effect>" at start — just exhaust
+    const colonMatch = text.match(/(?:,\s*)?:\s*(.+?)(?:\.|$)/is);
+    if (!colonMatch) return null;
+
+    const effectText = colonMatch[1]!.trim();
+    const effects = parseSpellEffects(effectText);
+    const isManual = effects.length === 1 && effects[0]!.type === 'OTHER';
+
+    return {
+      label: effectText.length > 40 ? effectText.slice(0, 37) + '...' : effectText,
+      fullText: effectText,
+      effects,
+      isManual,
+    };
+  }, [legendDef?.text]);
+
+  const handleLegendAbility = () => {
+    if (!legendAbility || legendExhausted) return;
+    // Exhaust the legend
+    dispatchBoardAction({ type: 'TAP_CARD', playerId: player.id, cardInstanceId: player.legendInstanceId });
+
+    // Apply effects that don't need targeting
+    for (const effect of legendAbility.effects) {
+      if (effect.type === 'DRAW') {
+        dispatchBoardAction({ type: 'DRAW_CARD', playerId: player.id, count: effect.amount });
+      }
+    }
+
+    // For targeted effects, enter targeting mode
+    const targetedEffects = legendAbility.effects.filter(e => e.targets > 0 && e.type !== 'OTHER');
+    if (targetedEffects.length > 0) {
+      let effectIdx = 0;
+      let remaining = targetedEffects.reduce((sum, e) => sum + e.targets, 0);
+
+      useGameStore.setState({
+        onTargetSelect: (targetCardId: string) => {
+          const store = useGameStore.getState();
+          const currentState = store.boardState;
+          const tgt = currentState?.cards[targetCardId];
+          if (!tgt || !targetedEffects[effectIdx]) return;
+
+          const effect = targetedEffects[effectIdx]!;
+          const tgtDef = store.getCardDef(tgt.definitionId);
+
+          // Apply effect
+          switch (effect.type) {
+            case 'BUFF_MIGHT':
+              dispatchBoardAction({ type: 'SET_MIGHT_MODIFIER', playerId: player.id, cardInstanceId: targetCardId, modifier: tgt.mightModifier + effect.amount });
+              break;
+            case 'DEBUFF_MIGHT': {
+              let newMod = tgt.mightModifier - effect.amount;
+              if (effect.minimumMight != null && tgtDef) {
+                const baseMight = tgtDef.might ?? 0;
+                const effectiveAfter = baseMight + newMod + tgt.gearMightBonus;
+                if (effectiveAfter < effect.minimumMight) {
+                  newMod = effect.minimumMight - baseMight - tgt.gearMightBonus;
+                }
+              }
+              dispatchBoardAction({ type: 'SET_MIGHT_MODIFIER', playerId: player.id, cardInstanceId: targetCardId, modifier: newMod });
+              break;
+            }
+            case 'DAMAGE':
+              dispatchBoardAction({ type: 'SET_DAMAGE', playerId: player.id, cardInstanceId: targetCardId, damage: tgt.damage + effect.amount });
+              break;
+            case 'STUN':
+              dispatchBoardAction({ type: 'ADD_STATUS_MARKER', playerId: player.id, cardInstanceId: targetCardId, marker: 'STUNNED' });
+              dispatchBoardAction({ type: 'TAP_CARD', playerId: player.id, cardInstanceId: targetCardId });
+              break;
+            case 'ASSAULT':
+              dispatchBoardAction({ type: 'ADD_KEYWORD', playerId: player.id, cardInstanceId: targetCardId, keyword: `ASSAULT ${effect.amount}` });
+              break;
+            case 'SHIELD':
+              dispatchBoardAction({ type: 'ADD_KEYWORD', playerId: player.id, cardInstanceId: targetCardId, keyword: `SHIELD ${effect.amount}` });
+              break;
+            case 'TANK':
+              dispatchBoardAction({ type: 'ADD_KEYWORD', playerId: player.id, cardInstanceId: targetCardId, keyword: 'TANK' });
+              break;
+            case 'GANKING':
+              dispatchBoardAction({ type: 'ADD_KEYWORD', playerId: player.id, cardInstanceId: targetCardId, keyword: 'GANKING' });
+              break;
+            case 'KILL':
+              dispatchBoardAction({ type: 'MOVE_CARD', playerId: player.id, cardInstanceId: targetCardId, toZone: { playerId: tgt.ownerId, zone: Zone.GRAVEYARD } });
+              break;
+            case 'BOUNCE_HAND':
+              dispatchBoardAction({ type: 'MOVE_CARD', playerId: player.id, cardInstanceId: targetCardId, toZone: { playerId: tgt.ownerId, zone: Zone.HAND } });
+              break;
+          }
+
+          remaining--;
+          if (remaining <= 0) {
+            useGameStore.setState({ onTargetSelect: null });
+          } else {
+            // Check if this effect's targets are filled
+            const filled = targetedEffects[effectIdx]!.targets;
+            if (filled <= 1) effectIdx++;
+          }
+        },
+      });
+    }
+
+    if (legendAbility.isManual) {
+      console.log(`Legend ability activated: ${legendAbility.fullText}`);
+    }
+  };
+
   const handleDrawRune = () => dispatchBoardAction({ type: 'DRAW_RUNE', playerId: player.id, count: 1 });
 
   const baseCards = [...player.field, ...player.base]
@@ -121,6 +233,18 @@ export function PlayerArea({ player, boardState }: PlayerAreaProps) {
               ? <img src={imgUrl(legendDef)} alt={legendDef.name} style={{ ...st.slotImg, ...(legendExhausted ? { opacity: 0.6 } : {}) }} draggable={false} />
               : <div style={st.slotPlaceholder}>Legend</div>}
             {legendExhausted && <div style={st.exhaustedBadge}>EXHAUSTED</div>}
+            {legendAbility && !legendExhausted && player.id === myId && (
+              <button
+                style={st.legendAbilityBtn}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  handleLegendAbility();
+                }}
+                title={legendAbility.fullText}
+              >
+                {legendAbility.isManual ? 'Activate' : 'Use Ability'}
+              </button>
+            )}
           </div>
         </div>
 
@@ -189,8 +313,8 @@ export function PlayerArea({ player, boardState }: PlayerAreaProps) {
 }
 
 const st: Record<string, React.CSSProperties> = {
-  container: { padding: '2px 12px', flexShrink: 0, overflow: 'hidden' },
-  row: { display: 'flex', gap: 6, alignItems: 'center', overflow: 'hidden' },
+  container: { padding: '2px 12px', flexShrink: 0, overflow: 'visible' },
+  row: { display: 'flex', gap: 6, alignItems: 'center', overflow: 'visible' },
 
   slot: { display: 'flex', flexDirection: 'column', alignItems: 'center', flexShrink: 1, minWidth: 0 },
   slotLabel: { fontSize: 8, color: 'rgba(255,255,255,0.9)', textTransform: 'uppercase' as const, letterSpacing: 1, marginBottom: 2 },
@@ -240,6 +364,12 @@ const st: Record<string, React.CSSProperties> = {
     fontSize: 10, fontWeight: 700, color: 'rgba(255,255,255,0.9)',
     textTransform: 'uppercase' as const, letterSpacing: 1,
     zIndex: 5, pointerEvents: 'none' as const,
+  },
+  legendAbilityBtn: {
+    position: 'absolute' as const, bottom: 4, left: '50%', transform: 'translateX(-50%)',
+    padding: '3px 8px', fontSize: 9, fontWeight: 700, borderRadius: 4,
+    border: 'none', background: 'rgba(46,204,113,0.9)', color: '#fff', cursor: 'pointer',
+    zIndex: 10, boxShadow: '0 2px 8px rgba(0,0,0,0.5)', whiteSpace: 'nowrap' as const,
   },
   exhaustedBadge: {
     position: 'absolute' as const, top: '50%', left: '50%', transform: 'translate(-50%, -50%) rotate(-90deg)',
