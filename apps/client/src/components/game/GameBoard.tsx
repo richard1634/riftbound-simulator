@@ -530,46 +530,54 @@ export function GameBoard() {
       return; // Only spells to chain allowed during showdown/retreat
     }
 
-    // During showdown, only the priority player can play spells
+    // During showdown, only the priority player can play Reaction/Action spells
     if (boardState.showdown && boardState.showdown.phase !== 'RESOLVING' && draggedCard) {
       const priorityPlayerId = boardState.players[boardState.priorityPlayerIndex]?.id;
       if (draggedCard.ownerId !== priorityPlayerId) return;
 
       if (overId === 'chain-zone') {
         const spellDef = getCardDef(draggedCard.definitionId);
-        if (spellDef && spellDef.cardType !== 'SPELL') {
+        if (!spellDef || spellDef.cardType !== 'SPELL') {
           alert('Only spells can be played during a showdown!');
+          return;
+        }
+        if (spellDef.spellSpeed !== 'REACTION' && spellDef.spellSpeed !== 'ACTION') {
+          alert('Only Reaction or Action spells can be played during a showdown!');
           return;
         }
       }
     }
-    // During retreat, only the priority player can play spells
+    // During retreat, only the priority player can play Reaction/Action spells
     else if (boardState.retreat && boardState.retreat.phase !== 'RESOLVING' && draggedCard) {
       const priorityPlayerId = boardState.players[boardState.priorityPlayerIndex]?.id;
       if (draggedCard.ownerId !== priorityPlayerId) return;
 
       if (overId === 'chain-zone') {
         const spellDef = getCardDef(draggedCard.definitionId);
-        if (spellDef && spellDef.cardType !== 'SPELL') {
+        if (!spellDef || spellDef.cardType !== 'SPELL') {
           alert('Only spells can be played during a retreat!');
+          return;
+        }
+        if (spellDef.spellSpeed !== 'REACTION' && spellDef.spellSpeed !== 'ACTION') {
+          alert('Only Reaction or Action spells can be played during a retreat!');
           return;
         }
       }
     }
-    // During chain (outside showdown), only the priority player can act
+    // During chain (outside showdown), only Reaction spells for the responding player
     else if (chainCards.length > 0 && draggedCard) {
       const priorityPlayerId = boardState.players[chainPriority]?.id;
       if (draggedCard.ownerId !== priorityPlayerId) return;
 
-      // Only allow reaction spells to the chain during opponent's response
       if (overId === 'chain-zone') {
         const spellDef = getCardDef(draggedCard.definitionId);
-        if (spellDef?.cardType === 'SPELL' && spellDef.text) {
-          const isReaction = /\[Reaction\]/i.test(spellDef.text);
-          if (!isReaction) {
-            alert('Only Reaction spells can be played during a chain!');
-            return;
-          }
+        if (!spellDef || spellDef.cardType !== 'SPELL') {
+          alert('Only spells can be played to the chain!');
+          return;
+        }
+        if (spellDef.spellSpeed !== 'REACTION') {
+          alert('Only Reaction spells can be played in response to a chain!');
+          return;
         }
       }
     } else if (!chainCards.length && gameMode === 'enforced') {
@@ -583,8 +591,13 @@ export function GameBoard() {
       const card = boardState.cards[cardId];
       if (!card) return;
 
-      // Check rune cost for spells (energyCost is total, powerCost is domain-matching subset)
+      // Only spells can go to chain
       const spellDef = getCardDef(card.definitionId);
+      if (!spellDef || spellDef.cardType !== 'SPELL') return;
+      // Must be from hand
+      if (card.zone !== Zone.HAND) return;
+
+      // Check rune cost for spells (energyCost is total, powerCost is domain-matching subset)
       if (spellDef && (spellDef.energyCost > 0 || spellDef.powerCost > 0)) {
         const cardOwner = boardState.players.find(p => p.id === card.ownerId)!;
         const readyRunes = cardOwner.runePool.filter(id => {
@@ -779,12 +792,20 @@ export function GameBoard() {
     const isToPlayArea = target.zone === Zone.FIELD || target.zone === Zone.BASE;
     const isToRuneZone = target.zone === Zone.RUNE_POOL || target.zone === Zone.RUNE_DECK;
 
+    // Zone legality checks (always enforced regardless of mode)
+    if (card && def) {
+      // Runes can only go to rune zones (pool, rune deck)
+      if (isRune && !isToRuneZone && target.zone !== Zone.GRAVEYARD) return;
+      // Non-rune cards cannot go to rune zones
+      if (!isRune && isToRuneZone) return;
+      // Rune cards cannot go to main deck, battlefield, hand, field
+      if (isRune && (target.zone === Zone.DECK || isToPlayArea || target.battlefieldId || target.zone === Zone.HAND)) return;
+      // Non-rune cards cannot go to rune deck
+      if (!isRune && target.zone === Zone.RUNE_DECK) return;
+    }
+
     // Enforced mode rules
     if (gameMode === 'enforced') {
-      // Only rune cards can go to rune pool/rune deck
-      if (isToRuneZone && !isRune) return;
-      // Rune cards can't go to base or field
-      if (isRune && isToPlayArea) return;
       // Units from hand must go to field first (not directly to battlefield)
       if (isFromHand && target.battlefieldId && def?.cardType === 'UNIT') {
         alert('Units must be played to your base first, then moved to a battlefield on a later action.');

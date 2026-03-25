@@ -141,6 +141,18 @@ export function postCombatCleanup(
         type: 'MOVE_CARD', playerId: card.ownerId, cardInstanceId: unitId,
         toZone: { playerId: card.ownerId, zone: Zone.GRAVEYARD },
       });
+
+      // Deathknell: trigger on-death effects
+      const hasDeathknell = def.keywords?.some((k: any) =>
+        (typeof k === 'string' ? k : k.keyword) === 'DEATHKNELL');
+      if (hasDeathknell && def.text) {
+        const drawMatch = def.text.match(/\[Deathknell\].*?[Dd]raw (\d+)/);
+        if (drawMatch) {
+          const count = parseInt(drawMatch[1]!, 10);
+          actions.push({ type: 'DRAW_CARD', playerId: card.ownerId, count });
+        }
+      }
+
       if (card.ownerId === attackingPlayerId) attackersDead++;
       else defendersDead++;
     } else {
