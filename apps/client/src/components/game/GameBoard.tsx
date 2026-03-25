@@ -530,7 +530,15 @@ export function GameBoard() {
       return; // Only spells to chain allowed during showdown/retreat
     }
 
-    // During showdown, only the priority player can play Reaction/Action spells
+    // Helper: determine actual spell speed from card text (data spellSpeed field is unreliable)
+    const getActualSpellSpeed = (def: any): 'REACTION' | 'ACTION' | 'REGULAR' => {
+      if (!def?.text) return 'REGULAR';
+      if (/\[Reaction\]/i.test(def.text)) return 'REACTION';
+      if (/\[Action\]/i.test(def.text)) return 'ACTION';
+      return 'REGULAR';
+    };
+
+    // During showdown, only Reaction and Action spells can be played
     if (boardState.showdown && boardState.showdown.phase !== 'RESOLVING' && draggedCard) {
       const priorityPlayerId = boardState.players[boardState.priorityPlayerIndex]?.id;
       if (draggedCard.ownerId !== priorityPlayerId) return;
@@ -541,13 +549,14 @@ export function GameBoard() {
           alert('Only spells can be played during a showdown!');
           return;
         }
-        if (spellDef.spellSpeed !== 'REACTION') {
-          alert('Only Reaction spells can be played during a showdown!');
+        const speed = getActualSpellSpeed(spellDef);
+        if (speed === 'REGULAR') {
+          alert('Only Reaction and Action spells can be played during a showdown!');
           return;
         }
       }
     }
-    // During retreat, only the priority player can play Reaction spells
+    // During retreat, only Reaction and Action spells
     else if (boardState.retreat && boardState.retreat.phase !== 'RESOLVING' && draggedCard) {
       const priorityPlayerId = boardState.players[boardState.priorityPlayerIndex]?.id;
       if (draggedCard.ownerId !== priorityPlayerId) return;
@@ -558,8 +567,9 @@ export function GameBoard() {
           alert('Only spells can be played during a retreat!');
           return;
         }
-        if (spellDef.spellSpeed !== 'REACTION') {
-          alert('Only Reaction spells can be played during a retreat!');
+        const speed = getActualSpellSpeed(spellDef);
+        if (speed === 'REGULAR') {
+          alert('Only Reaction and Action spells can be played during a retreat!');
           return;
         }
       }
@@ -575,7 +585,8 @@ export function GameBoard() {
           alert('Only spells can be played to the chain!');
           return;
         }
-        if (spellDef.spellSpeed !== 'REACTION') {
+        const speed = getActualSpellSpeed(spellDef);
+        if (speed !== 'REACTION') {
           alert('Only Reaction spells can be played in response to a chain!');
           return;
         }
@@ -1463,15 +1474,19 @@ export function GameBoard() {
     const inRetreat = !!boardState.retreat && boardState.retreat.phase !== 'RESOLVING';
     const opponentChainActive = !isMyTurn && chainCards.length > 0;
 
-    // During showdown/retreat: only Reaction spells are playable
+    // Helper: check spell speed from text (spellSpeed field is unreliable)
+    const isReaction = (d: any) => d?.text && /\[Reaction\]/i.test(d.text);
+    const isAction = (d: any) => d?.text && /\[Action\]/i.test(d.text);
+
+    // During showdown/retreat: Reaction + Action spells are playable (not regular spells)
     if (inShowdown || inRetreat) {
       const playable = new Set<string>();
       for (const id of myPlayer.hand) {
         const c = boardState.cards[id];
         if (!c) continue;
         const d = getCardDef(c.definitionId);
-        if (!d) continue;
-        if (d.cardType === 'SPELL' && d.spellSpeed === 'REACTION') {
+        if (!d || d.cardType !== 'SPELL') continue;
+        if (isReaction(d) || isAction(d)) {
           playable.add(id);
         }
       }
@@ -1486,7 +1501,7 @@ export function GameBoard() {
         if (!c) continue;
         const d = getCardDef(c.definitionId);
         if (!d) continue;
-        if (d.cardType === 'SPELL' && d.spellSpeed === 'REACTION') {
+        if (d.cardType === 'SPELL' && isReaction(d)) {
           playable.add(id);
         }
       }
