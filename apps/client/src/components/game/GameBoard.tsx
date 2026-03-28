@@ -70,7 +70,7 @@ export function GameBoard() {
   const [targetingSpell, setTargetingSpell] = React.useState<string | null>(null);
   // Pending card play that needs rune recycling for power cost
   const [pendingPowerPlay, setPendingPowerPlay] = React.useState<{
-    cardId: string; target: any; powerNeeded: number; powerDomain: string; cardOwnerId: string;
+    cardId: string; target: any; powerNeeded: number; powerDomain: string; cardOwnerId: string; selectedRuneIds: string[];
   } | null>(null);
   const [targetArrow, setTargetArrow] = React.useState<{ fromId: string; toId: string } | null>(null);
   const [chainPriority, setChainPriorityRaw] = React.useState<number>(0);
@@ -1052,17 +1052,23 @@ export function GameBoard() {
           return;
         }
 
-        // If exactly enough matching runes, auto-recycle them
-        if (matchingRunes.length === def.powerCost) {
-          for (const runeId of matchingRunes) {
-            dispatchBoardAction({ type: 'RECYCLE_RUNE', playerId: card!.ownerId, runeInstanceId: runeId });
+        // If exactly enough matching runes, or all same domain, auto-recycle them
+        const distinctDomains = new Set(matchingRunes.map(id => {
+          const r = boardState.cards[id];
+          const rDef = r ? getCardDef(r.definitionId) : null;
+          return rDef?.domains?.[0] ?? '';
+        }));
+        if (matchingRunes.length <= def.powerCost || distinctDomains.size <= 1) {
+          // Auto-recycle first N matching runes
+          for (let i = 0; i < def.powerCost && i < matchingRunes.length; i++) {
+            dispatchBoardAction({ type: 'RECYCLE_RUNE', playerId: card!.ownerId, runeInstanceId: matchingRunes[i]! });
           }
         } else {
-          // Multiple choices — prompt player to select which rune(s) to recycle
+          // Multiple choices across different domains — prompt player to select which rune(s) to recycle
           // Store pending play and show rune selection UI
           setPendingPowerPlay({
             cardId, target, powerNeeded: def.powerCost,
-            powerDomain: cardDomains.join('/'), cardOwnerId: card!.ownerId,
+            powerDomain: cardDomains.join('/'), cardOwnerId: card!.ownerId, selectedRuneIds: [],
           });
           return; // Don't play card yet — wait for rune selection
         }
@@ -1259,6 +1265,43 @@ export function GameBoard() {
               // Dispatch all auto-resolved actions
               for (const action of result.actions) {
                 dispatchBoardAction(action);
+              }
+
+              // Handle pending UI interactions from the ETB effect
+              if (result.pendingDiscard) {
+                const pd = result.pendingDiscard;
+                const etbDef = def;
+                const afterActions = () => {
+                  const drawEffect = etbDef.structuredAbilities?.flatMap((a: any) =>
+                    a.trigger.kind === 'ETB' ? a.effects : []
+                  ).find((e: any) => e.type === 'DRAW');
+                  if (drawEffect) {
+                    dispatchBoardAction({ type: 'DRAW_CARD', playerId: cardOwnerId, count: (drawEffect as any).count ?? 1 });
+                    gameLog(`  ETB ${etbDef.name}: draw ${(drawEffect as any).count ?? 1}`);
+                  }
+                };
+                const ownerForDiscard = currentState.players.find(p => p.id === pd.playerId);
+                if (ownerForDiscard && ownerForDiscard.hand.length > 0) {
+                  setPendingDiscard({ playerId: pd.playerId, count: pd.count, selected: [], onComplete: afterActions });
+                } else {
+                  afterActions();
+                }
+              }
+              if (result.pendingPredict) {
+                const ppred = result.pendingPredict;
+                const peekPlayer = currentState.players.find(p => p.id === ppred.playerId);
+                if (peekPlayer && peekPlayer.deck.length > 0) {
+                  const topCards = peekPlayer.deck.slice(0, Math.min(ppred.peekCount, peekPlayer.deck.length));
+                  setDeckPeek({ playerId: ppred.playerId, revealed: topCards, maxPeek: ppred.peekCount, mode: 'pick1' });
+                }
+              }
+              if (result.pendingVision) {
+                const pv = result.pendingVision;
+                const peekPlayer = currentState.players.find(p => p.id === pv.playerId);
+                if (peekPlayer && peekPlayer.deck.length > 0) {
+                  const topCard = peekPlayer.deck[0]!;
+                  setDeckPeek({ playerId: pv.playerId, revealed: [topCard], maxPeek: 1, mode: 'vision' });
+                }
               }
 
               // If engine needs targets, enter targeting mode
@@ -1613,6 +1656,55 @@ export function GameBoard() {
       // Normal spell: effects already applied eagerly, just remove from chain
       gameLog(`✅ ${cardName(topEntry.cardId)} resolves`);
       setChainCards(prev => prev.slice(0, -1));
+
+      // Also fire CAST trigger through structured engine for cards that have it
+      const cardDefs = useGameStore.getState().cardDefs;
+      if (spellDef && hasStructuredAbilities(cardDefs, spellDef.id, 'CAST')) {
+        const castResult = resolveCardEffects({
+          boardState: useGameStore.getState().boardState!, cardDefs,
+          sourceCardId: topEntry.cardId, sourceOwnerId: topEntry.ownerId,
+          triggerKind: 'CAST', selectedTargets: topEntry.targets,
+        });
+        for (const action of castResult.actions) dispatchBoardAction(action);
+        if (castResult.log.length > 0) {
+          gameLog(`  CAST: ${spellDef.name} — ${castResult.log.join(', ')}`);
+        }
+        // Handle pending UI from CAST
+        if (castResult.pendingDiscard) {
+          const pd = castResult.pendingDiscard;
+          const castDef = spellDef;
+          const afterActions = () => {
+            const drawEffect = castDef.structuredAbilities?.flatMap((a: any) =>
+              a.trigger.kind === 'CAST' ? a.effects : []
+            ).find((e: any) => e.type === 'DRAW');
+            if (drawEffect) {
+              dispatchBoardAction({ type: 'DRAW_CARD', playerId: topEntry.ownerId, count: (drawEffect as any).count ?? 1 });
+            }
+          };
+          const ownerForDiscard = useGameStore.getState().boardState?.players.find(p => p.id === pd.playerId);
+          if (ownerForDiscard && ownerForDiscard.hand.length > 0) {
+            setPendingDiscard({ playerId: pd.playerId, count: pd.count, selected: [], onComplete: afterActions });
+          } else {
+            afterActions();
+          }
+        }
+        if (castResult.pendingPredict) {
+          const ppred = castResult.pendingPredict;
+          const peekPlayer = useGameStore.getState().boardState?.players.find(p => p.id === ppred.playerId);
+          if (peekPlayer && peekPlayer.deck.length > 0) {
+            const topCards = peekPlayer.deck.slice(0, Math.min(ppred.peekCount, peekPlayer.deck.length));
+            setDeckPeek({ playerId: ppred.playerId, revealed: topCards, maxPeek: ppred.peekCount, mode: 'pick1' });
+          }
+        }
+        if (castResult.pendingVision) {
+          const pv = castResult.pendingVision;
+          const peekPlayer = useGameStore.getState().boardState?.players.find(p => p.id === pv.playerId);
+          if (peekPlayer && peekPlayer.deck.length > 0) {
+            const topCard = peekPlayer.deck[0]!;
+            setDeckPeek({ playerId: pv.playerId, revealed: [topCard], maxPeek: 1, mode: 'vision' });
+          }
+        }
+      }
 
       // Check for [Repeat] — offer to pay cost again to repeat the effect
       if (spellDef?.text && /\[Repeat\]/i.test(spellDef.text)) {
@@ -2261,87 +2353,118 @@ export function GameBoard() {
               const cardDomains = cardDef?.domains ?? [];
               return rDef?.domains?.some((d: string) => cardDomains.includes(d as any));
             });
+            const selectedCount = pp.selectedRuneIds.length;
+            const allSelected = selectedCount >= pp.powerNeeded;
 
             return (
               <div style={s.runeSelectOverlay}>
                 <div style={s.runeSelectPrompt}>
-                  <div style={s.runeSelectTitle}>Recycle {pp.powerNeeded} {pp.powerDomain} rune(s) for Power</div>
+                  <div style={s.runeSelectTitle}>Select {pp.powerNeeded} {pp.powerDomain} rune(s) for Power ({selectedCount}/{pp.powerNeeded})</div>
                   <div style={s.runeSelectCards}>
                     {matchingRunes.map(id => {
                       const r = boardState.cards[id];
                       if (!r) return null;
+                      const isSelected = pp.selectedRuneIds.includes(id);
                       return (
-                        <div key={id} style={s.runeSelectCard} onClick={() => {
-                          dispatchBoardAction({ type: 'RECYCLE_RUNE', playerId: pp.cardOwnerId, runeInstanceId: id });
-                          const remaining = pp.powerNeeded - 1;
-                          if (remaining <= 0) {
-                            // Power paid — now pay energy and play the card
-                            setPendingPowerPlay(null);
-                            const def = getCardDef(boardState.cards[pp.cardId]?.definitionId ?? '');
-                            if (def && def.energyCost > 0) {
-                              const updState = useGameStore.getState().boardState;
-                              if (updState) {
-                                const updOwner = updState.players.find(p => p.id === pp.cardOwnerId)!;
-                                const ready = updOwner.runePool.filter(rid => {
-                                  const rr = updState.cards[rid];
-                                  return rr && rr.status === 'READY';
-                                });
-                                const eOnly = def.energyCost - def.powerCost;
-                                for (let i = 0; i < eOnly && i < ready.length; i++) {
-                                  dispatchBoardAction({ type: 'TAP_CARD', playerId: pp.cardOwnerId, cardInstanceId: ready[i]! });
-                                }
+                        <div key={id} style={{
+                          ...s.runeSelectCard,
+                          borderColor: isSelected ? '#e94560' : 'transparent',
+                          opacity: !isSelected && allSelected ? 0.4 : 1,
+                        }} onClick={() => {
+                          if (isSelected) {
+                            // Deselect
+                            setPendingPowerPlay({ ...pp, selectedRuneIds: pp.selectedRuneIds.filter(rid => rid !== id) });
+                          } else if (!allSelected) {
+                            // Select
+                            const newSelected = [...pp.selectedRuneIds, id];
+                            if (newSelected.length >= pp.powerNeeded) {
+                              // All selected — auto-commit
+                              // We need to use the updated selectedRuneIds, so set state then commit
+                              const finalPp = { ...pp, selectedRuneIds: newSelected };
+                              // Batch recycle all selected runes
+                              for (const runeId of finalPp.selectedRuneIds) {
+                                dispatchBoardAction({ type: 'RECYCLE_RUNE', playerId: finalPp.cardOwnerId, runeInstanceId: runeId });
                               }
-                            }
-                            // Now play the card
-                            dispatchBoardAction({
-                              type: 'MOVE_CARD', playerId: pp.cardOwnerId, cardInstanceId: pp.cardId,
-                              toZone: { playerId: pp.target.playerId, zone: pp.target.zone, battlefieldId: pp.target.battlefieldId },
-                            });
-                            dispatchBoardAction({ type: 'TAP_CARD', playerId: pp.cardOwnerId, cardInstanceId: pp.cardId });
-                            // Apply innate keywords + ETB via engine or legacy
-                            if (def?.text && (def.cardType === 'UNIT' || def.cardType === 'GEAR')) {
-                              const freshCardDefs = useGameStore.getState().cardDefs;
-
-                              // Keywords
-                              if (hasStructuredAbilities(freshCardDefs, def.id, 'ALWAYS')) {
-                                const kwResult = resolveCardEffects({
-                                  boardState: useGameStore.getState().boardState!,
-                                  cardDefs: freshCardDefs, sourceCardId: pp.cardId,
-                                  sourceOwnerId: pp.cardOwnerId, triggerKind: 'ALWAYS',
-                                });
-                                for (const a of kwResult.actions) dispatchBoardAction(a);
-                              } else {
-                                const innate = parseInnateKeywords(def.text);
-                                for (const kw of innate) {
-                                  dispatchBoardAction({ type: 'ADD_KEYWORD', playerId: pp.cardOwnerId, cardInstanceId: pp.cardId, keyword: kw });
-                                }
-                              }
-
-                              // ETB
-                              if (hasStructuredAbilities(freshCardDefs, def.id, 'ETB')) {
-                                const etbResult = resolveCardEffects({
-                                  boardState: useGameStore.getState().boardState!,
-                                  cardDefs: freshCardDefs, sourceCardId: pp.cardId,
-                                  sourceOwnerId: pp.cardOwnerId, triggerKind: 'ETB',
-                                });
-                                for (const a of etbResult.actions) dispatchBoardAction(a);
-                                if (etbResult.log.length > 0) {
-                                  gameLog(`ETB: ${def.name} — ${etbResult.log.join(', ')}`);
-                                }
-                              } else {
-                                // Legacy ETB
-                                const etbEffects = parseUnitETBEffects(def.text);
-                                const validEtb = etbEffects.filter(e => e.type !== 'OTHER');
-                                for (const effect of validEtb) {
-                                  if (effect.aoeScope) applyAoeEffect(effect, pp.cardOwnerId);
-                                  else if (effect.targets === 0 && effect.type === 'DRAW') {
-                                    dispatchBoardAction({ type: 'DRAW_CARD', playerId: pp.cardOwnerId, count: effect.amount });
+                              setPendingPowerPlay(null);
+                              const def = getCardDef(boardState.cards[finalPp.cardId]?.definitionId ?? '');
+                              if (def && def.energyCost > 0) {
+                                const updState = useGameStore.getState().boardState;
+                                if (updState) {
+                                  const updOwner = updState.players.find(p => p.id === finalPp.cardOwnerId)!;
+                                  const ready = updOwner.runePool.filter(rid => {
+                                    const rr = updState.cards[rid];
+                                    return rr && rr.status === 'READY';
+                                  });
+                                  const eOnly = def.energyCost - def.powerCost;
+                                  for (let ei = 0; ei < eOnly && ei < ready.length; ei++) {
+                                    dispatchBoardAction({ type: 'TAP_CARD', playerId: finalPp.cardOwnerId, cardInstanceId: ready[ei]! });
                                   }
                                 }
                               }
+                              dispatchBoardAction({
+                                type: 'MOVE_CARD', playerId: finalPp.cardOwnerId, cardInstanceId: finalPp.cardId,
+                                toZone: { playerId: finalPp.target.playerId, zone: finalPp.target.zone, battlefieldId: finalPp.target.battlefieldId },
+                              });
+                              dispatchBoardAction({ type: 'TAP_CARD', playerId: finalPp.cardOwnerId, cardInstanceId: finalPp.cardId });
+                              // Apply innate keywords + ETB (same logic as commitPowerPlay)
+                              if (def?.text && (def.cardType === 'UNIT' || def.cardType === 'GEAR')) {
+                                const freshCardDefs = useGameStore.getState().cardDefs;
+                                if (hasStructuredAbilities(freshCardDefs, def.id, 'ALWAYS')) {
+                                  const kwResult = resolveCardEffects({
+                                    boardState: useGameStore.getState().boardState!, cardDefs: freshCardDefs,
+                                    sourceCardId: finalPp.cardId, sourceOwnerId: finalPp.cardOwnerId, triggerKind: 'ALWAYS',
+                                  });
+                                  for (const a of kwResult.actions) dispatchBoardAction(a);
+                                } else {
+                                  const innate = parseInnateKeywords(def.text);
+                                  for (const kw of innate) {
+                                    dispatchBoardAction({ type: 'ADD_KEYWORD', playerId: finalPp.cardOwnerId, cardInstanceId: finalPp.cardId, keyword: kw });
+                                  }
+                                }
+                                if (hasStructuredAbilities(freshCardDefs, def.id, 'ETB')) {
+                                  const etbResult = resolveCardEffects({
+                                    boardState: useGameStore.getState().boardState!, cardDefs: freshCardDefs,
+                                    sourceCardId: finalPp.cardId, sourceOwnerId: finalPp.cardOwnerId, triggerKind: 'ETB',
+                                  });
+                                  for (const a of etbResult.actions) dispatchBoardAction(a);
+                                  if (etbResult.log.length > 0) gameLog(`ETB: ${def.name} — ${etbResult.log.join(', ')}`);
+                                  if (etbResult.pendingDiscard) {
+                                    const pd = etbResult.pendingDiscard;
+                                    const etbDef = def;
+                                    const afterActions = () => {
+                                      const drawEffect = etbDef.structuredAbilities?.flatMap((a: any) => a.trigger.kind === 'ETB' ? a.effects : []).find((e: any) => e.type === 'DRAW');
+                                      if (drawEffect) dispatchBoardAction({ type: 'DRAW_CARD', playerId: finalPp.cardOwnerId, count: (drawEffect as any).count ?? 1 });
+                                    };
+                                    const ownerForDiscard = useGameStore.getState().boardState?.players.find(p => p.id === pd.playerId);
+                                    if (ownerForDiscard && ownerForDiscard.hand.length > 0) {
+                                      setPendingDiscard({ playerId: pd.playerId, count: pd.count, selected: [], onComplete: afterActions });
+                                    } else { afterActions(); }
+                                  }
+                                  if (etbResult.pendingPredict) {
+                                    const ppred = etbResult.pendingPredict;
+                                    const peekPlayer = useGameStore.getState().boardState?.players.find(p => p.id === ppred.playerId);
+                                    if (peekPlayer && peekPlayer.deck.length > 0) {
+                                      setDeckPeek({ playerId: ppred.playerId, revealed: peekPlayer.deck.slice(0, Math.min(ppred.peekCount, peekPlayer.deck.length)), maxPeek: ppred.peekCount, mode: 'pick1' });
+                                    }
+                                  }
+                                  if (etbResult.pendingVision) {
+                                    const pv = etbResult.pendingVision;
+                                    const peekPlayer = useGameStore.getState().boardState?.players.find(p => p.id === pv.playerId);
+                                    if (peekPlayer && peekPlayer.deck.length > 0) {
+                                      setDeckPeek({ playerId: pv.playerId, revealed: [peekPlayer.deck[0]!], maxPeek: 1, mode: 'vision' });
+                                    }
+                                  }
+                                } else {
+                                  const etbEffects = parseUnitETBEffects(def.text);
+                                  for (const effect of etbEffects.filter(e => e.type !== 'OTHER')) {
+                                    if (effect.aoeScope) applyAoeEffect(effect, finalPp.cardOwnerId);
+                                    else if (effect.targets === 0 && effect.type === 'DRAW') dispatchBoardAction({ type: 'DRAW_CARD', playerId: finalPp.cardOwnerId, count: effect.amount });
+                                  }
+                                }
+                              }
+                            } else {
+                              setPendingPowerPlay({ ...pp, selectedRuneIds: newSelected });
                             }
-                          } else {
-                            setPendingPowerPlay({ ...pp, powerNeeded: remaining });
                           }
                         }}>
                           <DraggableCard card={r} small />
@@ -2674,7 +2797,14 @@ export function GameBoard() {
                               gameLog(`Recycled ${cDef?.name ?? '?'} to bottom of deck`);
                               const remainingAfter = deckPeek.revealed.filter(id => id !== cardId);
                               if (remainingAfter.length === 0) {
-                                // Auto-close when last card is recycled
+                                setDeckPeek(null);
+                              } else if (deckPeek.mode === 'browse' && remainingAfter.length === 1) {
+                                // Auto-recycle last remaining card in browse mode
+                                const lastId = remainingAfter[0]!;
+                                const lastDef = getCardDef(boardState.cards[lastId]?.definitionId ?? '');
+                                dispatchBoardAction({ type: 'MOVE_CARD', playerId: deckPeek.playerId, cardInstanceId: lastId,
+                                  toZone: { playerId: deckPeek.playerId, zone: Zone.DECK } });
+                                gameLog(`Auto-recycled ${lastDef?.name ?? '?'} to bottom of deck`);
                                 setDeckPeek(null);
                               } else {
                                 setDeckPeek(prev => prev ? { ...prev, revealed: remainingAfter } : null);
