@@ -9,8 +9,7 @@ import { Card } from './cards/Card.js';
 import { CardPreview } from './cards/CardPreview.js';
 import { CardContextMenu } from './cards/CardContextMenu.js';
 import { useSoloTestMode } from './SoloTestMode.js';
-import { parseSpellEffects, totalTargetsNeeded, isCounterSpell, parseInnateKeywords, parseUnitETBEffects } from '../../data/spellParser.js';
-import type { SpellEffect } from '../../data/spellParser.js';
+import { parseInnateKeywords } from '../../data/spellParser.js';
 import { postCombatCleanup } from '../../data/combat.js';
 import { getEffectiveMight, getBattlefieldMight } from '../../data/legalMoves.js';
 import { resolveCardEffects, hasStructuredAbilities } from '../../data/effectBridge.js';
@@ -292,45 +291,12 @@ export function GameBoard() {
     useGameStore.setState({ botSpellPlayed: null });
 
     const { cardId, targets, ownerId } = botSpellPlayed;
-    const spellDef = getCardDef(boardState.cards[cardId]?.definitionId ?? '');
-    const effects = spellDef?.text ? parseSpellEffects(spellDef.text) : [];
-    const targetsNeeded = totalTargetsNeeded(effects);
-    const pendingTargets = Math.max(0, targetsNeeded - targets.length);
 
-    // Add bot's spell to the chain
+    // Add bot's spell to the chain — effects resolve when chain resolves, not eagerly
     const targetNames = targets.map(t => cardName(t)).join(', ');
     gameLog(`🤖 ${playerName(ownerId)} plays ${cardName(cardId)}${targetNames ? ` → ${targetNames}` : ''} to chain`);
-    setChainCards(prev => [...prev, { cardId, targets, pendingTargets, ownerId }]);
+    setChainCards(prev => [...prev, { cardId, targets, pendingTargets: 0, ownerId }]);
     setConsecutivePasses(0);
-
-    // Apply effects eagerly (same as human spells) so they're visible immediately
-    // If countered later, resolveChain will reverse them
-    const aoeEffects = effects.filter(e => e.aoeScope);
-    const autoEffects = effects.filter(e => e.targets === 0 && !e.aoeScope);
-    const targetedEffects = effects.filter(e => e.targets > 0 && !e.aoeScope);
-
-    for (const effect of aoeEffects) {
-      applyAoeEffect(effect, ownerId);
-    }
-    for (const effect of autoEffects) {
-      if (effect.type === 'DRAW') {
-        dispatchBoardAction({ type: 'DRAW_CARD', playerId: ownerId, count: effect.amount });
-      }
-    }
-    let tIdx = 0;
-    for (const effect of targetedEffects) {
-      for (let t = 0; t < effect.targets; t++) {
-        const targetId = targets[tIdx];
-        tIdx++;
-        if (!targetId) continue;
-        const freshState = useGameStore.getState().boardState;
-        const tgt = freshState?.cards[targetId];
-        if (!tgt) continue;
-        const tgtDef = getCardDef(tgt.definitionId);
-        applyEffect(effect, targetId, tgt, tgtDef, ownerId);
-        gameLog(`  → ${effect.description} on ${cardName(targetId)}`);
-      }
-    }
 
     // Give priority to the human player to react
     const humanIdx = boardState.players.findIndex(p => p.id !== ownerId);
@@ -869,10 +835,17 @@ export function GameBoard() {
         useGameStore.setState({ cardsPlayedThisTurn: { ...prev, [card.ownerId]: (prev[card.ownerId] ?? 0) + 1 } });
       }
 
-      // Parse spell effects
+      // Probe structured engine to check if this spell needs targets
+      const cardDefs = useGameStore.getState().cardDefs;
       const chainSpellDef = getCardDef(card.definitionId);
-      const effects = chainSpellDef?.text ? parseSpellEffects(chainSpellDef.text) : [];
-      const targetsNeeded = totalTargetsNeeded(effects);
+      const probeResult = chainSpellDef && hasStructuredAbilities(cardDefs, chainSpellDef.id, 'CAST')
+        ? resolveCardEffects({
+            boardState: useGameStore.getState().boardState!, cardDefs,
+            sourceCardId: cardId, sourceOwnerId: card.ownerId,
+            triggerKind: 'CAST',
+          })
+        : null;
+      const targetsNeeded = probeResult?.needsTargets ? probeResult.remainingTargets : 0;
       const cardOwnerIdx = boardState.players.findIndex(p => p.id === card.ownerId);
 
       // Add to chain — caster keeps priority to play more spells before passing
@@ -898,67 +871,19 @@ export function GameBoard() {
         });
       }
 
-      // EAGER APPLICATION: Effects apply immediately on target select.
-      // The spell stays on the chain so the opponent can react (play counters).
-      // If countered, resolveChain will reverse the effects.
-      const aoeEffects = effects.filter(e => e.aoeScope);
-      const autoEffects = effects.filter(e => e.targets === 0 && !e.aoeScope);
-      const targetedEffects = effects.filter(e => e.targets > 0 && !e.aoeScope);
-      const targetedCount = targetedEffects.reduce((sum, e) => sum + e.targets, 0);
-
-      // Apply AoE effects immediately
-      for (const effect of aoeEffects) {
-        applyAoeEffect(effect, card.ownerId);
-      }
-
-      // Apply non-targeted effects immediately (Draw, etc.)
-      for (const effect of autoEffects) {
-        if (effect.type === 'DRAW') {
-          dispatchBoardAction({ type: 'DRAW_CARD', playerId: card.ownerId, count: effect.amount });
-        }
-      }
-
-      // "Look at top N cards" spell effects — open deck peek
-      const spellText = chainSpellDef?.text ?? '';
-      const lookMatch = spellText.match(/[Ll]ook at the top (\d+|two|three|four|five) cards?/i);
-      if (lookMatch) {
-        const wordToNum: Record<string, number> = { two: 2, three: 3, four: 4, five: 5 };
-        const peekCount = wordToNum[lookMatch[1]!.toLowerCase()] ?? (parseInt(lookMatch[1]!, 10) || 3);
-        const peekPlayer = useGameStore.getState().boardState?.players.find(p => p.id === card.ownerId);
-        if (peekPlayer && peekPlayer.deck.length > 0) {
-          const topCards = peekPlayer.deck.slice(0, Math.min(peekCount, peekPlayer.deck.length));
-          const isPick1 = /put 1 into your hand|draw it/i.test(spellText);
-          setDeckPeek({
-            playerId: card.ownerId,
-            revealed: topCards,
-            maxPeek: peekCount,
-            mode: isPick1 ? 'pick1' : 'browse',
-          });
-          gameLog(`Look at top ${topCards.length} cards of deck`);
-        }
-      }
-
-      // Enter targeting mode — apply effects immediately on target select
-      if (targetedCount > 0) {
-        let remaining = targetedCount;
-        let effectIdx = 0;
+      // No eager effect application — effects resolve when spell resolves off the chain.
+      // If targets needed, enter targeting mode using the engine's validTargetIds.
+      if (targetsNeeded > 0 && probeResult) {
+        let remaining = targetsNeeded;
+        const validIds = new Set(probeResult.validTargetIds);
         setTimeout(() => {
           setTargetingSpell(cardId);
           useGameStore.setState({
             onTargetSelect: (targetCardId: string) => {
-              // Validate target location
-              const currentState = useGameStore.getState().boardState;
-              const tgt = currentState?.cards[targetCardId];
-              if (tgt && targetedEffects[effectIdx]) {
-                const reqLoc = targetedEffects[effectIdx]!.targetLocation;
-                if (reqLoc === 'BATTLEFIELD' && !tgt.battlefieldId) {
-                  alert('This spell can only target units at a battlefield!');
-                  return;
-                }
-                if (reqLoc === 'BASE' && tgt.battlefieldId) {
-                  alert('This spell can only target units in a base!');
-                  return;
-                }
+              // Validate target is in the engine's valid set
+              if (validIds.size > 0 && !validIds.has(targetCardId)) {
+                alert('Invalid target for this spell!');
+                return;
               }
 
               remaining--;
@@ -967,17 +892,7 @@ export function GameBoard() {
                 return { ...c, targets: [...c.targets, targetCardId], pendingTargets: remaining };
               }));
               setTargetArrow({ fromId: cardId, toId: targetCardId });
-
-              // Apply effect immediately so buff/damage shows right away
-              const freshState = useGameStore.getState().boardState;
-              const freshTgt = freshState?.cards[targetCardId];
-              if (freshTgt && targetedEffects[effectIdx]) {
-                const effect = targetedEffects[effectIdx]!;
-                const tgtDef = getCardDef(freshTgt.definitionId);
-                applyEffect(effect, targetCardId, freshTgt, tgtDef, card.ownerId);
-                gameLog(`  → ${effect.description} on ${cardName(targetCardId)}`);
-              }
-              effectIdx++;
+              gameLog(`  → Target: ${cardName(targetCardId)}`);
 
               if (remaining <= 0) {
                 setTargetingSpell(null);
@@ -1368,48 +1283,8 @@ export function GameBoard() {
                   },
                 });
               }
-            } else {
-              // Legacy: parse ETB from text
-              const etbEffects = parseUnitETBEffects(def!.text);
-              const validEtb = etbEffects.filter(e => e.type !== 'OTHER');
-              if (validEtb.length > 0) {
-                gameLog(`ETB: ${def!.name} — ${validEtb.map(e => e.description).join(', ')}`);
-                // Legacy inline effect application (kept for cards without structured data)
-                for (const effect of validEtb) {
-                  if (effect.aoeScope) {
-                    applyAoeEffect(effect, cardOwnerId);
-                  } else if (effect.targets === 0) {
-                    if (effect.type === 'DRAW') {
-                      dispatchBoardAction({ type: 'DRAW_CARD', playerId: cardOwnerId, count: effect.amount });
-                    }
-                  }
-                }
-                // Targeted legacy ETBs
-                const etbTargeted = validEtb.filter(e => e.targets > 0 && !e.aoeScope);
-                const etbTargetCount = etbTargeted.reduce((sum, e) => sum + e.targets, 0);
-                if (etbTargetCount > 0) {
-                  let remaining = etbTargetCount;
-                  let effectIdx = 0;
-                  setTargetingSpell(cardId);
-                  useGameStore.setState({
-                    onTargetSelect: (targetCardId: string) => {
-                      remaining--;
-                      const cs = useGameStore.getState().boardState;
-                      const tgt = cs?.cards[targetCardId];
-                      if (tgt && etbTargeted[effectIdx]) {
-                        const tgtDef = getCardDef(tgt.definitionId);
-                        applyEffect(etbTargeted[effectIdx]!, targetCardId, tgt, tgtDef, cardOwnerId);
-                      }
-                      effectIdx++;
-                      if (remaining <= 0) {
-                        setTargetingSpell(null);
-                        useGameStore.setState({ onTargetSelect: null });
-                      }
-                    },
-                  });
-                }
-              }
             }
+            // No legacy ETB fallback — if no structured ETB, the card simply has no ETB effect.
           } catch (err) {
             console.error('[ETB ERROR]', err);
           }
@@ -1465,209 +1340,9 @@ export function GameBoard() {
   }, [boardState, playerIndex, dispatchBoardAction, getCardDef]);
 
 
-  // Apply a single spell effect to a target
-  const applyEffect = (effect: ReturnType<typeof parseSpellEffects>[0], targetId: string, tgt: any, tgtDef: any, spellOwnerId: string) => {
-    switch (effect.type) {
-      case 'DAMAGE': {
-        const amount = effect.amount === -1
-          ? (tgtDef?.might ?? 0) + tgt.mightModifier + tgt.gearMightBonus
-          : effect.amount;
-        dispatchBoardAction({
-          type: 'SET_DAMAGE', playerId: spellOwnerId,
-          cardInstanceId: targetId, damage: tgt.damage + amount,
-        });
-        break;
-      }
-      case 'BUFF_MIGHT':
-        dispatchBoardAction({
-          type: 'SET_MIGHT_MODIFIER', playerId: spellOwnerId,
-          cardInstanceId: targetId, modifier: tgt.mightModifier + effect.amount,
-        });
-        break;
-      case 'DEBUFF_MIGHT': {
-        let newModifier = tgt.mightModifier - effect.amount;
-        if (effect.minimumMight != null && tgtDef) {
-          const baseMight = tgtDef.might ?? 0;
-          const effectiveAfter = baseMight + newModifier + tgt.gearMightBonus;
-          if (effectiveAfter < effect.minimumMight) {
-            newModifier = effect.minimumMight - baseMight - tgt.gearMightBonus;
-          }
-        }
-        dispatchBoardAction({
-          type: 'SET_MIGHT_MODIFIER', playerId: spellOwnerId,
-          cardInstanceId: targetId, modifier: newModifier,
-        });
-        break;
-      }
-      case 'DOUBLE_MIGHT': {
-        const currentMight = (tgtDef?.might ?? 0) + tgt.mightModifier + tgt.gearMightBonus;
-        dispatchBoardAction({
-          type: 'SET_MIGHT_MODIFIER', playerId: spellOwnerId,
-          cardInstanceId: targetId, modifier: tgt.mightModifier + currentMight,
-        });
-        break;
-      }
-      case 'ASSAULT':
-        // Assault is a combat-only keyword bonus (+X while attacking)
-        // Don't add to mightModifier — that would double-count in combat
-        dispatchBoardAction({
-          type: 'ADD_KEYWORD', playerId: spellOwnerId,
-          cardInstanceId: targetId, keyword: `ASSAULT ${effect.amount}`,
-        });
-        break;
-      case 'SHIELD':
-        dispatchBoardAction({
-          type: 'ADD_KEYWORD', playerId: spellOwnerId,
-          cardInstanceId: targetId, keyword: `SHIELD ${effect.amount}`,
-        });
-        break;
-      case 'TANK':
-        dispatchBoardAction({
-          type: 'ADD_KEYWORD', playerId: spellOwnerId,
-          cardInstanceId: targetId, keyword: 'TANK',
-        });
-        break;
-      case 'DEFLECT':
-        dispatchBoardAction({
-          type: 'ADD_KEYWORD', playerId: spellOwnerId,
-          cardInstanceId: targetId, keyword: 'DEFLECT',
-        });
-        break;
-      case 'GANKING':
-        dispatchBoardAction({
-          type: 'ADD_KEYWORD', playerId: spellOwnerId,
-          cardInstanceId: targetId, keyword: 'GANKING',
-        });
-        break;
-      case 'STUN':
-        dispatchBoardAction({
-          type: 'ADD_STATUS_MARKER', playerId: spellOwnerId,
-          cardInstanceId: targetId, marker: 'STUNNED',
-        });
-        // Exhaust the stunned unit
-        dispatchBoardAction({
-          type: 'TAP_CARD', playerId: spellOwnerId, cardInstanceId: targetId,
-        });
-        break;
-      case 'TEMPORARY':
-        dispatchBoardAction({
-          type: 'ADD_STATUS_MARKER', playerId: spellOwnerId,
-          cardInstanceId: targetId, marker: 'TEMPORARY',
-        });
-        break;
-      case 'KILL':
-        dispatchBoardAction({
-          type: 'MOVE_CARD', playerId: tgt.ownerId, cardInstanceId: targetId,
-          toZone: { playerId: tgt.ownerId, zone: Zone.GRAVEYARD },
-        });
-        break;
-      case 'BOUNCE_HAND':
-        dispatchBoardAction({
-          type: 'MOVE_CARD', playerId: tgt.ownerId, cardInstanceId: targetId,
-          toZone: { playerId: tgt.ownerId, zone: Zone.HAND },
-        });
-        break;
-      case 'RECALL_BASE':
-        dispatchBoardAction({
-          type: 'MOVE_CARD', playerId: tgt.ownerId, cardInstanceId: targetId,
-          toZone: { playerId: tgt.ownerId, zone: Zone.FIELD },
-        });
-        break;
-      case 'DRAW':
-        dispatchBoardAction({
-          type: 'DRAW_CARD', playerId: spellOwnerId, count: effect.amount,
-        });
-        break;
-    }
-  };
-
-  // Apply an AoE effect to all matching units based on scope
-  const applyAoeEffect = (effect: SpellEffect, spellOwnerId: string, battlefieldId?: string) => {
-    const currentState = useGameStore.getState().boardState;
-    if (!currentState) return;
-
-    // If BF-scoped and no BF provided, try to use the showdown battlefield
-    let bfId = battlefieldId;
-    if (!bfId && effect.aoeScope?.endsWith('_AT_BF')) {
-      bfId = currentState.showdown?.battlefieldId;
-    }
-
-    for (const [id, card] of Object.entries(currentState.cards)) {
-      if (card.zone !== Zone.FIELD && card.zone !== Zone.BASE) continue;
-      const def = getCardDef(card.definitionId);
-      if (!def || def.cardType !== 'UNIT') continue;
-
-      const isOwn = card.ownerId === spellOwnerId;
-      const isAtBf = bfId ? card.battlefieldId === bfId : true;
-
-      let match = false;
-      switch (effect.aoeScope) {
-        case 'ALL_FRIENDLY': match = isOwn; break;
-        case 'ALL_ENEMY': match = !isOwn; break;
-        case 'ALL_UNITS': match = true; break;
-        case 'ALL_ENEMY_AT_BF': match = !isOwn && isAtBf; break;
-        case 'ALL_FRIENDLY_AT_BF': match = isOwn && isAtBf; break;
-        case 'ALL_UNITS_AT_BF': match = isAtBf; break;
-      }
-
-      if (match) {
-        gameLog(`  AoE ${effect.type}: ${def.name} (${effect.amount})`);
-        applyEffect(effect, id, card, def, spellOwnerId);
-      }
-    }
-  };
-
-  // Reverse a countered spell's already-applied effects
-  const reverseSpellEffects = (entry: typeof chainCards[0]) => {
-    const spellCard = boardState?.cards[entry.cardId];
-    if (!spellCard) return;
-    const spellDef = getCardDef(spellCard.definitionId);
-    const effects = spellDef?.text ? parseSpellEffects(spellDef.text) : [];
-
-    let effectIdx = 0;
-    for (const effect of effects) {
-      if (effect.aoeScope || effect.targets === 0) continue; // AoE/auto effects are harder to reverse — skip for now
-      for (let t = 0; t < effect.targets; t++) {
-        const targetId = entry.targets[effectIdx];
-        effectIdx++;
-        if (!targetId) continue;
-        const latestState = useGameStore.getState().boardState;
-        const tgt = latestState?.cards[targetId];
-        if (!tgt) continue;
-
-        switch (effect.type) {
-          case 'DAMAGE': {
-            const amount = effect.amount === -1 ? 0 : effect.amount;
-            dispatchBoardAction({ type: 'SET_DAMAGE', playerId: spellCard.ownerId, cardInstanceId: targetId, damage: Math.max(0, tgt.damage - amount) });
-            break;
-          }
-          case 'BUFF_MIGHT':
-            dispatchBoardAction({ type: 'SET_MIGHT_MODIFIER', playerId: spellCard.ownerId, cardInstanceId: targetId, modifier: tgt.mightModifier - effect.amount });
-            break;
-          case 'DEBUFF_MIGHT':
-            dispatchBoardAction({ type: 'SET_MIGHT_MODIFIER', playerId: spellCard.ownerId, cardInstanceId: targetId, modifier: tgt.mightModifier + effect.amount });
-            break;
-          case 'ASSAULT':
-            dispatchBoardAction({ type: 'REMOVE_KEYWORD', playerId: spellCard.ownerId, cardInstanceId: targetId, keyword: `ASSAULT ${effect.amount}` });
-            break;
-          case 'SHIELD':
-            dispatchBoardAction({ type: 'REMOVE_KEYWORD', playerId: spellCard.ownerId, cardInstanceId: targetId, keyword: `SHIELD ${effect.amount}` });
-            break;
-          case 'STUN':
-            dispatchBoardAction({ type: 'REMOVE_STATUS_MARKER', playerId: spellCard.ownerId, cardInstanceId: targetId, marker: 'STUNNED' });
-            dispatchBoardAction({ type: 'UNTAP_CARD', playerId: spellCard.ownerId, cardInstanceId: targetId });
-            break;
-          case 'TANK': case 'DEFLECT': case 'GANKING':
-            dispatchBoardAction({ type: 'REMOVE_KEYWORD', playerId: spellCard.ownerId, cardInstanceId: targetId, keyword: effect.type });
-            break;
-        }
-      }
-    }
-  };
-
   // Resolve the TOP spell on the chain (LIFO — last played resolves first).
-  // Effects were already applied eagerly. If top spell is a counter, reverse the countered spell.
-  // After resolving, both spells leave the chain and priority reopens.
+  // Effects are NOT eagerly applied — they resolve here via resolveCardEffects('CAST').
+  // Counter spells just remove the countered spell (no reversal needed since nothing was applied).
   // When chain is empty, do a death check cleanup.
   const resolveTopOfChain = () => {
     if (!boardState || chainCards.length === 0) return;
@@ -1675,95 +1350,83 @@ export function GameBoard() {
     const topEntry = chainCards[chainCards.length - 1]!;
     const spellCard = boardState.cards[topEntry.cardId];
     const spellDef = spellCard ? getCardDef(spellCard.definitionId) : null;
-    const effects = spellDef?.text ? parseSpellEffects(spellDef.text) : [];
+    const cardDefs = useGameStore.getState().cardDefs;
 
-    if (isCounterSpell(effects)) {
-      // Counter spell: reverse the countered spell's effects and remove BOTH from chain
-      const counteredCardId = topEntry.targets[0]; // counter targets a spell card
+    // Check if this is a counter spell via structured abilities
+    const isCounter = spellDef?.structuredAbilities?.some(a =>
+      a.effects.some((e: any) => e.type === 'COUNTER')
+    ) ?? false;
+
+    if (isCounter) {
+      // Counter spell: the countered spell's effects were never applied, so just remove both
+      const counteredCardId = topEntry.targets[0];
       const counteredEntry = chainCards.find(e => e.cardId === counteredCardId);
       if (counteredEntry) {
-        gameLog(`🚫 ${cardName(topEntry.cardId)} counters ${cardName(counteredCardId!)} — reversing effects`);
-        reverseSpellEffects(counteredEntry);
-        // Remove both the counter and the countered spell
+        gameLog(`🚫 ${cardName(topEntry.cardId)} counters ${cardName(counteredCardId!)}`);
         setChainCards(prev => prev.filter(e => e.cardId !== topEntry.cardId && e.cardId !== counteredCardId));
       } else {
-        // Counter target not found — just remove the counter
         gameLog(`✅ ${cardName(topEntry.cardId)} resolves (counter — no valid target)`);
         setChainCards(prev => prev.filter(e => e.cardId !== topEntry.cardId));
       }
     } else {
-      // Normal spell: remove from chain first
+      // Normal spell: remove from chain, then resolve effects through structured engine
       gameLog(`✅ ${cardName(topEntry.cardId)} resolves`);
       setChainCards(prev => prev.slice(0, -1));
 
-      // Fire CAST trigger through structured engine (this is the primary resolution path)
-      const cardDefs = useGameStore.getState().cardDefs;
-      const hasStructured = spellDef && hasStructuredAbilities(cardDefs, spellDef.id, 'CAST');
+      // Resolve CAST effects through structured engine
+      const castResult = resolveCardEffects({
+        boardState: useGameStore.getState().boardState!, cardDefs,
+        sourceCardId: topEntry.cardId, sourceOwnerId: topEntry.ownerId,
+        triggerKind: 'CAST', selectedTargets: topEntry.targets,
+      });
+      for (const action of castResult.actions) dispatchBoardAction(action);
+      if (castResult.log.length > 0) {
+        gameLog(`  CAST: ${spellDef?.name ?? '?'} — ${castResult.log.join(', ')}`);
+      }
 
-      // Track if we need repeat prompt and deck peek (show repeat AFTER peek closes)
-      let showRepeat = false;
-      const repeatSpellDef = spellDef;
-      const repeatOwnerId = topEntry.ownerId;
-      const repeatTargets = topEntry.targets;
-
-      if (hasStructured) {
-        const castResult = resolveCardEffects({
-          boardState: useGameStore.getState().boardState!, cardDefs,
-          sourceCardId: topEntry.cardId, sourceOwnerId: topEntry.ownerId,
-          triggerKind: 'CAST', selectedTargets: topEntry.targets,
-        });
-        for (const action of castResult.actions) dispatchBoardAction(action);
-        if (castResult.log.length > 0) {
-          gameLog(`  CAST: ${spellDef!.name} — ${castResult.log.join(', ')}`);
+      // Handle pending UI from CAST
+      if (castResult.pendingDiscard) {
+        const pd = castResult.pendingDiscard;
+        const ownerForDiscard = useGameStore.getState().boardState?.players.find(p => p.id === pd.playerId);
+        if (ownerForDiscard && ownerForDiscard.hand.length > 0) {
+          setPendingDiscard({ playerId: pd.playerId, count: pd.count, selected: [], onComplete: () => {} });
         }
-
-        // Handle pending UI from CAST
-        if (castResult.pendingDiscard) {
-          const pd = castResult.pendingDiscard;
-          const ownerForDiscard = useGameStore.getState().boardState?.players.find(p => p.id === pd.playerId);
-          if (ownerForDiscard && ownerForDiscard.hand.length > 0) {
-            setPendingDiscard({ playerId: pd.playerId, count: pd.count, selected: [], onComplete: () => {} });
-          }
-        }
-        if (castResult.pendingPredict || castResult.pendingVision) {
-          const pp = castResult.pendingPredict ?? castResult.pendingVision;
-          if (pp) {
-            const peekPlayer = useGameStore.getState().boardState?.players.find(p => p.id === pp.playerId);
-            if (peekPlayer && peekPlayer.deck.length > 0) {
-              const count = pp.peekCount;
-              const topCards = peekPlayer.deck.slice(0, Math.min(count, peekPlayer.deck.length));
-              const mode = castResult.pendingPredict ? 'pick1' as const : 'vision' as const;
-              setDeckPeek({ playerId: pp.playerId, revealed: topCards, maxPeek: count, mode });
-            }
+      }
+      if (castResult.pendingPredict || castResult.pendingVision) {
+        const pp = castResult.pendingPredict ?? castResult.pendingVision;
+        if (pp) {
+          const peekPlayer = useGameStore.getState().boardState?.players.find(p => p.id === pp.playerId);
+          if (peekPlayer && peekPlayer.deck.length > 0) {
+            const count = pp.peekCount;
+            const topCards = peekPlayer.deck.slice(0, Math.min(count, peekPlayer.deck.length));
+            const mode = castResult.pendingPredict ? 'pick1' as const : 'vision' as const;
+            setDeckPeek({ playerId: pp.playerId, revealed: topCards, maxPeek: count, mode });
           }
         }
       }
-      // NOTE: If spell has structured CAST, we skip the regex eager-apply effects
-      // since they were already applied. The structured engine handles it now.
 
-      // Check for [Repeat] — but defer showing until deck peek closes
+      // Track if we need repeat prompt (show repeat AFTER peek closes)
+      let showRepeat = false;
       if (spellDef?.text && /\[Repeat\]/i.test(spellDef.text)) {
         showRepeat = true;
       }
 
-      if (showRepeat && repeatSpellDef) {
-        // If a deck peek was opened, show repeat AFTER peek closes (via useEffect on deckPeek)
-        // If no deck peek, show repeat immediately
+      if (showRepeat && spellDef) {
         if (!deckPeek) {
           const freshState = useGameStore.getState().boardState;
-          const freshOwner = freshState?.players.find(p => p.id === repeatOwnerId);
+          const freshOwner = freshState?.players.find(p => p.id === topEntry.ownerId);
           const freshReady = freshOwner?.runePool.filter(id => {
             const r = freshState?.cards[id];
             return r && r.status === 'READY';
           }) ?? [];
-          if (freshReady.length >= (repeatSpellDef.energyCost ?? 0)) {
+          if (freshReady.length >= (spellDef.energyCost ?? 0)) {
             setRepeatPrompt({
-              spellDefId: repeatSpellDef.id,
-              spellName: repeatSpellDef.name,
-              ownerId: repeatOwnerId,
-              energyCost: repeatSpellDef.energyCost ?? 0,
-              powerCost: repeatSpellDef.powerCost ?? 0,
-              targets: repeatTargets,
+              spellDefId: spellDef.id,
+              spellName: spellDef.name,
+              ownerId: topEntry.ownerId,
+              energyCost: spellDef.energyCost ?? 0,
+              powerCost: spellDef.powerCost ?? 0,
+              targets: topEntry.targets,
               triggerKind: 'CAST',
             });
           }
@@ -2302,8 +1965,7 @@ export function GameBoard() {
                 const c = boardState.cards[entry.cardId];
                 if (!c) return null;
                 const def = getCardDef(c.definitionId);
-                const effects = def?.text ? parseSpellEffects(def.text) : [];
-                const effectSummary = effects.map(e => e.description).join(', ');
+                const effectSummary = def?.text?.split('\n')[0] ?? '';
 
                 return (
                   <div key={entry.cardId} style={s.chainCard}>
@@ -2494,13 +2156,8 @@ export function GameBoard() {
                                       setDeckPeek({ playerId: pv.playerId, revealed: [peekPlayer.deck[0]!], maxPeek: 1, mode: 'vision' });
                                     }
                                   }
-                                } else {
-                                  const etbEffects = parseUnitETBEffects(def.text);
-                                  for (const effect of etbEffects.filter(e => e.type !== 'OTHER')) {
-                                    if (effect.aoeScope) applyAoeEffect(effect, finalPp.cardOwnerId);
-                                    else if (effect.targets === 0 && effect.type === 'DRAW') dispatchBoardAction({ type: 'DRAW_CARD', playerId: finalPp.cardOwnerId, count: effect.amount });
-                                  }
                                 }
+                                // No legacy ETB fallback — if no structured ETB, the card simply has no ETB effect.
                               }
                             } else {
                               setPendingPowerPlay({ ...pp, selectedRuneIds: newSelected });
