@@ -141,15 +141,36 @@ function handleAbilityClick(ability: CardAbility, card: any, def: CardDefinition
       break;
     }
     case 'SEAL_TAP': {
-      // Seal: tap to add energy (like mana rocks)
+      // Seal: tap to add energy — untaps an exhausted matching-domain rune
       if (card.status !== 'READY') {
         alert('Seal must be ready to tap.');
         return;
       }
       dispatchBoardAction({ type: 'TAP_CARD', playerId: card.ownerId, cardInstanceId: card.instanceId });
-      // In Riftbound, seals generate energy when tapped. The energy is typically
-      // used immediately or tracked via the rune system. Log the activation.
-      console.log(`${def.name} tapped: Add ${ability.sealDomain ?? 'energy'}`);
+
+      // Find an exhausted rune matching the seal's domain and untap it
+      const sealDomains = def.domains ?? [];
+      const owner = boardState.players.find(p => p.id === card.ownerId);
+      if (owner) {
+        const exhaustedRune = owner.runePool.find(rid => {
+          const r = boardState.cards[rid];
+          if (!r || r.status === 'READY') return false;
+          const rDef = store.getCardDef(r.definitionId);
+          return rDef?.domains?.some((d: string) => sealDomains.includes(d as any));
+        });
+        if (exhaustedRune) {
+          dispatchBoardAction({ type: 'UNTAP_CARD', playerId: card.ownerId, cardInstanceId: exhaustedRune });
+        } else {
+          // No exhausted matching rune — try any exhausted rune as generic energy
+          const anyExhausted = owner.runePool.find(rid => {
+            const r = boardState.cards[rid];
+            return r && r.status !== 'READY';
+          });
+          if (anyExhausted) {
+            dispatchBoardAction({ type: 'UNTAP_CARD', playerId: card.ownerId, cardInstanceId: anyExhausted });
+          }
+        }
+      }
       break;
     }
     case 'SPEND_XP': {
