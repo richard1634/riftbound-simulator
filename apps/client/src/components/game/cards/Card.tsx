@@ -8,7 +8,11 @@ import { useGameStore } from '../../../state/gameStore.js';
 interface CardAbility {
   label: string;
   description: string;
-  type: 'ACCELERATE' | 'EXHAUST_ABILITY' | 'READY_ABILITY';
+  type: 'ACCELERATE' | 'EXHAUST_ABILITY' | 'READY_ABILITY' | 'SEAL_TAP' | 'SPEND_XP';
+  /** For SEAL_TAP: which energy type to add */
+  sealDomain?: string;
+  /** For SPEND_XP: how much XP to spend */
+  xpCost?: number;
 }
 
 function parseCardAbilities(text: string): CardAbility[] {
@@ -19,9 +23,35 @@ function parseCardAbilities(text: string): CardAbility[] {
     abilities.push({ label: '⚡ Ready', description: 'Accelerate: Pay extra to enter ready', type: 'ACCELERATE' });
   }
 
-  // Legend/unit activated ability: "X: [Action] — effect" or ": effect"
-  if (/:\s*\[Action\]|,\s*:/i.test(text)) {
-    const desc = text.match(/:\s*(?:\[Action\]\s*—?\s*)?(.{10,60})/i);
+  // Seal pattern: ": [Reaction] — [Add] ." (tap to add energy)
+  const sealMatch = text.match(/:\s*\[Reaction\]\s*[-—]\s*\[Add\]\s*([^.]*)\./i);
+  if (sealMatch) {
+    const domain = sealMatch[1]?.trim() ?? 'energy';
+    abilities.push({
+      label: '💎 Tap',
+      description: `Tap to add ${domain}`,
+      type: 'SEAL_TAP',
+      sealDomain: domain,
+    });
+  }
+
+  // Spend XP pattern: "Spend N XP, :" or "Spend N XP:"
+  const xpMatch = text.match(/Spend\s*(\d+)\s*XP[,:]\s*(?::?\s*)?(?:\[Action\]\s*[-—]\s*)?(.{5,60})/i);
+  if (xpMatch) {
+    const xpCost = parseInt(xpMatch[1]!, 10);
+    const desc = xpMatch[2]?.trim() ?? 'Activate';
+    abilities.push({
+      label: `✨ ${xpCost}XP`,
+      description: `Spend ${xpCost} XP: ${desc}`,
+      type: 'SPEND_XP',
+      xpCost,
+    });
+  }
+
+  // Legend/unit activated ability: "X: [Action] — effect" or ", Exhaust: effect"
+  // Only if not already matched by seal or XP patterns above
+  if (!sealMatch && !xpMatch && (/:\s*\[Action\]|,\s*Exhaust\s*:/i.test(text))) {
+    const desc = text.match(/:\s*(?:\[Action\]\s*[-—]?\s*)?(.{10,60})/i);
     abilities.push({
       label: '⚡ Ability',
       description: desc ? desc[1]!.trim() : 'Activate ability',
@@ -108,6 +138,41 @@ function handleAbilityClick(ability: CardAbility, card: any, def: CardDefinition
       // The actual effect needs to be handled manually or through targeting
       // For now, just exhaust and show a message
       console.log(`Activated ability on ${def.name}: ${ability.description}`);
+      break;
+    }
+    case 'SEAL_TAP': {
+      // Seal: tap to add energy (like mana rocks)
+      if (card.status !== 'READY') {
+        alert('Seal must be ready to tap.');
+        return;
+      }
+      dispatchBoardAction({ type: 'TAP_CARD', playerId: card.ownerId, cardInstanceId: card.instanceId });
+      // In Riftbound, seals generate energy when tapped. The energy is typically
+      // used immediately or tracked via the rune system. Log the activation.
+      console.log(`${def.name} tapped: Add ${ability.sealDomain ?? 'energy'}`);
+      break;
+    }
+    case 'SPEND_XP': {
+      // Spend XP to activate an ability
+      const currentXp = card.counters?.['XP'] ?? 0;
+      const cost = ability.xpCost ?? 0;
+      if (currentXp < cost) {
+        alert(`Not enough XP! Need ${cost} XP but only have ${currentXp}.`);
+        return;
+      }
+      // Deduct XP
+      dispatchBoardAction({
+        type: 'SET_COUNTER',
+        playerId: card.ownerId,
+        cardInstanceId: card.instanceId,
+        counterName: 'XP',
+        value: currentXp - cost,
+      });
+      // Exhaust the card if it's a tap ability (most spend-XP abilities exhaust)
+      if (card.status === 'READY') {
+        dispatchBoardAction({ type: 'TAP_CARD', playerId: card.ownerId, cardInstanceId: card.instanceId });
+      }
+      console.log(`${def.name}: Spent ${cost} XP (${currentXp - cost} remaining) — ${ability.description}`);
       break;
     }
   }

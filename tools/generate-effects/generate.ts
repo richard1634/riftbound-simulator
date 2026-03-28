@@ -3,19 +3,19 @@
  *
  * Usage: npx tsx tools/generate-effects/generate.ts
  *
- * This script reads cards.json and outputs cards-with-effects.json
- * with structuredAbilities populated for each card.
- *
- * The actual effect generation is done by the Claude API or manually.
- * This script handles the scaffolding, validation, and merging.
+ * This script reads cards.json and uses the text-to-effects parser
+ * to generate structuredAbilities for each card. It writes both:
+ * - generated-effects.json (the effects data)
+ * - cards-with-effects.json (cards merged with effects)
  */
 
 import { readFileSync, writeFileSync } from 'fs';
 import { resolve } from 'path';
+import { generateAllEffects } from './text-to-effects.js';
 
-const CARDS_PATH = resolve(import.meta.dirname ?? '.', '../../packages/cards/src/data/cards.json');
-const OUTPUT_PATH = resolve(import.meta.dirname ?? '.', '../../packages/cards/src/data/cards-with-effects.json');
-const EFFECTS_PATH = resolve(import.meta.dirname ?? '.', './generated-effects.json');
+const CARDS_PATH = resolve(import.meta.dirname ?? __dirname ?? '.', '../../packages/cards/src/data/cards.json');
+const OUTPUT_PATH = resolve(import.meta.dirname ?? __dirname ?? '.', '../../packages/cards/src/data/cards-with-effects.json');
+const EFFECTS_PATH = resolve(import.meta.dirname ?? __dirname ?? '.', './generated-effects.json');
 
 interface CardDef {
   id: string;
@@ -34,13 +34,11 @@ interface CardDef {
 function main() {
   const cards: CardDef[] = JSON.parse(readFileSync(CARDS_PATH, 'utf8'));
 
-  // Load generated effects if they exist
-  let effects: Record<string, any[]> = {};
-  try {
-    effects = JSON.parse(readFileSync(EFFECTS_PATH, 'utf8'));
-  } catch {
-    console.log('No generated-effects.json found. Creating empty template.');
-  }
+  // Generate effects from card text using the parser
+  const effects = generateAllEffects(cards);
+
+  // Write the generated effects
+  writeFileSync(EFFECTS_PATH, JSON.stringify(effects, null, 2));
 
   // Count stats
   let withEffects = 0;
@@ -72,24 +70,6 @@ function main() {
   console.log(`Without effects: ${withoutEffects}`);
   console.log(`No text (runes etc): ${noText}`);
   console.log(`Output written to: ${OUTPUT_PATH}`);
-
-  // If no effects file exists, generate a template showing what's needed
-  if (Object.keys(effects).length === 0) {
-    const template: Record<string, string> = {};
-    const seen = new Set<string>();
-    for (const card of cards) {
-      if (!card.text || !card.text.trim()) continue;
-      const key = card.name + '|' + card.set;
-      if (seen.has(key)) continue;
-      seen.add(key);
-      template[card.id] = card.text;
-    }
-    writeFileSync(
-      resolve(import.meta.dirname ?? '.', './cards-needing-effects.json'),
-      JSON.stringify(template, null, 2),
-    );
-    console.log(`Template written with ${Object.keys(template).length} cards needing effects.`);
-  }
 }
 
 main();

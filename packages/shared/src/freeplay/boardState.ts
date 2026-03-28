@@ -54,6 +54,9 @@ export interface FreePlayPlayerState {
   readonly field: readonly string[];
   readonly base: readonly string[];
   readonly graveyard: readonly string[];
+
+  // Battlefield definition IDs from the player's deck (for selection phase)
+  readonly battlefieldOptions: readonly string[];
 }
 
 /**

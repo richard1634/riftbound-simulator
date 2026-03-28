@@ -74,4 +74,5 @@ export type ResolverAction =
   | { readonly type: 'SET_SCORE'; readonly playerId: string; readonly targetPlayerId: string; readonly score: number }
   | { readonly type: 'CREATE_TOKEN'; readonly playerId: string; readonly definitionId: string; readonly toZone: { readonly playerId: string; readonly zone: Zone; readonly battlefieldId?: string } }
   | { readonly type: 'REMOVE_CARD'; readonly playerId: string; readonly cardInstanceId: string }
-  | { readonly type: 'RECYCLE_RUNE'; readonly playerId: string; readonly runeInstanceId: string };
+  | { readonly type: 'RECYCLE_RUNE'; readonly playerId: string; readonly runeInstanceId: string }
+  | { readonly type: 'SET_COUNTER'; readonly playerId: string; readonly cardInstanceId: string; readonly counterName: string; readonly value: number };

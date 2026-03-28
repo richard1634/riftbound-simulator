@@ -40,8 +40,8 @@ export function expandAoeTargets(
   const results: string[] = [];
 
   for (const [id, card] of Object.entries(boardState.cards)) {
-    // Only units in play (field or base zone)
-    if (card.zone !== Zone.FIELD && card.zone !== Zone.BASE) continue;
+    // Zone filtering: allow graveyard/hand/deck when location specifies it
+    if (!matchesZone(spec.location, card.zone)) continue;
 
     // Check ownership
     const isOwn = card.ownerId === sourceOwnerId;
@@ -124,8 +124,8 @@ export function getValidTargets(spec: TargetSpec, ctx: EffectContext): readonly 
   const results: string[] = [];
 
   for (const [id, card] of Object.entries(boardState.cards)) {
-    // Check zone
-    if (card.zone !== Zone.FIELD && card.zone !== Zone.BASE) continue;
+    // Zone filtering: allow graveyard/hand/deck when location specifies it
+    if (!matchesZone(spec.location, card.zone)) continue;
 
     // Check ownership based on target type
     const isOwn = card.ownerId === sourceOwnerId;
@@ -153,6 +153,36 @@ export function getValidTargets(spec: TargetSpec, ctx: EffectContext): readonly 
 }
 
 /**
+ * Check if a card's zone is valid for the given location spec.
+ * This determines which zones are included in targeting.
+ */
+function matchesZone(location: string, cardZone: Zone): boolean {
+  switch (location) {
+    case 'GRAVEYARD':
+      return cardZone === Zone.GRAVEYARD;
+    case 'HAND':
+      return cardZone === Zone.HAND;
+    case 'DECK':
+      return cardZone === Zone.DECK;
+    case 'RUNE_POOL':
+      return cardZone === Zone.RUNE_POOL;
+    case 'BASE':
+      return cardZone === Zone.BASE;
+    case 'BATTLEFIELD':
+    case 'HERE':
+    case 'THERE':
+      return cardZone === Zone.FIELD || cardZone === Zone.BASE;
+    case 'FIELD':
+      return cardZone === Zone.FIELD || cardZone === Zone.BASE;
+    case 'ANY':
+      return cardZone === Zone.FIELD || cardZone === Zone.BASE
+        || cardZone === Zone.GRAVEYARD || cardZone === Zone.HAND;
+    default:
+      return cardZone === Zone.FIELD || cardZone === Zone.BASE;
+  }
+}
+
+/**
  * Check if a card matches a location requirement.
  */
 function matchesLocation(
@@ -169,6 +199,12 @@ function matchesLocation(
       return cardBattlefieldId !== null && cardBattlefieldId === sourceBattlefieldId;
     case 'THERE':
       return cardBattlefieldId !== null;
+    case 'GRAVEYARD':
+    case 'HAND':
+    case 'DECK':
+    case 'RUNE_POOL':
+      // Cards in these zones don't use battlefield location — always match
+      return true;
     case 'FIELD':
     case 'ANY':
       return true;

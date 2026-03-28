@@ -1,6 +1,7 @@
 import type { BoardState, FreePlayCardInstance } from '@riftbound/shared';
 import { Zone, CardStatus } from '@riftbound/engine';
 import type { CardDefinition } from '@riftbound/engine';
+import { useGameStore } from '../state/gameStore';
 
 /**
  * A legal move the player can make right now.
@@ -69,15 +70,16 @@ export function getLegalMoves(
     return def?.domains?.[0] ?? null;
   };
 
-  // Check if a card is affordable
+  // Check if a card is affordable (with cost reduction applied)
   // In Riftbound, energyCost is the TOTAL rune cost. powerCost is how many of those
   // must match the card's domain (recycled instead of exhausted).
-  const canAfford = (def: CardDefinition): { affordable: boolean; energyRunes: string[]; powerRune: string | null } => {
-    const totalNeeded = def.energyCost ?? 0;
+  const canAfford = (def: CardDefinition, _cardId?: string): { affordable: boolean; energyRunes: string[]; powerRune: string | null; reducedEnergyCost: number } => {
+    const reduction = getCostReduction(def, boardState, playerId, cardDefs);
+    const totalNeeded = Math.max(0, (def.energyCost ?? 0) - reduction);
     const powerNeeded = def.powerCost ?? 0;
-    const energyOnly = totalNeeded - powerNeeded; // runes that just get exhausted
+    const energyOnly = Math.max(0, totalNeeded - powerNeeded); // runes that just get exhausted
 
-    if (readyRuneCount < totalNeeded) return { affordable: false, energyRunes: [], powerRune: null };
+    if (readyRuneCount < totalNeeded) return { affordable: false, energyRunes: [], powerRune: null, reducedEnergyCost: totalNeeded };
 
     // Find matching rune for power
     let powerRune: string | null = null;
@@ -87,19 +89,58 @@ export function getLegalMoves(
         const domain = getRuneDomain(id);
         return domain && cardDomains.includes(domain as any);
       });
-      if (matchingRunes.length < powerNeeded) return { affordable: false, energyRunes: [], powerRune: null };
+      if (matchingRunes.length < powerNeeded) return { affordable: false, energyRunes: [], powerRune: null, reducedEnergyCost: totalNeeded };
       powerRune = matchingRunes[0] ?? null;
     }
 
     // Remaining runes for energy (exhausted, not recycled)
     const availableForEnergy = readyRunes.filter(id => id !== powerRune);
-    if (availableForEnergy.length < energyOnly) return { affordable: false, energyRunes: [], powerRune: null };
+    if (availableForEnergy.length < energyOnly) return { affordable: false, energyRunes: [], powerRune: null, reducedEnergyCost: totalNeeded };
 
     return {
       affordable: true,
       energyRunes: availableForEnergy.slice(0, energyOnly),
       powerRune,
+      reducedEnergyCost: totalNeeded,
     };
+  };
+
+  /**
+   * Check if a battlefield has a restriction preventing unit play.
+   */
+  const canPlayUnitToBattlefield = (battlefieldId: string): boolean => {
+    const bf = boardState.battlefields.find(b => b.id === battlefieldId);
+    if (!bf) return true;
+    const bfDef = cardDefs.get(bf.definitionId);
+    if (!bfDef) return true;
+    const bfText = bfDef.text ?? '';
+    // "Units can't be played here"
+    if (/Units can.t be played here/i.test(bfText)) return false;
+    return true;
+  };
+
+  /**
+   * Check if a unit can retreat (move from battlefield to base).
+   * Blocked by "Units can't move to base" auras and "Units can't move from here to base" battlefield text.
+   */
+  const canMoveToBase = (_cardId: string, battlefieldId: string): boolean => {
+    // Check all units on all battlefields for "can't move to base" aura
+    for (const bf of boardState.battlefields) {
+      for (const unitId of bf.units) {
+        const unitCard = boardState.cards[unitId];
+        if (!unitCard) continue;
+        const unitDef = cardDefs.get(unitCard.definitionId);
+        if (!unitDef) continue;
+        if (/Units can.t move to base/i.test(unitDef.text ?? '')) return false;
+      }
+    }
+    // Check the specific battlefield for "can't move from here to base"
+    const bf = boardState.battlefields.find(b => b.id === battlefieldId);
+    if (bf) {
+      const bfDef = cardDefs.get(bf.definitionId);
+      if (bfDef && /Units can.t move from here to base/i.test(bfDef.text ?? '')) return false;
+    }
+    return true;
   };
 
   // ── During chain: only reaction spells ──
@@ -111,12 +152,12 @@ export function getLegalMoves(
       if (!def || def.cardType !== 'SPELL') continue;
       if (!/\[Reaction\]/i.test(def.text ?? '')) continue; // Only reactions
 
-      const { affordable, energyRunes, powerRune } = canAfford(def);
+      const { affordable, energyRunes, powerRune, reducedEnergyCost } = canAfford(def, cardId);
       if (!affordable) continue;
 
       moves.push({
         type: 'PLAY_SPELL', cardId, description: `Play ${def.name} (Reaction)`,
-        energyCost: def.energyCost, powerCost: def.powerCost,
+        energyCost: reducedEnergyCost, powerCost: def.powerCost,
         runeIdsForEnergy: energyRunes, runeIdForPower: powerRune ?? undefined,
       });
     }
@@ -132,12 +173,15 @@ export function getLegalMoves(
     const def = cardDefs.get(card.definitionId);
     if (!def || def.cardType !== 'UNIT') continue;
 
-    const { affordable, energyRunes, powerRune } = canAfford(def);
+    const { affordable, energyRunes, powerRune, reducedEnergyCost } = canAfford(def, cardId);
     if (!affordable) continue;
 
+    const costLabel = reducedEnergyCost !== def.energyCost
+      ? `${reducedEnergyCost} (was ${def.energyCost})`
+      : `${def.energyCost}`;
     moves.push({
-      type: 'PLAY_UNIT', cardId, description: `Play ${def.name} (${def.energyCost}${def.powerCost ? ' [' + def.powerCost + 'P]' : ''})`,
-      energyCost: def.energyCost, powerCost: def.powerCost,
+      type: 'PLAY_UNIT', cardId, description: `Play ${def.name} (${costLabel}${def.powerCost ? ' [' + def.powerCost + 'P]' : ''})`,
+      energyCost: reducedEnergyCost, powerCost: def.powerCost,
       runeIdsForEnergy: energyRunes, runeIdForPower: powerRune ?? undefined,
     });
   }
@@ -149,12 +193,12 @@ export function getLegalMoves(
     const def = cardDefs.get(card.definitionId);
     if (!def || def.cardType !== 'SPELL') continue;
 
-    const { affordable, energyRunes, powerRune } = canAfford(def);
+    const { affordable, energyRunes, powerRune, reducedEnergyCost } = canAfford(def, cardId);
     if (!affordable) continue;
 
     moves.push({
       type: 'PLAY_SPELL', cardId, description: `Play ${def.name}`,
-      energyCost: def.energyCost, powerCost: def.powerCost,
+      energyCost: reducedEnergyCost, powerCost: def.powerCost,
       runeIdsForEnergy: energyRunes, runeIdForPower: powerRune ?? undefined,
     });
   }
@@ -164,12 +208,12 @@ export function getLegalMoves(
   if (champCard && champCard.zone === Zone.LEGEND_ZONE) {
     const def = cardDefs.get(champCard.definitionId);
     if (def) {
-      const { affordable, energyRunes, powerRune } = canAfford(def);
+      const { affordable, energyRunes, powerRune, reducedEnergyCost } = canAfford(def, player.championInstanceId);
       if (affordable) {
         moves.push({
           type: 'PLAY_CHAMPION', cardId: player.championInstanceId,
           description: `Play champion ${def.name}`,
-          energyCost: def.energyCost, powerCost: def.powerCost,
+          energyCost: reducedEnergyCost, powerCost: def.powerCost,
           runeIdsForEnergy: energyRunes, runeIdForPower: powerRune ?? undefined,
         });
       }
@@ -185,6 +229,8 @@ export function getLegalMoves(
     if (!def || def.cardType !== 'UNIT') continue;
 
     for (const bf of boardState.battlefields) {
+      // Check battlefield restriction: "Units can't be played here"
+      if (!canPlayUnitToBattlefield(bf.id)) continue;
       moves.push({
         type: 'MOVE_TO_BATTLEFIELD', cardId, targetBattlefieldId: bf.id,
         description: `Move ${def.name} to ${bf.id}`,
@@ -204,6 +250,7 @@ export function getLegalMoves(
 
     for (const bf of boardState.battlefields) {
       if (bf.id === card.battlefieldId) continue; // Already there
+      if (!canPlayUnitToBattlefield(bf.id)) continue;
       moves.push({
         type: 'MOVE_TO_BATTLEFIELD', cardId, targetBattlefieldId: bf.id,
         description: `Gank: Move ${def.name} to ${bf.id}`,
@@ -211,13 +258,16 @@ export function getLegalMoves(
     }
   }
 
-  // Move units from battlefield back to field
+  // Move units from battlefield back to field (retreat)
   for (const cardId of player.field) {
     const card = boardState.cards[cardId];
     if (!card || card.status !== CardStatus.READY) continue;
     if (!card.battlefieldId) continue;
     const def = cardDefs.get(card.definitionId);
     if (!def) continue;
+
+    // Check "can't move to base" restrictions
+    if (!canMoveToBase(cardId, card.battlefieldId)) continue;
 
     moves.push({
       type: 'DECLARE_RETREAT', cardId,
@@ -256,11 +306,103 @@ export function getLegalMoves(
 }
 
 /**
- * Get effective might of a unit (base + modifiers + gear).
+ * Calculate total energy cost reduction for a card based on board state.
+ * Checks card text patterns:
+ * - "cost {N} less for each card in your trash" → graveyard count * N
+ * - "cost {N} less for each card you've played this turn" → cardsPlayedThisTurn * N
+ * - "[Legion] — I cost {N} less" → N if played a card this turn
+ * - Aura from friendly units: "Energy costs for spells you play is reduced by {N}"
  */
-export function getEffectiveMight(card: FreePlayCardInstance, def: CardDefinition): number {
+export function getCostReduction(
+  def: CardDefinition,
+  boardState: BoardState,
+  playerId: string,
+  cardDefs: Map<string, CardDefinition>,
+): number {
+  let reduction = 0;
+  const text = def.text ?? '';
+  const player = boardState.players.find(p => p.id === playerId);
+  if (!player) return 0;
+
+  // "I cost {N} less for each card in your trash" — symbol count = spaces between cost/less
+  const trashMatch = text.match(/I cost(\s+)less for each card in your trash/i);
+  if (trashMatch) {
+    const perCard = Math.max(1, trashMatch[1]?.length ?? 1);
+    const graveyardSize = player.graveyard.length;
+    reduction += perCard * graveyardSize;
+  }
+
+  // "I cost {N} less for each card you've played this turn"
+  const playedMatch = text.match(/I cost(\s+)less for each card you.ve played this turn/i);
+  if (playedMatch) {
+    const perCard = Math.max(1, playedMatch[1]?.length ?? 1);
+    const cardsPlayed = useGameStore.getState().cardsPlayedThisTurn[playerId] ?? 0;
+    reduction += perCard * cardsPlayed;
+  }
+
+  // "[Legion] — I cost {N} less" — applies if you've played a card this turn
+  const legionMatch = text.match(/\[Legion\].*I cost(\s+)less/i);
+  if (legionMatch) {
+    const cardsPlayed = useGameStore.getState().cardsPlayedThisTurn[playerId] ?? 0;
+    if (cardsPlayed > 0) {
+      reduction += Math.max(1, legionMatch[1]?.length ?? 1);
+    }
+  }
+
+  // Aura: "Energy costs for spells you play is reduced by {N}" from friendly units at battlefields
+  if (def.cardType === 'SPELL') {
+    for (const bf of boardState.battlefields) {
+      for (const unitId of bf.units) {
+        const unitCard = boardState.cards[unitId];
+        if (!unitCard || unitCard.ownerId !== playerId) continue;
+        const unitDef = cardDefs.get(unitCard.definitionId);
+        if (!unitDef) continue;
+        const unitText = unitDef.text ?? '';
+        const auraMatch = unitText.match(/Energy costs? for spells you play is reduced by(\s+)/i);
+        if (auraMatch) {
+          reduction += Math.max(1, auraMatch[1]?.length ?? 1);
+        }
+      }
+    }
+  }
+
+  // Apply minimum: "to a minimum of {N}" — symbols appear as spaces, default minimum to 0
+  const minMatch = text.match(/to a minimum of\s+(\S*)/i);
+  if (minMatch) {
+    const minParsed = parseInt(minMatch[1] ?? '', 10);
+    const minimumCost = isNaN(minParsed) ? 0 : minParsed;
+    const baseCost = def.energyCost ?? 0;
+    const maxReduction = baseCost - minimumCost;
+    reduction = Math.min(reduction, Math.max(0, maxReduction));
+  }
+
+  return reduction;
+}
+
+/**
+ * Get effective might of a unit (base + modifiers + gear + dynamic might).
+ */
+export function getEffectiveMight(
+  card: FreePlayCardInstance,
+  def: CardDefinition,
+  boardState?: BoardState,
+): number {
   const baseMight = def.might ?? 0;
-  return baseMight + card.mightModifier + card.gearMightBonus;
+  let dynamicBonus = 0;
+
+  // Dynamic might: "My Might is increased by your points"
+  if (boardState && /My Might is increased by your points/i.test(def.text ?? '')) {
+    const player = boardState.players.find(p => p.id === card.ownerId);
+    if (player) dynamicBonus += player.score;
+  }
+
+  // Dynamic might: "My Might is increased by the number of cards in your trash"
+  if (boardState && /My Might is increased by the number of cards in your trash/i.test(def.text ?? '')) {
+    const player = boardState.players.find(p => p.id === card.ownerId);
+    if (player) dynamicBonus += player.graveyard.length;
+  }
+
+  return baseMight + card.mightModifier + card.gearMightBonus + dynamicBonus;
 }
 
 /**
@@ -286,7 +428,7 @@ export function getBattlefieldMight(
     // Stunned units deal 0 combat damage
     if (card.statusMarkers.includes('STUNNED')) continue;
 
-    let might = getEffectiveMight(card, def);
+    let might = getEffectiveMight(card, def, boardState);
 
     // Assault bonus when attacking (adds to damage dealt)
     if (attacking) {

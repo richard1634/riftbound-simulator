@@ -47,7 +47,7 @@ export function resolveCombat(
     if (!card) return 0;
     const def = cardDefs.get(card.definitionId);
     if (!def) return 0;
-    let hp = getEffectiveMight(card, def);
+    let hp = getEffectiveMight(card, def, boardState);
     if (isDefending) {
       const shieldMatch = [...card.keywords, ...card.gearKeywords].find(k => k.startsWith('SHIELD'));
       if (shieldMatch) hp += parseInt(shieldMatch.split(' ')[1] ?? '1', 10);
@@ -128,7 +128,7 @@ export function postCombatCleanup(
     const def = cardDefs.get(card.definitionId);
     if (!def || def.might === null) continue;
 
-    let effectiveMight = getEffectiveMight(card, def);
+    let effectiveMight = getEffectiveMight(card, def, boardState);
     // Shield adds to defender HP (survive more damage), Assault does NOT add to attacker HP
     if (card.ownerId === defendingPlayerId) {
       const shieldMatch = [...card.keywords, ...card.gearKeywords].find(k => k.startsWith('SHIELD'));

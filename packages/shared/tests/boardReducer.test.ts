@@ -41,6 +41,7 @@ describe('createInitialBoard', () => {
 
   it('should have 36 cards in deck (40 - 4 dealt to hand)', () => {
     const board = makeBoard();
+    // Champion is separate from main deck (not found in mainDeck array), so deck stays 40 minus 4 dealt = 36
     expect(board.players[0].deck).toHaveLength(36);
     expect(board.players[1].deck).toHaveLength(36);
   });
@@ -62,10 +63,11 @@ describe('createInitialBoard', () => {
     expect(board.players[1].score).toBe(0);
   });
 
-  it('should deal 4 cards to each hand', () => {
+  it('should deal 4 cards plus champion to each hand', () => {
     const board = makeBoard();
-    expect(board.players[0].hand).toHaveLength(4);
-    expect(board.players[1].hand).toHaveLength(4);
+    // 4 drawn from deck + 1 champion = 5 starting hand cards
+    expect(board.players[0].hand).toHaveLength(5);
+    expect(board.players[1].hand).toHaveLength(5);
   });
 
   it('should shuffle deterministically', () => {
@@ -82,7 +84,7 @@ describe('DRAW_CARD', () => {
       type: 'DRAW_CARD', playerId: 'p1', count: 4,
     });
 
-    expect(result.players[0].hand).toHaveLength(8); // 4 starting + 4 drawn
+    expect(result.players[0].hand).toHaveLength(9); // 5 starting (4+champion) + 4 drawn
     expect(result.players[0].deck).toHaveLength(32);
   });
 
@@ -101,12 +103,12 @@ describe('DRAW_CARD', () => {
     let board = makeBoard();
     // Draw remaining 36
     board = boardReducer(board, { type: 'DRAW_CARD', playerId: 'p1', count: 36 });
-    expect(board.players[0].hand).toHaveLength(40); // 4 starting + 36
+    expect(board.players[0].hand).toHaveLength(41); // 5 starting (4+champion) + 36
     expect(board.players[0].deck).toHaveLength(0);
 
     // Try to draw more
     board = boardReducer(board, { type: 'DRAW_CARD', playerId: 'p1', count: 5 });
-    expect(board.players[0].hand).toHaveLength(40);
+    expect(board.players[0].hand).toHaveLength(41);
   });
 });
 

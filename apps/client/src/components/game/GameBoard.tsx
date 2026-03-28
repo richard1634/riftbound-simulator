@@ -325,7 +325,7 @@ export function GameBoard() {
         if (!card) return 0;
         const def = cardDefs.get(card.definitionId);
         if (!def) return 0;
-        let hp = getEffectiveMight(card, def);
+        let hp = getEffectiveMight(card, def, state);
         if (isDefending) {
           const shieldMatch = [...card.keywords, ...card.gearKeywords].find(k => k.startsWith('SHIELD'));
           if (shieldMatch) hp += parseInt(shieldMatch.split(' ')[1] ?? '1', 10);

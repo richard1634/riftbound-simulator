@@ -35,6 +35,7 @@ export function parseInnateKeywords(text: string): string[] {
   if (/\[Deflect\]/i.test(text)) keywords.push('DEFLECT');
   if (/\[Ganking\]/i.test(text)) keywords.push('GANKING');
   if (/\[Accelerate\]/i.test(text)) keywords.push('ACCELERATE');
+  if (/\[Backline\]/i.test(text)) keywords.push('BACKLINE');
 
   const shieldMatch = text.match(/\[Shield\s*(\d*)\]/i);
   if (shieldMatch) keywords.push(shieldMatch[1] ? `SHIELD ${shieldMatch[1]}` : 'SHIELD');

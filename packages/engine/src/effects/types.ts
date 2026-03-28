@@ -81,6 +81,8 @@ export type TriggerType =
   | { readonly kind: 'ON_PLAYED_FROM_HIDDEN' }
   // Phase triggers
   | { readonly kind: 'AT_START_OF_BEGINNING_PHASE' }
+  | { readonly kind: 'ON_SHOWDOWN_BEGIN' }
+  | { readonly kind: 'ON_SHOWDOWN_BEGIN_HERE' }
   // Passive/static
   | { readonly kind: 'ACTIVATED' }                       // Manually activated (cost in ability.cost)
   | { readonly kind: 'STATIC' }                          // Auras, passives (always active while in play)

@@ -62,6 +62,14 @@ export interface ResolveEffectResult {
   remainingTargets: number;
   /** The abilities that were resolved. */
   resolvedAbilities: StructuredAbility[];
+  /** If the effect needs the player to discard cards. */
+  pendingDiscard: { playerId: string; count: number } | null;
+  /** If the effect triggers a PREDICT (pick 1 from top N). */
+  pendingPredict: { playerId: string; peekCount: number } | null;
+  /** If the effect triggers a VISION (peek at top card). */
+  pendingVision: { playerId: string; peekCount: number } | null;
+  /** If the effect sets a cost modifier. */
+  pendingCostModifier: { playerId: string; amount: number; appliesTo: string; temporary: boolean } | null;
 }
 
 /**
@@ -87,6 +95,10 @@ export function resolveCardEffects(opts: ResolveEffectOptions): ResolveEffectRes
   let needsTargets = false;
   let validTargetIds: string[] = [];
   let remainingTargets = 0;
+  let pendingDiscard: ResolveEffectResult['pendingDiscard'] = null;
+  let pendingPredict: ResolveEffectResult['pendingPredict'] = null;
+  let pendingVision: ResolveEffectResult['pendingVision'] = null;
+  let pendingCostModifier: ResolveEffectResult['pendingCostModifier'] = null;
 
   for (const ability of abilities) {
     const ctx = createEffectContext(
@@ -106,13 +118,48 @@ export function resolveCardEffects(opts: ResolveEffectOptions): ResolveEffectRes
     for (const action of result.actions) {
       allActions.push(toBoardAction(action));
     }
-    allLog.push(...result.log);
 
-    // Check for pending targets
+    // Parse structured log markers from the resolver
+    for (const entry of result.log) {
+      if (entry.startsWith('DISCARD:')) {
+        const parts = entry.split(':');
+        pendingDiscard = { playerId: parts[1]!, count: parseInt(parts[2]!, 10) };
+        allLog.push(`Discard ${parts[2]} card(s)`);
+      } else if (entry.startsWith('PREDICT:')) {
+        const parts = entry.split(':');
+        pendingPredict = { playerId: parts[1]!, peekCount: parseInt(parts[2]!, 10) };
+        allLog.push('Predict — pick 1 from top 3');
+      } else if (entry.startsWith('VISION:')) {
+        const parts = entry.split(':');
+        pendingVision = { playerId: parts[1]!, peekCount: parseInt(parts[2]!, 10) };
+        allLog.push('Vision — peek at top card');
+      } else if (entry.startsWith('COST_MODIFIER:')) {
+        const parts = entry.split(':');
+        pendingCostModifier = {
+          playerId: parts[1]!,
+          amount: parseInt(parts[2]!, 10),
+          appliesTo: parts[3]!,
+          temporary: parts[4] === 'temp',
+        };
+        const dir = parseInt(parts[2]!, 10) < 0 ? 'less' : 'more';
+        allLog.push(`Cost modifier: ${Math.abs(parseInt(parts[2]!, 10))} ${dir} for ${parts[3]!.replace(/_/g, ' ').toLowerCase()}`);
+      } else {
+        allLog.push(entry);
+      }
+    }
+
+    // Check for pending targets (including discard targets)
     if (result.pendingTargets) {
-      needsTargets = true;
-      validTargetIds = [...result.pendingTargets.validTargetIds];
-      remainingTargets = result.pendingTargets.remainingCount;
+      // If the target spec is for HAND zone, this is a discard request
+      if (result.pendingTargets.targetSpec.location === 'HAND' && pendingDiscard) {
+        needsTargets = true;
+        validTargetIds = [...result.pendingTargets.validTargetIds];
+        remainingTargets = result.pendingTargets.remainingCount;
+      } else {
+        needsTargets = true;
+        validTargetIds = [...result.pendingTargets.validTargetIds];
+        remainingTargets = result.pendingTargets.remainingCount;
+      }
     }
   }
 
@@ -123,6 +170,10 @@ export function resolveCardEffects(opts: ResolveEffectOptions): ResolveEffectRes
     validTargetIds,
     remainingTargets,
     resolvedAbilities: [...abilities],
+    pendingDiscard,
+    pendingPredict,
+    pendingVision,
+    pendingCostModifier,
   };
 }
 
@@ -158,5 +209,9 @@ function emptyResolveResult(): ResolveEffectResult {
     validTargetIds: [],
     remainingTargets: 0,
     resolvedAbilities: [],
+    pendingDiscard: null,
+    pendingPredict: null,
+    pendingVision: null,
+    pendingCostModifier: null,
   };
 }

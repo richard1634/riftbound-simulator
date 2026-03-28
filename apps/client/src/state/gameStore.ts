@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import type { BoardState, BoardAction, EphemeralAction, FreePlayServerMessage } from '@riftbound/shared';
-import { boardReducer } from '@riftbound/shared';
+import { boardReducer, registerTokenDefinitions } from '@riftbound/shared';
 import type { CardDefinition } from '@riftbound/engine';
 import { io, Socket } from 'socket.io-client';
 import cardsData from '../../../../packages/cards/src/data/cards.json';
@@ -10,6 +10,8 @@ const cardDefsMap = new Map<string, CardDefinition>();
 for (const card of cardsData as unknown as CardDefinition[]) {
   cardDefsMap.set(card.id, card);
 }
+// Register token definitions so CREATE_TOKEN actions can resolve
+registerTokenDefinitions(cardDefsMap);
 
 export interface GameStore {
   // Navigation

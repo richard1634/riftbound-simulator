@@ -66,13 +66,19 @@ export class SmartBot {
       return { type: 'PASS_PRIORITY' };
     }
 
-    // Check if we have a counter spell
+    // Check if we have a counter spell (try structured effects first, fall back to regex)
     const counterMoves = moves.filter(m => {
       if (m.type !== 'PLAY_SPELL' || !m.cardId) return false;
       const card = boardState.cards[m.cardId];
       if (!card) return false;
       const def = this.cardDefs.get(card.definitionId);
-      if (!def?.text) return false;
+      if (!def) return false;
+      // Check structured abilities for COUNTER effect
+      if (def.structuredAbilities?.some(a =>
+        a.effects.some(e => e.type === 'COUNTER')
+      )) return true;
+      // Legacy fallback: regex-based detection
+      if (!def.text) return false;
       return isCounterSpell(parseSpellEffects(def.text));
     });
 
@@ -97,7 +103,13 @@ export class SmartBot {
         const card = boardState.cards[m.cardId];
         if (!card) return false;
         const def = this.cardDefs.get(card.definitionId);
-        if (!def?.text) return false;
+        if (!def) return false;
+        // Check structured abilities for buff/shield effects
+        if (def.structuredAbilities?.some(a =>
+          a.effects.some(e => e.type === 'BUFF_MIGHT' || e.type === 'GRANT_KEYWORD')
+        )) return true;
+        // Legacy fallback
+        if (!def.text) return false;
         const effects = parseSpellEffects(def.text);
         return effects.some(e => e.type === 'BUFF_MIGHT' || e.type === 'SHIELD');
       });
@@ -187,10 +199,37 @@ export class SmartBot {
       const card = boardState.cards[sm.cardId!];
       if (!card) continue;
       const def = this.cardDefs.get(card.definitionId);
-      if (!def?.text) continue;
-      const effects = parseSpellEffects(def.text);
-      const damageEffect = effects.find(e => e.type === 'DAMAGE' && e.targets > 0);
-      if (damageEffect) {
+      if (!def) continue;
+
+      // Check structured abilities for DAMAGE effects with targets
+      let hasDamageTarget = false;
+      let targetLocation: 'BATTLEFIELD' | 'BASE' | 'ANY' = 'ANY';
+
+      if (def.structuredAbilities?.length) {
+        for (const ability of def.structuredAbilities) {
+          for (const effect of ability.effects) {
+            if (effect.type === 'DAMAGE' && effect.target.count > 0 && !effect.target.scope) {
+              hasDamageTarget = true;
+              if (effect.target.location === 'BATTLEFIELD') targetLocation = 'BATTLEFIELD';
+              else if (effect.target.location === 'BASE') targetLocation = 'BASE';
+              break;
+            }
+          }
+          if (hasDamageTarget) break;
+        }
+      }
+
+      // Legacy fallback
+      if (!hasDamageTarget && def.text) {
+        const effects = parseSpellEffects(def.text);
+        const damageEffect = effects.find(e => e.type === 'DAMAGE' && e.targets > 0);
+        if (damageEffect) {
+          hasDamageTarget = true;
+          targetLocation = damageEffect.targetLocation;
+        }
+      }
+
+      if (hasDamageTarget) {
         // Find an enemy unit that matches the spell's targetLocation
         const oppId = boardState.players.find(p => p.id !== this.botPlayerId)?.id ?? '';
         const oppPlayer = boardState.players.find(p => p.id === oppId);
@@ -199,8 +238,8 @@ export class SmartBot {
         const validTargets = allEnemyUnits.filter(id => {
           const c = boardState.cards[id];
           if (!c) return false;
-          if (damageEffect.targetLocation === 'BATTLEFIELD') return !!c.battlefieldId;
-          if (damageEffect.targetLocation === 'BASE') return !c.battlefieldId && c.zone === Zone.BASE;
+          if (targetLocation === 'BATTLEFIELD') return !!c.battlefieldId;
+          if (targetLocation === 'BASE') return !c.battlefieldId && c.zone === Zone.BASE;
           return true; // ANY
         });
         if (validTargets.length > 0) {

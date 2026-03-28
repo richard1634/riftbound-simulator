@@ -28,8 +28,12 @@ export function useSoloTestMode() {
     if (boardState.battlefieldsChosen[1]) return;
 
     const cardDefs = useGameStore.getState().cardDefs;
-    const battlefields = [...cardDefs.values()].filter(c => c.cardType === 'BATTLEFIELD');
-    const available = battlefields.filter(bf => !boardState.battlefields.some(b => b.definitionId === bf.id));
+    const botPlayer = boardState.players[1];
+    const botOptions = botPlayer?.battlefieldOptions ?? [];
+    const available = botOptions
+      .map(id => cardDefs.get(id))
+      .filter((c): c is NonNullable<typeof c> => !!c)
+      .filter(bf => !boardState.battlefields.some(b => b.definitionId === bf.id));
     const pick = available[Math.floor(Math.random() * available.length)];
 
     if (pick) {
@@ -80,8 +84,10 @@ export function useSoloTestMode() {
         return;
       }
 
-      // Don't take turn actions during a showdown or retreat — those effects handle priority separately
+      // Don't take turn actions during a showdown, retreat, or active chain priority
       if (state.showdown || state.retreat) return;
+      const chainPrio = useGameStore.getState().chainPriorityPlayerId;
+      if (chainPrio) return; // Chain is active — wait for it to resolve
 
       const chainCards: any[] = []; // Bot doesn't track chain cards — uses empty for normal turns
       const action = bot.chooseAction(state, chainCards);

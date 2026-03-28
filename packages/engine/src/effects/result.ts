@@ -13,6 +13,8 @@ export interface EffectResult {
   readonly pendingChoice: PendingChoiceRequest | null;
   /** Log messages for the game log. */
   readonly log: readonly string[];
+  /** Card IDs that should be marked as "triggered this turn" (for FIRST_TIME_EACH_TURN tracking). */
+  readonly triggeredCardIds: readonly string[];
 }
 
 /**
@@ -36,27 +38,29 @@ export interface PendingChoiceRequest {
 
 /** Create an empty result. */
 export function emptyResult(): EffectResult {
-  return { actions: [], pendingTargets: null, pendingChoice: null, log: [] };
+  return { actions: [], pendingTargets: null, pendingChoice: null, log: [], triggeredCardIds: [] };
 }
 
 /** Create a result with actions. */
 export function actionsResult(actions: readonly ResolverAction[], log: readonly string[] = []): EffectResult {
-  return { actions, pendingTargets: null, pendingChoice: null, log };
+  return { actions, pendingTargets: null, pendingChoice: null, log, triggeredCardIds: [] };
 }
 
 /** Merge multiple results into one. */
 export function mergeResults(...results: readonly EffectResult[]): EffectResult {
   const actions: ResolverAction[] = [];
   const log: string[] = [];
+  const triggeredCardIds: string[] = [];
   let pendingTargets: PendingTargetRequest | null = null;
   let pendingChoice: PendingChoiceRequest | null = null;
 
   for (const r of results) {
     actions.push(...r.actions);
     log.push(...r.log);
+    triggeredCardIds.push(...r.triggeredCardIds);
     if (r.pendingTargets && !pendingTargets) pendingTargets = r.pendingTargets;
     if (r.pendingChoice && !pendingChoice) pendingChoice = r.pendingChoice;
   }
 
-  return { actions, pendingTargets, pendingChoice, log };
+  return { actions, pendingTargets, pendingChoice, log, triggeredCardIds };
 }

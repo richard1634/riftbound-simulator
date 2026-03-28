@@ -100,6 +100,7 @@ export function createInitialBoard(
       field: [],
       base: [],
       graveyard: [],
+      battlefieldOptions: p.deck.battlefields,
     };
   }
 

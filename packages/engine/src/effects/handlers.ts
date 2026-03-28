@@ -6,9 +6,10 @@ import type {
   HealEffect, KillEffect, StunEffect, ExhaustEffect, ReadyEffect,
   BounceHandEffect, RecallBaseEffect, MoveEffect,
   DrawEffect, DiscardEffect, CounterEffect, BanishEffect,
+  PredictEffect, VisionEffect, CostModifierEffect,
   GrantKeywordEffect, RemoveKeywordEffect, AddStatusEffect, RemoveStatusEffect,
   AddBuffEffect, SpendBuffEffect,
-  ChannelRuneEffect, ReadyRuneEffect, ScoreEffect,
+  ChannelRuneEffect, ReadyRuneEffect, RecycleRuneEffect, GainXpEffect, ScoreEffect,
   CreateUnitTokenEffect, CreateGearTokenEffect,
   SequenceEffect, ConditionalEffect, RepeatEffect, ChooseEffect,
 } from './types.js';
@@ -47,8 +48,8 @@ export function resolveEffect(effect: StructuredEffect, ctx: EffectContext): Eff
     case 'DISCARD': return resolveDiscard(effect, ctx);
     case 'COUNTER': return resolveCounter(effect, ctx);
     case 'BANISH': return resolveBanish(effect, ctx);
-    case 'PREDICT': return emptyResult(); // UI-driven
-    case 'VISION': return emptyResult(); // UI-driven
+    case 'PREDICT': return resolvePredict(effect, ctx);
+    case 'VISION': return resolveVision(effect, ctx);
     case 'REVEAL': return emptyResult(); // UI-driven
 
     // Keywords & status
@@ -62,10 +63,10 @@ export function resolveEffect(effect: StructuredEffect, ctx: EffectContext): Eff
     // Resources
     case 'CHANNEL_RUNE': return resolveChannelRune(effect, ctx);
     case 'READY_RUNE': return resolveReadyRune(effect, ctx);
-    case 'RECYCLE_RUNE': return emptyResult(); // Handled by cost system
-    case 'GAIN_XP': return emptyResult(); // XP tracked externally
+    case 'RECYCLE_RUNE': return resolveRecycleRune(effect, ctx);
+    case 'GAIN_XP': return resolveGainXp(effect, ctx);
     case 'SCORE': return resolveScore(effect, ctx);
-    case 'COST_MODIFIER': return emptyResult(); // Tracked as state
+    case 'COST_MODIFIER': return resolveCostModifier(effect, ctx);
 
     // Creation
     case 'CREATE_UNIT_TOKEN': return resolveCreateUnitToken(effect, ctx);
@@ -308,6 +309,8 @@ function resolveMove(effect: MoveEffect, ctx: EffectContext): EffectResult {
       : effect.destination === 'HAND' ? Zone.HAND
       : effect.destination === 'GRAVEYARD' ? Zone.GRAVEYARD
       : effect.destination === 'DECK' ? Zone.DECK
+      : effect.destination === 'FIELD' ? Zone.FIELD
+      : effect.destination === 'BATTLEFIELD' ? Zone.FIELD
       : Zone.FIELD;
 
     actions.push({
@@ -343,9 +346,39 @@ function resolveDraw(effect: DrawEffect, ctx: EffectContext): EffectResult {
   return actionsResult(actions, [`Draw ${count}`]);
 }
 
-function resolveDiscard(effect: DiscardEffect, _ctx: EffectContext): EffectResult {
-  // Discard is UI-driven (player picks cards) — return empty for now
-  return actionsResult([], [`Discard ${effect.count}`]);
+function resolveDiscard(effect: DiscardEffect, ctx: EffectContext): EffectResult {
+  // Discard requires player choice — signal the UI with a pendingTargets request
+  // pointing at the HAND zone so the player can pick which cards to discard.
+  const discardPlayerId = effect.player === 'CONTROLLER'
+    ? ctx.sourceOwnerId
+    : ctx.boardState.players.find(p => p.id !== ctx.sourceOwnerId)?.id ?? ctx.sourceOwnerId;
+
+  const player = ctx.boardState.players.find(p => p.id === discardPlayerId);
+  if (!player || player.hand.length === 0) {
+    return actionsResult([], [`Discard ${effect.count} — no cards in hand`]);
+  }
+
+  const count = Math.min(effect.count, player.hand.length);
+
+  return {
+    actions: [],
+    pendingTargets: {
+      targetSpec: {
+        targetType: 'CARD',
+        location: 'HAND',
+        count,
+        upTo: false,
+        scope: null,
+        filters: [],
+      },
+      effectIndex: 0,
+      remainingCount: count,
+      validTargetIds: [...player.hand],
+    },
+    pendingChoice: null,
+    log: [`DISCARD:${discardPlayerId}:${count}`],
+    triggeredCardIds: [],
+  };
 }
 
 function resolveCounter(_effect: CounterEffect, _ctx: EffectContext): EffectResult {
@@ -365,6 +398,24 @@ function resolveBanish(effect: BanishEffect, ctx: EffectContext): EffectResult {
   }
 
   return actionsResult(actions, [`Banish ${targets.length} target(s)`]);
+}
+
+function resolvePredict(_effect: PredictEffect, ctx: EffectContext): EffectResult {
+  // PREDICT: look at top 3 cards, pick 1 to draw, recycle the rest.
+  // Signal the UI via a log marker that effectBridge/GameBoard can detect.
+  return actionsResult([], [`PREDICT:${ctx.sourceOwnerId}:3`]);
+}
+
+function resolveVision(_effect: VisionEffect, ctx: EffectContext): EffectResult {
+  // VISION: look at top 1 card of deck, may recycle it.
+  // Signal the UI via a log marker that effectBridge/GameBoard can detect.
+  return actionsResult([], [`VISION:${ctx.sourceOwnerId}:1`]);
+}
+
+function resolveCostModifier(effect: CostModifierEffect, ctx: EffectContext): EffectResult {
+  // Cost modifiers are tracked as game state — log for the UI to interpret.
+  // Dynamic cost reduction from card text already handles most cases.
+  return actionsResult([], [`COST_MODIFIER:${ctx.sourceOwnerId}:${effect.amount}:${effect.appliesTo}:${effect.temporary ? 'temp' : 'perm'}`]);
 }
 
 // ════════════════════════════════════════════════════════════════════
@@ -476,6 +527,30 @@ function resolveReadyRune(effect: ReadyRuneEffect, ctx: EffectContext): EffectRe
   }));
 
   return actionsResult(actions, [`Ready ${count} rune(s)`]);
+}
+
+function resolveGainXp(effect: GainXpEffect, ctx: EffectContext): EffectResult {
+  const card = ctx.boardState.cards[ctx.sourceCardId];
+  if (!card) return emptyResult();
+  const currentXp = card.counters['XP'] ?? 0;
+  const newXp = currentXp + effect.amount;
+  const actions: ResolverAction[] = [{
+    type: 'SET_COUNTER', playerId: ctx.sourceOwnerId,
+    cardInstanceId: ctx.sourceCardId, counterName: 'XP', value: newXp,
+  }];
+  return actionsResult(actions, [`Gain ${effect.amount} XP (now ${newXp})`]);
+}
+
+function resolveRecycleRune(effect: RecycleRuneEffect, ctx: EffectContext): EffectResult {
+  const player = ctx.boardState.players.find(p => p.id === ctx.sourceOwnerId);
+  if (!player) return emptyResult();
+  const poolRunes = player.runePool;
+  const count = Math.min(effect.count, poolRunes.length);
+  if (count <= 0) return emptyResult();
+  const actions: ResolverAction[] = poolRunes.slice(0, count).map(id => ({
+    type: 'RECYCLE_RUNE' as const, playerId: ctx.sourceOwnerId, runeInstanceId: id,
+  }));
+  return actionsResult(actions, [`Recycle ${count} rune(s)`]);
 }
 
 function resolveScore(effect: ScoreEffect, ctx: EffectContext): EffectResult {
@@ -591,5 +666,6 @@ function resolveChoose(effect: ChooseEffect, ctx: EffectContext): EffectResult {
       alreadyChosen: ctx.chosenThisTurn,
     },
     log: ['Choose one'],
+    triggeredCardIds: [],
   };
 }

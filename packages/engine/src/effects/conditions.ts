@@ -71,8 +71,8 @@ export function evaluateCondition(condition: EffectCondition, ctx: EffectContext
       return ctx.cardsPlayedThisTurn > 0;
 
     case 'FIRST_TIME_THIS_TURN':
-      // This is tracked externally — always true for now
-      return true;
+      // Check if this card has already triggered this turn
+      return !ctx.triggeredThisTurn.has(ctx.sourceCardId);
 
     case 'SCORE_WITHIN_MARGIN': {
       const opponent = ctx.boardState.players.find(p => p.id !== ctx.sourceOwnerId);
@@ -89,9 +89,17 @@ export function evaluateCondition(condition: EffectCondition, ctx: EffectContext
       return card ? card.attachments.length > 0 : false;
     }
 
-    case 'UNIT_HAS_TAG':
-      // Tags are stored in card definition text or name — simplified check
-      return false;
+    case 'UNIT_HAS_TAG': {
+      // Tags are derived from card name or text — check if the tag string appears
+      const tagCard = ctx.boardState.cards[ctx.sourceCardId];
+      if (!tagCard) return false;
+      const tagDef = ctx.cardDefs.get(tagCard.definitionId);
+      if (!tagDef) return false;
+      const tagLower = condition.tag.toLowerCase();
+      const nameMatch = tagDef.name.toLowerCase().includes(tagLower);
+      const textMatch = (tagDef.text ?? '').toLowerCase().includes(tagLower);
+      return nameMatch || textMatch;
+    }
 
     case 'HAS_KEYWORD': {
       const card = ctx.boardState.cards[ctx.sourceCardId];

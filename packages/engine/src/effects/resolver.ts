@@ -18,7 +18,17 @@ export function resolveAbility(
     return emptyResult();
   }
 
-  return resolveEffectList(ability.effects, ctx);
+  const result = resolveEffectList(ability.effects, ctx);
+
+  // If this ability uses FIRST_TIME_EACH_TURN trigger, mark the card as triggered
+  if (ability.trigger.kind === 'FIRST_TIME_EACH_TURN') {
+    return {
+      ...result,
+      triggeredCardIds: [...result.triggeredCardIds, ctx.sourceCardId],
+    };
+  }
+
+  return result;
 }
 
 /**

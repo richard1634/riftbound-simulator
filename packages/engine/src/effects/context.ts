@@ -26,6 +26,8 @@ export interface EffectContext {
   readonly cardsPlayedThisTurn: number;
   /** Track which CHOOSE options have been used this turn. */
   readonly chosenThisTurn: readonly string[];
+  /** Track which card IDs have already triggered (for FIRST_TIME_THIS_TURN). */
+  readonly triggeredThisTurn: ReadonlySet<string>;
 }
 
 /**
@@ -47,9 +49,10 @@ export function createEffectContext(
     battlefieldId: card?.battlefieldId ?? null,
     selectedTargets: [],
     additionalCostPaid: false,
-    xp: 0,
+    xp: card?.counters?.['XP'] ?? 0,
     cardsPlayedThisTurn: 0,
     chosenThisTurn: [],
+    triggeredThisTurn: new Set<string>(),
     ...overrides,
   };
 }
