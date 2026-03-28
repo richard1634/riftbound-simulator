@@ -162,6 +162,70 @@ export function GameBoard() {
     }
   }, [queuedShowdown, pendingDiscard, deckPeek, boardState?.showdown]);
 
+  // ── Shared helper: correctly dispatch resolveCardEffects results ──
+  // Handles pendingDiscard (defers actions), pendingPredict/Vision (opens deck peek),
+  // and needsTargets (enters targeting mode). Used by fireTrigger, ETB, and CAST paths.
+  const handleEffectResult = (result: ReturnType<typeof resolveCardEffects>, sourceOwnerId: string, sourceCardId: string, logPrefix?: string) => {
+    if (result.pendingDiscard && !pendingDiscard) {
+      // Discard needed — defer ALL other actions until discard completes
+      const deferredActions = result.actions;
+      setPendingDiscard({
+        playerId: result.pendingDiscard.playerId,
+        count: result.pendingDiscard.count,
+        selected: [],
+        onComplete: () => {
+          for (const action of deferredActions) dispatchBoardAction(action);
+        },
+      });
+    } else if (!result.pendingDiscard) {
+      // No discard — dispatch actions immediately
+      for (const action of result.actions) dispatchBoardAction(action);
+    }
+
+    if (logPrefix && result.log.length > 0) {
+      gameLog(`${logPrefix}: ${result.log.join(', ')}`);
+    }
+
+    if (result.pendingPredict) {
+      const pp = result.pendingPredict;
+      const peekPlayer = useGameStore.getState().boardState?.players.find(p => p.id === pp.playerId);
+      if (peekPlayer && peekPlayer.deck.length > 0) {
+        const topCards = peekPlayer.deck.slice(0, Math.min(pp.peekCount, peekPlayer.deck.length));
+        setDeckPeek({ playerId: pp.playerId, revealed: topCards, maxPeek: pp.peekCount, mode: 'pick1' });
+      }
+    }
+    if (result.pendingVision) {
+      const pv = result.pendingVision;
+      const peekPlayer = useGameStore.getState().boardState?.players.find(p => p.id === pv.playerId);
+      if (peekPlayer && peekPlayer.deck.length > 0) {
+        setDeckPeek({ playerId: pv.playerId, revealed: [peekPlayer.deck[0]!], maxPeek: 1, mode: 'vision' });
+      }
+    }
+
+    // Targeting (but NOT if discard is handling it)
+    if (result.needsTargets && !result.pendingDiscard) {
+      setTargetingSpell(sourceCardId);
+      let remaining = result.remainingTargets;
+      useGameStore.setState({
+        onTargetSelect: (targetCardId: string) => {
+          remaining--;
+          const freshState = useGameStore.getState().boardState!;
+          const cardDefs = useGameStore.getState().cardDefs;
+          const targetResult = resolveCardEffects({
+            boardState: freshState, cardDefs,
+            sourceCardId, sourceOwnerId,
+            triggerKind: 'CAST', selectedTargets: [targetCardId],
+          });
+          for (const action of targetResult.actions) dispatchBoardAction(action);
+          if (remaining <= 0) {
+            setTargetingSpell(null);
+            useGameStore.setState({ onTargetSelect: null });
+          }
+        },
+      });
+    }
+  };
+
   // ── Trigger dispatch helpers ──
   const fireTrigger = (triggerKind: string, sourceCardId: string, sourceOwnerId: string) => {
     const cardDefs = useGameStore.getState().cardDefs;
@@ -175,52 +239,7 @@ export function GameBoard() {
     const result = resolveCardEffects({
       boardState: currentState, cardDefs, sourceCardId, sourceOwnerId, triggerKind,
     });
-
-    // If there's a pending discard, defer ALL actions until after discard completes
-    // This ensures "discard 1, then draw 1" happens in correct order
-    if (result.pendingDiscard && !pendingDiscard) {
-      const pd = result.pendingDiscard;
-      const deferredActions = result.actions;
-      const afterDiscard = () => {
-        for (const action of deferredActions) dispatchBoardAction(action);
-        if (result.log.length > 0) {
-          gameLog(`  ⚡ ${def.name} ${triggerKind}: ${result.log.join(', ')}`);
-        }
-      };
-      const owner = currentState.players.find(p => p.id === pd.playerId);
-      if (owner && owner.hand.length > 0) {
-        setPendingDiscard({
-          playerId: pd.playerId,
-          count: pd.count,
-          selected: [],
-          onComplete: afterDiscard,
-        });
-      } else {
-        afterDiscard();
-      }
-    } else {
-      // No pending discard — dispatch actions immediately
-      for (const action of result.actions) dispatchBoardAction(action);
-      if (result.log.length > 0) {
-        gameLog(`  ⚡ ${def.name} ${triggerKind}: ${result.log.join(', ')}`);
-      }
-    }
-    if (result.pendingPredict) {
-      const pp = result.pendingPredict;
-      const peekPlayer = currentState.players.find(p => p.id === pp.playerId);
-      if (peekPlayer && peekPlayer.deck.length > 0) {
-        const topCards = peekPlayer.deck.slice(0, Math.min(pp.peekCount, peekPlayer.deck.length));
-        setDeckPeek({ playerId: pp.playerId, revealed: topCards, maxPeek: pp.peekCount, mode: 'pick1' });
-      }
-    }
-    if (result.pendingVision) {
-      const pv = result.pendingVision;
-      const peekPlayer = currentState.players.find(p => p.id === pv.playerId);
-      if (peekPlayer && peekPlayer.deck.length > 0) {
-        const topCard = peekPlayer.deck[0]!;
-        setDeckPeek({ playerId: pv.playerId, revealed: [topCard], maxPeek: 1, mode: 'vision' });
-      }
-    }
+    handleEffectResult(result, sourceOwnerId, sourceCardId, `  ⚡ ${def.name} ${triggerKind}`);
   };
 
   const fireGlobalTrigger = (triggerKind: string, playerId?: string, battlefieldId?: string) => {
@@ -1225,80 +1244,12 @@ export function GameBoard() {
 
             const hasEngine = hasStructuredAbilities(cardDefs, def.id, 'ETB');
             if (hasEngine) {
-              // New engine path
               const result = resolveCardEffects({
                 boardState: currentState, cardDefs,
                 sourceCardId: cardId, sourceOwnerId: cardOwnerId,
                 triggerKind: 'ETB',
               });
-
-              if (result.log.length > 0) {
-                gameLog(`ETB: ${def.name} — ${result.log.join(', ')}`);
-              } else if (result.actions.length > 0) {
-                gameLog(`ETB: ${def.name} — ${result.actions.length} action(s)`);
-              }
-
-              // Handle pending discard: defer ALL actions until after discard
-              if (result.pendingDiscard && !pendingDiscard) {
-                const pd = result.pendingDiscard;
-                const deferredActions = result.actions;
-                const afterDiscard = () => {
-                  for (const action of deferredActions) dispatchBoardAction(action);
-                };
-                const ownerForDiscard = currentState.players.find(p => p.id === pd.playerId);
-                if (ownerForDiscard && ownerForDiscard.hand.length > 0) {
-                  setPendingDiscard({ playerId: pd.playerId, count: pd.count, selected: [], onComplete: afterDiscard });
-                } else {
-                  afterDiscard();
-                }
-              } else {
-                // No pending discard — dispatch actions immediately
-                for (const action of result.actions) {
-                  dispatchBoardAction(action);
-                }
-              }
-              if (result.pendingPredict) {
-                const ppred = result.pendingPredict;
-                const peekPlayer = currentState.players.find(p => p.id === ppred.playerId);
-                if (peekPlayer && peekPlayer.deck.length > 0) {
-                  const topCards = peekPlayer.deck.slice(0, Math.min(ppred.peekCount, peekPlayer.deck.length));
-                  setDeckPeek({ playerId: ppred.playerId, revealed: topCards, maxPeek: ppred.peekCount, mode: 'pick1' });
-                }
-              }
-              if (result.pendingVision) {
-                const pv = result.pendingVision;
-                const peekPlayer = currentState.players.find(p => p.id === pv.playerId);
-                if (peekPlayer && peekPlayer.deck.length > 0) {
-                  const topCard = peekPlayer.deck[0]!;
-                  setDeckPeek({ playerId: pv.playerId, revealed: [topCard], maxPeek: 1, mode: 'vision' });
-                }
-              }
-
-              // If engine needs targets (and not a discard — discard has its own prompt), enter targeting mode
-              if (result.needsTargets && !result.pendingDiscard) {
-                setTargetingSpell(cardId);
-                let remaining = result.remainingTargets;
-                useGameStore.setState({
-                  onTargetSelect: (targetCardId: string) => {
-                    remaining--;
-                    // Re-resolve with the selected target
-                    const freshState = useGameStore.getState().boardState!;
-                    const targetResult = resolveCardEffects({
-                      boardState: freshState, cardDefs,
-                      sourceCardId: cardId, sourceOwnerId: cardOwnerId,
-                      triggerKind: 'ETB',
-                      selectedTargets: [targetCardId],
-                    });
-                    for (const action of targetResult.actions) {
-                      dispatchBoardAction(action);
-                    }
-                    if (remaining <= 0) {
-                      setTargetingSpell(null);
-                      useGameStore.setState({ onTargetSelect: null });
-                    }
-                  },
-                });
-              }
+              handleEffectResult(result, cardOwnerId, cardId, `ETB: ${def.name}`);
             }
             // No legacy ETB fallback — if no structured ETB, the card simply has no ETB effect.
           } catch (err) {
@@ -1395,31 +1346,7 @@ export function GameBoard() {
         sourceCardId: topEntry.cardId, sourceOwnerId: topEntry.ownerId,
         triggerKind: 'CAST', selectedTargets: topEntry.targets,
       });
-      for (const action of castResult.actions) dispatchBoardAction(action);
-      if (castResult.log.length > 0) {
-        gameLog(`  CAST: ${spellDef?.name ?? '?'} — ${castResult.log.join(', ')}`);
-      }
-
-      // Handle pending UI from CAST
-      if (castResult.pendingDiscard) {
-        const pd = castResult.pendingDiscard;
-        const ownerForDiscard = useGameStore.getState().boardState?.players.find(p => p.id === pd.playerId);
-        if (ownerForDiscard && ownerForDiscard.hand.length > 0) {
-          setPendingDiscard({ playerId: pd.playerId, count: pd.count, selected: [], onComplete: () => {} });
-        }
-      }
-      if (castResult.pendingPredict || castResult.pendingVision) {
-        const pp = castResult.pendingPredict ?? castResult.pendingVision;
-        if (pp) {
-          const peekPlayer = useGameStore.getState().boardState?.players.find(p => p.id === pp.playerId);
-          if (peekPlayer && peekPlayer.deck.length > 0) {
-            const count = pp.peekCount;
-            const topCards = peekPlayer.deck.slice(0, Math.min(count, peekPlayer.deck.length));
-            const mode = castResult.pendingPredict ? 'pick1' as const : 'vision' as const;
-            setDeckPeek({ playerId: pp.playerId, revealed: topCards, maxPeek: count, mode });
-          }
-        }
-      }
+      handleEffectResult(castResult, topEntry.ownerId, topEntry.cardId, `  CAST: ${spellDef?.name ?? '?'}`);
 
       // Track if we need repeat prompt (show repeat AFTER peek closes)
       let showRepeat = false;
@@ -2132,34 +2059,7 @@ export function GameBoard() {
                                     boardState: useGameStore.getState().boardState!, cardDefs: freshCardDefs,
                                     sourceCardId: finalPp.cardId, sourceOwnerId: finalPp.cardOwnerId, triggerKind: 'ETB',
                                   });
-                                  for (const a of etbResult.actions) dispatchBoardAction(a);
-                                  if (etbResult.log.length > 0) gameLog(`ETB: ${def.name} — ${etbResult.log.join(', ')}`);
-                                  if (etbResult.pendingDiscard) {
-                                    const pd = etbResult.pendingDiscard;
-                                    const etbDef = def;
-                                    const afterActions = () => {
-                                      const drawEffect = etbDef.structuredAbilities?.flatMap((a: any) => a.trigger.kind === 'ETB' ? a.effects : []).find((e: any) => e.type === 'DRAW');
-                                      if (drawEffect) dispatchBoardAction({ type: 'DRAW_CARD', playerId: finalPp.cardOwnerId, count: (drawEffect as any).count ?? 1 });
-                                    };
-                                    const ownerForDiscard = useGameStore.getState().boardState?.players.find(p => p.id === pd.playerId);
-                                    if (ownerForDiscard && ownerForDiscard.hand.length > 0) {
-                                      setPendingDiscard({ playerId: pd.playerId, count: pd.count, selected: [], onComplete: afterActions });
-                                    } else { afterActions(); }
-                                  }
-                                  if (etbResult.pendingPredict) {
-                                    const ppred = etbResult.pendingPredict;
-                                    const peekPlayer = useGameStore.getState().boardState?.players.find(p => p.id === ppred.playerId);
-                                    if (peekPlayer && peekPlayer.deck.length > 0) {
-                                      setDeckPeek({ playerId: ppred.playerId, revealed: peekPlayer.deck.slice(0, Math.min(ppred.peekCount, peekPlayer.deck.length)), maxPeek: ppred.peekCount, mode: 'pick1' });
-                                    }
-                                  }
-                                  if (etbResult.pendingVision) {
-                                    const pv = etbResult.pendingVision;
-                                    const peekPlayer = useGameStore.getState().boardState?.players.find(p => p.id === pv.playerId);
-                                    if (peekPlayer && peekPlayer.deck.length > 0) {
-                                      setDeckPeek({ playerId: pv.playerId, revealed: [peekPlayer.deck[0]!], maxPeek: 1, mode: 'vision' });
-                                    }
-                                  }
+                                  handleEffectResult(etbResult, finalPp.cardOwnerId, finalPp.cardId, `ETB: ${def.name}`);
                                 }
                                 // No legacy ETB fallback — if no structured ETB, the card simply has no ETB effect.
                               }
@@ -2292,27 +2192,7 @@ export function GameBoard() {
                             sourceCardId: spellCardEntry[0], sourceOwnerId: rp.ownerId,
                             triggerKind: 'CAST', selectedTargets: rp.targets,
                           });
-                          for (const action of result.actions) dispatchBoardAction(action);
-                          gameLog(`🔁 ${rp.spellName} repeated!`);
-
-                          // Handle pending UI (deck peek for Called Shot, etc.)
-                          if (result.pendingPredict || result.pendingVision) {
-                            const pp = result.pendingPredict ?? result.pendingVision;
-                            if (pp) {
-                              const peekPlayer = useGameStore.getState().boardState?.players.find(p => p.id === pp.playerId);
-                              if (peekPlayer && peekPlayer.deck.length > 0) {
-                                const topCards = peekPlayer.deck.slice(0, Math.min(pp.peekCount, peekPlayer.deck.length));
-                                setDeckPeek({ playerId: pp.playerId, revealed: topCards, maxPeek: pp.peekCount, mode: result.pendingPredict ? 'pick1' : 'vision' });
-                              }
-                            }
-                          }
-                          if (result.pendingDiscard) {
-                            const pd = result.pendingDiscard;
-                            const discardOwner = useGameStore.getState().boardState?.players.find(p => p.id === pd.playerId);
-                            if (discardOwner && discardOwner.hand.length > 0) {
-                              setPendingDiscard({ playerId: pd.playerId, count: pd.count, selected: [], onComplete: () => {} });
-                            }
-                          }
+                          handleEffectResult(result, rp.ownerId, spellCardEntry[0], `🔁 ${rp.spellName} repeated`);
                         }
                       }
 
