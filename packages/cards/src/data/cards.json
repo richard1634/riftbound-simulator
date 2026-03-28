@@ -36922,7 +36922,7 @@
               "kind": "IS_STUNNED",
               "target": "CHOSEN"
             },
-            "ifTrue": [
+            "then": [
               {
                 "type": "KILL",
                 "target": {
@@ -36935,7 +36935,7 @@
                 }
               }
             ],
-            "ifFalse": [
+            "else": [
               {
                 "type": "STUN",
                 "target": {

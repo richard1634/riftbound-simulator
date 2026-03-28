@@ -39,6 +39,7 @@ async function main() {
     ['combat', './test-combat.js', 'runCombatTests'],
     ['triggers', './test-triggers.js', 'runTriggerTests'],
     ['spells', './test-spells.js', 'runSpellTests'],
+    ['gameflows', './test-gameflows.js', 'runGameFlowTests'],
   ] as const;
 
   for (const [name, path, exportName] of optionalSuites) {
