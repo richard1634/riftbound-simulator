@@ -140,34 +140,34 @@ export function GameBoard() {
     const result = resolveCardEffects({
       boardState: currentState, cardDefs, sourceCardId, sourceOwnerId, triggerKind,
     });
-    for (const action of result.actions) dispatchBoardAction(action);
-    if (result.log.length > 0) {
-      gameLog(`  ⚡ ${def.name} ${triggerKind}: ${result.log.join(', ')}`);
-    }
-    // Handle pending UI interactions from the effect
+
+    // If there's a pending discard, defer ALL actions until after discard completes
+    // This ensures "discard 1, then draw 1" happens in correct order
     if (result.pendingDiscard) {
       const pd = result.pendingDiscard;
-      const afterActions = () => {
-        // After discard, check if there are also draw actions that were deferred
-        const drawEffect = def.structuredAbilities?.flatMap(a =>
-          a.trigger.kind === triggerKind ? a.effects : []
-        ).find((e: any) => e.type === 'DRAW');
-        if (drawEffect) {
-          dispatchBoardAction({ type: 'DRAW_CARD', playerId: sourceOwnerId, count: (drawEffect as any).count ?? 1 });
-          gameLog(`  📥 ${def.name}: draw ${(drawEffect as any).count ?? 1}`);
+      const deferredActions = result.actions; // DRAW etc. — apply AFTER discard
+      const afterDiscard = () => {
+        for (const action of deferredActions) dispatchBoardAction(action);
+        if (result.log.length > 0) {
+          gameLog(`  ⚡ ${def.name} ${triggerKind}: ${result.log.join(', ')}`);
         }
       };
-      // Open discard prompt
       const owner = currentState.players.find(p => p.id === pd.playerId);
       if (owner && owner.hand.length > 0) {
         setPendingDiscard({
           playerId: pd.playerId,
           count: pd.count,
           selected: [],
-          onComplete: afterActions,
+          onComplete: afterDiscard,
         });
       } else {
-        afterActions(); // No cards to discard, just do the draw
+        afterDiscard();
+      }
+    } else {
+      // No pending discard — dispatch actions immediately
+      for (const action of result.actions) dispatchBoardAction(action);
+      if (result.log.length > 0) {
+        gameLog(`  ⚡ ${def.name} ${triggerKind}: ${result.log.join(', ')}`);
       }
     }
     if (result.pendingPredict) {
