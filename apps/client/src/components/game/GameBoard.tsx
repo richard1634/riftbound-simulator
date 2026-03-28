@@ -829,6 +829,9 @@ export function GameBoard() {
         toZone: { playerId: card.ownerId, zone: Zone.GRAVEYARD },
       });
 
+      // Spell leaving hand is a discard event — fire ON_DISCARD globally (Jinx, etc.)
+      fireGlobalTrigger('ON_DISCARD', card.ownerId);
+
       // Track cards played from hand (for Legion keyword)
       {
         const prev = useGameStore.getState().cardsPlayedThisTurn;
@@ -1094,6 +1097,8 @@ export function GameBoard() {
     // Discard from hand to graveyard
     if (isFromHand && target.zone === Zone.GRAVEYARD) {
       fireTrigger('ON_DISCARD', cardId, cardOwnerId);
+      // Fire ON_DISCARD globally for field cards that react to discards (Jinx, etc.)
+      fireGlobalTrigger('ON_DISCARD', cardOwnerId);
     }
 
     // Death: unit moved from field/base to graveyard (not from hand)
