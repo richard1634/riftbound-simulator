@@ -1117,6 +1117,11 @@ export function GameBoard() {
     // Auto-declare showdown when a unit ATTACKS a battlefield (enters one not controlled by them)
     // Defending (entering your own battlefield) does NOT trigger a showdown
     if (target.battlefieldId && !boardState.showdown && def?.cardType === 'UNIT') {
+      // Use a longer delay if the unit has ON_MOVE triggers (like Traveling Merchant)
+      // to let the discard/peek prompt resolve before declaring showdown
+      const hasMoveAbility = def.structuredAbilities?.some((a: any) =>
+        a.trigger?.kind === 'ON_MOVE' || a.trigger?.kind === 'ON_MOVE_TO_BATTLEFIELD');
+      const showdownDelay = hasMoveAbility ? 2000 : 200;
       setTimeout(() => {
         const updatedState = useGameStore.getState().boardState;
         if (!updatedState || updatedState.showdown) return;
@@ -1148,7 +1153,7 @@ export function GameBoard() {
             }
           }
         }
-      }, 200);
+      }, showdownDelay);
     }
 
     // Auto-exhaust cards on movement — but NOT when staying in the same zone (e.g. base to base rearranging)
