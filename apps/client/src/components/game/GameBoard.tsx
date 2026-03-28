@@ -76,6 +76,14 @@ export function GameBoard() {
   const [chainPriority, setChainPriorityRaw] = React.useState<number>(0);
   const [consecutivePasses, setConsecutivePasses] = React.useState(0);
 
+  // Pending discard prompt (for move triggers, ETB effects that require discarding)
+  const [pendingDiscard, setPendingDiscard] = React.useState<{
+    playerId: string;
+    count: number;
+    selected: string[];
+    onComplete: () => void;
+  } | null>(null);
+
   // Repeat prompt state — shown after a [Repeat] spell resolves
   const [repeatPrompt, setRepeatPrompt] = React.useState<{
     spellDefId: string;
@@ -136,6 +144,48 @@ export function GameBoard() {
     for (const action of result.actions) dispatchBoardAction(action);
     if (result.log.length > 0) {
       gameLog(`  ⚡ ${def.name} ${triggerKind}: ${result.log.join(', ')}`);
+    }
+    // Handle pending UI interactions from the effect
+    if (result.pendingDiscard) {
+      const pd = result.pendingDiscard;
+      const afterActions = () => {
+        // After discard, check if there are also draw actions that were deferred
+        const drawEffect = def.structuredAbilities?.flatMap(a =>
+          a.trigger.kind === triggerKind ? a.effects : []
+        ).find((e: any) => e.type === 'DRAW');
+        if (drawEffect) {
+          dispatchBoardAction({ type: 'DRAW_CARD', playerId: sourceOwnerId, count: (drawEffect as any).count ?? 1 });
+          gameLog(`  📥 ${def.name}: draw ${(drawEffect as any).count ?? 1}`);
+        }
+      };
+      // Open discard prompt
+      const owner = currentState.players.find(p => p.id === pd.playerId);
+      if (owner && owner.hand.length > 0) {
+        setPendingDiscard({
+          playerId: pd.playerId,
+          count: pd.count,
+          selected: [],
+          onComplete: afterActions,
+        });
+      } else {
+        afterActions(); // No cards to discard, just do the draw
+      }
+    }
+    if (result.pendingPredict) {
+      const pp = result.pendingPredict;
+      const peekPlayer = currentState.players.find(p => p.id === pp.playerId);
+      if (peekPlayer && peekPlayer.deck.length > 0) {
+        const topCards = peekPlayer.deck.slice(0, Math.min(pp.peekCount, peekPlayer.deck.length));
+        setDeckPeek({ playerId: pp.playerId, revealed: topCards, maxPeek: pp.peekCount, mode: 'pick1' });
+      }
+    }
+    if (result.pendingVision) {
+      const pv = result.pendingVision;
+      const peekPlayer = currentState.players.find(p => p.id === pv.playerId);
+      if (peekPlayer && peekPlayer.deck.length > 0) {
+        const topCard = peekPlayer.deck[0]!;
+        setDeckPeek({ playerId: pv.playerId, revealed: [topCard], maxPeek: 1, mode: 'vision' });
+      }
     }
   };
 
@@ -1167,7 +1217,7 @@ export function GameBoard() {
       }
 
       // Apply innate keywords + ETB effects via structured engine or legacy parser
-      if (def?.text && def.cardType === 'UNIT') {
+      if (def?.text && (def.cardType === 'UNIT' || def.cardType === 'GEAR')) {
         const cardDefs = useGameStore.getState().cardDefs;
 
         // ── Apply innate keywords (ALWAYS trigger) ──
@@ -2249,7 +2299,7 @@ export function GameBoard() {
                             });
                             dispatchBoardAction({ type: 'TAP_CARD', playerId: pp.cardOwnerId, cardInstanceId: pp.cardId });
                             // Apply innate keywords + ETB via engine or legacy
-                            if (def?.text && def.cardType === 'UNIT') {
+                            if (def?.text && (def.cardType === 'UNIT' || def.cardType === 'GEAR')) {
                               const freshCardDefs = useGameStore.getState().cardDefs;
 
                               // Keywords
@@ -2300,6 +2350,51 @@ export function GameBoard() {
                     })}
                   </div>
                   <button style={s.targetCancelBtn} onClick={() => setPendingPowerPlay(null)}>Cancel</button>
+                </div>
+              </div>
+            );
+          })()}
+
+          {/* Discard prompt overlay */}
+          {pendingDiscard && (() => {
+            const pd = pendingDiscard;
+            const owner = boardState.players.find(p => p.id === pd.playerId);
+            if (!owner) return null;
+            const remaining = pd.count - pd.selected.length;
+            const handCards = owner.hand.filter(id => !pd.selected.includes(id));
+            return (
+              <div style={s.runeSelectOverlay}>
+                <div style={s.runeSelectPrompt}>
+                  <div style={s.runeSelectTitle}>Discard {remaining} card{remaining !== 1 ? 's' : ''} from hand</div>
+                  <div style={s.runeSelectCards}>
+                    {handCards.map(id => {
+                      const c = boardState.cards[id];
+                      if (!c) return null;
+                      return (
+                        <div key={id} style={s.runeSelectCard} onClick={() => {
+                          const newSelected = [...pd.selected, id];
+                          dispatchBoardAction({
+                            type: 'MOVE_CARD', playerId: pd.playerId, cardInstanceId: id,
+                            toZone: { playerId: pd.playerId, zone: Zone.GRAVEYARD },
+                          });
+                          gameLog(`  🗑️ Discarded ${cardName(id)}`);
+                          if (newSelected.length >= pd.count) {
+                            setPendingDiscard(null);
+                            pd.onComplete();
+                          } else {
+                            setPendingDiscard({ ...pd, selected: newSelected });
+                          }
+                        }}>
+                          <DraggableCard card={c} small />
+                        </div>
+                      );
+                    })}
+                  </div>
+                  {pd.selected.length > 0 && (
+                    <div style={{ color: '#aaa', fontSize: 12, marginTop: 4 }}>
+                      Discarded: {pd.selected.length} / {pd.count}
+                    </div>
+                  )}
                 </div>
               </div>
             );
