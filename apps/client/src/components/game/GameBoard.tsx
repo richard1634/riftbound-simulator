@@ -109,6 +109,47 @@ export function GameBoard() {
 
   useSoloTestMode();
 
+  // ── Trigger dispatch helpers ──
+  const fireTrigger = (triggerKind: string, sourceCardId: string, sourceOwnerId: string) => {
+    const cardDefs = useGameStore.getState().cardDefs;
+    const currentState = useGameStore.getState().boardState;
+    if (!currentState) return;
+    const card = currentState.cards[sourceCardId];
+    if (!card) return;
+    const def = cardDefs.get(card.definitionId);
+    if (!def) return;
+    if (!hasStructuredAbilities(cardDefs, def.id, triggerKind)) return;
+    const result = resolveCardEffects({
+      boardState: currentState, cardDefs, sourceCardId, sourceOwnerId, triggerKind,
+    });
+    for (const action of result.actions) dispatchBoardAction(action);
+    if (result.log.length > 0) {
+      gameLog(`  ⚡ ${def.name} ${triggerKind}: ${result.log.join(', ')}`);
+    }
+  };
+
+  const fireGlobalTrigger = (triggerKind: string, playerId?: string, battlefieldId?: string) => {
+    const cardDefs = useGameStore.getState().cardDefs;
+    const currentState = useGameStore.getState().boardState;
+    if (!currentState) return;
+    for (const [id, card] of Object.entries(currentState.cards)) {
+      if (card.zone !== Zone.FIELD && card.zone !== Zone.BASE) continue;
+      if (playerId && card.ownerId !== playerId) continue;
+      if (battlefieldId && card.battlefieldId !== battlefieldId) continue;
+      const def = cardDefs.get(card.definitionId);
+      if (!def) continue;
+      if (!hasStructuredAbilities(cardDefs, def.id, triggerKind)) continue;
+      const result = resolveCardEffects({
+        boardState: useGameStore.getState().boardState!, cardDefs,
+        sourceCardId: id, sourceOwnerId: card.ownerId, triggerKind,
+      });
+      for (const action of result.actions) dispatchBoardAction(action);
+      if (result.log.length > 0) {
+        gameLog(`  ⚡ ${def.name} ${triggerKind}: ${result.log.join(', ')}`);
+      }
+    }
+  };
+
   // ── Priority state: who has priority right now? ──
   const priorityState = React.useMemo<'yours' | 'theirs' | null>(() => {
     if (!boardState) return null;
@@ -169,12 +210,18 @@ export function GameBoard() {
           setChainPriority(otherIdx);
           setConsecutivePasses(prev => prev + 1);
         }
+        return;
+      }
+
+      // End turn: spacebar when it's your turn and no showdown/retreat/chain active
+      if (boardState.activePlayerIndex === playerIndex && !boardState.showdown && !boardState.retreat && chainCards.length === 0) {
+        handleEndTurn();
       }
     };
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [boardState?.showdown?.phase, boardState?.retreat?.phase, boardState?.priorityPlayerIndex, chainCards.length, consecutivePasses, chainPriority, targetingSpell]);
+  }, [boardState?.showdown?.phase, boardState?.retreat?.phase, boardState?.priorityPlayerIndex, boardState?.activePlayerIndex, chainCards.length, consecutivePasses, chainPriority, targetingSpell, playerIndex]);
 
   // React to bot playing a spell — add it to the chain and give priority to human
   const botSpellPlayed = useGameStore(s => s.botSpellPlayed);
@@ -302,16 +349,79 @@ export function GameBoard() {
           const postState = useGameStore.getState().boardState;
           if (!postState) return;
           const cleanupActions = postCombatCleanup(postState, sd.battlefieldId, sd.attackingPlayerId, cardDefs);
+
+          // Identify dying units before dispatching cleanup
+          const dyingUnits: { id: string; ownerId: string }[] = [];
+          const dyingOwners = new Set<string>();
+          for (const a of cleanupActions) {
+            if ((a as any).type === 'MOVE_CARD' && (a as any).toZone?.zone === Zone.GRAVEYARD) {
+              const uid = (a as any).cardInstanceId;
+              const uc = postState.cards[uid];
+              if (uc) {
+                dyingUnits.push({ id: uid, ownerId: uc.ownerId });
+                dyingOwners.add(uc.ownerId);
+              }
+            }
+          }
+
+          // Fire ON_DEATH for each dying unit before cleanup
+          for (const du of dyingUnits) {
+            fireTrigger('ON_DEATH', du.id, du.ownerId);
+          }
+          // Fire ON_FRIENDLY_DEATH globally for each owner who lost units
+          for (const ownerId of dyingOwners) {
+            fireGlobalTrigger('ON_FRIENDLY_DEATH', ownerId);
+          }
+
+          // Check for conquest/hold before cleanup
+          let conquestHappened = false;
+
           for (const a of cleanupActions) {
             if ((a as any).type === 'MOVE_CARD' && (a as any).toZone?.zone === Zone.GRAVEYARD) {
               gameLog(`    💀 ${cardName((a as any).cardInstanceId)} dies`);
             } else if ((a as any).type === 'SET_BATTLEFIELD_CONTROL') {
               gameLog(`    🏴 ${playerName((a as any).controlledBy)} conquers ${(a as any).battlefieldId}!`);
+              conquestHappened = true;
             } else if ((a as any).type === 'SET_SCORE') {
               gameLog(`    ⭐ ${playerName((a as any).targetPlayerId)} scores! (${(a as any).score} points)`);
             }
             dispatchBoardAction(a as any);
           }
+
+          // Post-cleanup triggers
+          const afterState = useGameStore.getState().boardState;
+          if (afterState) {
+            const afterBf = afterState.battlefields.find(b => b.id === sd.battlefieldId);
+            if (afterBf) {
+              // Surviving attackers
+              const survivingAttackers = afterBf.units.filter(id => afterState.cards[id]?.ownerId === sd.attackingPlayerId);
+              const survivingDefenders = afterBf.units.filter(id => afterState.cards[id]?.ownerId === sd.defendingPlayerId);
+
+              if (conquestHappened) {
+                // ON_CONQUER for surviving attackers
+                for (const uid of survivingAttackers) {
+                  fireTrigger('ON_CONQUER', uid, sd.attackingPlayerId);
+                }
+                // ON_CONQUER_HERE for the battlefield
+                fireGlobalTrigger('ON_CONQUER_HERE', undefined, sd.battlefieldId);
+              } else if (survivingDefenders.length > 0 && !conquestHappened) {
+                // ON_HOLD for surviving defenders
+                for (const uid of survivingDefenders) {
+                  fireTrigger('ON_HOLD', uid, sd.defendingPlayerId);
+                }
+                // ON_HOLD_HERE for the battlefield
+                fireGlobalTrigger('ON_HOLD_HERE', undefined, sd.battlefieldId);
+              }
+
+              // ON_WIN_COMBAT for the winning side's surviving units
+              const winningSide = conquestHappened ? survivingAttackers : survivingDefenders;
+              const winningPlayerId = conquestHappened ? sd.attackingPlayerId : sd.defendingPlayerId;
+              for (const uid of winningSide) {
+                fireTrigger('ON_WIN_COMBAT', uid, winningPlayerId);
+              }
+            }
+          }
+
           gameLog(`  ✅ Showdown resolved`);
           dispatchBoardAction({ type: 'RESOLVE_SHOWDOWN', playerId: sd.attackingPlayerId });
         }, 500);
@@ -481,6 +591,7 @@ export function GameBoard() {
 
       // A — Awaken: Ready all cards
       dispatchBoardAction({ type: 'UNTAP_ALL', playerId: player.id });
+      fireGlobalTrigger('AT_START_OF_BEGINNING_PHASE', player.id);
 
       // B — Beginning: Score 1 point per held battlefield
       let pointsScored = 0;
@@ -574,7 +685,7 @@ export function GameBoard() {
         }
       }
     }
-    // During chain (outside showdown), only Reaction spells for the responding player
+    // During chain (outside showdown), Reaction spells for responding player, Action+Reaction for active player
     else if (chainCards.length > 0 && draggedCard) {
       const priorityPlayerId = boardState.players[chainPriority]?.id;
       if (draggedCard.ownerId !== priorityPlayerId) return;
@@ -586,8 +697,13 @@ export function GameBoard() {
           return;
         }
         const speed = getActualSpellSpeed(spellDef);
-        if (speed !== 'REACTION') {
+        const isActivePlayer = draggedCard.ownerId === activePlayerId;
+        if (!isActivePlayer && speed !== 'REACTION') {
           alert('Only Reaction spells can be played in response to a chain!');
+          return;
+        }
+        if (isActivePlayer && speed === 'REGULAR') {
+          alert('Only Reaction and Action spells can be played to the chain!');
           return;
         }
       }
@@ -686,6 +802,7 @@ export function GameBoard() {
       }]);
       setConsecutivePasses(0);
       setChainPriority(cardOwnerIdx);
+      fireGlobalTrigger('ON_PLAY_SPELL', card.ownerId);
 
       // During a showdown, notify board state that a reaction was played (resets consecutive passes)
       if (boardState.showdown && boardState.showdown.phase !== 'RESOLVING') {
@@ -813,6 +930,8 @@ export function GameBoard() {
       if (isRune && (target.zone === Zone.DECK || isToPlayArea || target.battlefieldId || target.zone === Zone.HAND)) return;
       // Non-rune cards cannot go to rune deck
       if (!isRune && target.zone === Zone.RUNE_DECK) return;
+      // Spells cannot go to battlefield/field/base — they go to chain only
+      if (def.cardType === 'SPELL' && (isToPlayArea || target.battlefieldId)) return;
     }
 
     // Enforced mode rules
@@ -943,6 +1062,26 @@ export function GameBoard() {
       toIndex,
     });
 
+    // Move triggers (not from hand)
+    if (!isFromHand && def?.cardType === 'UNIT' && (isToPlayArea || target.battlefieldId)) {
+      fireTrigger('ON_MOVE', cardId, cardOwnerId);
+      if (target.battlefieldId) {
+        fireTrigger('ON_MOVE_TO_BATTLEFIELD', cardId, cardOwnerId);
+      }
+    }
+
+    // Discard from hand to graveyard
+    if (isFromHand && target.zone === Zone.GRAVEYARD) {
+      fireTrigger('ON_DISCARD', cardId, cardOwnerId);
+    }
+
+    // Death: unit moved from field/base to graveyard (not from hand)
+    if (!isFromHand && target.zone === Zone.GRAVEYARD && def?.cardType === 'UNIT'
+        && (card?.zone === Zone.FIELD || card?.zone === Zone.BASE)) {
+      fireTrigger('ON_DEATH', cardId, cardOwnerId);
+      fireGlobalTrigger('ON_FRIENDLY_DEATH', cardOwnerId);
+    }
+
     // Track cards played from hand (for Legion keyword)
     if (isFromHand && isToPlayArea) {
       const prev = useGameStore.getState().cardsPlayedThisTurn;
@@ -966,6 +1105,22 @@ export function GameBoard() {
           dispatchBoardAction({
             type: 'DECLARE_SHOWDOWN', playerId: cardOwnerId, battlefieldId: target.battlefieldId!,
           });
+
+          // Fire attack/defend triggers
+          const sdState = useGameStore.getState().boardState;
+          if (sdState) {
+            const sdBf = sdState.battlefields.find(b => b.id === target.battlefieldId);
+            if (sdBf) {
+              const defenderId = sdState.players.find(p => p.id !== cardOwnerId)?.id;
+              for (const uid of sdBf.units) {
+                const uc = sdState.cards[uid];
+                if (!uc) continue;
+                if (uc.ownerId === cardOwnerId) fireTrigger('ON_ATTACK', uid, uc.ownerId);
+                else if (defenderId && uc.ownerId === defenderId) fireTrigger('ON_DEFEND', uid, uc.ownerId);
+                fireTrigger('ON_ATTACK_OR_DEFEND', uid, uc.ownerId);
+              }
+            }
+          }
         }
       }, 200);
     }
@@ -975,9 +1130,30 @@ export function GameBoard() {
       && (card?.zone === Zone.FIELD || card?.zone === Zone.BASE)
       && (target.zone === Zone.FIELD || target.zone === Zone.BASE);
     if ((isToPlayArea || target.battlefieldId || target.zone === Zone.FIELD) && !stayingInBase) {
-      dispatchBoardAction({
-        type: 'TAP_CARD', playerId: cardOwnerId, cardInstanceId: cardId,
-      });
+      // Gear enters play untapped (ready) — skip exhaustion
+      if (def?.cardType !== 'GEAR') {
+        dispatchBoardAction({
+          type: 'TAP_CARD', playerId: cardOwnerId, cardInstanceId: cardId,
+        });
+      }
+
+      // Seal energy: when gear with [Add] is played, untap a matching rune
+      if (def?.cardType === 'GEAR' && def.text && /\[Add\]/i.test(def.text)) {
+        const gearDomains = def.domains ?? [];
+        const gearOwner = boardState.players.find(p => p.id === cardOwnerId);
+        if (gearOwner) {
+          const exhaustedMatchingRune = gearOwner.runePool.find(id => {
+            const r = boardState.cards[id];
+            if (!r || r.status !== 'EXHAUSTED') return false;
+            const rDef = getCardDef(r.definitionId);
+            return rDef?.domains?.some((d: string) => gearDomains.includes(d as any));
+          });
+          if (exhaustedMatchingRune) {
+            dispatchBoardAction({ type: 'UNTAP_CARD', playerId: cardOwnerId, cardInstanceId: exhaustedMatchingRune });
+            gameLog(`Seal: ${def.name} untaps a ${(def.domains ?? []).join('/')} rune`);
+          }
+        }
+      }
 
       // Apply innate keywords + ETB effects via structured engine or legacy parser
       if (def?.text && def.cardType === 'UNIT') {
@@ -1137,6 +1313,9 @@ export function GameBoard() {
               }
             }
           }
+
+          // ON_PLAY_UNIT trigger after ETB processing
+          fireGlobalTrigger('ON_PLAY_UNIT', cardOwnerId);
         }
       }
     }
@@ -1387,6 +1566,7 @@ export function GameBoard() {
       const finalState = useGameStore.getState().boardState;
       if (!finalState) return;
 
+      const dyingOwners = new Set<string>();
       for (const [id, card] of Object.entries(finalState.cards)) {
         const def = getCardDef(card.definitionId);
         if (def?.cardType !== 'UNIT') continue;
@@ -1396,6 +1576,8 @@ export function GameBoard() {
 
         if (effectiveMight <= 0 || card.damage >= effectiveMight) {
           if (card.zone === Zone.FIELD || card.zone === Zone.BASE) {
+            fireTrigger('ON_DEATH', id, card.ownerId);
+            dyingOwners.add(card.ownerId);
             gameLog(`💀 ${cardName(id)} dies (${card.damage} damage, ${effectiveMight} effective might)`);
             dispatchBoardAction({
               type: 'MOVE_CARD', playerId: card.ownerId, cardInstanceId: id,
@@ -1403,6 +1585,9 @@ export function GameBoard() {
             });
           }
         }
+      }
+      for (const ownerId of dyingOwners) {
+        fireGlobalTrigger('ON_FRIENDLY_DEATH', ownerId);
       }
     }, 100);
     useGameStore.setState({ chainPriorityPlayerId: null });
@@ -1443,21 +1628,6 @@ export function GameBoard() {
     // Pass turn — the useEffect watching activePlayerIndex will handle ABCD for next player
     dispatchBoardAction({ type: 'PASS_TURN', playerId: currentPlayer.id });
   };
-
-  // Spacebar to end turn
-  React.useEffect(() => {
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.code !== 'Space') return;
-      // Don't trigger if typing in an input or if it's not our turn
-      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
-      if (!boardState || boardState.activePlayerIndex !== playerIndex) return;
-      if (boardState.showdown || boardState.retreat) return; // Don't end turn during showdown/retreat
-      e.preventDefault();
-      handleEndTurn();
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [boardState?.activePlayerIndex, boardState?.showdown, boardState?.retreat, playerIndex]);
 
   if (!boardState) return <div style={s.loading}>Loading...</div>;
 
@@ -2210,7 +2380,9 @@ export function GameBoard() {
                    deckPeek.mode === 'pick1' ? 'Pick 1 to Draw' :
                    `Deck (${deckCards.length} cards)`}
                 </span>
-                <button style={s.peekCloseBtn} onClick={() => setDeckPeek(null)}>Close</button>
+                {deckPeek.mode !== 'pick1' && (
+                  <button style={s.peekCloseBtn} onClick={() => setDeckPeek(null)}>Close</button>
+                )}
               </div>
 
               {/* Revealed cards */}
@@ -2261,14 +2433,31 @@ export function GameBoard() {
                               dispatchBoardAction({ type: 'MOVE_CARD', playerId: deckPeek.playerId, cardInstanceId: cardId,
                                 toZone: { playerId: deckPeek.playerId, zone: Zone.HAND } });
                               gameLog(`Drew ${cDef?.name ?? '?'} from deck peek`);
-                              setDeckPeek(prev => prev ? { ...prev, revealed: prev.revealed.filter(id => id !== cardId) } : null);
+                              const remainingAfterDraw = deckPeek.revealed.filter(id => id !== cardId);
+                              if (deckPeek.mode === 'browse' && remainingAfterDraw.length === 1) {
+                                // Auto-recycle the last remaining card in browse mode
+                                const lastId = remainingAfterDraw[0]!;
+                                const lastDef = getCardDef(boardState.cards[lastId]?.definitionId ?? '');
+                                dispatchBoardAction({ type: 'MOVE_CARD', playerId: deckPeek.playerId, cardInstanceId: lastId,
+                                  toZone: { playerId: deckPeek.playerId, zone: Zone.DECK } });
+                                gameLog(`Auto-recycled ${lastDef?.name ?? '?'} to bottom of deck`);
+                                setDeckPeek(null);
+                              } else {
+                                setDeckPeek(prev => prev ? { ...prev, revealed: remainingAfterDraw } : null);
+                              }
                             }}>Draw</button>
                             <button style={s.peekRecycleBtn} onClick={() => {
                               // Move to bottom of deck (recycle = put on bottom)
                               dispatchBoardAction({ type: 'MOVE_CARD', playerId: deckPeek.playerId, cardInstanceId: cardId,
                                 toZone: { playerId: deckPeek.playerId, zone: Zone.DECK } });
                               gameLog(`Recycled ${cDef?.name ?? '?'} to bottom of deck`);
-                              setDeckPeek(prev => prev ? { ...prev, revealed: prev.revealed.filter(id => id !== cardId) } : null);
+                              const remainingAfter = deckPeek.revealed.filter(id => id !== cardId);
+                              if (remainingAfter.length === 0) {
+                                // Auto-close when last card is recycled
+                                setDeckPeek(null);
+                              } else {
+                                setDeckPeek(prev => prev ? { ...prev, revealed: remainingAfter } : null);
+                              }
                             }}>Recycle</button>
                           </>
                         )}
