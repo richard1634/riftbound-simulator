@@ -75,6 +75,11 @@ export function GameBoard() {
   const [chainPriority, setChainPriorityRaw] = React.useState<number>(0);
   const [consecutivePasses, setConsecutivePasses] = React.useState(0);
 
+  // Queued showdown to declare after prompts close
+  const [queuedShowdown, setQueuedShowdown] = React.useState<{
+    battlefieldId: string; attackerId: string; cardId: string;
+  } | null>(null);
+
   // Pending discard prompt (for move triggers, ETB effects that require discarding)
   const [pendingDiscard, setPendingDiscard] = React.useState<{
     playerId: string;
@@ -126,6 +131,36 @@ export function GameBoard() {
   };
 
   useSoloTestMode();
+
+  // ── Queued showdown: fires after prompts close ──
+  React.useEffect(() => {
+    if (!queuedShowdown || !boardState) return;
+    // Wait for prompts to close
+    if (pendingDiscard || deckPeek) return;
+    if (boardState.showdown) { setQueuedShowdown(null); return; }
+
+    const { battlefieldId, attackerId, cardId: sdCardId } = queuedShowdown;
+    setQueuedShowdown(null);
+
+    gameLog(`⚔️ Showdown declared at ${battlefieldId} by ${playerName(attackerId)} (${cardName(sdCardId)} entered)`);
+    dispatchBoardAction({ type: 'DECLARE_SHOWDOWN', playerId: attackerId, battlefieldId });
+
+    // Fire attack/defend triggers
+    const sdState = useGameStore.getState().boardState;
+    if (sdState) {
+      const sdBf = sdState.battlefields.find(b => b.id === battlefieldId);
+      if (sdBf) {
+        const defenderId = sdState.players.find(p => p.id !== attackerId)?.id;
+        for (const uid of sdBf.units) {
+          const uc = sdState.cards[uid];
+          if (!uc) continue;
+          if (uc.ownerId === attackerId) fireTrigger('ON_ATTACK', uid, uc.ownerId);
+          else if (defenderId && uc.ownerId === defenderId) fireTrigger('ON_DEFEND', uid, uc.ownerId);
+          fireTrigger('ON_ATTACK_OR_DEFEND', uid, uc.ownerId);
+        }
+      }
+    }
+  }, [queuedShowdown, pendingDiscard, deckPeek, boardState?.showdown]);
 
   // ── Trigger dispatch helpers ──
   const fireTrigger = (triggerKind: string, sourceCardId: string, sourceOwnerId: string) => {
@@ -1119,45 +1154,18 @@ export function GameBoard() {
     }
 
     // Auto-declare showdown when a unit ATTACKS a battlefield (enters one not controlled by them)
-    // Defending (entering your own battlefield) does NOT trigger a showdown
+    // Queue it — it will fire after any pending prompts (discard, peek) close
     if (target.battlefieldId && !boardState.showdown && def?.cardType === 'UNIT') {
-      // Use a longer delay if the unit has ON_MOVE triggers (like Traveling Merchant)
-      // to let the discard/peek prompt resolve before declaring showdown
-      const hasMoveAbility = def.structuredAbilities?.some((a: any) =>
-        a.trigger?.kind === 'ON_MOVE' || a.trigger?.kind === 'ON_MOVE_TO_BATTLEFIELD');
-      const showdownDelay = hasMoveAbility ? 2000 : 200;
-      setTimeout(() => {
-        const updatedState = useGameStore.getState().boardState;
-        if (!updatedState || updatedState.showdown) return;
+      const updatedState = useGameStore.getState().boardState;
+      if (updatedState) {
         const bf = updatedState.battlefields.find(b => b.id === target.battlefieldId);
-        if (!bf) return;
-        // Only declare showdown if the player is attacking (doesn't control this battlefield)
-        const isAttacking = bf.controlledBy !== cardOwnerId;
-        if (!isAttacking) return; // Reinforcing/defending — no showdown
-        const myUnits = bf.units.filter(id => updatedState.cards[id]?.ownerId === cardOwnerId);
-        if (myUnits.length > 0) {
-          gameLog(`⚔️ Showdown declared at ${target.battlefieldId} by ${playerName(cardOwnerId)} (${cardName(cardId)} entered)`);
-          dispatchBoardAction({
-            type: 'DECLARE_SHOWDOWN', playerId: cardOwnerId, battlefieldId: target.battlefieldId!,
-          });
-
-          // Fire attack/defend triggers
-          const sdState = useGameStore.getState().boardState;
-          if (sdState) {
-            const sdBf = sdState.battlefields.find(b => b.id === target.battlefieldId);
-            if (sdBf) {
-              const defenderId = sdState.players.find(p => p.id !== cardOwnerId)?.id;
-              for (const uid of sdBf.units) {
-                const uc = sdState.cards[uid];
-                if (!uc) continue;
-                if (uc.ownerId === cardOwnerId) fireTrigger('ON_ATTACK', uid, uc.ownerId);
-                else if (defenderId && uc.ownerId === defenderId) fireTrigger('ON_DEFEND', uid, uc.ownerId);
-                fireTrigger('ON_ATTACK_OR_DEFEND', uid, uc.ownerId);
-              }
-            }
+        if (bf && bf.controlledBy !== cardOwnerId) {
+          const myUnits = bf.units.filter(id => updatedState.cards[id]?.ownerId === cardOwnerId);
+          if (myUnits.length > 0) {
+            setQueuedShowdown({ battlefieldId: target.battlefieldId!, attackerId: cardOwnerId, cardId });
           }
         }
-      }, showdownDelay);
+      }
     }
 
     // Auto-exhaust cards on movement — but NOT when staying in the same zone (e.g. base to base rearranging)
