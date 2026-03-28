@@ -12,6 +12,8 @@ import type {
   ChannelRuneEffect, ReadyRuneEffect, RecycleRuneEffect, GainXpEffect, ScoreEffect,
   CreateUnitTokenEffect, CreateGearTokenEffect,
   SequenceEffect, ConditionalEffect, RepeatEffect, ChooseEffect,
+  FightEffect, RevealTopEffect, ReadyOrExhaustEffect, ReturnChampionEffect,
+  CombatDamageLastEffect, PlayFromZoneEffect,
 } from './types.js';
 import type { EffectContext } from './context.js';
 import type { EffectResult } from './result.js';
@@ -88,6 +90,36 @@ export function resolveEffect(effect: StructuredEffect, ctx: EffectContext): Eff
 
     // Fallback
     case 'MANUAL': return actionsResult([], [`Manual: ${effect.description}`]);
+
+    // ── Extended effect types (log-only or simple resolution) ──
+    case 'FIGHT': return resolveFight(effect, ctx);
+    case 'REVEAL_TOP': return resolveRevealTop(effect, ctx);
+    case 'READY_OR_EXHAUST': return resolveReadyOrExhaust(effect, ctx);
+    case 'RETURN_CHAMPION': return resolveReturnChampion(effect, ctx);
+    case 'COMBAT_DAMAGE_LAST': return resolveCombatDamageLast(effect, ctx);
+    case 'PLAY_FROM_ZONE': return resolvePlayFromZone(effect, ctx);
+    case 'RE_TRIGGER_CONQUER': return actionsResult([], ['Re-trigger conquer: resolve the conquer effect again']);
+    case 'MOVE_UNITS_TO_BF': return actionsResult([], ['Move units to this battlefield']);
+    case 'WIN_CONDITION': return actionsResult([], ['Win condition: check if victory condition is met']);
+    case 'SAVE_ALLY': return actionsResult([], ['Save ally: prevent an ally from dying']);
+    case 'SET_BOARD_FLAG': return actionsResult([], ['Set board flag: modify board-wide state']);
+    case 'RESTRICTION': return actionsResult([], ['Restriction: limit what actions can be taken']);
+    case 'EXTRA_TURN': return actionsResult([], ['Extra turn: take an additional turn after this one']);
+    case 'BANISH_SELF': return actionsResult([], ['Banish self: remove this card from the game']);
+    case 'CHANGE_OWNER': return actionsResult([], ['Change owner: take control of target']);
+    case 'EXTRA_HIDDEN_SLOT': return actionsResult([], ['Extra hidden slot: gain an additional hidden zone slot']);
+    case 'VARIABLE_DAMAGE': return actionsResult([], ['Variable damage: deal damage based on game state']);
+    case 'MASS_CHOOSE_AND_RECYCLE': return actionsResult([], ['Mass choose and recycle: look at cards, keep some, recycle rest']);
+    case 'SCORING_RESTRICTION': return actionsResult([], ['Scoring restriction: modify how scoring works']);
+    case 'CONDITIONAL_SACRIFICE_GEAR': return actionsResult([], ['Conditional sacrifice gear: you may sacrifice a gear for an effect']);
+    case 'OPPONENT_CHOOSE_KILL': return actionsResult([], ['Opponent chooses a unit to kill']);
+    case 'MARK_FOR_DEATH': return actionsResult([], ['Mark for death: target is killed if condition met']);
+    case 'PLAY_RESTRICTION': return actionsResult([], ['Play restriction: limit what can be played']);
+    case 'MASS_REVEAL_BANISH_PLAY': return actionsResult([], ['Mass reveal, banish, and play: reveal cards and resolve']);
+    case 'HAND_DISRUPTION': return actionsResult([], ['Hand disruption: interfere with opponent hand']);
+    case 'MOVE_SELF_WITH': return actionsResult([], ['Move self with: move together with another unit']);
+    case 'COST_MODIFIER_AURA': return actionsResult([], ['Cost modifier aura: reduce costs for certain cards']);
+    case 'VICTORY_SCORE_MODIFIER': return actionsResult([], ['Victory score modifier: change the victory score threshold']);
 
     default:
       return emptyResult();
@@ -199,12 +231,20 @@ function resolveHeal(effect: HealEffect, ctx: EffectContext): EffectResult {
 
   for (const targetId of targets) {
     const card = ctx.boardState.cards[targetId];
-    if (!card || card.damage <= 0) continue;
-    const newDamage = effect.amount === 0 ? 0 : Math.max(0, card.damage - effect.amount);
-    actions.push({
-      type: 'SET_DAMAGE', playerId: ctx.sourceOwnerId,
-      cardInstanceId: targetId, damage: newDamage,
-    });
+    if (!card) continue;
+    if (effect.amount === 0) {
+      // Full heal — always produce action (set damage to 0)
+      actions.push({
+        type: 'SET_DAMAGE', playerId: ctx.sourceOwnerId,
+        cardInstanceId: targetId, damage: 0,
+      });
+    } else if (card.damage > 0) {
+      const newDamage = Math.max(0, card.damage - effect.amount);
+      actions.push({
+        type: 'SET_DAMAGE', playerId: ctx.sourceOwnerId,
+        cardInstanceId: targetId, damage: newDamage,
+      });
+    }
   }
 
   return actionsResult(actions, [`Heal ${targets.length} target(s)`]);
@@ -676,4 +716,103 @@ function resolveChoose(effect: ChooseEffect, ctx: EffectContext): EffectResult {
     log: ['Choose one'],
     triggeredCardIds: [],
   };
+}
+
+// ════════════════════════════════════════════════════════════════════
+// Extended effect handlers (non-core types used by specific cards)
+// ════════════════════════════════════════════════════════════════════
+
+function resolveFight(effect: FightEffect, ctx: EffectContext): EffectResult {
+  // Fight: two targeted units deal their might as damage to each other
+  const units1 = resolveTargets(effect.target1, ctx);
+  const units2 = resolveTargets(effect.target2, ctx);
+  const actions: ResolverAction[] = [];
+
+  const getMight = (cardId: string): number => {
+    const card = ctx.boardState.cards[cardId];
+    if (!card) return 0;
+    const def = ctx.cardDefs.get(card.definitionId);
+    return (def?.might ?? 0) + card.mightModifier + card.gearMightBonus;
+  };
+
+  for (const id1 of units1) {
+    const card1 = ctx.boardState.cards[id1];
+    if (!card1) continue;
+    const might1 = getMight(id1);
+
+    for (const id2 of units2) {
+      const card2 = ctx.boardState.cards[id2];
+      if (!card2) continue;
+      const might2 = getMight(id2);
+
+      actions.push({
+        type: 'SET_DAMAGE', playerId: ctx.sourceOwnerId,
+        cardInstanceId: id2, damage: card2.damage + might1,
+      });
+      actions.push({
+        type: 'SET_DAMAGE', playerId: ctx.sourceOwnerId,
+        cardInstanceId: id1, damage: card1.damage + might2,
+      });
+    }
+  }
+
+  return actionsResult(actions, [`Fight: units deal their might as damage to each other`]);
+}
+
+function resolveRevealTop(effect: RevealTopEffect, ctx: EffectContext): EffectResult {
+  const count = effect.count ?? 1;
+  return actionsResult([], [`LOOK_TOP:${ctx.sourceOwnerId}:${count}`]);
+}
+
+function resolveReadyOrExhaust(effect: ReadyOrExhaustEffect, ctx: EffectContext): EffectResult {
+  const targets = resolveTargets(effect.target, ctx);
+  const actions: ResolverAction[] = targets.map(targetId => ({
+    type: 'UNTAP_CARD' as const, playerId: ctx.sourceOwnerId, cardInstanceId: targetId,
+  }));
+  return actionsResult(actions, [`Ready or exhaust ${targets.length} target(s)`]);
+}
+
+function resolveReturnChampion(effect: ReturnChampionEffect, ctx: EffectContext): EffectResult {
+  // Return a champion from one zone (e.g., graveyard) to another (e.g., legend zone)
+  const fromZone = effect.from === 'GRAVEYARD' ? Zone.GRAVEYARD : Zone.FIELD;
+  const toZone = effect.to === 'LEGEND_ZONE' ? Zone.LEGEND_ZONE : Zone.FIELD;
+
+  // Find a champion card in the source zone
+  const player = ctx.boardState.players.find(p => p.id === ctx.sourceOwnerId);
+  if (!player) return emptyResult();
+
+  const championCards = Object.entries(ctx.boardState.cards).filter(([_id, card]) => {
+    if (card.ownerId !== ctx.sourceOwnerId) return false;
+    if (card.zone !== fromZone) return false;
+    const def = ctx.cardDefs.get(card.definitionId);
+    return def?.championName != null;
+  });
+
+  if (championCards.length === 0) {
+    return actionsResult([], [`Return champion: no champion found in ${effect.from}`]);
+  }
+
+  const entry = championCards[0]!;
+  const [cardId, card] = entry;
+  return actionsResult([{
+    type: 'MOVE_CARD', playerId: card.ownerId,
+    cardInstanceId: cardId,
+    toZone: { playerId: card.ownerId, zone: toZone },
+  }], [`Return champion from ${effect.from} to ${effect.to}`]);
+}
+
+function resolveCombatDamageLast(effect: CombatDamageLastEffect, ctx: EffectContext): EffectResult {
+  const targets = resolveTargets(effect.target, ctx);
+  const actions: ResolverAction[] = targets.map(targetId => ({
+    type: 'ADD_KEYWORD' as const,
+    playerId: ctx.sourceOwnerId,
+    cardInstanceId: targetId,
+    keyword: 'BACKLINE',
+  }));
+  return actionsResult(actions, [`Grant BACKLINE (deal combat damage last)`]);
+}
+
+function resolvePlayFromZone(effect: PlayFromZoneEffect, _ctx: EffectContext): EffectResult {
+  // Play a card from a non-standard zone (e.g., graveyard) to the field
+  return actionsResult([], [`Play from ${effect.fromZone}: ${effect.description}`]);
 }

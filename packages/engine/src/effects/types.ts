@@ -255,6 +255,14 @@ export type StructuredEffect =
   | RepeatEffect
   | ChooseEffect
   | ReplacementEffect
+  // ── Extended (card-specific, resolved to log or simple actions) ──
+  | FightEffect
+  | RevealTopEffect
+  | ReadyOrExhaustEffect
+  | ReturnChampionEffect
+  | CombatDamageLastEffect
+  | PlayFromZoneEffect
+  | LogOnlyEffect
   // ── Fallback ──
   | ManualEffect;
 
@@ -567,6 +575,81 @@ export interface ReplacementEffect {
   readonly condition: EffectCondition | null;
   /** What happens instead. */
   readonly instead: readonly StructuredEffect[];
+}
+
+// ── Extended (card-specific effect types) ──
+
+export interface FightEffect {
+  readonly type: 'FIGHT';
+  readonly target1: TargetSpec;
+  readonly target2: TargetSpec;
+}
+
+export interface RevealTopEffect {
+  readonly type: 'REVEAL_TOP';
+  readonly count: number;
+}
+
+export interface ReadyOrExhaustEffect {
+  readonly type: 'READY_OR_EXHAUST';
+  readonly target: TargetSpec;
+}
+
+export interface ReturnChampionEffect {
+  readonly type: 'RETURN_CHAMPION';
+  readonly from: string;
+  readonly to: string;
+  readonly condition: EffectCondition | null;
+}
+
+export interface CombatDamageLastEffect {
+  readonly type: 'COMBAT_DAMAGE_LAST';
+  readonly target: TargetSpec;
+}
+
+export interface PlayFromZoneEffect {
+  readonly type: 'PLAY_FROM_ZONE';
+  readonly fromZone: string;
+  readonly payAdditionalCost: boolean;
+  readonly description: string;
+}
+
+/**
+ * Catch-all for card-specific effects that produce only a log message.
+ * Covers: RE_TRIGGER_CONQUER, MOVE_UNITS_TO_BF, WIN_CONDITION, SAVE_ALLY,
+ * SET_BOARD_FLAG, RESTRICTION, EXTRA_TURN, BANISH_SELF, CHANGE_OWNER,
+ * EXTRA_HIDDEN_SLOT, VARIABLE_DAMAGE, MASS_CHOOSE_AND_RECYCLE,
+ * SCORING_RESTRICTION, CONDITIONAL_SACRIFICE_GEAR, OPPONENT_CHOOSE_KILL,
+ * MARK_FOR_DEATH, PLAY_RESTRICTION, MASS_REVEAL_BANISH_PLAY,
+ * HAND_DISRUPTION, MOVE_SELF_WITH, COST_MODIFIER_AURA,
+ * VICTORY_SCORE_MODIFIER
+ */
+export interface LogOnlyEffect {
+  readonly type:
+    | 'RE_TRIGGER_CONQUER'
+    | 'MOVE_UNITS_TO_BF'
+    | 'WIN_CONDITION'
+    | 'SAVE_ALLY'
+    | 'SET_BOARD_FLAG'
+    | 'RESTRICTION'
+    | 'EXTRA_TURN'
+    | 'BANISH_SELF'
+    | 'CHANGE_OWNER'
+    | 'EXTRA_HIDDEN_SLOT'
+    | 'VARIABLE_DAMAGE'
+    | 'MASS_CHOOSE_AND_RECYCLE'
+    | 'SCORING_RESTRICTION'
+    | 'CONDITIONAL_SACRIFICE_GEAR'
+    | 'OPPONENT_CHOOSE_KILL'
+    | 'MARK_FOR_DEATH'
+    | 'PLAY_RESTRICTION'
+    | 'MASS_REVEAL_BANISH_PLAY'
+    | 'HAND_DISRUPTION'
+    | 'MOVE_SELF_WITH'
+    | 'COST_MODIFIER_AURA'
+    | 'VICTORY_SCORE_MODIFIER';
+  readonly description?: string;
+  readonly target?: TargetSpec;
 }
 
 // ── Fallback ──

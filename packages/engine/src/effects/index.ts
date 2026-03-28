@@ -16,6 +16,8 @@ export type {
   CreateUnitTokenEffect, CreateGearTokenEffect, CreateBattlefieldTokenEffect, AttachEquipmentEffect,
   AuraEffect, TransformEffect,
   SequenceEffect, ConditionalEffect, RepeatEffect, ChooseEffect, ChooseOption, ReplacementEffect,
+  FightEffect, RevealTopEffect, ReadyOrExhaustEffect, ReturnChampionEffect,
+  CombatDamageLastEffect, PlayFromZoneEffect, LogOnlyEffect,
   ManualEffect,
 } from './types.js';
 

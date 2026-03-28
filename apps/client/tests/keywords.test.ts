@@ -41,15 +41,14 @@ function applyCombatDamage(setup: ReturnType<typeof makeCombatState>) {
 // ════════════════════════════════════════════════════════════════════
 
 describe('Backline', () => {
-  it('Backline keyword does not grant Tank-like damage absorption', () => {
-    // Current combat only has Tank-first sorting. Backline is not implemented
-    // as a combat damage ordering modifier. Non-Tank units take damage in
-    // the order they appear (after all Tank units).
+  it('Backline keyword causes unit to take damage last', () => {
+    // Backline units are sorted last in damage order, so regular units
+    // absorb damage before Backline units do.
     const setup = makeCombatState({
       attackerUnits: [{ might: 4 }],
       defenderUnits: [
-        { might: 2, keywords: ['BACKLINE'] }, // non-Tank, takes damage in list order
-        { might: 3 },                          // also non-Tank
+        { might: 2, keywords: ['BACKLINE'] }, // Backline takes damage last
+        { might: 3 },                          // regular unit takes damage first
       ],
     });
     const { combatActions } = applyCombatDamage(setup);
@@ -58,15 +57,15 @@ describe('Backline', () => {
       a => setup.defenderCardIds.includes(a.cardInstanceId),
     );
 
-    // Without Tank sorting, damage flows in list order:
-    // First unit (Backline, 2 HP) takes 2 damage, second (3 HP) takes 2 damage
-    const backlineDmg = defDamages.find(a => a.cardInstanceId === setup.defenderCardIds[0]);
-    expect(backlineDmg).toBeDefined();
-    expect(backlineDmg.damage).toBe(2); // full HP of Backline unit
-
+    // Backline is sorted last, so damage flows to regular unit first:
+    // Regular (3 HP) takes 3 damage, Backline (2 HP) takes remaining 1 damage
     const regularDmg = defDamages.find(a => a.cardInstanceId === setup.defenderCardIds[1]);
     expect(regularDmg).toBeDefined();
-    expect(regularDmg.damage).toBe(2); // remaining 4 - 2 = 2
+    expect(regularDmg.damage).toBe(3); // full HP of regular unit
+
+    const backlineDmg = defDamages.find(a => a.cardInstanceId === setup.defenderCardIds[0]);
+    expect(backlineDmg).toBeDefined();
+    expect(backlineDmg.damage).toBe(1); // remaining 4 - 3 = 1
   });
 
   it('Backline with Tank ally: Tank absorbs first, Backline last', () => {

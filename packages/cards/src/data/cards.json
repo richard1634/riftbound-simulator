@@ -7537,8 +7537,8 @@
         "condition": null,
         "effects": [
           {
-            "type": "MANUAL",
-            "description": "gain 1 XP.)"
+            "type": "GAIN_XP",
+            "amount": 1
           }
         ],
         "text": "gain 1 XP.)"
@@ -9444,8 +9444,8 @@
         "condition": null,
         "effects": [
           {
-            "type": "MANUAL",
-            "description": "gain 1 XP."
+            "type": "GAIN_XP",
+            "amount": 1
           }
         ],
         "text": "gain 1 XP."
@@ -11066,8 +11066,15 @@
         "condition": null,
         "effects": [
           {
-            "type": "MANUAL",
-            "description": "I enter ready."
+            "type": "READY",
+            "target": {
+              "targetType": "SELF",
+              "location": "ANY",
+              "count": 0,
+              "upTo": false,
+              "scope": "SELF",
+              "filters": []
+            }
           }
         ],
         "text": "I enter ready."
@@ -15212,8 +15219,7 @@
         "condition": null,
         "effects": [
           {
-            "type": "MANUAL",
-            "description": "look at the top card of your Main Deck. You may recycle it.)"
+            "type": "VISION"
           }
         ],
         "text": "look at the top card of your Main Deck. You may recycle it.)"
@@ -15278,8 +15284,8 @@
         "condition": null,
         "effects": [
           {
-            "type": "MANUAL",
-            "description": "gain 1 XP.)"
+            "type": "GAIN_XP",
+            "amount": 1
           }
         ],
         "text": "gain 1 XP.)"
@@ -16470,8 +16476,8 @@
         "condition": null,
         "effects": [
           {
-            "type": "MANUAL",
-            "description": "gain 2 XP.)"
+            "type": "GAIN_XP",
+            "amount": 2
           }
         ],
         "text": "gain 2 XP.)"
@@ -17389,8 +17395,8 @@
         "condition": null,
         "effects": [
           {
-            "type": "MANUAL",
-            "description": "gain 2 XP."
+            "type": "GAIN_XP",
+            "amount": 2
           }
         ],
         "text": "gain 2 XP."
@@ -17404,8 +17410,8 @@
         "condition": null,
         "effects": [
           {
-            "type": "MANUAL",
-            "description": "gain 1 XP.)"
+            "type": "GAIN_XP",
+            "amount": 1
           }
         ],
         "text": "gain 1 XP.)"
@@ -19917,8 +19923,7 @@
         "condition": null,
         "effects": [
           {
-            "type": "MANUAL",
-            "description": "look at the top card of your Main Deck. You may recycle it.)"
+            "type": "VISION"
           }
         ],
         "text": "look at the top card of your Main Deck. You may recycle it.)"
@@ -20835,8 +20840,7 @@
         "condition": null,
         "effects": [
           {
-            "type": "MANUAL",
-            "description": "look at the top card of your Main Deck. You may recycle it.)"
+            "type": "VISION"
           }
         ],
         "text": "look at the top card of your Main Deck. You may recycle it.)"
@@ -20876,8 +20880,7 @@
         "condition": null,
         "effects": [
           {
-            "type": "MANUAL",
-            "description": "look at the top card of your Main Deck. You may recycle it.)"
+            "type": "VISION"
           }
         ],
         "text": "look at the top card of your Main Deck. You may recycle it.)"
@@ -20917,8 +20920,7 @@
         "condition": null,
         "effects": [
           {
-            "type": "MANUAL",
-            "description": "look at the top card of your Main Deck. You may recycle it.)"
+            "type": "VISION"
           }
         ],
         "text": "look at the top card of your Main Deck. You may recycle it.)"
@@ -21352,8 +21354,8 @@
         "condition": null,
         "effects": [
           {
-            "type": "MANUAL",
-            "description": "gain 1 XP.)"
+            "type": "GAIN_XP",
+            "amount": 1
           }
         ],
         "text": "gain 1 XP.)"
@@ -21461,8 +21463,8 @@
         "condition": null,
         "effects": [
           {
-            "type": "MANUAL",
-            "description": "gain 1 XP.)"
+            "type": "GAIN_XP",
+            "amount": 1
           }
         ],
         "text": "gain 1 XP.)"
@@ -24602,8 +24604,8 @@
         "condition": null,
         "effects": [
           {
-            "type": "MANUAL",
-            "description": "gain 2 XP.)"
+            "type": "GAIN_XP",
+            "amount": 2
           }
         ],
         "text": "gain 2 XP.)"
@@ -24720,8 +24722,8 @@
         "condition": null,
         "effects": [
           {
-            "type": "MANUAL",
-            "description": "gain 2 XP.)"
+            "type": "GAIN_XP",
+            "amount": 2
           }
         ],
         "text": "gain 2 XP.)"
@@ -25064,7 +25066,18 @@
     "artist": "Unknown",
     "championName": null,
     "isSignature": false,
-    "structuredAbilities": []
+    "structuredAbilities": [
+      {
+        "id": "vanilla",
+        "trigger": {
+          "kind": "ALWAYS"
+        },
+        "cost": null,
+        "condition": null,
+        "effects": [],
+        "text": ""
+      }
+    ]
   },
   {
     "id": "unl-126-219",
@@ -26061,8 +26074,8 @@
         "condition": null,
         "effects": [
           {
-            "type": "MANUAL",
-            "description": "gain 2 XP.)"
+            "type": "GAIN_XP",
+            "amount": 2
           }
         ],
         "text": "gain 2 XP.)"
@@ -26107,7 +26120,18 @@
     "artist": "Unknown",
     "championName": null,
     "isSignature": false,
-    "structuredAbilities": []
+    "structuredAbilities": [
+      {
+        "id": "vanilla",
+        "trigger": {
+          "kind": "ALWAYS"
+        },
+        "cost": null,
+        "condition": null,
+        "effects": [],
+        "text": ""
+      }
+    ]
   },
   {
     "id": "ogn-101-298",
@@ -26258,8 +26282,7 @@
         "condition": null,
         "effects": [
           {
-            "type": "MANUAL",
-            "description": "[Vision]"
+            "type": "VISION"
           }
         ],
         "text": "[Vision]"
@@ -26299,8 +26322,7 @@
         "condition": null,
         "effects": [
           {
-            "type": "MANUAL",
-            "description": "look at the top card of your Main Deck. You may recycle it.)"
+            "type": "VISION"
           }
         ],
         "text": "look at the top card of your Main Deck. You may recycle it.)"
@@ -26733,8 +26755,8 @@
         "condition": null,
         "effects": [
           {
-            "type": "MANUAL",
-            "description": "gain 1 XP."
+            "type": "GAIN_XP",
+            "amount": 1
           }
         ],
         "text": "gain 1 XP."
@@ -27821,31 +27843,11 @@
         "condition": null,
         "effects": [
           {
-            "type": "READY",
-            "target": {
-              "targetType": "FRIENDLY_UNIT",
-              "location": "ANY",
-              "count": 1,
-              "upTo": false,
-              "scope": null,
-              "filters": []
-            }
-          },
-          {
-            "type": "BUFF_MIGHT",
-            "target": {
-              "targetType": "FRIENDLY_UNIT",
-              "location": "ANY",
-              "count": 0,
-              "upTo": false,
-              "scope": "ALL_FRIENDLY",
-              "filters": []
-            },
-            "amount": 1,
-            "temporary": false
+            "type": "MANUAL",
+            "description": "For each friendly unit, you may spend its buff to ready it. Then buff all friendly units. (Each one that doesn't have a buff gets a +1 Might buff.)"
           }
         ],
-        "text": "[Action] (Play on your turn or in showdowns.)\nFor each friendly unit, you may spend its buff to ready it. Then buff all friendly units. (Each one that doesn't have a buff gets a +1 Might buff.)"
+        "text": "[Action] For each friendly unit, you may spend its buff to ready it. Then buff all friendly units. (Each one that doesn't have a buff gets a +1 Might buff.)"
       }
     ]
   },
@@ -28567,7 +28569,18 @@
     "artist": "Unknown",
     "championName": null,
     "isSignature": false,
-    "structuredAbilities": []
+    "structuredAbilities": [
+      {
+        "id": "vanilla",
+        "trigger": {
+          "kind": "ALWAYS"
+        },
+        "cost": null,
+        "condition": null,
+        "effects": [],
+        "text": ""
+      }
+    ]
   },
   {
     "id": "sfd-069-221",
@@ -30737,7 +30750,18 @@
     "artist": "Unknown",
     "championName": null,
     "isSignature": false,
-    "structuredAbilities": []
+    "structuredAbilities": [
+      {
+        "id": "vanilla",
+        "trigger": {
+          "kind": "ALWAYS"
+        },
+        "cost": null,
+        "condition": null,
+        "effects": [],
+        "text": ""
+      }
+    ]
   },
   {
     "id": "ogn-272-298",
@@ -30762,7 +30786,18 @@
     "artist": "Unknown",
     "championName": null,
     "isSignature": false,
-    "structuredAbilities": []
+    "structuredAbilities": [
+      {
+        "id": "vanilla",
+        "trigger": {
+          "kind": "ALWAYS"
+        },
+        "cost": null,
+        "condition": null,
+        "effects": [],
+        "text": ""
+      }
+    ]
   },
   {
     "id": "ogn-273-298",
@@ -30787,7 +30822,18 @@
     "artist": "Unknown",
     "championName": null,
     "isSignature": false,
-    "structuredAbilities": []
+    "structuredAbilities": [
+      {
+        "id": "vanilla",
+        "trigger": {
+          "kind": "ALWAYS"
+        },
+        "cost": null,
+        "condition": null,
+        "effects": [],
+        "text": ""
+      }
+    ]
   },
   {
     "id": "ogs-015-024",
@@ -33324,8 +33370,7 @@
         "condition": null,
         "effects": [
           {
-            "type": "MANUAL",
-            "description": "look at the top card of your Main Deck. You may recycle it.)"
+            "type": "VISION"
           }
         ],
         "text": "look at the top card of your Main Deck. You may recycle it.)"
@@ -35625,7 +35670,18 @@
     "artist": "Unknown",
     "championName": null,
     "isSignature": false,
-    "structuredAbilities": []
+    "structuredAbilities": [
+      {
+        "id": "vanilla",
+        "trigger": {
+          "kind": "ALWAYS"
+        },
+        "cost": null,
+        "condition": null,
+        "effects": [],
+        "text": ""
+      }
+    ]
   },
   {
     "id": "sfd-106-221",
@@ -38110,7 +38166,7 @@
         "condition": null,
         "effects": [
           {
-            "type": "READY",
+            "type": "ADD_BUFF",
             "target": {
               "targetType": "FRIENDLY_UNIT",
               "location": "ANY",
@@ -38119,22 +38175,9 @@
               "scope": null,
               "filters": []
             }
-          },
-          {
-            "type": "BUFF_MIGHT",
-            "target": {
-              "targetType": "FRIENDLY_UNIT",
-              "location": "ANY",
-              "count": 0,
-              "upTo": false,
-              "scope": "ALL_FRIENDLY",
-              "filters": []
-            },
-            "amount": 1,
-            "temporary": true
           }
         ],
-        "text": "[Hidden] (Hide now for  to react with later for .)\n[Action] (Play on your turn or in showdowns.)\nBuff a friendly unit. Buffs give an additional +1 Might to friendly units this turn. (To buff a unit, give it a +1 Might buff if it doesn't already have one.)"
+        "text": "[Hidden] [Action] Buff a friendly unit. (If it doesn't have a buff, it gets a +1 Might buff.) Buffs give an additional +1 Might to friendly units this turn."
       }
     ]
   },
@@ -41827,36 +41870,11 @@
         "condition": null,
         "effects": [
           {
-            "type": "DAMAGE",
-            "target": {
-              "targetType": "ENEMY_UNIT",
-              "location": "HERE",
-              "count": 0,
-              "upTo": false,
-              "scope": "ALL_ENEMY",
-              "filters": []
-            },
-            "amount": 2,
-            "splitAmong": false
-          },
-          {
-            "type": "STUN",
-            "target": {
-              "targetType": "ENEMY_UNIT",
-              "location": "HERE",
-              "count": 1,
-              "upTo": false,
-              "scope": null,
-              "filters": []
-            }
-          },
-          {
-            "type": "DRAW",
-            "count": 1,
-            "player": "CONTROLLER"
+            "type": "MANUAL",
+            "description": "Reveal the top rune of your rune deck, then recycle it. Based on its domain: BODY — Deal 2 to an enemy unit here and 1 to all other enemy units here. MIND — Draw 1. CHAOS — Stun an enemy unit."
           }
         ],
-        "text": "reveal the top rune of your rune deck, then recycle it. Do one of the following based on its domain: — Deal 2 to an enemy unit here and 1 to all other enemy units here. — Draw 1. — Stun an enemy unit."
+        "text": "Reveal the top rune of your rune deck, then recycle it. Based on its domain: BODY — Deal 2 to an enemy unit here and 1 to all other enemy units here. MIND — Draw 1. CHAOS — Stun an enemy unit."
       }
     ]
   },
@@ -42592,8 +42610,15 @@
         "condition": null,
         "effects": [
           {
-            "type": "MANUAL",
-            "description": "I enter ready."
+            "type": "READY",
+            "target": {
+              "targetType": "SELF",
+              "location": "ANY",
+              "count": 0,
+              "upTo": false,
+              "scope": "SELF",
+              "filters": []
+            }
           }
         ],
         "text": "I enter ready."
@@ -42710,7 +42735,18 @@
     "artist": "Unknown",
     "championName": null,
     "isSignature": false,
-    "structuredAbilities": []
+    "structuredAbilities": [
+      {
+        "id": "vanilla",
+        "trigger": {
+          "kind": "ALWAYS"
+        },
+        "cost": null,
+        "condition": null,
+        "effects": [],
+        "text": ""
+      }
+    ]
   },
   {
     "id": "unl-219-219",
