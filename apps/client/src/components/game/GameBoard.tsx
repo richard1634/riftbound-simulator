@@ -2586,6 +2586,47 @@ export function GameBoard() {
                       </div>
                       <div style={s.peekCardName}>{cDef?.name ?? '?'}</div>
                       <div style={s.peekCardMeta}>{cDef?.cardType} {cDef?.energyCost ? `(${cDef.energyCost}E)` : ''}</div>
+                      {/* Nocturne-style: "As you look at or reveal me, you may play me for N power" */}
+                      {cDef?.text && /look at or reveal me.*you may.*play me/i.test(cDef.text) && (
+                        <button style={{ ...s.peekDrawBtn, background: '#8e44ad', marginBottom: 4 }} onClick={() => {
+                          // Play from deck for reduced cost (just power, no energy)
+                          const owner = boardState.players.find(p => p.id === deckPeek.playerId);
+                          if (owner) {
+                            // Pay power cost: find and recycle a matching domain rune
+                            const cardDomains = cDef.domains ?? [];
+                            const matchingRune = owner.runePool.find(rid => {
+                              const r = boardState.cards[rid];
+                              if (!r || r.status !== 'READY') return false;
+                              const rDef = getCardDef(r.definitionId);
+                              return rDef?.domains?.some((d: string) => cardDomains.includes(d as any));
+                            });
+                            if (!matchingRune) {
+                              alert(`Need a ${cardDomains.join('/')} rune to pay power cost!`);
+                              return;
+                            }
+                            dispatchBoardAction({ type: 'RECYCLE_RUNE', playerId: deckPeek.playerId, runeInstanceId: matchingRune });
+                          }
+                          // Move from deck to field
+                          dispatchBoardAction({ type: 'MOVE_CARD', playerId: deckPeek.playerId, cardInstanceId: cardId,
+                            toZone: { playerId: deckPeek.playerId, zone: Zone.FIELD } });
+                          dispatchBoardAction({ type: 'TAP_CARD', playerId: deckPeek.playerId, cardInstanceId: cardId });
+                          // Remove from revealed and close if empty
+                          const remaining = deckPeek.revealed.filter(id => id !== cardId);
+                          gameLog(`Played ${cDef.name} from deck for 1 power!`);
+                          // Fire innate keywords + ETB
+                          const cardDefs = useGameStore.getState().cardDefs;
+                          if (hasStructuredAbilities(cardDefs, cDef.id, 'ALWAYS')) {
+                            const kwResult = resolveCardEffects({ boardState: useGameStore.getState().boardState!, cardDefs, sourceCardId: cardId, sourceOwnerId: deckPeek.playerId, triggerKind: 'ALWAYS' });
+                            for (const a of kwResult.actions) dispatchBoardAction(a);
+                          }
+                          if (hasStructuredAbilities(cardDefs, cDef.id, 'ETB')) {
+                            const etbResult = resolveCardEffects({ boardState: useGameStore.getState().boardState!, cardDefs, sourceCardId: cardId, sourceOwnerId: deckPeek.playerId, triggerKind: 'ETB' });
+                            handleEffectResult(etbResult, deckPeek.playerId, cardId, `ETB: ${cDef.name}`);
+                          }
+                          if (remaining.length === 0) setDeckPeek(null);
+                          else setDeckPeek(prev => prev ? { ...prev, revealed: remaining } : null);
+                        }}>Play for 1P</button>
+                      )}
                       <div style={s.peekCardActions}>
                         {deckPeek.mode === 'pick1' ? (
                           <button style={s.peekDrawBtn} onClick={() => {
