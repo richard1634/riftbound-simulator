@@ -13731,7 +13731,7 @@
     "might": 3,
     "keywords": [],
     "abilities": [],
-    "text": "When you play me, you may play a spell from your trash with Energy cost no more than , ignoring its Energy cost. Recycle that spell after you play it. (You must still pay its Power cost.)",
+    "text": "When you play me, you may play a spell from your trash with Energy cost no more than 3, ignoring its Energy cost. Recycle that spell after you play it. (You must still pay its Power cost.)",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/6d1c6615fb6ef5fb520a35b2ce76f8feee9167dc-744x1039.png",

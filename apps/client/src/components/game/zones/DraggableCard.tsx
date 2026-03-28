@@ -1,5 +1,5 @@
 import React from 'react';
-import { useDraggable } from '@dnd-kit/core';
+import { useDraggable, useDroppable } from '@dnd-kit/core';
 import type { FreePlayCardInstance } from '@riftbound/shared';
 import { Card } from '../cards/Card.js';
 import { useGameStore } from '../../../state/gameStore.js';
@@ -21,11 +21,22 @@ export function DraggableCard({ card, small, medium, tiny, hideImage }: Draggabl
   // During targeting, all cards are clickable (to select target).
   const isMyCard = card.ownerId === myId || !!onTargetSelect;
 
-  const { attributes, listeners, setNodeRef, transform, isDragging } = useDraggable({
+  const { attributes, listeners, setNodeRef: setDragRef, transform, isDragging } = useDraggable({
     id: card.instanceId,
     data: { card },
     disabled: !isMyCard,
   });
+
+  // Also make this card a drop target (for gear-on-unit equip)
+  const { setNodeRef: setDropRef } = useDroppable({
+    id: `card-drop-${card.instanceId}`,
+    data: { card },
+  });
+
+  const setNodeRef = (node: HTMLElement | null) => {
+    setDragRef(node);
+    setDropRef(node);
+  };
 
   const gameMode = useGameStore(s => s.gameMode);
   const handleClick = () => {

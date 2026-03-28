@@ -796,6 +796,38 @@ export function GameBoard() {
 
     const gameMode = useGameStore.getState().gameMode;
 
+    // Gear dragged onto a unit card → equip (attach)
+    if (overId.startsWith('card-drop-') && draggedCard) {
+      const targetCardId = overId.replace('card-drop-', '');
+      const targetCard = boardState.cards[targetCardId];
+      const dragDef = getCardDef(draggedCard.definitionId);
+      const targetDef = targetCard ? getCardDef(targetCard.definitionId) : null;
+
+      if (dragDef?.cardType === 'GEAR' && targetDef?.cardType === 'UNIT'
+          && targetCard && targetCard.ownerId === draggedCard.ownerId
+          && draggedCard.zone !== Zone.HAND) {
+        // Gear on field being attached to unit
+        const gearMight = dragDef.might ?? 0;
+        const gearKeywords: string[] = [];
+        if (dragDef.text) {
+          if (/\[Tank\]/i.test(dragDef.text)) gearKeywords.push('TANK');
+          if (/\[Deflect\]/i.test(dragDef.text)) gearKeywords.push('DEFLECT');
+          if (/\[Ganking\]/i.test(dragDef.text)) gearKeywords.push('GANKING');
+          const shieldMatch = dragDef.text.match(/\[Shield\s*(\d*)\]/i);
+          if (shieldMatch) gearKeywords.push(shieldMatch[1] ? `SHIELD ${shieldMatch[1]}` : 'SHIELD');
+          const assaultMatch = dragDef.text.match(/\[Assault\s*(\d*)\]/i);
+          if (assaultMatch) gearKeywords.push(assaultMatch[1] ? `ASSAULT ${assaultMatch[1]}` : 'ASSAULT');
+        }
+        dispatchBoardAction({
+          type: 'ATTACH_CARD', playerId: draggedCard.ownerId,
+          gearInstanceId: cardId, targetInstanceId: targetCardId,
+          mightBonus: gearMight, keywords: gearKeywords,
+        });
+        gameLog(`${dragDef.name} equipped to ${targetDef.name}`);
+        return;
+      }
+    }
+
     // In enforced mode, block non-spell plays during showdown or retreat
     // Exception: Ambush units and Quick-Draw gear can be played
     if (gameMode === 'enforced' && (boardState.showdown || boardState.retreat) && overId !== 'chain-zone') {
@@ -1427,13 +1459,11 @@ export function GameBoard() {
             const playFromTrashMatch = def.text.match(/play a (spell|gear|unit) from your trash/i);
             if (playFromTrashMatch && !trashMatch) {
               const cardType = playFromTrashMatch[1]!.toUpperCase();
-              // Parse "Energy cost no more than N" — count energy symbols (spaces) or use card's own cost as fallback
-              const costLimitMatch = def.text.match(/[Ee]nergy cost no more than(\s+)/);
-              const maxEnergyCost = costLimitMatch ? Math.max(1, costLimitMatch[1]?.length ?? def.energyCost) : undefined;
-              // If the limit is just 1 space (unreliable encoding), use the card's own energy cost as the limit
-              const effectiveLimit = (maxEnergyCost === 1 && def.energyCost > 1) ? def.energyCost : maxEnergyCost;
-              setGraveyardView({ playerId: cardOwnerId, filter: cardType, maxEnergyCost: effectiveLimit, selectMode: 'return-to-hand' });
-              gameLog(`ETB: ${def.name} — choose a ${playFromTrashMatch[1]} (cost ≤ ${effectiveLimit ?? '∞'}) from graveyard to play`);
+              // Parse "Energy cost no more than N" — try explicit number first, then count energy symbols
+              const explicitCostMatch = def.text.match(/[Ee]nergy cost no more than (\d+)/);
+              const maxEnergyCost = explicitCostMatch ? parseInt(explicitCostMatch[1]!, 10) : def.energyCost;
+              setGraveyardView({ playerId: cardOwnerId, filter: cardType, maxEnergyCost, selectMode: 'return-to-hand' });
+              gameLog(`ETB: ${def.name} — choose a ${playFromTrashMatch[1]} (cost ≤ ${maxEnergyCost}) from graveyard to play`);
             }
           }
 
