@@ -216,14 +216,39 @@ export function Card({ card, small, medium, tiny, hideImage, onClick, onDoubleCl
   const def = getCardDef(card.definitionId);
 
   if (!def || card.faceDown || hideImage) {
+    // Face-down cards on the field/base show a Reveal button (Hidden units)
+    const isOnField = card.faceDown && (card.zone === Zone.FIELD || card.zone === Zone.BASE);
     return (
       <div
-        style={{ ...cardStyles.base, ...(tiny ? cardStyles.tiny : small ? cardStyles.small : medium ? cardStyles.medium : {}), ...cardStyles.back, ...style }}
+        style={{ ...cardStyles.base, ...(tiny ? cardStyles.tiny : small ? cardStyles.small : medium ? cardStyles.medium : {}), ...cardStyles.back, ...style, position: 'relative' as const }}
         onClick={onClick}
         onDoubleClick={onDoubleClick}
         onContextMenu={onContextMenu}
       >
         <img src="https://cardgamer.com/wp-content/uploads/2025/06/riftbound-blue-cards-1024x576.jpg" alt="Card back" style={cardStyles.backImg} draggable={false} />
+        {isOnField && (
+          <button
+            style={{
+              position: 'absolute', bottom: 4, left: '50%', transform: 'translateX(-50%)',
+              padding: '2px 8px', fontSize: 10, fontWeight: 700,
+              background: '#e94560', color: 'white', border: 'none', borderRadius: 4, cursor: 'pointer',
+              zIndex: 10,
+            }}
+            onClick={(e) => {
+              e.stopPropagation();
+              const store = useGameStore.getState();
+              // Flip face-up
+              store.dispatchBoardAction({ type: 'FLIP_CARD', playerId: card.ownerId, cardInstanceId: card.instanceId, faceDown: false });
+              // Fire ETB on reveal (was skipped when played hidden)
+              const revealDef = store.getCardDef(card.definitionId);
+              if (revealDef?.text && (revealDef.cardType === 'UNIT' || revealDef.cardType === 'GEAR')) {
+                // Dynamic import would be circular — use event-based approach via store
+                // Set a flag that GameBoard picks up to fire ETB
+                useGameStore.setState({ pendingRevealETB: { cardId: card.instanceId, ownerId: card.ownerId } });
+              }
+            }}
+          >Reveal</button>
+        )}
       </div>
     );
   }

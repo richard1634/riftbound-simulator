@@ -40,6 +40,7 @@ export interface GameStore {
   botChainPassCounter: number;
   botSpellPlayed: { cardId: string; targets: string[]; ownerId: string } | null;
   cardsPlayedThisTurn: Record<string, number>; // playerId -> count of cards played from hand this turn
+  pendingRevealETB: { cardId: string; ownerId: string } | null;
   soloMode: 'bot' | 'manual';
   gameMode: 'enforced' | 'free';
   devMode: boolean;
@@ -125,6 +126,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
   botChainPassCounter: 0,
   botSpellPlayed: null,
   cardsPlayedThisTurn: {},
+  pendingRevealETB: null,
   soloMode: 'bot',
   gameMode: 'enforced',
   devMode: false,

@@ -208,11 +208,33 @@ export function GameBoard() {
       let remaining = result.remainingTargets;
       useGameStore.setState({
         onTargetSelect: (targetCardId: string) => {
-          remaining--;
           const freshState = useGameStore.getState().boardState!;
           const cardDefs = useGameStore.getState().cardDefs;
+
+          // Feature 6: Deflect — targeting an enemy unit with DEFLECT costs 1 extra energy
+          const targetCard = freshState.cards[targetCardId];
+          if (targetCard && targetCard.ownerId !== sourceOwnerId) {
+            const hasDeflect = targetCard.keywords.includes('DEFLECT') || targetCard.gearKeywords.includes('DEFLECT');
+            if (hasDeflect) {
+              const casterOwner = freshState.players.find(p => p.id === sourceOwnerId);
+              if (casterOwner) {
+                const readyRune = casterOwner.runePool.find(id => {
+                  const r = freshState.cards[id];
+                  return r && r.status === 'READY';
+                });
+                if (!readyRune) {
+                  alert('Target has Deflect! You need 1 extra ready rune to target it, but have none.');
+                  return;
+                }
+                dispatchBoardAction({ type: 'TAP_CARD', playerId: sourceOwnerId, cardInstanceId: readyRune });
+                gameLog(`Deflect: paid 1 extra energy to target ${cardName(targetCardId)}`);
+              }
+            }
+          }
+
+          remaining--;
           const targetResult = resolveCardEffects({
-            boardState: freshState, cardDefs,
+            boardState: useGameStore.getState().boardState!, cardDefs,
             sourceCardId, sourceOwnerId,
             triggerKind: 'CAST', selectedTargets: [targetCardId],
           });
@@ -384,6 +406,36 @@ export function GameBoard() {
     }
   }, [botChainPassCounter]);
 
+  // Feature 1 (cont.): React to pendingRevealETB from Card.tsx — fire ETB when a hidden card is revealed
+  const pendingRevealETB = useGameStore(s => s.pendingRevealETB);
+  React.useEffect(() => {
+    if (!pendingRevealETB || !boardState) return;
+    useGameStore.setState({ pendingRevealETB: null });
+    const { cardId: revealCardId, ownerId: revealOwnerId } = pendingRevealETB;
+    const revealCard = boardState.cards[revealCardId];
+    if (!revealCard) return;
+    const revealDef = getCardDef(revealCard.definitionId);
+    if (!revealDef) return;
+    const cardDefs = useGameStore.getState().cardDefs;
+    // Fire innate keywords if not already applied
+    if (hasStructuredAbilities(cardDefs, revealDef.id, 'ALWAYS')) {
+      const kwResult = resolveCardEffects({
+        boardState: useGameStore.getState().boardState!, cardDefs,
+        sourceCardId: revealCardId, sourceOwnerId: revealOwnerId, triggerKind: 'ALWAYS',
+      });
+      for (const action of kwResult.actions) dispatchBoardAction(action);
+    }
+    // Fire ETB on reveal
+    if (hasStructuredAbilities(cardDefs, revealDef.id, 'ETB')) {
+      const etbResult = resolveCardEffects({
+        boardState: useGameStore.getState().boardState!, cardDefs,
+        sourceCardId: revealCardId, sourceOwnerId: revealOwnerId, triggerKind: 'ETB',
+      });
+      handleEffectResult(etbResult, revealOwnerId, revealCardId, `ETB (Revealed): ${revealDef.name}`);
+    }
+    gameLog(`${revealDef.name} revealed! ETB triggers fire.`);
+  }, [pendingRevealETB]);
+
   // Auto-resolve showdown when human is winning and bot has already passed
   React.useEffect(() => {
     if (!boardState?.showdown) return;
@@ -503,6 +555,25 @@ export function GameBoard() {
               const winningPlayerId = conquestHappened ? sd.attackingPlayerId : sd.defendingPlayerId;
               for (const uid of winningSide) {
                 fireTrigger('ON_WIN_COMBAT', uid, winningPlayerId);
+              }
+
+              // Feature 7: Hunt XP — surviving units with [Hunt N] gain N XP after conquest/hold
+              const allSurvivors = [...survivingAttackers, ...survivingDefenders];
+              for (const uid of allSurvivors) {
+                const huntCard = afterState.cards[uid];
+                if (!huntCard) continue;
+                const huntDef = cardDefs.get(huntCard.definitionId);
+                if (!huntDef?.text) continue;
+                const huntMatch = huntDef.text.match(/\[Hunt(?:\s+(\d+))?\]/i);
+                if (huntMatch) {
+                  const huntN = huntMatch[1] ? parseInt(huntMatch[1], 10) : 1;
+                  const currentXP = huntCard.counters?.XP ?? 0;
+                  dispatchBoardAction({
+                    type: 'SET_COUNTER', playerId: huntCard.ownerId,
+                    cardInstanceId: uid, counterName: 'XP', value: currentXP + huntN,
+                  });
+                  gameLog(`  Hunt: ${huntDef.name} gains ${huntN} XP (now ${currentXP + huntN})`);
+                }
               }
             }
           }
@@ -722,8 +793,14 @@ export function GameBoard() {
     const gameMode = useGameStore.getState().gameMode;
 
     // In enforced mode, block non-spell plays during showdown or retreat
+    // Exception: Ambush units and Quick-Draw gear can be played
     if (gameMode === 'enforced' && (boardState.showdown || boardState.retreat) && overId !== 'chain-zone') {
-      return; // Only spells to chain allowed during showdown/retreat
+      const enfDragDef = draggedCard ? getCardDef(draggedCard.definitionId) : null;
+      const isAmbush = enfDragDef?.cardType === 'UNIT' && /\[Ambush\]/i.test(enfDragDef.text ?? '');
+      const isQuickDraw = enfDragDef?.cardType === 'GEAR' && /\[Quick-Draw\]/i.test(enfDragDef.text ?? '');
+      if (!isAmbush && !isQuickDraw) {
+        return; // Only spells to chain, Ambush units, or Quick-Draw gear allowed during showdown/retreat
+      }
     }
 
     // Helper: determine actual spell speed from card text (data spellSpeed field is unreliable)
@@ -734,7 +811,7 @@ export function GameBoard() {
       return 'REGULAR';
     };
 
-    // During showdown, only Reaction and Action spells can be played
+    // During showdown, only Reaction and Action spells can be played (plus Ambush units and Quick-Draw gear)
     if (boardState.showdown && boardState.showdown.phase !== 'RESOLVING' && draggedCard) {
       const priorityPlayerId = boardState.players[boardState.priorityPlayerIndex]?.id;
       if (draggedCard.ownerId !== priorityPlayerId) return;
@@ -751,8 +828,22 @@ export function GameBoard() {
           return;
         }
       }
+
+      // Feature 4: Ambush — allow UNIT with [Ambush] to be played directly to contested battlefield during showdown
+      const ambushDef = getCardDef(draggedCard.definitionId);
+      const targetZone = parseDropZoneId(overId);
+      if (ambushDef && ambushDef.cardType === 'UNIT' && /\[Ambush\]/i.test(ambushDef.text ?? '') && draggedCard.zone === Zone.HAND && targetZone?.battlefieldId) {
+        // Allow — will be handled in the normal play path below
+      }
+      // Feature 5: Quick-Draw — allow GEAR with [Quick-Draw] to be played during showdown
+      else if (ambushDef && ambushDef.cardType === 'GEAR' && /\[Quick-Draw\]/i.test(ambushDef.text ?? '') && draggedCard.zone === Zone.HAND && (targetZone?.zone === Zone.FIELD || targetZone?.zone === Zone.BASE)) {
+        // Allow — will be handled below
+      }
+      else if (overId !== 'chain-zone') {
+        return; // Block non-spell, non-Ambush, non-Quick-Draw plays during showdown
+      }
     }
-    // During retreat, only Reaction and Action spells
+    // During retreat, only Reaction and Action spells (plus Quick-Draw gear)
     else if (boardState.retreat && boardState.retreat.phase !== 'RESOLVING' && draggedCard) {
       const priorityPlayerId = boardState.players[boardState.priorityPlayerIndex]?.id;
       if (draggedCard.ownerId !== priorityPlayerId) return;
@@ -768,6 +859,15 @@ export function GameBoard() {
           alert('Only Reaction and Action spells can be played during a retreat!');
           return;
         }
+      }
+
+      // Feature 5: Quick-Draw gear during retreat
+      const qdDef = getCardDef(draggedCard.definitionId);
+      const qdTarget = parseDropZoneId(overId);
+      if (qdDef && qdDef.cardType === 'GEAR' && /\[Quick-Draw\]/i.test(qdDef.text ?? '') && draggedCard.zone === Zone.HAND && (qdTarget?.zone === Zone.FIELD || qdTarget?.zone === Zone.BASE)) {
+        // Allow
+      } else if (overId !== 'chain-zone') {
+        return; // Block non-spell, non-Quick-Draw plays during retreat
       }
     }
     // During chain (outside showdown), Reaction spells for responding player, Action+Reaction for active player
@@ -1199,6 +1299,77 @@ export function GameBoard() {
         });
       }
 
+      // Feature 1: Hidden — offer to play unit face-down when it has [Hidden]
+      let playedFaceDown = false;
+      if (isFromHand && def?.cardType === 'UNIT' && def.text && /\[Hidden\]/i.test(def.text)) {
+        if (confirm(`${def.name} has [Hidden]. Play it face-down?`)) {
+          dispatchBoardAction({ type: 'FLIP_CARD', playerId: cardOwnerId, cardInstanceId: cardId, faceDown: true });
+          playedFaceDown = true;
+          gameLog(`${def.name} played face-down (Hidden)`);
+        }
+      }
+
+      // Feature 2: Equip — gear with [Equip] enters targeting mode to attach to a friendly unit
+      if (isFromHand && def?.cardType === 'GEAR' && def.text && /\[Equip\]/i.test(def.text)) {
+        const gearId = cardId;
+        const gearDef = def;
+        // Parse might bonus from gear (e.g., might field or from text)
+        const gearMight = gearDef.might ?? 0;
+        // Parse keywords the gear grants
+        const gearKeywords = parseInnateKeywords(gearDef.text ?? '');
+        gameLog(`${gearDef.name} enters play — select a friendly unit to equip`);
+        setTargetingSpell(gearId);
+        useGameStore.setState({
+          onTargetSelect: (targetCardId: string) => {
+            const targetCard = useGameStore.getState().boardState?.cards[targetCardId];
+            if (!targetCard || targetCard.ownerId !== cardOwnerId) {
+              alert('Must equip to a friendly unit!');
+              return;
+            }
+            const targetDef = getCardDef(targetCard.definitionId);
+            if (!targetDef || targetDef.cardType !== 'UNIT') {
+              alert('Can only equip gear to a unit!');
+              return;
+            }
+            dispatchBoardAction({
+              type: 'ATTACH_CARD', playerId: cardOwnerId,
+              gearInstanceId: gearId, targetInstanceId: targetCardId,
+              mightBonus: gearMight, keywords: gearKeywords,
+            });
+            gameLog(`${gearDef.name} equipped to ${targetDef.name}`);
+            setTargetingSpell(null);
+            useGameStore.setState({ onTargetSelect: null });
+          },
+        });
+      }
+
+      // Feature 5 (Quick-Draw): gear with [Quick-Draw] played during showdown/retreat enters targeting to attach
+      if (isFromHand && def?.cardType === 'GEAR' && def.text && /\[Quick-Draw\]/i.test(def.text) && (boardState.showdown || boardState.retreat)) {
+        const qdGearId = cardId;
+        const qdGearDef = def;
+        const qdGearMight = qdGearDef.might ?? 0;
+        const qdGearKeywords = parseInnateKeywords(qdGearDef.text ?? '');
+        gameLog(`${qdGearDef.name} Quick-Draw! Select a friendly unit to equip`);
+        setTargetingSpell(qdGearId);
+        useGameStore.setState({
+          onTargetSelect: (targetCardId: string) => {
+            const targetCard = useGameStore.getState().boardState?.cards[targetCardId];
+            if (!targetCard || targetCard.ownerId !== cardOwnerId) {
+              alert('Must equip to a friendly unit!');
+              return;
+            }
+            dispatchBoardAction({
+              type: 'ATTACH_CARD', playerId: cardOwnerId,
+              gearInstanceId: qdGearId, targetInstanceId: targetCardId,
+              mightBonus: qdGearMight, keywords: qdGearKeywords,
+            });
+            gameLog(`${qdGearDef.name} Quick-Draw equipped to ${cardName(targetCardId)}`);
+            setTargetingSpell(null);
+            useGameStore.setState({ onTargetSelect: null });
+          },
+        });
+      }
+
       // Seal energy: when gear with [Add] is played, untap a matching rune
       if (def?.cardType === 'GEAR' && def.text && /\[Add\]/i.test(def.text)) {
         const gearDomains = def.domains ?? [];
@@ -1237,8 +1408,8 @@ export function GameBoard() {
           }
         }
 
-        // ── ETB triggers — only when played from hand ──
-        if (isFromHand) {
+        // ── ETB triggers — only when played from hand, skip if played face-down (Hidden) ──
+        if (isFromHand && !playedFaceDown) {
           try {
             const currentState = useGameStore.getState().boardState!;
 
@@ -1295,6 +1466,53 @@ export function GameBoard() {
                   mode: isPick1 ? 'pick1' : 'browse',
                 });
                 gameLog(`ETB: ${def.name} — look at top ${topCards.length} cards`);
+              }
+            }
+          }
+
+          // Feature 3: Weaponmaster — after ETB, check if unit has [Weaponmaster] to auto-equip unattached gear
+          if (def.cardType === 'UNIT' && def.text && /\[Weaponmaster\]/i.test(def.text)) {
+            const wmState = useGameStore.getState().boardState;
+            if (wmState) {
+              const wmOwner = wmState.players.find(p => p.id === cardOwnerId);
+              if (wmOwner) {
+                // Find unattached GEAR cards on field/base belonging to this player
+                const unattachedGear = [...wmOwner.field, ...wmOwner.base].filter(gId => {
+                  const gc = wmState.cards[gId];
+                  if (!gc || gc.ownerId !== cardOwnerId) return false;
+                  const gDef = getCardDef(gc.definitionId);
+                  if (!gDef || gDef.cardType !== 'GEAR') return false;
+                  return !gc.attachedTo; // not already attached
+                });
+                if (unattachedGear.length > 0) {
+                  const unitIdForWm = cardId;
+                  gameLog(`Weaponmaster: ${def.name} — select a gear to attach`);
+                  setTargetingSpell(unitIdForWm);
+                  useGameStore.setState({
+                    onTargetSelect: (gearTargetId: string) => {
+                      const gc = useGameStore.getState().boardState?.cards[gearTargetId];
+                      if (!gc || gc.ownerId !== cardOwnerId) {
+                        alert('Must select your own unattached gear!');
+                        return;
+                      }
+                      const gDef = getCardDef(gc.definitionId);
+                      if (!gDef || gDef.cardType !== 'GEAR') {
+                        alert('Must select a gear card!');
+                        return;
+                      }
+                      const wmMight = gDef.might ?? 0;
+                      const wmKw = parseInnateKeywords(gDef.text ?? '');
+                      dispatchBoardAction({
+                        type: 'ATTACH_CARD', playerId: cardOwnerId,
+                        gearInstanceId: gearTargetId, targetInstanceId: unitIdForWm,
+                        mightBonus: wmMight, keywords: wmKw,
+                      });
+                      gameLog(`Weaponmaster: ${gDef.name} equipped to ${def.name}`);
+                      setTargetingSpell(null);
+                      useGameStore.setState({ onTargetSelect: null });
+                    },
+                  });
+                }
               }
             }
           }
