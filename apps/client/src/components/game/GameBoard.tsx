@@ -2472,27 +2472,16 @@ export function GameBoard() {
                       <div style={s.peekCardActions}>
                         {deckPeek.mode === 'pick1' ? (
                           <button style={s.peekDrawBtn} onClick={() => {
-                            dispatchBoardAction({ type: 'DRAW_CARD', playerId: deckPeek.playerId, count: 1 });
-                            // Recycle the rest (they're still on top of deck after the draw, but we need to recycle from top)
-                            // The picked card was at index i in the revealed list. Cards above it were already drawn/recycled.
-                            // Actually: revealed cards are the top N of the deck in order. We draw the top card.
-                            // To "pick" card at index i: first recycle i cards, then draw 1, then recycle remaining.
-                            const remaining = deckPeek.revealed.filter(id => id !== cardId);
-                            // Move remaining to bottom of deck (recycle)
-                            for (const rId of remaining) {
-                              dispatchBoardAction({ type: 'MOVE_CARD', playerId: deckPeek.playerId, cardInstanceId: rId,
-                                toZone: { playerId: deckPeek.playerId, zone: Zone.HAND } });
-                            }
-                            // Now move them from hand to bottom of deck
-                            setTimeout(() => {
-                              for (const rId of remaining) {
-                                dispatchBoardAction({ type: 'MOVE_CARD', playerId: deckPeek.playerId, cardInstanceId: rId,
-                                  toZone: { playerId: deckPeek.playerId, zone: Zone.DECK } });
-                              }
-                            }, 50);
+                            // Move selected card directly to hand
                             dispatchBoardAction({ type: 'MOVE_CARD', playerId: deckPeek.playerId, cardInstanceId: cardId,
                               toZone: { playerId: deckPeek.playerId, zone: Zone.HAND } });
-                            gameLog(`Picked ${cDef?.name ?? '?'} from top ${deckPeek.revealed.length}, recycled the rest`);
+                            // Recycle all other revealed cards to bottom of deck
+                            const remaining = deckPeek.revealed.filter(id => id !== cardId);
+                            for (const rId of remaining) {
+                              dispatchBoardAction({ type: 'MOVE_CARD', playerId: deckPeek.playerId, cardInstanceId: rId,
+                                toZone: { playerId: deckPeek.playerId, zone: Zone.DECK } });
+                            }
+                            gameLog(`Picked ${cDef?.name ?? '?'}, recycled ${remaining.length} card(s)`);
                             setDeckPeek(null);
                           }}>Draw This</button>
                         ) : (
