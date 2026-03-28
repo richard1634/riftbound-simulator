@@ -1560,49 +1560,10 @@ export function GameBoard() {
   const isMyTurn = boardState.activePlayerIndex === playerIndex;
   const activeDragCard = activeDragId ? boardState.cards[activeDragId] : null;
 
-  // Compute which hand cards are playable (for dimming non-playable ones)
+  // All hand cards are always interactive — drag validation handles illegal plays
   const playableCardIds = React.useMemo(() => {
-    const all = new Set(myPlayer.hand);
-    const inShowdown = !!boardState.showdown && boardState.showdown.phase !== 'RESOLVING';
-    const inRetreat = !!boardState.retreat && boardState.retreat.phase !== 'RESOLVING';
-    const opponentChainActive = !isMyTurn && chainCards.length > 0;
-
-    // Helper: check spell speed from text (spellSpeed field is unreliable)
-    const isReaction = (d: any) => d?.text && /\[Reaction\]/i.test(d.text);
-    const isAction = (d: any) => d?.text && /\[Action\]/i.test(d.text);
-
-    // During showdown/retreat: Reaction + Action spells are playable (not regular spells)
-    if (inShowdown || inRetreat) {
-      const playable = new Set<string>();
-      for (const id of myPlayer.hand) {
-        const c = boardState.cards[id];
-        if (!c) continue;
-        const d = getCardDef(c.definitionId);
-        if (!d || d.cardType !== 'SPELL') continue;
-        if (isReaction(d) || isAction(d)) {
-          playable.add(id);
-        }
-      }
-      return playable;
-    }
-
-    // During opponent's turn when they've played spells: only Reaction spells
-    if (opponentChainActive) {
-      const playable = new Set<string>();
-      for (const id of myPlayer.hand) {
-        const c = boardState.cards[id];
-        if (!c) continue;
-        const d = getCardDef(c.definitionId);
-        if (!d) continue;
-        if (d.cardType === 'SPELL' && isReaction(d)) {
-          playable.add(id);
-        }
-      }
-      return playable;
-    }
-
-    return all; // all playable on your turn normally
-  }, [boardState.showdown?.phase, boardState.retreat?.phase, isMyTurn, chainCards.length, myPlayer.hand]);
+    return new Set(myPlayer.hand);
+  }, [myPlayer.hand]);
 
   // ── Battlefield Selection Phase ──
   if (boardState.phase === 'BATTLEFIELD_SELECT' && !boardState.battlefieldsChosen[playerIndex]) {
