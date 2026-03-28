@@ -2731,9 +2731,8 @@ function HandCard({ card, angle, rise, overlap, zIndex, dimmed }: {
         marginLeft: overlap,
         zIndex: hovered && !dimmed ? 100 : zIndex,
         position: 'relative',
-        filter: dimmed ? 'brightness(0.4) saturate(0.3)'
+        filter: dimmed ? 'brightness(0.6) saturate(0.5)'
           : hovered ? 'drop-shadow(0 8px 20px rgba(233,69,96,0.4))' : 'none',
-        pointerEvents: dimmed ? 'none' : 'auto',
       }}
     >
       <DraggableCard card={card} />
