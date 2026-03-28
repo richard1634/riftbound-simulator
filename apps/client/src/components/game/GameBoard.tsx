@@ -810,7 +810,7 @@ export function GameBoard() {
           alert(`Not enough runes! ${cardOwner.name} needs ${totalRuneCost} total (${spellDef.powerCost ?? 0} power), has ${readyRunes.length} ready runes.`);
           return;
         }
-        // Power cost: recycle domain-matching runes
+        // Power cost: tap seals first, then recycle domain-matching runes
         const spellPowerCost = spellDef.powerCost ?? 0;
         if (spellPowerCost > 0) {
           const spellDomains = spellDef.domains ?? [];
@@ -819,11 +819,30 @@ export function GameBoard() {
             const rDef = r ? getCardDef(r.definitionId) : null;
             return rDef?.domains?.some((d: string) => spellDomains.includes(d as any));
           });
-          if (matchingRunes.length < spellPowerCost) {
-            alert(`Not enough matching power runes! Need ${spellPowerCost} ${spellDomains.join('/')} rune(s).`);
+
+          // Find ready seals of matching domain
+          const spellMatchingSeals = [...cardOwner.field, ...cardOwner.base].filter(id => {
+            const g = boardState.cards[id];
+            if (!g || g.status !== 'READY') return false;
+            const gDef = getCardDef(g.definitionId);
+            if (!gDef || gDef.cardType !== 'GEAR') return false;
+            if (!/\[Add\]/i.test(gDef.text ?? '')) return false;
+            return gDef.domains?.some((d: string) => spellDomains.includes(d as any));
+          });
+
+          if (matchingRunes.length + spellMatchingSeals.length < spellPowerCost) {
+            alert(`Not enough matching power sources! Need ${spellPowerCost} ${spellDomains.join('/')} rune(s) or seal(s).`);
             return;
           }
-          for (let i = 0; i < spellPowerCost; i++) {
+
+          // Prefer seals over runes
+          let spellPowerRemaining = spellPowerCost;
+          for (const sealId of spellMatchingSeals) {
+            if (spellPowerRemaining <= 0) break;
+            dispatchBoardAction({ type: 'TAP_CARD', playerId: card.ownerId, cardInstanceId: sealId });
+            spellPowerRemaining--;
+          }
+          for (let i = 0; i < spellPowerRemaining && i < matchingRunes.length; i++) {
             dispatchBoardAction({ type: 'RECYCLE_RUNE', playerId: card.ownerId, runeInstanceId: matchingRunes[i]! });
           }
         }
@@ -1038,7 +1057,7 @@ export function GameBoard() {
         return;
       }
 
-      // Power cost: need to recycle runes matching the card's domain
+      // Power cost: need to recycle runes OR tap seals matching the card's domain
       if (effectivePowerCost > 0) {
         const cardDomains = def.domains ?? [];
         const matchingRunes = readyRunes.filter(id => {
@@ -1047,30 +1066,50 @@ export function GameBoard() {
           return rDef?.domains?.some((d: string) => cardDomains.includes(d as any));
         });
 
-        if (matchingRunes.length < def.powerCost) {
-          alert(`Not enough matching power runes! Need ${def.powerCost} ${cardDomains.join('/')} rune(s), have ${matchingRunes.length}.`);
+        // Also find ready seals (gear with [Add]) of matching domain as power sources
+        const matchingSeals = [...cardOwner.field, ...cardOwner.base].filter(id => {
+          const g = boardState.cards[id];
+          if (!g || g.status !== 'READY' || g.instanceId === cardId) return false;
+          const gDef = getCardDef(g.definitionId);
+          if (!gDef || gDef.cardType !== 'GEAR') return false;
+          if (!/\[Add\]/i.test(gDef.text ?? '')) return false;
+          return gDef.domains?.some((d: string) => cardDomains.includes(d as any));
+        });
+
+        const totalPowerSources = matchingRunes.length + matchingSeals.length;
+        if (totalPowerSources < def.powerCost) {
+          alert(`Not enough matching power sources! Need ${def.powerCost} ${cardDomains.join('/')} rune(s) or seal(s), have ${totalPowerSources}.`);
           return;
         }
 
-        // If exactly enough matching runes, or all same domain, auto-recycle them
-        const distinctDomains = new Set(matchingRunes.map(id => {
-          const r = boardState.cards[id];
-          const rDef = r ? getCardDef(r.definitionId) : null;
-          return rDef?.domains?.[0] ?? '';
-        }));
-        if (matchingRunes.length <= def.powerCost || distinctDomains.size <= 1) {
-          // Auto-recycle first N matching runes
-          for (let i = 0; i < def.powerCost && i < matchingRunes.length; i++) {
-            dispatchBoardAction({ type: 'RECYCLE_RUNE', playerId: card!.ownerId, runeInstanceId: matchingRunes[i]! });
+        // Prefer tapping seals over recycling runes (seals are reusable next turn)
+        let powerRemaining = def.powerCost;
+        for (const sealId of matchingSeals) {
+          if (powerRemaining <= 0) break;
+          dispatchBoardAction({ type: 'TAP_CARD', playerId: card!.ownerId, cardInstanceId: sealId });
+          const sealDef = getCardDef(boardState.cards[sealId]?.definitionId ?? '');
+          gameLog(`🔒 ${sealDef?.name ?? 'Seal'} tapped for power`);
+          powerRemaining--;
+        }
+
+        // Recycle runes for any remaining power cost
+        if (powerRemaining > 0) {
+          const distinctDomains = new Set(matchingRunes.map(id => {
+            const r = boardState.cards[id];
+            const rDef = r ? getCardDef(r.definitionId) : null;
+            return rDef?.domains?.[0] ?? '';
+          }));
+          if (matchingRunes.length <= powerRemaining || distinctDomains.size <= 1) {
+            for (let i = 0; i < powerRemaining && i < matchingRunes.length; i++) {
+              dispatchBoardAction({ type: 'RECYCLE_RUNE', playerId: card!.ownerId, runeInstanceId: matchingRunes[i]! });
+            }
+          } else {
+            setPendingPowerPlay({
+              cardId, target, powerNeeded: powerRemaining,
+              powerDomain: cardDomains.join('/'), cardOwnerId: card!.ownerId, selectedRuneIds: [],
+            });
+            return;
           }
-        } else {
-          // Multiple choices across different domains — prompt player to select which rune(s) to recycle
-          // Store pending play and show rune selection UI
-          setPendingPowerPlay({
-            cardId, target, powerNeeded: def.powerCost,
-            powerDomain: cardDomains.join('/'), cardOwnerId: card!.ownerId, selectedRuneIds: [],
-          });
-          return; // Don't play card yet — wait for rune selection
         }
       }
 
