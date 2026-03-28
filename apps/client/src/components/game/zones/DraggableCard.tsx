@@ -14,26 +14,12 @@ interface DraggableCardProps {
 
 export function DraggableCard({ card, small, medium, tiny, hideImage }: DraggableCardProps) {
   const { openContextMenu, dispatchBoardAction, boardState, playerIndex } = useGameStore();
-  const devMode = useGameStore(s => s.devMode);
   const onTargetSelect = useGameStore(s => s.onTargetSelect);
-  const chainPriorityPlayerId = useGameStore(s => s.chainPriorityPlayerId);
   const myId = boardState?.players[playerIndex]?.id;
 
-  // Determine who can interact right now
-  let canInteract = card.ownerId === myId;
-  if (devMode && boardState) {
-    if (chainPriorityPlayerId) {
-      // During chain, only priority player's cards are interactive
-      canInteract = card.ownerId === chainPriorityPlayerId;
-    } else {
-      // Normal turn, only active player's cards
-      const activeId = boardState.players[boardState.activePlayerIndex]?.id;
-      canInteract = card.ownerId === activeId;
-    }
-  }
-  // During targeting, allow clicking any card (to select target)
-  if (onTargetSelect) canInteract = true;
-  const isMyCard = canInteract;
+  // Your own cards are ALWAYS draggable. Drag validation in handleDragEnd handles legality.
+  // During targeting, all cards are clickable (to select target).
+  const isMyCard = card.ownerId === myId || !!onTargetSelect;
 
   const { attributes, listeners, setNodeRef, transform, isDragging } = useDraggable({
     id: card.instanceId,
