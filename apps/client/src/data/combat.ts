@@ -30,15 +30,19 @@ export function resolveCombat(
   const attackerDamage = getBattlefieldMight(boardState, battlefieldId, attackingPlayerId, cardDefs, true);
   const defenderDamage = getBattlefieldMight(boardState, battlefieldId, defendingPlayerId, cardDefs, false);
 
-  // Sort helper: Tank units take damage first
+  // Sort helper: Tank units take damage first, Backline units take damage last
   const sortByTank = (a: string, b: string) => {
     const cardA = boardState.cards[a];
     const cardB = boardState.cards[b];
-    const aIsTank = cardA && ([...cardA.keywords, ...cardA.gearKeywords].some(k => k === 'TANK'));
-    const bIsTank = cardB && ([...cardB.keywords, ...cardB.gearKeywords].some(k => k === 'TANK'));
-    if (aIsTank && !bIsTank) return -1;
-    if (!aIsTank && bIsTank) return 1;
-    return 0;
+    const kw = (c: typeof cardA) => c ? [...c.keywords, ...c.gearKeywords] : [];
+    const aIsTank = kw(cardA).some(k => k === 'TANK');
+    const bIsTank = kw(cardB).some(k => k === 'TANK');
+    const aIsBackline = kw(cardA).some(k => k === 'BACKLINE');
+    const bIsBackline = kw(cardB).some(k => k === 'BACKLINE');
+    // Tank: -1 (first), Backline: 1 (last), Normal: 0
+    const priorityA = aIsTank ? -1 : aIsBackline ? 1 : 0;
+    const priorityB = bIsTank ? -1 : bIsBackline ? 1 : 0;
+    return priorityA - priorityB;
   };
 
   // Helper: get a unit's HP (base might + modifiers + Shield when defending)
