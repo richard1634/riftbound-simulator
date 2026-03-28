@@ -76,6 +76,17 @@ export function GameBoard() {
   const [chainPriority, setChainPriorityRaw] = React.useState<number>(0);
   const [consecutivePasses, setConsecutivePasses] = React.useState(0);
 
+  // Repeat prompt state — shown after a [Repeat] spell resolves
+  const [repeatPrompt, setRepeatPrompt] = React.useState<{
+    spellDefId: string;
+    spellName: string;
+    ownerId: string;
+    energyCost: number;
+    powerCost: number;
+    targets: string[];
+    triggerKind: string;
+  } | null>(null);
+
   // Deck peek & graveyard viewer state
   const [deckPeek, setDeckPeek] = React.useState<{
     playerId: string;
@@ -1552,6 +1563,30 @@ export function GameBoard() {
       // Normal spell: effects already applied eagerly, just remove from chain
       gameLog(`✅ ${cardName(topEntry.cardId)} resolves`);
       setChainCards(prev => prev.slice(0, -1));
+
+      // Check for [Repeat] — offer to pay cost again to repeat the effect
+      if (spellDef?.text && /\[Repeat\]/i.test(spellDef.text)) {
+        const owner = boardState.players.find(p => p.id === topEntry.ownerId);
+        if (owner) {
+          const readyRunes = owner.runePool.filter(id => {
+            const r = boardState.cards[id];
+            return r && r.status === 'READY';
+          });
+          // Can afford to repeat if enough runes
+          const totalCost = spellDef.energyCost ?? 0;
+          if (readyRunes.length >= totalCost) {
+            setRepeatPrompt({
+              spellDefId: spellDef.id,
+              spellName: spellDef.name,
+              ownerId: topEntry.ownerId,
+              energyCost: totalCost,
+              powerCost: spellDef.powerCost ?? 0,
+              targets: topEntry.targets,
+              triggerKind: 'CAST',
+            });
+          }
+        }
+      }
     }
 
     setTargetArrow(null);
@@ -2265,6 +2300,97 @@ export function GameBoard() {
                     })}
                   </div>
                   <button style={s.targetCancelBtn} onClick={() => setPendingPowerPlay(null)}>Cancel</button>
+                </div>
+              </div>
+            );
+          })()}
+
+          {/* Repeat prompt overlay */}
+          {repeatPrompt && (() => {
+            const rp = repeatPrompt;
+            return (
+              <div style={s.runeSelectOverlay}>
+                <div style={s.runeSelectPrompt}>
+                  <div style={s.runeSelectTitle}>Repeat {rp.spellName}?</div>
+                  <div style={{ color: '#aaa', fontSize: 13, margin: '8px 0' }}>
+                    Pay {rp.energyCost} energy{rp.powerCost > 0 ? ` + ${rp.powerCost} power` : ''} to repeat the effect.
+                  </div>
+                  <div style={{ display: 'flex', gap: 10, justifyContent: 'center' }}>
+                    <button style={{ ...s.peekDrawBtn, padding: '8px 20px', fontSize: 14 }} onClick={() => {
+                      // Pay the cost
+                      const currentState = useGameStore.getState().boardState;
+                      if (!currentState) { setRepeatPrompt(null); return; }
+                      const owner = currentState.players.find(p => p.id === rp.ownerId);
+                      if (!owner) { setRepeatPrompt(null); return; }
+
+                      const readyRunes = owner.runePool.filter(id => {
+                        const r = currentState.cards[id];
+                        return r && r.status === 'READY';
+                      });
+
+                      // Pay power cost (recycle matching domain runes)
+                      const spellDef = getCardDef(rp.spellDefId);
+                      const spellDomains = spellDef?.domains ?? [];
+                      let runesUsed = 0;
+                      if (rp.powerCost > 0) {
+                        const matching = readyRunes.filter(id => {
+                          const r = currentState.cards[id];
+                          const rDef = r ? getCardDef(r.definitionId) : null;
+                          return rDef?.domains?.some((d: string) => spellDomains.includes(d as any));
+                        });
+                        for (let i = 0; i < rp.powerCost && i < matching.length; i++) {
+                          dispatchBoardAction({ type: 'RECYCLE_RUNE', playerId: rp.ownerId, runeInstanceId: matching[i]! });
+                          runesUsed++;
+                        }
+                      }
+
+                      // Pay energy cost (exhaust remaining runes)
+                      const energyOnly = Math.max(0, rp.energyCost - rp.powerCost);
+                      const remainingReady = owner.runePool.filter(id => {
+                        const r = useGameStore.getState().boardState?.cards[id];
+                        return r && r.status === 'READY';
+                      });
+                      for (let i = 0; i < energyOnly && i < remainingReady.length; i++) {
+                        dispatchBoardAction({ type: 'TAP_CARD', playerId: rp.ownerId, cardInstanceId: remainingReady[i]! });
+                      }
+
+                      // Re-resolve the spell effects
+                      const freshState = useGameStore.getState().boardState;
+                      if (freshState && spellDef) {
+                        const cardDefs = useGameStore.getState().cardDefs;
+                        // Find the spell card (it's in graveyard now)
+                        const spellCardEntry = Object.entries(freshState.cards).find(([, c]) =>
+                          c.definitionId === rp.spellDefId && c.ownerId === rp.ownerId
+                        );
+                        if (spellCardEntry) {
+                          const result = resolveCardEffects({
+                            boardState: freshState, cardDefs,
+                            sourceCardId: spellCardEntry[0], sourceOwnerId: rp.ownerId,
+                            triggerKind: 'CAST', selectedTargets: rp.targets,
+                          });
+                          for (const action of result.actions) dispatchBoardAction(action);
+                          if (result.log.length > 0) {
+                            gameLog(`🔁 Repeat ${rp.spellName}: ${result.log.join(', ')}`);
+                          }
+                        }
+                      }
+
+                      gameLog(`🔁 ${rp.spellName} repeated!`);
+                      // Check if can repeat again
+                      const afterState = useGameStore.getState().boardState;
+                      const afterOwner = afterState?.players.find(p => p.id === rp.ownerId);
+                      const afterReady = afterOwner?.runePool.filter(id => {
+                        const r = afterState?.cards[id];
+                        return r && r.status === 'READY';
+                      }) ?? [];
+                      if (afterReady.length >= rp.energyCost) {
+                        // Can repeat again — keep prompt open
+                      } else {
+                        setRepeatPrompt(null);
+                      }
+                    }}>Yes, Repeat ({rp.energyCost}E{rp.powerCost > 0 ? ` + ${rp.powerCost}P` : ''})</button>
+                    <button style={{ ...s.targetCancelBtn, padding: '8px 20px', fontSize: 14 }} onClick={() => setRepeatPrompt(null)}>No</button>
+                  </div>
                 </div>
               </div>
             );
