@@ -5,7 +5,10 @@ const PREVIEW_H = 448; // 320 * 1.4 aspect ratio
 
 export function CardPreview() {
   const { previewCardId, previewPosition, boardState, getCardDef } = useGameStore();
+  const activeDragId = useGameStore(s => s.activeDragId);
 
+  // Suppress preview while dragging a card
+  if (activeDragId) return null;
   if (!previewCardId || !previewPosition || !boardState) return null;
   const card = boardState.cards[previewCardId];
   if (!card) return null;

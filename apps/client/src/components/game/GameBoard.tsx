@@ -97,6 +97,7 @@ export function GameBoard() {
     powerCost: number;
     targets: string[];
     triggerKind: string;
+    discountSources: string[];
   } | null>(null);
 
   // Deck peek & graveyard viewer state
@@ -780,9 +781,11 @@ export function GameBoard() {
   const handleDragStart = useCallback((e: DragStartEvent) => {
     setActiveDragId(e.active.id as string);
     setPreviewCard(null); // dismiss preview during drag
+    useGameStore.setState({ activeDragId: e.active.id as string });
   }, [setPreviewCard]);
   const handleDragEnd = useCallback((event: DragEndEvent) => {
     setActiveDragId(null);
+    useGameStore.setState({ activeDragId: null });
     if (!boardState || !event.over) return;
     const cardId = event.active.id as string;
     const overId = event.over.id as string;
@@ -1447,6 +1450,14 @@ export function GameBoard() {
               setGraveyardView({ playerId: cardOwnerId, filter: cardType, selectMode: 'return-to-hand' });
               gameLog(`ETB: ${def.name} — choose a ${trashMatch[1]} from graveyard`);
             }
+
+            // "play a spell from your trash" ETB (Fizz, Trickster, etc.)
+            const playFromTrashMatch = def.text.match(/play a (spell|gear|unit) from your trash/i);
+            if (playFromTrashMatch && !trashMatch) {
+              const cardType = playFromTrashMatch[1]!.toUpperCase();
+              setGraveyardView({ playerId: cardOwnerId, filter: cardType, selectMode: 'return-to-hand' });
+              gameLog(`ETB: ${def.name} — choose a ${playFromTrashMatch[1]} from graveyard to play`);
+            }
           }
 
           // "Look at top N cards" ETB for units (e.g. Ivern, Ornn)
@@ -1583,6 +1594,7 @@ export function GameBoard() {
 
           // Check for repeat cost discounts (Ezreal Prodigy, Marai Spire)
           let repeatDiscount = 0;
+          const discountSources: string[] = [];
           if (freshState && freshOwner) {
             const cardDefs = useGameStore.getState().cardDefs;
             for (const [, fc] of Object.entries(freshState.cards)) {
@@ -1594,7 +1606,9 @@ export function GameBoard() {
                 if (ab.trigger.kind !== 'STATIC') continue;
                 for (const eff of ab.effects) {
                   if ((eff as any).type === 'COST_MODIFIER_AURA' && (eff as any).appliesTo === 'REPEAT_COSTS') {
-                    repeatDiscount += Math.abs((eff as any).amount ?? 1);
+                    const amt = Math.abs((eff as any).amount ?? 1);
+                    repeatDiscount += amt;
+                    discountSources.push(`${fcDef.name} (-${amt})`);
                   }
                 }
               }
@@ -1613,9 +1627,10 @@ export function GameBoard() {
               powerCost: repeatPowerCost,
               targets: topEntry.targets,
               triggerKind: 'CAST',
+              discountSources,
             });
             if (repeatDiscount > 0) {
-              gameLog(`  💎 Repeat cost reduced by ${repeatDiscount} (${spellDef.energyCost} → ${repeatEnergyCost})`);
+              gameLog(`  💎 Repeat cost reduced by ${repeatDiscount} (${spellDef.energyCost} → ${repeatEnergyCost}) from: ${discountSources.join(', ')}`);
             }
           }
         }
@@ -2356,6 +2371,11 @@ export function GameBoard() {
                   <div style={s.runeSelectTitle}>Repeat {rp.spellName}?</div>
                   <div style={{ color: '#aaa', fontSize: 13, margin: '8px 0' }}>
                     Pay {rp.energyCost} energy{rp.powerCost > 0 ? ` + ${rp.powerCost} power` : ''} to repeat the effect.
+                    {rp.discountSources.length > 0 && (
+                      <div style={{ fontSize: 11, color: '#2ecc71', marginTop: 4 }}>
+                        Discount from: {rp.discountSources.join(', ')}
+                      </div>
+                    )}
                   </div>
                   <div style={{ display: 'flex', gap: 10, justifyContent: 'center' }}>
                     <button style={{ ...s.peekDrawBtn, padding: '8px 20px', fontSize: 14 }} onClick={() => {

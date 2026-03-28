@@ -32,6 +32,7 @@ export interface GameStore {
   cardDefs: Map<string, CardDefinition>;
 
   // UI state
+  activeDragId: string | null;
   previewCardId: string | null;
   previewPosition: { x: number; y: number } | null;
   contextMenuCardId: string | null;
@@ -118,6 +119,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
   opponentConnected: false,
   boardState: null,
   cardDefs: cardDefsMap,
+  activeDragId: null,
   previewCardId: null,
   previewPosition: null,
   contextMenuCardId: null,
