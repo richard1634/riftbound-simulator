@@ -1692,13 +1692,21 @@ export function GameBoard() {
         setChainCards(prev => prev.filter(e => e.cardId !== topEntry.cardId));
       }
     } else {
-      // Normal spell: effects already applied eagerly, just remove from chain
+      // Normal spell: remove from chain first
       gameLog(`✅ ${cardName(topEntry.cardId)} resolves`);
       setChainCards(prev => prev.slice(0, -1));
 
-      // Also fire CAST trigger through structured engine for cards that have it
+      // Fire CAST trigger through structured engine (this is the primary resolution path)
       const cardDefs = useGameStore.getState().cardDefs;
-      if (spellDef && hasStructuredAbilities(cardDefs, spellDef.id, 'CAST')) {
+      const hasStructured = spellDef && hasStructuredAbilities(cardDefs, spellDef.id, 'CAST');
+
+      // Track if we need repeat prompt and deck peek (show repeat AFTER peek closes)
+      let showRepeat = false;
+      const repeatSpellDef = spellDef;
+      const repeatOwnerId = topEntry.ownerId;
+      const repeatTargets = topEntry.targets;
+
+      if (hasStructured) {
         const castResult = resolveCardEffects({
           boardState: useGameStore.getState().boardState!, cardDefs,
           sourceCardId: topEntry.cardId, sourceOwnerId: topEntry.ownerId,
@@ -1706,63 +1714,56 @@ export function GameBoard() {
         });
         for (const action of castResult.actions) dispatchBoardAction(action);
         if (castResult.log.length > 0) {
-          gameLog(`  CAST: ${spellDef.name} — ${castResult.log.join(', ')}`);
+          gameLog(`  CAST: ${spellDef!.name} — ${castResult.log.join(', ')}`);
         }
+
         // Handle pending UI from CAST
         if (castResult.pendingDiscard) {
           const pd = castResult.pendingDiscard;
-          const castDef = spellDef;
-          const afterActions = () => {
-            const drawEffect = castDef.structuredAbilities?.flatMap((a: any) =>
-              a.trigger.kind === 'CAST' ? a.effects : []
-            ).find((e: any) => e.type === 'DRAW');
-            if (drawEffect) {
-              dispatchBoardAction({ type: 'DRAW_CARD', playerId: topEntry.ownerId, count: (drawEffect as any).count ?? 1 });
-            }
-          };
           const ownerForDiscard = useGameStore.getState().boardState?.players.find(p => p.id === pd.playerId);
           if (ownerForDiscard && ownerForDiscard.hand.length > 0) {
-            setPendingDiscard({ playerId: pd.playerId, count: pd.count, selected: [], onComplete: afterActions });
-          } else {
-            afterActions();
+            setPendingDiscard({ playerId: pd.playerId, count: pd.count, selected: [], onComplete: () => {} });
           }
         }
-        if (castResult.pendingPredict) {
-          const ppred = castResult.pendingPredict;
-          const peekPlayer = useGameStore.getState().boardState?.players.find(p => p.id === ppred.playerId);
-          if (peekPlayer && peekPlayer.deck.length > 0) {
-            const topCards = peekPlayer.deck.slice(0, Math.min(ppred.peekCount, peekPlayer.deck.length));
-            setDeckPeek({ playerId: ppred.playerId, revealed: topCards, maxPeek: ppred.peekCount, mode: 'pick1' });
-          }
-        }
-        if (castResult.pendingVision) {
-          const pv = castResult.pendingVision;
-          const peekPlayer = useGameStore.getState().boardState?.players.find(p => p.id === pv.playerId);
-          if (peekPlayer && peekPlayer.deck.length > 0) {
-            const topCard = peekPlayer.deck[0]!;
-            setDeckPeek({ playerId: pv.playerId, revealed: [topCard], maxPeek: 1, mode: 'vision' });
+        if (castResult.pendingPredict || castResult.pendingVision) {
+          const pp = castResult.pendingPredict ?? castResult.pendingVision;
+          if (pp) {
+            const peekPlayer = useGameStore.getState().boardState?.players.find(p => p.id === pp.playerId);
+            if (peekPlayer && peekPlayer.deck.length > 0) {
+              const count = pp.peekCount;
+              const topCards = peekPlayer.deck.slice(0, Math.min(count, peekPlayer.deck.length));
+              const mode = castResult.pendingPredict ? 'pick1' as const : 'vision' as const;
+              setDeckPeek({ playerId: pp.playerId, revealed: topCards, maxPeek: count, mode });
+            }
           }
         }
       }
+      // NOTE: If spell has structured CAST, we skip the regex eager-apply effects
+      // since they were already applied. The structured engine handles it now.
 
-      // Check for [Repeat] — offer to pay cost again to repeat the effect
+      // Check for [Repeat] — but defer showing until deck peek closes
       if (spellDef?.text && /\[Repeat\]/i.test(spellDef.text)) {
-        const owner = boardState.players.find(p => p.id === topEntry.ownerId);
-        if (owner) {
-          const readyRunes = owner.runePool.filter(id => {
-            const r = boardState.cards[id];
+        showRepeat = true;
+      }
+
+      if (showRepeat && repeatSpellDef) {
+        // If a deck peek was opened, show repeat AFTER peek closes (via useEffect on deckPeek)
+        // If no deck peek, show repeat immediately
+        if (!deckPeek) {
+          const freshState = useGameStore.getState().boardState;
+          const freshOwner = freshState?.players.find(p => p.id === repeatOwnerId);
+          const freshReady = freshOwner?.runePool.filter(id => {
+            const r = freshState?.cards[id];
             return r && r.status === 'READY';
-          });
-          // Can afford to repeat if enough runes
-          const totalCost = spellDef.energyCost ?? 0;
-          if (readyRunes.length >= totalCost) {
+          }) ?? [];
+          if (freshReady.length >= (repeatSpellDef.energyCost ?? 0)) {
             setRepeatPrompt({
-              spellDefId: spellDef.id,
-              spellName: spellDef.name,
-              ownerId: topEntry.ownerId,
-              energyCost: totalCost,
-              powerCost: spellDef.powerCost ?? 0,
-              targets: topEntry.targets,
+              spellDefId: repeatSpellDef.id,
+              spellName: repeatSpellDef.name,
+              ownerId: repeatOwnerId,
+              energyCost: repeatSpellDef.energyCost ?? 0,
+              powerCost: repeatSpellDef.powerCost ?? 0,
+              targets: repeatTargets,
               triggerKind: 'CAST',
             });
           }
@@ -2586,8 +2587,8 @@ export function GameBoard() {
                       });
 
                       // Pay power cost (recycle matching domain runes)
-                      const spellDef = getCardDef(rp.spellDefId);
-                      const spellDomains = spellDef?.domains ?? [];
+                      const repeatDef = getCardDef(rp.spellDefId);
+                      const spellDomains = repeatDef?.domains ?? [];
                       let runesUsed = 0;
                       if (rp.powerCost > 0) {
                         const matching = readyRunes.filter(id => {
@@ -2611,40 +2612,46 @@ export function GameBoard() {
                         dispatchBoardAction({ type: 'TAP_CARD', playerId: rp.ownerId, cardInstanceId: remainingReady[i]! });
                       }
 
-                      // Re-resolve the spell effects
+                      // Re-resolve the spell effects through structured engine
                       const freshState = useGameStore.getState().boardState;
-                      if (freshState && spellDef) {
+                      const resolveDef = getCardDef(rp.spellDefId);
+                      if (freshState && resolveDef) {
                         const cardDefs = useGameStore.getState().cardDefs;
-                        // Find the spell card (it's in graveyard now)
                         const spellCardEntry = Object.entries(freshState.cards).find(([, c]) =>
                           c.definitionId === rp.spellDefId && c.ownerId === rp.ownerId
                         );
                         if (spellCardEntry) {
                           const result = resolveCardEffects({
-                            boardState: freshState, cardDefs,
+                            boardState: useGameStore.getState().boardState!, cardDefs,
                             sourceCardId: spellCardEntry[0], sourceOwnerId: rp.ownerId,
                             triggerKind: 'CAST', selectedTargets: rp.targets,
                           });
                           for (const action of result.actions) dispatchBoardAction(action);
-                          if (result.log.length > 0) {
-                            gameLog(`🔁 Repeat ${rp.spellName}: ${result.log.join(', ')}`);
+                          gameLog(`🔁 ${rp.spellName} repeated!`);
+
+                          // Handle pending UI (deck peek for Called Shot, etc.)
+                          if (result.pendingPredict || result.pendingVision) {
+                            const pp = result.pendingPredict ?? result.pendingVision;
+                            if (pp) {
+                              const peekPlayer = useGameStore.getState().boardState?.players.find(p => p.id === pp.playerId);
+                              if (peekPlayer && peekPlayer.deck.length > 0) {
+                                const topCards = peekPlayer.deck.slice(0, Math.min(pp.peekCount, peekPlayer.deck.length));
+                                setDeckPeek({ playerId: pp.playerId, revealed: topCards, maxPeek: pp.peekCount, mode: result.pendingPredict ? 'pick1' : 'vision' });
+                              }
+                            }
+                          }
+                          if (result.pendingDiscard) {
+                            const pd = result.pendingDiscard;
+                            const discardOwner = useGameStore.getState().boardState?.players.find(p => p.id === pd.playerId);
+                            if (discardOwner && discardOwner.hand.length > 0) {
+                              setPendingDiscard({ playerId: pd.playerId, count: pd.count, selected: [], onComplete: () => {} });
+                            }
                           }
                         }
                       }
 
-                      gameLog(`🔁 ${rp.spellName} repeated!`);
-                      // Check if can repeat again
-                      const afterState = useGameStore.getState().boardState;
-                      const afterOwner = afterState?.players.find(p => p.id === rp.ownerId);
-                      const afterReady = afterOwner?.runePool.filter(id => {
-                        const r = afterState?.cards[id];
-                        return r && r.status === 'READY';
-                      }) ?? [];
-                      if (afterReady.length >= rp.energyCost) {
-                        // Can repeat again — keep prompt open
-                      } else {
-                        setRepeatPrompt(null);
-                      }
+                      // Close repeat prompt — user can't repeat again until they finish the peek
+                      setRepeatPrompt(null);
                     }}>Yes, Repeat ({rp.energyCost}E{rp.powerCost > 0 ? ` + ${rp.powerCost}P` : ''})</button>
                     <button style={{ ...s.targetCancelBtn, padding: '8px 20px', fontSize: 14 }} onClick={() => setRepeatPrompt(null)}>No</button>
                   </div>
