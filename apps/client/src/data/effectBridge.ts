@@ -129,6 +129,10 @@ export function resolveCardEffects(opts: ResolveEffectOptions): ResolveEffectRes
         const parts = entry.split(':');
         pendingPredict = { playerId: parts[1]!, peekCount: parseInt(parts[2]!, 10) };
         allLog.push('Predict — pick 1 from top 3');
+      } else if (entry.startsWith('LOOK_TOP:')) {
+        const parts = entry.split(':');
+        pendingPredict = { playerId: parts[1]!, peekCount: parseInt(parts[2]!, 10) };
+        allLog.push(`Look at top ${parts[2]} — pick 1, recycle rest`);
       } else if (entry.startsWith('VISION:')) {
         const parts = entry.split(':');
         pendingVision = { playerId: parts[1]!, peekCount: parseInt(parts[2]!, 10) };

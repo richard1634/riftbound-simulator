@@ -6,7 +6,7 @@ import type {
   HealEffect, KillEffect, StunEffect, ExhaustEffect, ReadyEffect,
   BounceHandEffect, RecallBaseEffect, MoveEffect,
   DrawEffect, DiscardEffect, CounterEffect, BanishEffect,
-  PredictEffect, VisionEffect, CostModifierEffect,
+  PredictEffect, VisionEffect, LookTopEffect, CostModifierEffect,
   GrantKeywordEffect, RemoveKeywordEffect, AddStatusEffect, RemoveStatusEffect,
   AddBuffEffect, SpendBuffEffect,
   ChannelRuneEffect, ReadyRuneEffect, RecycleRuneEffect, GainXpEffect, ScoreEffect,
@@ -50,6 +50,7 @@ export function resolveEffect(effect: StructuredEffect, ctx: EffectContext): Eff
     case 'BANISH': return resolveBanish(effect, ctx);
     case 'PREDICT': return resolvePredict(effect, ctx);
     case 'VISION': return resolveVision(effect, ctx);
+    case 'LOOK_TOP': return resolveLookTop(effect, ctx);
     case 'REVEAL': return emptyResult(); // UI-driven
 
     // Keywords & status
@@ -410,6 +411,13 @@ function resolveVision(_effect: VisionEffect, ctx: EffectContext): EffectResult 
   // VISION: look at top 1 card of deck, may recycle it.
   // Signal the UI via a log marker that effectBridge/GameBoard can detect.
   return actionsResult([], [`VISION:${ctx.sourceOwnerId}:1`]);
+}
+
+function resolveLookTop(effect: LookTopEffect, ctx: EffectContext): EffectResult {
+  // LOOK_TOP: look at top N cards of deck, pick 1, recycle rest.
+  // Signal the UI via a log marker — same as PREDICT but with variable count.
+  const count = effect.count ?? 3;
+  return actionsResult([], [`LOOK_TOP:${ctx.sourceOwnerId}:${count}`]);
 }
 
 function resolveCostModifier(effect: CostModifierEffect, ctx: EffectContext): EffectResult {

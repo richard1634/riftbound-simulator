@@ -1116,11 +1116,11 @@ function parseEffectText(text: string, card: CardDef): any[] {
     effects.push({
       type: 'CONDITIONAL',
       condition: { kind: 'IS_STUNNED', target: 'CHOSEN' },
-      ifTrue: [{
+      then: [{
         type: 'KILL',
         target: { targetType: 'ENEMY_UNIT', location: 'ANY', count: 1, upTo: false, scope: null, filters: [] },
       }],
-      ifFalse: [{
+      else: [{
         type: 'STUN',
         target: { targetType: 'ENEMY_UNIT', location: 'ANY', count: 1, upTo: false, scope: null, filters: [] },
       }],

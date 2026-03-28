@@ -144,6 +144,31 @@ export function evaluateCondition(condition: EffectCondition, ctx: EffectContext
       return false;
     }
 
+    case 'FRIENDLY_UNIT_COUNT_HERE': {
+      const card = ctx.boardState.cards[ctx.sourceCardId];
+      if (!card || !card.battlefieldId) return false;
+      const bf = ctx.boardState.battlefields.find(b => b.id === card.battlefieldId);
+      if (!bf) return false;
+      const friendlyUnits = bf.units.filter(id =>
+        id !== ctx.sourceCardId && ctx.boardState.cards[id]?.ownerId === ctx.sourceOwnerId
+      );
+      const minimum = (condition as any).minimum ?? 2;
+      const includeSelf = (condition as any).includeSelf ?? true;
+      // If includeSelf, the minimum counts self too, so we check friendlyUnits + 1 >= minimum
+      // Otherwise just friendlyUnits >= minimum
+      const total = includeSelf ? friendlyUnits.length + 1 : friendlyUnits.length;
+      return total >= minimum;
+    }
+
+    case 'IS_ALONE_IN_COMBAT': {
+      const card = ctx.boardState.cards[ctx.sourceCardId];
+      if (!card || !card.battlefieldId) return false;
+      const bf = ctx.boardState.battlefields.find(b => b.id === card.battlefieldId);
+      if (!bf) return false;
+      const friendlyUnits = bf.units.filter(id => ctx.boardState.cards[id]?.ownerId === ctx.sourceOwnerId);
+      return friendlyUnits.length === 1;
+    }
+
     case 'CUSTOM':
       // Custom conditions need manual resolution
       return true;

@@ -1183,9 +1183,8 @@ describe('Section 3: Combat Cards — real card effects', () => {
       triggerKind: 'STATIC',
     });
 
-    // Condition evaluates to true (default for unknown kinds) — buff IS applied
-    // When FRIENDLY_UNIT_COUNT_HERE is implemented, this should change to expect 0
-    expect(result.actions.filter(a => a.type === 'SET_MIGHT_MODIFIER')).toHaveLength(1);
+    // FRIENDLY_UNIT_COUNT_HERE is now implemented — unit is alone, condition is false, no buff
+    expect(result.actions.filter(a => a.type === 'SET_MIGHT_MODIFIER')).toHaveLength(0);
   });
 
   it('27. Wielder of Water: STATIC buff +2 Might when alone in combat', () => {

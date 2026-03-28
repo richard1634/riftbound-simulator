@@ -94,8 +94,8 @@ describe('Group A: Simple parser patterns', () => {
     const cond = etb!.effects.find((e: any) => e.type === 'CONDITIONAL');
     expect(cond).toBeDefined();
     expect(cond.condition.kind).toBe('IS_STUNNED');
-    expect(cond.ifTrue[0].type).toBe('KILL');
-    expect(cond.ifFalse[0].type).toBe('STUN');
+    expect(cond.then[0].type).toBe('KILL');
+    expect(cond.else[0].type).toBe('STUN');
   });
 
   it('Wraith of Echoes: first time a friendly unit dies each turn, draw 1', () => {

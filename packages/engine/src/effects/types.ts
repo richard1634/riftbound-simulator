@@ -166,6 +166,8 @@ export type EffectCondition =
   | { readonly kind: 'TARGET_WOULD_DIE' }
   | { readonly kind: 'IS_MIGHTY' }                       // Source has 5+ Might
   | { readonly kind: 'IS_ALONE' }                        // No other friendly units at location
+  | { readonly kind: 'IS_ALONE_IN_COMBAT' }              // Only unit on its side at battlefield
+  | { readonly kind: 'FRIENDLY_UNIT_COUNT_HERE'; readonly minimum: number; readonly includeSelf: boolean }
   | { readonly kind: 'IS_BUFFED' }                       // Has a buff counter
   | { readonly kind: 'IS_STUNNED' }
   | { readonly kind: 'XP_GTE'; readonly threshold: number }
@@ -223,6 +225,7 @@ export type StructuredEffect =
   | BanishEffect
   | PredictEffect
   | VisionEffect
+  | LookTopEffect
   | RevealEffect
   // ── Keywords & status ──
   | GrantKeywordEffect
@@ -375,6 +378,16 @@ export interface PredictEffect {
 
 export interface VisionEffect {
   readonly type: 'VISION';
+}
+
+export interface LookTopEffect {
+  readonly type: 'LOOK_TOP';
+  /** How many cards to look at from the top of the deck. */
+  readonly count: number;
+  /** Whether the player may choose to recycle (optional peek). */
+  readonly mayRecycle: boolean;
+  /** Whether the player can reorder the remaining cards. */
+  readonly reorder: boolean;
 }
 
 export interface RevealEffect {
