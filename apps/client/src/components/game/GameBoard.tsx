@@ -111,7 +111,8 @@ export function GameBoard() {
     playerId: string;
     filter?: string; // optional cardType filter like 'SPELL', 'GEAR'
     maxEnergyCost?: number; // optional max energy cost filter
-    selectMode?: 'return-to-hand'; // if set, clicking a card returns it to hand
+    selectMode?: 'return-to-hand' | 'play-from-trash'; // clicking returns to hand or plays from trash
+    recycleAfterPlay?: boolean; // if true, recycle the card after playing it
   } | null>(null);
 
   // Combat damage assignment state
@@ -1455,15 +1456,18 @@ export function GameBoard() {
               gameLog(`ETB: ${def.name} — choose a ${trashMatch[1]} from graveyard`);
             }
 
-            // "play a spell from your trash" ETB (Fizz, Trickster, etc.)
+            // "play a spell/unit from your trash" ETB (Fizz, Soulgorger, etc.)
             const playFromTrashMatch = def.text.match(/play a (spell|gear|unit) from your trash/i);
             if (playFromTrashMatch && !trashMatch) {
               const cardType = playFromTrashMatch[1]!.toUpperCase();
-              // Parse "Energy cost no more than N" — try explicit number first, then count energy symbols
               const explicitCostMatch = def.text.match(/[Ee]nergy cost no more than (\d+)/);
-              const maxEnergyCost = explicitCostMatch ? parseInt(explicitCostMatch[1]!, 10) : def.energyCost;
-              setGraveyardView({ playerId: cardOwnerId, filter: cardType, maxEnergyCost, selectMode: 'return-to-hand' });
-              gameLog(`ETB: ${def.name} — choose a ${playFromTrashMatch[1]} (cost ≤ ${maxEnergyCost}) from graveyard to play`);
+              const maxEnergyCost = explicitCostMatch ? parseInt(explicitCostMatch[1]!, 10) : undefined;
+              const shouldRecycle = /[Rr]ecycle that (spell|card|unit|gear) after/i.test(def.text);
+              setGraveyardView({
+                playerId: cardOwnerId, filter: cardType, maxEnergyCost,
+                selectMode: 'play-from-trash', recycleAfterPlay: shouldRecycle,
+              });
+              gameLog(`ETB: ${def.name} — choose a ${playFromTrashMatch[1]}${maxEnergyCost != null ? ` (cost ≤ ${maxEnergyCost})` : ''} from graveyard to play`);
             }
           }
 
@@ -2716,7 +2720,53 @@ export function GameBoard() {
                       <img src={imgSrc(c.definitionId)} alt={cDef?.name ?? '?'} style={s.gyCardImg} />
                       <div style={s.gyCardName}>{cDef?.name ?? '?'}</div>
                       <div style={s.gyCardType}>{cDef?.cardType} {cDef?.energyCost ? `${cDef.energyCost}E` : ''}</div>
-                      {isMyGraveyard && (
+                      {isMyGraveyard && graveyardView.selectMode === 'play-from-trash' && (
+                        <button style={s.gyReturnBtn} onClick={() => {
+                          // Play the card: move to field (units/gear) or resolve as spell
+                          if (cDef?.cardType === 'SPELL') {
+                            // Move spell to graveyard (stays there) and resolve its CAST effects
+                            const cardDefs = useGameStore.getState().cardDefs;
+                            if (hasStructuredAbilities(cardDefs, cDef.id, 'CAST')) {
+                              const castResult = resolveCardEffects({
+                                boardState: useGameStore.getState().boardState!, cardDefs,
+                                sourceCardId: c.instanceId, sourceOwnerId: graveyardView.playerId,
+                                triggerKind: 'CAST',
+                              });
+                              handleEffectResult(castResult, graveyardView.playerId, c.instanceId, `Played ${cDef.name} from trash`);
+                            }
+                            gameLog(`Played ${cDef.name} from graveyard`);
+                          } else {
+                            // Unit/gear: move to field
+                            dispatchBoardAction({
+                              type: 'MOVE_CARD', playerId: graveyardView.playerId, cardInstanceId: c.instanceId,
+                              toZone: { playerId: graveyardView.playerId, zone: Zone.FIELD },
+                            });
+                            gameLog(`Played ${cDef?.name ?? '?'} from graveyard to field`);
+                          }
+                          // Recycle after play if specified (Fizz)
+                          if (graveyardView.recycleAfterPlay) {
+                            setTimeout(() => {
+                              dispatchBoardAction({
+                                type: 'MOVE_CARD', playerId: graveyardView.playerId, cardInstanceId: c.instanceId,
+                                toZone: { playerId: graveyardView.playerId, zone: Zone.DECK },
+                              });
+                              gameLog(`Recycled ${cDef?.name ?? '?'} after playing from trash`);
+                            }, 100);
+                          }
+                          setGraveyardView(null);
+                        }}>Play</button>
+                      )}
+                      {isMyGraveyard && graveyardView.selectMode === 'return-to-hand' && (
+                        <button style={s.gyReturnBtn} onClick={() => {
+                          dispatchBoardAction({
+                            type: 'MOVE_CARD', playerId: graveyardView.playerId, cardInstanceId: c.instanceId,
+                            toZone: { playerId: graveyardView.playerId, zone: Zone.HAND },
+                          });
+                          gameLog(`Returned ${cDef?.name ?? '?'} from graveyard to hand`);
+                          setGraveyardView(null);
+                        }}>To Hand</button>
+                      )}
+                      {isMyGraveyard && !graveyardView.selectMode && (
                         <button style={s.gyReturnBtn} onClick={() => {
                           dispatchBoardAction({
                             type: 'MOVE_CARD', playerId: graveyardView.playerId, cardInstanceId: c.instanceId,
