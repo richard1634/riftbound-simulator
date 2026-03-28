@@ -1028,6 +1028,9 @@ function parseEffectText(text: string, card: CardDef): any[] {
         const count = unitReadyMatch[1] ? parseInt(unitReadyMatch[1], 10) : 1;
         const filterName = unitReadyMatch[2]; // e.g., "Mech", "unit"
         const isUnit = /^units?$/i.test(filterName || '');
+        // Only use NAME_CONTAINS filter for known unit tribes, not random words like "it", "me", "your"
+        const knownTribes = new Set(['mech', 'bird', 'dragon', 'poro', 'recruit', 'spider', 'sprite', 'sand']);
+        const isKnownTribe = filterName && knownTribes.has(filterName.toLowerCase());
         effects.push({
           type: 'READY',
           target: {
@@ -1036,7 +1039,7 @@ function parseEffectText(text: string, card: CardDef): any[] {
             count,
             upTo,
             scope: null,
-            filters: (!isUnit && filterName) ? [{ kind: 'NAME_CONTAINS', value: filterName }] : [],
+            filters: (!isUnit && isKnownTribe) ? [{ kind: 'NAME_CONTAINS', value: filterName }] : [],
           },
         });
         readyHandled = true;
