@@ -110,6 +110,7 @@ export function GameBoard() {
   const [graveyardView, setGraveyardView] = React.useState<{
     playerId: string;
     filter?: string; // optional cardType filter like 'SPELL', 'GEAR'
+    maxEnergyCost?: number; // optional max energy cost filter
     selectMode?: 'return-to-hand'; // if set, clicking a card returns it to hand
   } | null>(null);
 
@@ -1312,38 +1313,9 @@ export function GameBoard() {
         }
       }
 
-      // Feature 2: Equip — gear with [Equip] enters targeting mode to attach to a friendly unit
+      // Feature 2: Equip — gear with [Equip] plays to field and can be equipped later via ability button on the card
       if (isFromHand && def?.cardType === 'GEAR' && def.text && /\[Equip\]/i.test(def.text)) {
-        const gearId = cardId;
-        const gearDef = def;
-        // Parse might bonus from gear (e.g., might field or from text)
-        const gearMight = gearDef.might ?? 0;
-        // Parse keywords the gear grants
-        const gearKeywords = parseInnateKeywords(gearDef.text ?? '');
-        gameLog(`${gearDef.name} enters play — select a friendly unit to equip`);
-        setTargetingSpell(gearId);
-        useGameStore.setState({
-          onTargetSelect: (targetCardId: string) => {
-            const targetCard = useGameStore.getState().boardState?.cards[targetCardId];
-            if (!targetCard || targetCard.ownerId !== cardOwnerId) {
-              alert('Must equip to a friendly unit!');
-              return;
-            }
-            const targetDef = getCardDef(targetCard.definitionId);
-            if (!targetDef || targetDef.cardType !== 'UNIT') {
-              alert('Can only equip gear to a unit!');
-              return;
-            }
-            dispatchBoardAction({
-              type: 'ATTACH_CARD', playerId: cardOwnerId,
-              gearInstanceId: gearId, targetInstanceId: targetCardId,
-              mightBonus: gearMight, keywords: gearKeywords,
-            });
-            gameLog(`${gearDef.name} equipped to ${targetDef.name}`);
-            setTargetingSpell(null);
-            useGameStore.setState({ onTargetSelect: null });
-          },
-        });
+        gameLog(`${def.name} enters play — use its Equip ability to attach to a unit`);
       }
 
       // Feature 5 (Quick-Draw): gear with [Quick-Draw] played during showdown/retreat enters targeting to attach
@@ -1455,8 +1427,13 @@ export function GameBoard() {
             const playFromTrashMatch = def.text.match(/play a (spell|gear|unit) from your trash/i);
             if (playFromTrashMatch && !trashMatch) {
               const cardType = playFromTrashMatch[1]!.toUpperCase();
-              setGraveyardView({ playerId: cardOwnerId, filter: cardType, selectMode: 'return-to-hand' });
-              gameLog(`ETB: ${def.name} — choose a ${playFromTrashMatch[1]} from graveyard to play`);
+              // Parse "Energy cost no more than N" — count energy symbols (spaces) or use card's own cost as fallback
+              const costLimitMatch = def.text.match(/[Ee]nergy cost no more than(\s+)/);
+              const maxEnergyCost = costLimitMatch ? Math.max(1, costLimitMatch[1]?.length ?? def.energyCost) : undefined;
+              // If the limit is just 1 space (unreliable encoding), use the card's own energy cost as the limit
+              const effectiveLimit = (maxEnergyCost === 1 && def.energyCost > 1) ? def.energyCost : maxEnergyCost;
+              setGraveyardView({ playerId: cardOwnerId, filter: cardType, maxEnergyCost: effectiveLimit, selectMode: 'return-to-hand' });
+              gameLog(`ETB: ${def.name} — choose a ${playFromTrashMatch[1]} (cost ≤ ${effectiveLimit ?? '∞'}) from graveyard to play`);
             }
           }
 
@@ -2670,9 +2647,13 @@ export function GameBoard() {
         if (!gvPlayer) return null;
         const isMyGraveyard = graveyardView.playerId === myPlayer.id;
         const gyCards = gvPlayer.graveyard.map(id => boardState.cards[id]).filter((c): c is NonNullable<typeof c> => !!c);
-        const filteredCards = graveyardView.filter
-          ? gyCards.filter(c => getCardDef(c.definitionId)?.cardType === graveyardView.filter)
-          : gyCards;
+        const filteredCards = gyCards.filter(c => {
+          const d = getCardDef(c.definitionId);
+          if (!d) return false;
+          if (graveyardView.filter && d.cardType !== graveyardView.filter) return false;
+          if (graveyardView.maxEnergyCost !== undefined && (d.energyCost ?? 0) > graveyardView.maxEnergyCost) return false;
+          return true;
+        });
         const imgSrc = (defId: string) => {
           const d = getCardDef(defId);
           return d?.imageUrl ? d.imageUrl + (d.imageUrl.includes('?') ? '&w=200' : '?w=200') : '';

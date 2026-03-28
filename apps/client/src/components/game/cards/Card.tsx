@@ -8,7 +8,7 @@ import { useGameStore } from '../../../state/gameStore.js';
 interface CardAbility {
   label: string;
   description: string;
-  type: 'ACCELERATE' | 'EXHAUST_ABILITY' | 'READY_ABILITY' | 'SEAL_TAP' | 'SPEND_XP';
+  type: 'ACCELERATE' | 'EXHAUST_ABILITY' | 'READY_ABILITY' | 'SEAL_TAP' | 'SPEND_XP' | 'EQUIP';
   /** For SEAL_TAP: which energy type to add */
   sealDomain?: string;
   /** For SPEND_XP: how much XP to spend */
@@ -45,6 +45,15 @@ function parseCardAbilities(text: string): CardAbility[] {
       description: `Spend ${xpCost} XP: ${desc}`,
       type: 'SPEND_XP',
       xpCost,
+    });
+  }
+
+  // Equip pattern: "[Equip]" on gear cards
+  if (/\[Equip\]/i.test(text)) {
+    abilities.push({
+      label: '🔧 Equip',
+      description: 'Attach this gear to a friendly unit',
+      type: 'EQUIP',
     });
   }
 
@@ -194,6 +203,46 @@ function handleAbilityClick(ability: CardAbility, card: any, def: CardDefinition
         dispatchBoardAction({ type: 'TAP_CARD', playerId: card.ownerId, cardInstanceId: card.instanceId });
       }
       console.log(`${def.name}: Spent ${cost} XP (${currentXp - cost} remaining) — ${ability.description}`);
+      break;
+    }
+    case 'EQUIP': {
+      // Enter targeting mode — player clicks a friendly unit to attach this gear
+      if (card.attachedTo) {
+        alert('This gear is already attached to a unit.');
+        return;
+      }
+      const gearMight = def.might ?? 0;
+      const gearKeywords: string[] = [];
+      if (def.text) {
+        if (/\[Tank\]/i.test(def.text)) gearKeywords.push('TANK');
+        if (/\[Deflect\]/i.test(def.text)) gearKeywords.push('DEFLECT');
+        if (/\[Ganking\]/i.test(def.text)) gearKeywords.push('GANKING');
+        const shieldMatch = def.text.match(/\[Shield\s*(\d*)\]/i);
+        if (shieldMatch) gearKeywords.push(shieldMatch[1] ? `SHIELD ${shieldMatch[1]}` : 'SHIELD');
+        const assaultMatch = def.text.match(/\[Assault\s*(\d*)\]/i);
+        if (assaultMatch) gearKeywords.push(assaultMatch[1] ? `ASSAULT ${assaultMatch[1]}` : 'ASSAULT');
+      }
+      useGameStore.setState({
+        onTargetSelect: (targetCardId: string) => {
+          const st = useGameStore.getState();
+          const target = st.boardState?.cards[targetCardId];
+          if (!target || target.ownerId !== card.ownerId) {
+            alert('Must equip to a friendly unit!');
+            return;
+          }
+          const tDef = st.getCardDef(target.definitionId);
+          if (!tDef || tDef.cardType !== 'UNIT') {
+            alert('Can only equip gear to a unit!');
+            return;
+          }
+          st.dispatchBoardAction({
+            type: 'ATTACH_CARD', playerId: card.ownerId,
+            gearInstanceId: card.instanceId, targetInstanceId: targetCardId,
+            mightBonus: gearMight, keywords: gearKeywords,
+          });
+          useGameStore.setState({ onTargetSelect: null });
+        },
+      });
       break;
     }
   }
