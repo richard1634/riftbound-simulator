@@ -363,11 +363,8 @@ export function executeBotAction(
             }
           }
 
-          // Signal ETB to chain — GameBoard adds it and gives human priority to react
-          // We use the unit's cardId as the "spell" on the chain (its ETB ability)
-          useGameStore.setState({
-            botSpellPlayed: { cardId: action.cardId, targets, ownerId: botPlayerId },
-          });
+          // ETB effects are applied directly by GameBoard when the unit enters play.
+          // Units do NOT go on the chain — only spells do.
         }
       }
       break;

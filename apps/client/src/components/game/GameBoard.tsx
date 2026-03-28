@@ -291,6 +291,10 @@ export function GameBoard() {
     useGameStore.setState({ botSpellPlayed: null });
 
     const { cardId, targets, ownerId } = botSpellPlayed;
+    const botCardDef = getCardDef(boardState.cards[cardId]?.definitionId ?? '');
+
+    // Only spell cards can go on the chain — reject units/gear
+    if (!botCardDef || botCardDef.cardType !== 'SPELL') return;
 
     // Add bot's spell to the chain — effects resolve when chain resolves, not eagerly
     const targetNames = targets.map(t => cardName(t)).join(', ');
