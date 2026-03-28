@@ -178,9 +178,9 @@ export function GameBoard() {
 
     // If there's a pending discard, defer ALL actions until after discard completes
     // This ensures "discard 1, then draw 1" happens in correct order
-    if (result.pendingDiscard) {
+    if (result.pendingDiscard && !pendingDiscard) {
       const pd = result.pendingDiscard;
-      const deferredActions = result.actions; // DRAW etc. — apply AFTER discard
+      const deferredActions = result.actions;
       const afterDiscard = () => {
         for (const action of deferredActions) dispatchBoardAction(action);
         if (result.log.length > 0) {
@@ -1239,7 +1239,7 @@ export function GameBoard() {
               }
 
               // Handle pending discard: defer ALL actions until after discard
-              if (result.pendingDiscard) {
+              if (result.pendingDiscard && !pendingDiscard) {
                 const pd = result.pendingDiscard;
                 const deferredActions = result.actions;
                 const afterDiscard = () => {
@@ -2244,7 +2244,10 @@ export function GameBoard() {
                           if (newSelected.length >= pd.count) {
                             setPendingDiscard(null);
                             pd.onComplete();
-                            // Fire ON_DISCARD globally so cards like Jinx react
+                            // Fire ON_DISCARD for each discarded card + globally for reactive cards (Jinx)
+                            for (const discardedId of newSelected) {
+                              fireTrigger('ON_DISCARD', discardedId, pd.playerId);
+                            }
                             fireGlobalTrigger('ON_DISCARD', pd.playerId);
                           } else {
                             setPendingDiscard({ ...pd, selected: newSelected });
