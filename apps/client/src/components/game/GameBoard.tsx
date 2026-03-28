@@ -1413,16 +1413,43 @@ export function GameBoard() {
             const r = freshState?.cards[id];
             return r && r.status === 'READY';
           }) ?? [];
-          if (freshReady.length >= (spellDef.energyCost ?? 0)) {
+
+          // Check for repeat cost discounts (Ezreal Prodigy, Marai Spire)
+          let repeatDiscount = 0;
+          if (freshState && freshOwner) {
+            const cardDefs = useGameStore.getState().cardDefs;
+            for (const [, fc] of Object.entries(freshState.cards)) {
+              if (fc.ownerId !== topEntry.ownerId) continue;
+              if (fc.zone !== Zone.FIELD && fc.zone !== Zone.BASE) continue;
+              const fcDef = cardDefs.get(fc.definitionId);
+              if (!fcDef?.structuredAbilities) continue;
+              for (const ab of fcDef.structuredAbilities) {
+                if (ab.trigger.kind !== 'STATIC') continue;
+                for (const eff of ab.effects) {
+                  if ((eff as any).type === 'COST_MODIFIER_AURA' && (eff as any).appliesTo === 'REPEAT_COSTS') {
+                    repeatDiscount += Math.abs((eff as any).amount ?? 1);
+                  }
+                }
+              }
+            }
+          }
+
+          const repeatEnergyCost = Math.max(0, (spellDef.energyCost ?? 0) - repeatDiscount);
+          const repeatPowerCost = Math.max(0, (spellDef.powerCost ?? 0) - repeatDiscount);
+
+          if (freshReady.length >= repeatEnergyCost) {
             setRepeatPrompt({
               spellDefId: spellDef.id,
               spellName: spellDef.name,
               ownerId: topEntry.ownerId,
-              energyCost: spellDef.energyCost ?? 0,
-              powerCost: spellDef.powerCost ?? 0,
+              energyCost: repeatEnergyCost,
+              powerCost: repeatPowerCost,
               targets: topEntry.targets,
               triggerKind: 'CAST',
             });
+            if (repeatDiscount > 0) {
+              gameLog(`  💎 Repeat cost reduced by ${repeatDiscount} (${spellDef.energyCost} → ${repeatEnergyCost})`);
+            }
           }
         }
       }

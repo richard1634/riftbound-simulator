@@ -12276,6 +12276,24 @@
           }
         ],
         "text": "discard 1, then draw 2."
+      },
+      {
+        "id": "static-repeat-discount",
+        "trigger": {
+          "kind": "STATIC"
+        },
+        "cost": null,
+        "condition": null,
+        "effects": [
+          {
+            "type": "COST_MODIFIER_AURA",
+            "scope": "CONTROLLER",
+            "appliesTo": "REPEAT_COSTS",
+            "amount": -1,
+            "description": "Optional additional costs you pay cost 1 less."
+          }
+        ],
+        "text": "Optional additional costs you pay cost 1 less."
       }
     ]
   },
@@ -12324,6 +12342,24 @@
           }
         ],
         "text": "discard 1, then draw 2."
+      },
+      {
+        "id": "static-repeat-discount",
+        "trigger": {
+          "kind": "STATIC"
+        },
+        "cost": null,
+        "condition": null,
+        "effects": [
+          {
+            "type": "COST_MODIFIER_AURA",
+            "scope": "CONTROLLER",
+            "appliesTo": "REPEAT_COSTS",
+            "amount": -1,
+            "description": "Optional additional costs you pay cost 1 less."
+          }
+        ],
+        "text": "Optional additional costs you pay cost 1 less."
       }
     ]
   },
@@ -24327,6 +24363,26 @@
           }
         ],
         "text": "friendly [Repeat] costs cost  less."
+      },
+      {
+        "id": "static-repeat-discount",
+        "trigger": {
+          "kind": "STATIC"
+        },
+        "cost": null,
+        "condition": {
+          "kind": "CONTROLS_BATTLEFIELD"
+        },
+        "effects": [
+          {
+            "type": "COST_MODIFIER_AURA",
+            "scope": "CONTROLLER",
+            "appliesTo": "REPEAT_COSTS",
+            "amount": -1,
+            "description": "Friendly [Repeat] costs cost 1 less."
+          }
+        ],
+        "text": "Friendly [Repeat] costs cost 1 less."
       }
     ]
   },
