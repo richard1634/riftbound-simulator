@@ -983,12 +983,7 @@
             "count": 1,
             "upTo": true,
             "scope": null,
-            "filters": [
-              {
-                "kind": "NAME_CONTAINS",
-                "value": "two"
-              }
-            ]
+            "filters": []
           }
         },
         {
@@ -1060,16 +1055,11 @@
             "count": 1,
             "upTo": false,
             "scope": null,
-            "filters": [
-              {
-                "kind": "NAME_CONTAINS",
-                "value": "attached"
-              }
-            ]
+            "filters": []
           }
         }
       ],
-      "text": "you may [Equip] one of your Equipment to me for  less, even if it's already attached.)"
+      "text": "you may [Equip] one of your Equipment to me for 1 less, even if it's already attached.)"
     }
   ],
   "unl-169-219": [
@@ -1268,10 +1258,10 @@
           "type": "PLAY_FROM_HAND",
           "cardFilter": "HAS_HIDDEN",
           "costReduction": true,
-          "description": "you may pay  to play a card with [Hidden] from your hand, ignoring its cost. If it’s a unit, play it here."
+          "description": "you may pay 1 to play a card with [Hidden] from your hand, ignoring its cost. If it’s a unit, play it here."
         }
       ],
-      "text": "you may pay  to play a card with [Hidden] from your hand, ignoring its cost. If it’s a unit, play it here."
+      "text": "you may pay 1 to play a card with [Hidden] from your hand, ignoring its cost. If it’s a unit, play it here."
     }
   ],
   "sfd-050a-221": [
@@ -1931,12 +1921,7 @@
             "count": 3,
             "upTo": false,
             "scope": null,
-            "filters": [
-              {
-                "kind": "NAME_CONTAINS",
-                "value": "Might"
-              }
-            ]
+            "filters": []
           }
         },
         {
@@ -1996,12 +1981,7 @@
             "count": 3,
             "upTo": false,
             "scope": null,
-            "filters": [
-              {
-                "kind": "NAME_CONTAINS",
-                "value": "Might"
-              }
-            ]
+            "filters": []
           }
         },
         {
@@ -2061,12 +2041,7 @@
             "count": 3,
             "upTo": false,
             "scope": null,
-            "filters": [
-              {
-                "kind": "NAME_CONTAINS",
-                "value": "Might"
-              }
-            ]
+            "filters": []
           }
         },
         {
@@ -2096,10 +2071,10 @@
           "reductionSource": {
             "kind": "CARDS_PLAYED_THIS_TURN"
           },
-          "description": "I cost  less for each card you've played this turn,"
+          "description": "I cost 1 less for each card you've played this turn,"
         }
       ],
-      "text": "I cost  less for each card you've played this turn,"
+      "text": "I cost 1 less for each card you've played this turn,"
     }
   ],
   "sfd-250-221": [
@@ -2140,12 +2115,7 @@
             "count": 1,
             "upTo": false,
             "scope": null,
-            "filters": [
-              {
-                "kind": "NAME_CONTAINS",
-                "value": "me"
-              }
-            ]
+            "filters": []
           }
         }
       ],
@@ -2190,12 +2160,7 @@
             "count": 1,
             "upTo": false,
             "scope": null,
-            "filters": [
-              {
-                "kind": "NAME_CONTAINS",
-                "value": "me"
-              }
-            ]
+            "filters": []
           }
         }
       ],
@@ -2249,7 +2214,7 @@
           "splitAmong": false
         }
       ],
-      "text": "[Action] (Play on your turn or in showdowns.)\n[Repeat]  (You may pay the additional cost to repeat this spell's effect.)\nDeal 1 to up to three units at the same location."
+      "text": "[Action] (Play on your turn or in showdowns.)\n[Repeat] 1 (You may pay the additional cost to repeat this spell's effect.)\nDeal 1 to up to three units at the same location."
     }
   ],
   "ogn-125-298": [
@@ -2409,16 +2374,11 @@
             "count": 1,
             "upTo": false,
             "scope": null,
-            "filters": [
-              {
-                "kind": "NAME_CONTAINS",
-                "value": "me"
-              }
-            ]
+            "filters": []
           }
         }
       ],
-      "text": "you may pay  to ready me."
+      "text": "you may pay 1 to ready me."
     }
   ],
   "sfd-195-221": [
@@ -2438,16 +2398,11 @@
             "count": 1,
             "upTo": false,
             "scope": null,
-            "filters": [
-              {
-                "kind": "NAME_CONTAINS",
-                "value": "me"
-              }
-            ]
+            "filters": []
           }
         }
       ],
-      "text": "you may pay  to ready me."
+      "text": "you may pay 1 to ready me."
     }
   ],
   "sfd-178-221": [
@@ -2921,7 +2876,7 @@
           "temporary": true
         }
       ],
-      "text": "[Hidden] (Hide now for  to react with later for .)\n[Action] (Play on your turn or in showdowns.)\nGive a unit [Shield 3] and [Tank] this turn. (+3 Might while it's a defender. It must be assigned combat damage first.)"
+      "text": "[Hidden] (Hide now for 2 to react with later for 0.)\n[Action] (Play on your turn or in showdowns.)\nGive a unit [Shield 3] and [Tank] this turn. (+3 Might while it's a defender. It must be assigned combat damage first.)"
     }
   ],
   "sfd-162-221": [
@@ -2991,12 +2946,7 @@
             "count": 1,
             "upTo": false,
             "scope": null,
-            "filters": [
-              {
-                "kind": "NAME_CONTAINS",
-                "value": "a"
-              }
-            ]
+            "filters": []
           }
         }
       ],
@@ -3065,7 +3015,7 @@
           "temporary": true
         }
       ],
-      "text": "[Action] (Play on your turn or in showdowns.)\n[Repeat]  (You may pay the additional cost to repeat this spell's effect.)\nGive a unit [Assault 2] this turn. (+2 Might while it's an attacker.)"
+      "text": "[Action] (Play on your turn or in showdowns.)\n[Repeat] 0 (You may pay the additional cost to repeat this spell's effect.)\nGive a unit [Assault 2] this turn. (+2 Might while it's an attacker.)"
     }
   ],
   "unl-185-219": [
@@ -3263,7 +3213,7 @@
           "temporary": true
         }
       ],
-      "text": "[Reaction] (Play any time, even before spells and abilities resolve.)\n[Repeat]  (You may pay the additional cost to repeat this spell's effect.)\nGive two friendly units each +1 Might this turn."
+      "text": "[Reaction] (Play any time, even before spells and abilities resolve.)\n[Repeat] 0 (You may pay the additional cost to repeat this spell's effect.)\nGive two friendly units each +1 Might this turn."
     }
   ],
   "sfd-118-221": [
@@ -3702,12 +3652,7 @@
             "count": 1,
             "upTo": false,
             "scope": null,
-            "filters": [
-              {
-                "kind": "NAME_CONTAINS",
-                "value": "have"
-              }
-            ]
+            "filters": []
           }
         },
         {
@@ -3755,7 +3700,7 @@
           "description": "Pay any amount of energy, deal that much damage."
         }
       ],
-      "text": "[Action] (Play on your turn or in showdowns.)\nPay any amount of  to deal that much damage to all enemy units at a battlefield."
+      "text": "[Action] (Play on your turn or in showdowns.)\nPay any amount of energy to deal that much damage to all enemy units at a battlefield."
     }
   ],
   "sfd-004-221": [
@@ -3801,7 +3746,7 @@
           "count": 1
         }
       ],
-      "text": "[Hidden] (Hide now for  to react with later for .)\nFriendly units enter ready this turn. Play a Gold gear token exhausted."
+      "text": "[Hidden] (Hide now for 2 to react with later for 1.)\nFriendly units enter ready this turn. Play a Gold gear token exhausted."
     }
   ],
   "ogn-068-298": [
@@ -3943,7 +3888,7 @@
           "reorder": false
         }
       ],
-      "text": "[Action] (Play on your turn or in showdowns.)\n[Repeat]  (You may pay the additional cost to repeat this spell's effect.)\nLook at the top 2 cards of your Main Deck. Draw one and recycle the other."
+      "text": "[Action] (Play on your turn or in showdowns.)\n[Repeat] 1 (You may pay the additional cost to repeat this spell's effect.)\nLook at the top 2 cards of your Main Deck. Draw one and recycle the other."
     }
   ],
   "ogn-127-298": [
@@ -4549,16 +4494,11 @@
             "count": 1,
             "upTo": false,
             "scope": null,
-            "filters": [
-              {
-                "kind": "NAME_CONTAINS",
-                "value": "attached"
-              }
-            ]
+            "filters": []
           }
         }
       ],
-      "text": "you may [Equip] one of your Equipment to me for  less, even if it's already attached.)"
+      "text": "you may [Equip] one of your Equipment to me for 1 less, even if it's already attached.)"
     }
   ],
   "unl-031-219": [
@@ -4759,7 +4699,7 @@
           "player": "CONTROLLER"
         }
       ],
-      "text": "[Hidden] (Hide now for  to react with later for .)\n[Reaction] (Play any time, even before spells and abilities resolve.)\nDraw 2."
+      "text": "[Hidden] (Hide now for 4 to react with later for 0.)\n[Reaction] (Play any time, even before spells and abilities resolve.)\nDraw 2."
     }
   ],
   "ogn-108-298": [
@@ -5213,12 +5153,7 @@
             "count": 1,
             "upTo": false,
             "scope": null,
-            "filters": [
-              {
-                "kind": "NAME_CONTAINS",
-                "value": "chosen"
-              }
-            ]
+            "filters": []
           }
         },
         {
@@ -5331,7 +5266,7 @@
           "temporary": true
         }
       ],
-      "text": "[Reaction] (Play any time, even before spells and abilities resolve.)\n[Repeat]  (You may pay the additional cost to repeat this spell's effect.)\nGive your Mechs +1 Might this turn."
+      "text": "[Reaction] (Play any time, even before spells and abilities resolve.)\n[Repeat] 1 (You may pay the additional cost to repeat this spell's effect.)\nGive your Mechs +1 Might this turn."
     }
   ],
   "ogn-016-298": [
@@ -5431,12 +5366,7 @@
             "count": 1,
             "upTo": false,
             "scope": null,
-            "filters": [
-              {
-                "kind": "NAME_CONTAINS",
-                "value": "me"
-              }
-            ]
+            "filters": []
           }
         }
       ],
@@ -5498,12 +5428,7 @@
             "count": 1,
             "upTo": false,
             "scope": null,
-            "filters": [
-              {
-                "kind": "NAME_CONTAINS",
-                "value": "me"
-              }
-            ]
+            "filters": []
           }
         }
       ],
@@ -5565,12 +5490,7 @@
             "count": 1,
             "upTo": false,
             "scope": null,
-            "filters": [
-              {
-                "kind": "NAME_CONTAINS",
-                "value": "me"
-              }
-            ]
+            "filters": []
           }
         }
       ],
@@ -5632,12 +5552,7 @@
             "count": 1,
             "upTo": false,
             "scope": null,
-            "filters": [
-              {
-                "kind": "NAME_CONTAINS",
-                "value": "me"
-              }
-            ]
+            "filters": []
           }
         }
       ],
@@ -5699,12 +5614,7 @@
             "count": 1,
             "upTo": false,
             "scope": null,
-            "filters": [
-              {
-                "kind": "NAME_CONTAINS",
-                "value": "me"
-              }
-            ]
+            "filters": []
           }
         },
         {
@@ -5741,12 +5651,7 @@
             "count": 1,
             "upTo": false,
             "scope": null,
-            "filters": [
-              {
-                "kind": "NAME_CONTAINS",
-                "value": "me"
-              }
-            ]
+            "filters": []
           }
         },
         {
@@ -6146,12 +6051,7 @@
             "count": 1,
             "upTo": false,
             "scope": null,
-            "filters": [
-              {
-                "kind": "NAME_CONTAINS",
-                "value": "Reflection"
-              }
-            ]
+            "filters": []
           }
         },
         {
@@ -6301,7 +6201,7 @@
           }
         }
       ],
-      "text": "[Reaction] (Play any time, even before spells and abilities resolve.)\nCounter a spell that costs no more than  and no more than ."
+      "text": "[Reaction] (Play any time, even before spells and abilities resolve.)\nCounter a spell that costs no more than 3 energy and no more than 0 power."
     }
   ],
   "unl-092-219": [
@@ -6340,7 +6240,7 @@
           "enterReady": false
         }
       ],
-      "text": "[Repeat]  (You may pay the additional cost to repeat this spell's effect.)\nPlay a 2 Might Sand Soldier unit token."
+      "text": "[Repeat] 0 (You may pay the additional cost to repeat this spell's effect.)\nPlay a 2 Might Sand Soldier unit token."
     }
   ],
   "sfd-005-221": [
@@ -6893,7 +6793,7 @@
           }
         }
       ],
-      "text": "[Action] (Play on your turn or in showdowns.)\nI cost  less to play from anywhere other than your hand.\nKill a unit at a battlefield."
+      "text": "[Action] (Play on your turn or in showdowns.)\nI cost 1 less to play from anywhere other than your hand.\nKill a unit at a battlefield."
     },
     {
       "id": "cost-modifier",
@@ -7179,12 +7079,7 @@
             "count": 1,
             "upTo": false,
             "scope": null,
-            "filters": [
-              {
-                "kind": "NAME_CONTAINS",
-                "value": "me"
-              }
-            ]
+            "filters": []
           }
         }
       ],
@@ -7208,12 +7103,7 @@
             "count": 1,
             "upTo": false,
             "scope": null,
-            "filters": [
-              {
-                "kind": "NAME_CONTAINS",
-                "value": "enemy"
-              }
-            ]
+            "filters": []
           }
         },
         {
@@ -7356,12 +7246,7 @@
             "count": 1,
             "upTo": false,
             "scope": null,
-            "filters": [
-              {
-                "kind": "NAME_CONTAINS",
-                "value": "me"
-              }
-            ]
+            "filters": []
           }
         },
         {
@@ -7489,12 +7374,7 @@
             "count": 1,
             "upTo": false,
             "scope": null,
-            "filters": [
-              {
-                "kind": "NAME_CONTAINS",
-                "value": "your"
-              }
-            ]
+            "filters": []
           }
         },
         {
@@ -7778,7 +7658,7 @@
           "enterReady": false
         }
       ],
-      "text": "you may pay  and return a unit you control here to its owner's hand. If you do, play a 2 Might Sand Soldier unit token here."
+      "text": "you may pay 1 and return a unit you control here to its owner's hand. If you do, play a 2 Might Sand Soldier unit token here."
     },
     {
       "id": "trigger-on_conquer",
@@ -7809,7 +7689,7 @@
           "enterReady": false
         }
       ],
-      "text": "here, you may pay  and return a unit you control here to its owner's hand. If you do, play a 2 Might Sand Soldier unit token here."
+      "text": "here, you may pay 1 and return a unit you control here to its owner's hand. If you do, play a 2 Might Sand Soldier unit token here."
     },
     {
       "id": "conquer",
@@ -7840,7 +7720,7 @@
           "enterReady": false
         }
       ],
-      "text": "you may pay  and return a unit you control here to its owner's hand. If you do, play a 2 Might Sand Soldier unit token here."
+      "text": "you may pay 1 and return a unit you control here to its owner's hand. If you do, play a 2 Might Sand Soldier unit token here."
     }
   ],
   "sfd-043-221": [
@@ -7885,7 +7765,7 @@
           "description": "Move any number of friendly units at a battlefield to their base."
         }
       ],
-      "text": "[Hidden] (Hide now for  to react with later for .)\n[Action] (Play on your turn or in showdowns.)\nMove any number of friendly units at a battlefield to their base."
+      "text": "[Hidden] (Hide now for 2 to react with later for 0.)\n[Action] (Play on your turn or in showdowns.)\nMove any number of friendly units at a battlefield to their base."
     }
   ],
   "ogn-046-298": [
@@ -8073,12 +7953,7 @@
             "count": 1,
             "upTo": false,
             "scope": null,
-            "filters": [
-              {
-                "kind": "NAME_CONTAINS",
-                "value": "stunned"
-              }
-            ]
+            "filters": []
           }
         }
       ],
@@ -8347,7 +8222,7 @@
           }
         }
       ],
-      "text": "[Hidden] (Hide now for  to react with later for .)\n[Action] (Play on your turn or in showdowns.)\nStun a friendly unit and an enemy unit at the same battlefield. (They don't deal combat damage this turn.)"
+      "text": "[Hidden] (Hide now for 2 to react with later for 0.)\n[Action] (Play on your turn or in showdowns.)\nStun a friendly unit and an enemy unit at the same battlefield. (They don't deal combat damage this turn.)"
     }
   ],
   "sfd-135-221": [
@@ -8462,10 +8337,10 @@
             "scope": null,
             "filters": []
           },
-          "description": "to a battlefield, you may pay  to move a unit you control to the same battlefield."
+          "description": "to a battlefield, you may pay 1 to move a unit you control to the same battlefield."
         }
       ],
-      "text": "to a battlefield, you may pay  to move a unit you control to the same battlefield."
+      "text": "to a battlefield, you may pay 1 to move a unit you control to the same battlefield."
     },
     {
       "id": "trigger-on_move_to_bf",
@@ -8486,10 +8361,10 @@
             "scope": null,
             "filters": []
           },
-          "description": "you may pay  to move a unit you control to the same battlefield."
+          "description": "you may pay 1 to move a unit you control to the same battlefield."
         }
       ],
-      "text": "you may pay  to move a unit you control to the same battlefield."
+      "text": "you may pay 1 to move a unit you control to the same battlefield."
     }
   ],
   "ogn-211-298": [
@@ -8614,7 +8489,7 @@
           "temporary": true
         }
       ],
-      "text": "[Reaction] (Play any time, even before spells and abilities resolve.)\n[Repeat]  (You may pay the additional cost to repeat this spell's effect.)\nGive a unit +2 Might this turn."
+      "text": "[Reaction] (Play any time, even before spells and abilities resolve.)\n[Repeat] 0 (You may pay the additional cost to repeat this spell's effect.)\nGive a unit +2 Might this turn."
     }
   ],
   "sfd-021-221": [
@@ -8700,7 +8575,7 @@
           }
         }
       ],
-      "text": "[Hidden] (Hide now for  to react with later for .)\n[Action] (Play on your turn or in showdowns.)\nMove a unit from a battlefield to its base."
+      "text": "[Hidden] (Hide now for 2 to react with later for 0.)\n[Action] (Play on your turn or in showdowns.)\nMove a unit from a battlefield to its base."
     }
   ],
   "ogs-022-024": [
@@ -8749,7 +8624,7 @@
           "exhausted": true
         }
       ],
-      "text": "[Action] (Play on your turn or in showdowns.)\nIf an opponent's score is within 3 points of the Victory Score, this costs  less.\nDraw 1 and channel 1 rune exhausted."
+      "text": "[Action] (Play on your turn or in showdowns.)\nIf an opponent's score is within 3 points of the Victory Score, this costs 1 less.\nDraw 1 and channel 1 rune exhausted."
     }
   ],
   "sfd-110-221": [
@@ -9224,10 +9099,10 @@
           "type": "PLAY_FROM_TRASH",
           "cardFilter": "SPELL",
           "ignoreEnergyCost": true,
-          "description": "you may play a spell from your trash with Energy cost no more than , ignoring its Energy cost. Recycle that spell after you play it. (You must still pay its Power cost.)"
+          "description": "you may play a spell from your trash with Energy cost no more than 3, ignoring its Energy cost. Recycle that spell after you play it. (You must still pay its Power cost.)"
         }
       ],
-      "text": "you may play a spell from your trash with Energy cost no more than , ignoring its Energy cost. Recycle that spell after you play it. (You must still pay its Power cost.)"
+      "text": "you may play a spell from your trash with Energy cost no more than 3, ignoring its Energy cost. Recycle that spell after you play it. (You must still pay its Power cost.)"
     }
   ],
   "ogn-006-298": [
@@ -9246,7 +9121,7 @@
           "description": "May pay to play this from graveyard/discard."
         }
       ],
-      "text": "you may pay  to play me."
+      "text": "you may pay 1 to play me."
     }
   ],
   "ogs-011-024": [
@@ -9734,7 +9609,7 @@
           "description": "Kill any number of units at a battlefield with total Might 4 or less."
         }
       ],
-      "text": "[Hidden] (Hide now for  to react with later for .)\n[Action] (Play on your turn or in showdowns.)\nKill any number of units at a battlefield with total Might 4 or less."
+      "text": "[Hidden] (Hide now for 3 to react with later for 0.)\n[Action] (Play on your turn or in showdowns.)\nKill any number of units at a battlefield with total Might 4 or less."
     }
   ],
   "unl-011-219": [
@@ -9872,7 +9747,7 @@
           "minimumMight": null
         }
       ],
-      "text": "[Reaction] (Play any time, even before spells and abilities resolve.)\n[Repeat]  (You may pay the additional cost to repeat this spell's effect.)\nGive a unit -2 Might this turn."
+      "text": "[Reaction] (Play any time, even before spells and abilities resolve.)\n[Repeat] 0 (You may pay the additional cost to repeat this spell's effect.)\nGive a unit -2 Might this turn."
     }
   ],
   "sfd-067-221": [
@@ -10389,10 +10264,10 @@
           "cardFilter": "UNIT",
           "costRestriction": true,
           "ignoreEnergyCost": true,
-          "description": "You may play a unit with cost no more than  and no more than  from your trash, ignoring its cost."
+          "description": "You may play a unit with cost no more than 5 energy and no more than 0 power from your trash, ignoring its cost."
         }
       ],
-      "text": "You may play a unit with cost no more than  and no more than  from your trash, ignoring its cost."
+      "text": "You may play a unit with cost no more than 5 energy and no more than 0 power from your trash, ignoring its cost."
     },
     {
       "id": "trigger-on_death",
@@ -10881,12 +10756,7 @@
             "count": 1,
             "upTo": false,
             "scope": null,
-            "filters": [
-              {
-                "kind": "NAME_CONTAINS",
-                "value": "it"
-              }
-            ]
+            "filters": []
           }
         },
         {
@@ -10899,7 +10769,7 @@
           "enterReady": true
         }
       ],
-      "text": "[Hidden] (Hide now for  to react with later for .)\nPlay a 2 Might Sand Soldier unit token. You may pay  to ready it."
+      "text": "[Hidden] (Hide now for 3 to react with later for 0.)\nPlay a 2 Might Sand Soldier unit token. You may pay 1 to ready it."
     }
   ],
   "ogn-264-298": [
@@ -11155,16 +11025,11 @@
             "count": 1,
             "upTo": false,
             "scope": null,
-            "filters": [
-              {
-                "kind": "NAME_CONTAINS",
-                "value": "your"
-              }
-            ]
+            "filters": []
           }
         }
       ],
-      "text": "you may pay  to ready your legend."
+      "text": "you may pay 1 to ready your legend."
     },
     {
       "id": "trigger-on_conquer",
@@ -11182,16 +11047,11 @@
             "count": 1,
             "upTo": false,
             "scope": null,
-            "filters": [
-              {
-                "kind": "NAME_CONTAINS",
-                "value": "your"
-              }
-            ]
+            "filters": []
           }
         }
       ],
-      "text": "here, you may pay  to ready your legend."
+      "text": "here, you may pay 1 to ready your legend."
     },
     {
       "id": "conquer",
@@ -11209,16 +11069,11 @@
             "count": 1,
             "upTo": false,
             "scope": null,
-            "filters": [
-              {
-                "kind": "NAME_CONTAINS",
-                "value": "your"
-              }
-            ]
+            "filters": []
           }
         }
       ],
-      "text": "you may pay  to ready your legend."
+      "text": "you may pay 1 to ready your legend."
     }
   ],
   "ogn-281-298": [
@@ -11439,7 +11294,7 @@
           }
         }
       ],
-      "text": "[Reaction] (Play any time, even before spells and abilities resolve.)\n[Repeat]  (You may pay the additional cost to repeat this spell's effect.)\nCounter a spell unless its controller pays ."
+      "text": "[Reaction] (Play any time, even before spells and abilities resolve.)\n[Repeat] 0 (You may pay the additional cost to repeat this spell's effect.)\nCounter a spell unless its controller pays ."
     }
   ],
   "ogn-234-298": [
@@ -11785,7 +11640,7 @@
           "description": "You may play a unit from hand to a battlefield you control, reducing its cost by ."
         }
       ],
-      "text": "[Hidden] (Hide now for  to react with later for .)\n[Action] (Play on your turn or in showdowns.)\nYou may play a unit from hand to a battlefield you control, reducing its cost by ."
+      "text": "[Hidden] (Hide now for 2 to react with later for 1.)\n[Action] (Play on your turn or in showdowns.)\nYou may play a unit from hand to a battlefield you control, reducing its cost by ."
     }
   ],
   "sfd-102-221": [
@@ -11852,10 +11707,10 @@
       "effects": [
         {
           "type": "ADD_RESOURCE",
-          "description": "[Reaction] — Pay any amount of  to [Add] that much Energy."
+          "description": "[Reaction] — Pay any amount of energy to [Add] that much Energy."
         }
       ],
-      "text": "[Reaction] — Pay any amount of  to [Add] that much Energy."
+      "text": "[Reaction] — Pay any amount of energy to [Add] that much Energy."
     }
   ],
   "unl-188-219": [
@@ -11956,7 +11811,7 @@
           }
         }
       ],
-      "text": "[Hidden] (Hide now for  to react with later for .)\n[Action] (Play on your turn or in showdowns.)\nKill a unit at a battlefield. Its controller draws 2."
+      "text": "[Hidden] (Hide now for 2 to react with later for 1.)\n[Action] (Play on your turn or in showdowns.)\nKill a unit at a battlefield. Its controller draws 2."
     }
   ],
   "ogs-020-024": [
@@ -12087,16 +11942,11 @@
             "count": 1,
             "upTo": false,
             "scope": null,
-            "filters": [
-              {
-                "kind": "NAME_CONTAINS",
-                "value": "it"
-              }
-            ]
+            "filters": []
           }
         }
       ],
-      "text": "[Hidden] (Hide now for  to react with later for .)\nTake control of an enemy unit at a battlefield. Ready it. (Start a combat if other enemies are there. Otherwise, conquer.)\nLose control of that unit and recall it at end of turn. (Send it to base. This isn't a move.)"
+      "text": "[Hidden] (Hide now for 5 to react with later for 2.)\nTake control of an enemy unit at a battlefield. Ready it. (Start a combat if other enemies are there. Otherwise, conquer.)\nLose control of that unit and recall it at end of turn. (Send it to base. This isn't a move.)"
     }
   ],
   "unl-096-219": [
@@ -12922,10 +12772,10 @@
             "kind": "CUSTOM",
             "description": "of your [Mighty] units"
           },
-          "description": "I cost  less for each of your [Mighty] units."
+          "description": "I cost 1 less for each of your [Mighty] units."
         }
       ],
-      "text": "I cost  less for each of your [Mighty] units."
+      "text": "I cost 1 less for each of your [Mighty] units."
     }
   ],
   "sfd-054-221": [
@@ -13052,16 +12902,11 @@
             "count": 1,
             "upTo": false,
             "scope": null,
-            "filters": [
-              {
-                "kind": "NAME_CONTAINS",
-                "value": "attached"
-              }
-            ]
+            "filters": []
           }
         }
       ],
-      "text": "you may [Equip] one of your Equipment to me for  less, even if it's already attached.)"
+      "text": "you may [Equip] one of your Equipment to me for 1 less, even if it's already attached.)"
     },
     {
       "id": "trigger-on_attach_equipment",
@@ -13077,7 +12922,7 @@
           "player": "CONTROLLER"
         }
       ],
-      "text": "you may pay  to draw 1."
+      "text": "you may pay 1 to draw 1."
     }
   ],
   "sfd-119a-221": [
@@ -13122,16 +12967,11 @@
             "count": 1,
             "upTo": false,
             "scope": null,
-            "filters": [
-              {
-                "kind": "NAME_CONTAINS",
-                "value": "attached"
-              }
-            ]
+            "filters": []
           }
         }
       ],
-      "text": "you may [Equip] one of your Equipment to me for  less, even if it's already attached.)"
+      "text": "you may [Equip] one of your Equipment to me for 1 less, even if it's already attached.)"
     },
     {
       "id": "trigger-on_attach_equipment",
@@ -13147,7 +12987,7 @@
           "player": "CONTROLLER"
         }
       ],
-      "text": "you may pay  to draw 1."
+      "text": "you may pay 1 to draw 1."
     }
   ],
   "sfd-084-221": [
@@ -13173,7 +13013,7 @@
           "description": "Kill a friendly gear to play a gear from hand free (Energy)."
         }
       ],
-      "text": "you may kill a friendly gear. If you do, you may play a gear with Energy cost no more than  from hand this turn, ignoring its Energy cost. (You must still pay its Power cost.)"
+      "text": "you may kill a friendly gear. If you do, you may play a gear with Energy cost no more than 3 from hand this turn, ignoring its Energy cost. (You must still pay its Power cost.)"
     }
   ],
   "ogn-086-298": [
@@ -13582,12 +13422,7 @@
             "count": 1,
             "upTo": false,
             "scope": null,
-            "filters": [
-              {
-                "kind": "NAME_CONTAINS",
-                "value": "me"
-              }
-            ]
+            "filters": []
           }
         },
         {
@@ -13624,12 +13459,7 @@
             "count": 1,
             "upTo": false,
             "scope": null,
-            "filters": [
-              {
-                "kind": "NAME_CONTAINS",
-                "value": "me"
-              }
-            ]
+            "filters": []
           }
         },
         {
@@ -14788,12 +14618,7 @@
             "count": 1,
             "upTo": false,
             "scope": null,
-            "filters": [
-              {
-                "kind": "NAME_CONTAINS",
-                "value": "a"
-              }
-            ]
+            "filters": []
           }
         }
       ],
@@ -15857,16 +15682,11 @@
             "count": 1,
             "upTo": false,
             "scope": null,
-            "filters": [
-              {
-                "kind": "NAME_CONTAINS",
-                "value": "attached"
-              }
-            ]
+            "filters": []
           }
         }
       ],
-      "text": "you may [Equip] one of your Equipment to me for  less, even if it's already attached.)"
+      "text": "you may [Equip] one of your Equipment to me for 1 less, even if it's already attached.)"
     }
   ],
   "sfd-113-221": [
@@ -15911,16 +15731,11 @@
             "count": 1,
             "upTo": false,
             "scope": null,
-            "filters": [
-              {
-                "kind": "NAME_CONTAINS",
-                "value": "attached"
-              }
-            ]
+            "filters": []
           }
         }
       ],
-      "text": "you may [Equip] one of your Equipment to me for  less, even if it's already attached.)"
+      "text": "you may [Equip] one of your Equipment to me for 1 less, even if it's already attached.)"
     }
   ],
   "ogs-014-024": [
@@ -16198,11 +16013,11 @@
       "effects": [
         {
           "type": "COST_MODIFIER",
-          "description": "friendly [Repeat] costs cost  less.",
+          "description": "friendly [Repeat] costs cost 1 less.",
           "modifier": "REDUCE_FIRST_GEAR"
         }
       ],
-      "text": "friendly [Repeat] costs cost  less."
+      "text": "friendly [Repeat] costs cost 1 less."
     }
   ],
   "sfd-114-221": [
@@ -16234,7 +16049,7 @@
           }
         }
       ],
-      "text": "[Action] (Play on your turn or in showdowns.)\n[Repeat]  (You may pay the additional cost to repeat this spell's effect.)\nChoose a friendly unit anywhere and an enemy unit at a battlefield. They deal damage equal to their Mights to each other."
+      "text": "[Action] (Play on your turn or in showdowns.)\n[Repeat] 0 (You may pay the additional cost to repeat this spell's effect.)\nChoose a friendly unit anywhere and an enemy unit at a battlefield. They deal damage equal to their Mights to each other."
     }
   ],
   "ogn-060-298": [
@@ -16305,16 +16120,11 @@
             "count": 1,
             "upTo": false,
             "scope": null,
-            "filters": [
-              {
-                "kind": "NAME_CONTAINS",
-                "value": "attached"
-              }
-            ]
+            "filters": []
           }
         }
       ],
-      "text": "you may [Equip] one of your Equipment to me for  less, even if it's already attached.)"
+      "text": "you may [Equip] one of your Equipment to me for 1 less, even if it's already attached.)"
     }
   ],
   "unl-113-219": [
@@ -16874,12 +16684,7 @@
             "count": 1,
             "upTo": false,
             "scope": null,
-            "filters": [
-              {
-                "kind": "NAME_CONTAINS",
-                "value": "Reflection"
-              }
-            ]
+            "filters": []
           }
         }
       ],
@@ -17130,16 +16935,11 @@
             "count": 1,
             "upTo": false,
             "scope": null,
-            "filters": [
-              {
-                "kind": "NAME_CONTAINS",
-                "value": "it"
-              }
-            ]
+            "filters": []
           }
         }
       ],
-      "text": "you may pay  and exhaust this to ready it."
+      "text": "you may pay 1 and exhaust this to ready it."
     }
   ],
   "ogn-134-298": [
@@ -17672,10 +17472,10 @@
             "kind": "CUSTOM",
             "description": "point you scored from holding this turn"
           },
-          "description": "I cost  less for each point you scored from holding this turn."
+          "description": "I cost 1 less for each point you scored from holding this turn."
         }
       ],
-      "text": "I cost  less for each point you scored from holding this turn."
+      "text": "I cost 1 less for each point you scored from holding this turn."
     }
   ],
   "unl-114-219": [
@@ -18127,12 +17927,7 @@
             "count": 1,
             "upTo": false,
             "scope": null,
-            "filters": [
-              {
-                "kind": "NAME_CONTAINS",
-                "value": "your"
-              }
-            ]
+            "filters": []
           }
         }
       ],
@@ -18181,11 +17976,11 @@
       "effects": [
         {
           "type": "COST_MODIFIER",
-          "description": "the first friendly non-token gear played each turn costs  less.",
+          "description": "the first friendly non-token gear played each turn costs 1 less.",
           "modifier": "REDUCE_FIRST_GEAR"
         }
       ],
-      "text": "the first friendly non-token gear played each turn costs  less."
+      "text": "the first friendly non-token gear played each turn costs 1 less."
     }
   ],
   "sfd-058a-221": [
@@ -18316,16 +18111,11 @@
             "count": 1,
             "upTo": false,
             "scope": null,
-            "filters": [
-              {
-                "kind": "NAME_CONTAINS",
-                "value": "attached"
-              }
-            ]
+            "filters": []
           }
         }
       ],
-      "text": "you may [Equip] one of your Equipment to me for  less, even if it's already attached.)"
+      "text": "you may [Equip] one of your Equipment to me for 1 less, even if it's already attached.)"
     }
   ],
   "sfd-085-221": [
@@ -18384,16 +18174,11 @@
             "count": 1,
             "upTo": false,
             "scope": null,
-            "filters": [
-              {
-                "kind": "NAME_CONTAINS",
-                "value": "attached"
-              }
-            ]
+            "filters": []
           }
         }
       ],
-      "text": "you may [Equip] one of your Equipment to me for  less, even if it's already attached.)"
+      "text": "you may [Equip] one of your Equipment to me for 1 less, even if it's already attached.)"
     }
   ],
   "ogn-153-298": [
@@ -18413,12 +18198,7 @@
             "count": 1,
             "upTo": false,
             "scope": null,
-            "filters": [
-              {
-                "kind": "NAME_CONTAINS",
-                "value": "it"
-              }
-            ]
+            "filters": []
           }
         },
         {
@@ -18549,12 +18329,7 @@
             "count": 1,
             "upTo": false,
             "scope": null,
-            "filters": [
-              {
-                "kind": "NAME_CONTAINS",
-                "value": "have"
-              }
-            ]
+            "filters": []
           }
         },
         {
@@ -18715,7 +18490,7 @@
           "splitAmong": false
         }
       ],
-      "text": "[Repeat]  (You may pay the additional cost to repeat this spell's effect.)\nDeal 2 to a unit at a battlefield, then deal 2 to up to one other unit."
+      "text": "[Repeat] 1 (You may pay the additional cost to repeat this spell's effect.)\nDeal 2 to a unit at a battlefield, then deal 2 to up to one other unit."
     }
   ],
   "unl-187-219": [
@@ -18737,12 +18512,7 @@
             "count": 1,
             "upTo": false,
             "scope": null,
-            "filters": [
-              {
-                "kind": "NAME_CONTAINS",
-                "value": "a"
-              }
-            ]
+            "filters": []
           }
         }
       ],
@@ -18792,12 +18562,7 @@
             "count": 1,
             "upTo": false,
             "scope": null,
-            "filters": [
-              {
-                "kind": "NAME_CONTAINS",
-                "value": "me"
-              }
-            ]
+            "filters": []
           }
         }
       ],
@@ -19100,10 +18865,10 @@
         {
           "type": "OPTIONAL_PAY_TO_SCORE",
           "amount": 1,
-          "description": "you may pay  to score 1 point."
+          "description": "you may pay 1 to score 1 point."
         }
       ],
-      "text": "you may pay  to score 1 point."
+      "text": "you may pay 1 to score 1 point."
     },
     {
       "id": "hold",
@@ -19116,10 +18881,10 @@
         {
           "type": "OPTIONAL_PAY_TO_SCORE",
           "amount": 1,
-          "description": "you may pay  to score 1 point."
+          "description": "you may pay 1 to score 1 point."
         }
       ],
-      "text": "you may pay  to score 1 point."
+      "text": "you may pay 1 to score 1 point."
     }
   ],
   "sfd-087-221": [
@@ -19348,7 +19113,7 @@
           "enterReady": false
         }
       ],
-      "text": "This costs  less if you control a Mech.\nPlay a 3 Might Mech unit token to your base.\nDraw 1."
+      "text": "This costs 1 less if you control a Mech.\nPlay a 3 Might Mech unit token to your base.\nDraw 1."
     }
   ],
   "ogn-114-298": [
@@ -19553,12 +19318,7 @@
             "count": 1,
             "upTo": false,
             "scope": null,
-            "filters": [
-              {
-                "kind": "NAME_CONTAINS",
-                "value": "me"
-              }
-            ]
+            "filters": []
           }
         },
         {
@@ -19653,12 +19413,7 @@
             "count": 1,
             "upTo": false,
             "scope": null,
-            "filters": [
-              {
-                "kind": "NAME_CONTAINS",
-                "value": "me"
-              }
-            ]
+            "filters": []
           }
         },
         {
@@ -19971,7 +19726,7 @@
           "duration": "THIS_TURN"
         }
       ],
-      "text": "the next spell you play this turn costs  less."
+      "text": "the next spell you play this turn costs 1 less."
     }
   ],
   "ogn-019-298": [
@@ -21082,10 +20837,10 @@
           "reductionSource": {
             "kind": "CARDS_IN_TRASH"
           },
-          "description": "I cost  less for each card in your trash."
+          "description": "I cost 1 less for each card in your trash."
         }
       ],
-      "text": "I cost  less for each card in your trash."
+      "text": "I cost 1 less for each card in your trash."
     }
   ],
   "sfd-038-221": [
@@ -21155,12 +20910,7 @@
             "count": 1,
             "upTo": false,
             "scope": null,
-            "filters": [
-              {
-                "kind": "NAME_CONTAINS",
-                "value": "it"
-              }
-            ]
+            "filters": []
           }
         },
         {
@@ -21390,7 +21140,7 @@
           "splitAmong": false
         }
       ],
-      "text": "[Repeat]  (You may pay the additional cost to repeat this spell's effect, and may make different choices.)\nChoose one —Deal 4 to a unit in a base.Kill a gear."
+      "text": "[Repeat] 1 (You may pay the additional cost to repeat this spell's effect, and may make different choices.)\nChoose one —Deal 4 to a unit in a base.Kill a gear."
     }
   ],
   "sfd-216-221": [
@@ -21443,12 +21193,7 @@
             "count": 1,
             "upTo": false,
             "scope": null,
-            "filters": [
-              {
-                "kind": "NAME_CONTAINS",
-                "value": "or"
-              }
-            ]
+            "filters": []
           }
         },
         {
@@ -22129,12 +21874,7 @@
             "count": 1,
             "upTo": false,
             "scope": null,
-            "filters": [
-              {
-                "kind": "NAME_CONTAINS",
-                "value": "have"
-              }
-            ]
+            "filters": []
           }
         },
         {
@@ -22793,16 +22533,11 @@
             "count": 1,
             "upTo": false,
             "scope": null,
-            "filters": [
-              {
-                "kind": "NAME_CONTAINS",
-                "value": "attached"
-              }
-            ]
+            "filters": []
           }
         }
       ],
-      "text": "you may [Equip] one of your Equipment to me for  less, even if it's already attached.)"
+      "text": "you may [Equip] one of your Equipment to me for 1 less, even if it's already attached.)"
     }
   ],
   "sfd-009-221": [
@@ -23434,12 +23169,7 @@
             "count": 1,
             "upTo": false,
             "scope": null,
-            "filters": [
-              {
-                "kind": "NAME_CONTAINS",
-                "value": "your"
-              }
-            ]
+            "filters": []
           }
         }
       ],
@@ -23540,12 +23270,7 @@
             "count": 1,
             "upTo": false,
             "scope": null,
-            "filters": [
-              {
-                "kind": "NAME_CONTAINS",
-                "value": "me"
-              }
-            ]
+            "filters": []
           }
         }
       ],
@@ -24372,17 +24097,17 @@
           "cardFilter": "UNIT",
           "ignoreEnergyCost": true,
           "mustPayPowerCost": false,
-          "description": "you may play a unit costing no more than  and no more than  from your trash, ignoring its cost."
+          "description": "you may play a unit costing no more than 5 energy and no more than 2 power from your trash, ignoring its cost."
         },
         {
           "type": "PLAY_FROM_TRASH",
           "cardFilter": "UNIT",
           "costRestriction": true,
           "ignoreEnergyCost": true,
-          "description": "you may play a unit costing no more than  and no more than  from your trash, ignoring its cost."
+          "description": "you may play a unit costing no more than 5 energy and no more than 2 power from your trash, ignoring its cost."
         }
       ],
-      "text": "you may play a unit costing no more than  and no more than  from your trash, ignoring its cost."
+      "text": "you may play a unit costing no more than 5 energy and no more than 2 power from your trash, ignoring its cost."
     }
   ],
   "sfd-186-221": [
@@ -24465,7 +24190,7 @@
           "player": "CONTROLLER"
         }
       ],
-      "text": "you may pay  and exhaust this to draw 1."
+      "text": "you may pay 1 and exhaust this to draw 1."
     }
   ],
   "ogn-063-298": [
@@ -24559,7 +24284,7 @@
           "player": "CONTROLLER"
         }
       ],
-      "text": "[Reaction] (Play any time, even before spells and abilities resolve.)\nIf an enemy unit has died this turn, this costs  less.\nDraw 2."
+      "text": "[Reaction] (Play any time, even before spells and abilities resolve.)\nIf an enemy unit has died this turn, this costs 1 less.\nDraw 2."
     }
   ],
   "unl-t07": [
@@ -24702,12 +24427,7 @@
             "count": 3,
             "upTo": false,
             "scope": null,
-            "filters": [
-              {
-                "kind": "NAME_CONTAINS",
-                "value": "Might"
-              }
-            ]
+            "filters": []
           }
         },
         {
@@ -24720,7 +24440,7 @@
           "enterReady": true
         }
       ],
-      "text": "[Hidden] (Hide now for  to react with later for .)\n[Action] (Play on your turn or in showdowns.)\nPlay a ready 3 Might Sprite unit token with [Temporary]. (Kill it at the start of its controller's Beginning Phase, before scoring.)"
+      "text": "[Hidden] (Hide now for 3 to react with later for 0.)\n[Action] (Play on your turn or in showdowns.)\nPlay a ready 3 Might Sprite unit token with [Temporary]. (Kill it at the start of its controller's Beginning Phase, before scoring.)"
     }
   ],
   "ogn-106-298": [
@@ -24765,12 +24485,7 @@
             "count": 3,
             "upTo": false,
             "scope": null,
-            "filters": [
-              {
-                "kind": "NAME_CONTAINS",
-                "value": "Might"
-              }
-            ]
+            "filters": []
           }
         },
         {
@@ -24934,12 +24649,7 @@
             "count": 1,
             "upTo": false,
             "scope": null,
-            "filters": [
-              {
-                "kind": "NAME_CONTAINS",
-                "value": "have"
-              }
-            ]
+            "filters": []
           }
         },
         {
@@ -24956,7 +24666,7 @@
           "temporary": true
         }
       ],
-      "text": "[Hidden] (Hide now for  to react with later for .)\n[Action] (Play on your turn or in showdowns.)\nBuff a friendly unit. Buffs give an additional +1 Might to friendly units this turn. (To buff a unit, give it a +1 Might buff if it doesn't already have one.)"
+      "text": "[Hidden] (Hide now for 3 to react with later for 0.)\n[Action] (Play on your turn or in showdowns.)\nBuff a friendly unit. Buffs give an additional +1 Might to friendly units this turn. (To buff a unit, give it a +1 Might buff if it doesn't already have one.)"
     }
   ],
   "unl-128-219": [
@@ -25341,7 +25051,7 @@
           "splitAmong": false
         }
       ],
-      "text": "[Hidden] (Hide now for  to react with later for .)\n[Action] (Play on your turn or in showdowns.)\nDeal 2 to a unit at a battlefield. If it's attacking, deal 4 to it instead."
+      "text": "[Hidden] (Hide now for 3 to react with later for 0.)\n[Action] (Play on your turn or in showdowns.)\nDeal 2 to a unit at a battlefield. If it's attacking, deal 4 to it instead."
     }
   ],
   "ogn-021-298": [
@@ -25408,7 +25118,7 @@
           "player": "CONTROLLER"
         }
       ],
-      "text": "with one or more [Mighty] units, you may pay  to draw 1. (A unit is Mighty while it has 5+ Might.)"
+      "text": "with one or more [Mighty] units, you may pay 1 to draw 1. (A unit is Mighty while it has 5+ Might.)"
     },
     {
       "id": "trigger-on_conquer",
@@ -25424,7 +25134,7 @@
           "player": "CONTROLLER"
         }
       ],
-      "text": "here with one or more [Mighty] units, you may pay  to draw 1. (A unit is Mighty while it has 5+ Might.)"
+      "text": "here with one or more [Mighty] units, you may pay 1 to draw 1. (A unit is Mighty while it has 5+ Might.)"
     },
     {
       "id": "conquer",
@@ -25440,7 +25150,7 @@
           "player": "CONTROLLER"
         }
       ],
-      "text": "with one or more [Mighty] units, you may pay  to draw 1. (A unit is Mighty while it has 5+ Might.)"
+      "text": "with one or more [Mighty] units, you may pay 1 to draw 1. (A unit is Mighty while it has 5+ Might.)"
     }
   ],
   "ogn-054-298": [
@@ -25596,10 +25306,10 @@
         {
           "type": "COST_MODIFIER",
           "modifier": "REDUCE_HIDE_COST",
-          "description": "You may pay  to hide a card with [Hidden] instead of ."
+          "description": "You may pay 1 to hide a card with [Hidden] instead of ."
         }
       ],
-      "text": "You may pay  to hide a card with [Hidden] instead of ."
+      "text": "You may pay 1 to hide a card with [Hidden] instead of ."
     }
   ],
   "ogn-307-star-298": [
@@ -25639,10 +25349,10 @@
         {
           "type": "COST_MODIFIER",
           "modifier": "REDUCE_HIDE_COST",
-          "description": "You may pay  to hide a card with [Hidden] instead of ."
+          "description": "You may pay 1 to hide a card with [Hidden] instead of ."
         }
       ],
-      "text": "You may pay  to hide a card with [Hidden] instead of ."
+      "text": "You may pay 1 to hide a card with [Hidden] instead of ."
     }
   ],
   "ogn-307-298": [
@@ -25682,10 +25392,10 @@
         {
           "type": "COST_MODIFIER",
           "modifier": "REDUCE_HIDE_COST",
-          "description": "You may pay  to hide a card with [Hidden] instead of ."
+          "description": "You may pay 1 to hide a card with [Hidden] instead of ."
         }
       ],
-      "text": "You may pay  to hide a card with [Hidden] instead of ."
+      "text": "You may pay 1 to hide a card with [Hidden] instead of ."
     }
   ],
   "sfd-145-221": [
@@ -25742,7 +25452,7 @@
           }
         }
       ],
-      "text": "[Hidden] (Hide now for  to react with later for .)\n[Action] (Play on your turn or in showdowns.)\nSwap the Might of two units at the same battlefield this turn."
+      "text": "[Hidden] (Hide now for 2 to react with later for 2.)\n[Action] (Play on your turn or in showdowns.)\nSwap the Might of two units at the same battlefield this turn."
     }
   ],
   "ogn-227-298": [
@@ -26307,10 +26017,10 @@
             "scope": null,
             "filters": []
           },
-          "description": "Move an enemy unit to a location where there's a unit with the same controller."
+          "description": "[Repeat] 0 Move an enemy unit to a location where there's a unit with the same controller."
         }
       ],
-      "text": "[Repeat]  (You may pay the additional cost to repeat this spell's effect.)\nMove an enemy unit to a location where there's a unit with the same controller."
+      "text": "[Repeat] 0 (You may pay the additional cost to repeat this spell's effect.)\nMove an enemy unit to a location where there's a unit with the same controller."
     }
   ],
   "unl-216-219": [
@@ -26396,12 +26106,7 @@
             "count": 1,
             "upTo": false,
             "scope": null,
-            "filters": [
-              {
-                "kind": "NAME_CONTAINS",
-                "value": "me"
-              }
-            ]
+            "filters": []
           }
         }
       ],
@@ -26425,12 +26130,7 @@
             "count": 1,
             "upTo": false,
             "scope": null,
-            "filters": [
-              {
-                "kind": "NAME_CONTAINS",
-                "value": "me"
-              }
-            ]
+            "filters": []
           }
         }
       ],
@@ -26454,12 +26154,7 @@
             "count": 1,
             "upTo": false,
             "scope": null,
-            "filters": [
-              {
-                "kind": "NAME_CONTAINS",
-                "value": "me"
-              }
-            ]
+            "filters": []
           }
         }
       ],
@@ -26915,7 +26610,7 @@
           }
         }
       ],
-      "text": "[Action] (Play on your turn or in showdowns.)\n[Repeat]  (You may pay the additional cost to repeat this spell's effect.)\nStun an attacking unit. (It doesn't deal combat damage this turn.)"
+      "text": "[Action] (Play on your turn or in showdowns.)\n[Repeat] 0 (You may pay the additional cost to repeat this spell's effect.)\nStun an attacking unit. (It doesn't deal combat damage this turn.)"
     }
   ],
   "sfd-060-221": [
@@ -27197,7 +26892,7 @@
           "count": 1
         }
       ],
-      "text": "you may pay  to play a Gold gear token exhausted."
+      "text": "you may pay 1 to play a Gold gear token exhausted."
     },
     {
       "id": "trigger-on_conquer",
@@ -27216,7 +26911,7 @@
           "count": 1
         }
       ],
-      "text": "here, you may pay  to play a Gold gear token exhausted."
+      "text": "here, you may pay 1 to play a Gold gear token exhausted."
     },
     {
       "id": "conquer",
@@ -27235,7 +26930,7 @@
           "count": 1
         }
       ],
-      "text": "you may pay  to play a Gold gear token exhausted."
+      "text": "you may pay 1 to play a Gold gear token exhausted."
     }
   ],
   "sfd-130-221": [
@@ -27593,12 +27288,7 @@
             "count": 1,
             "upTo": false,
             "scope": null,
-            "filters": [
-              {
-                "kind": "NAME_CONTAINS",
-                "value": "me"
-              }
-            ]
+            "filters": []
           }
         },
         {
@@ -27884,7 +27574,7 @@
           "amount": 0
         }
       ],
-      "text": "Choose a friendly unit. The next time it would die this turn, you may pay  to heal it, exhaust it, and recall it instead."
+      "text": "Choose a friendly unit. The next time it would die this turn, you may pay 1 to heal it, exhaust it, and recall it instead."
     }
   ],
   "sfd-167-221": [
@@ -28006,12 +27696,7 @@
             "count": 1,
             "upTo": false,
             "scope": null,
-            "filters": [
-              {
-                "kind": "NAME_CONTAINS",
-                "value": "a"
-              }
-            ]
+            "filters": []
           }
         }
       ],
@@ -28197,10 +27882,10 @@
       "effects": [
         {
           "type": "MANUAL",
-          "description": "you may pay  to return me to my owner's hand."
+          "description": "you may pay 1 to return me to my owner's hand."
         }
       ],
-      "text": "you may pay  to return me to my owner's hand."
+      "text": "you may pay 1 to return me to my owner's hand."
     }
   ],
   "sfd-223-221": [
@@ -28239,10 +27924,10 @@
       "effects": [
         {
           "type": "MANUAL",
-          "description": "you may pay  to return me to my owner's hand."
+          "description": "you may pay 1 to return me to my owner's hand."
         }
       ],
-      "text": "you may pay  to return me to my owner's hand."
+      "text": "you may pay 1 to return me to my owner's hand."
     }
   ],
   "ogn-035-298": [
@@ -28281,10 +27966,10 @@
       "effects": [
         {
           "type": "MANUAL",
-          "description": "you may pay  to return me to my owner's hand."
+          "description": "you may pay 1 to return me to my owner's hand."
         }
       ],
-      "text": "you may pay  to return me to my owner's hand."
+      "text": "you may pay 1 to return me to my owner's hand."
     }
   ],
   "sfd-221-221": [
@@ -28304,12 +27989,7 @@
             "count": 1,
             "upTo": false,
             "scope": null,
-            "filters": [
-              {
-                "kind": "NAME_CONTAINS",
-                "value": "a"
-              }
-            ]
+            "filters": []
           }
         }
       ],
@@ -28331,12 +28011,7 @@
             "count": 1,
             "upTo": false,
             "scope": null,
-            "filters": [
-              {
-                "kind": "NAME_CONTAINS",
-                "value": "a"
-              }
-            ]
+            "filters": []
           }
         }
       ],
@@ -28358,12 +28033,7 @@
             "count": 1,
             "upTo": false,
             "scope": null,
-            "filters": [
-              {
-                "kind": "NAME_CONTAINS",
-                "value": "a"
-              }
-            ]
+            "filters": []
           }
         }
       ],
@@ -28436,16 +28106,11 @@
             "count": 1,
             "upTo": false,
             "scope": null,
-            "filters": [
-              {
-                "kind": "NAME_CONTAINS",
-                "value": "attached"
-              }
-            ]
+            "filters": []
           }
         }
       ],
-      "text": "you may [Equip] one of your Equipment to me for  less, even if it's already attached.)"
+      "text": "you may [Equip] one of your Equipment to me for 1 less, even if it's already attached.)"
     }
   ],
   "unl-223-219": [
@@ -28490,10 +28155,10 @@
           "type": "COST_MODIFIER_AURA",
           "friendlySpellReduction": true,
           "enemySpellIncrease": true,
-          "description": "friendly spells cost  less to a minimum of , and enemy spells cost  more."
+          "description": "friendly spells cost 1 less to a minimum of 0, and enemy spells cost 1 more."
         }
       ],
-      "text": "While I'm in combat, friendly spells cost  less to a minimum of , and enemy spells cost  more."
+      "text": "While I'm in combat, friendly spells cost 1 less to a minimum of 0, and enemy spells cost 1 more."
     }
   ],
   "ogn-036-298": [
@@ -29339,7 +29004,7 @@
           "count": 1
         }
       ],
-      "text": "[Hidden] (Hide now for  to react with later for .)\n[Action] (Play on your turn or in showdowns.)\nDeal 3 to a unit at a battlefield. Play a Gold gear token exhausted."
+      "text": "[Hidden] (Hide now for 3 to react with later for 0.)\n[Action] (Play on your turn or in showdowns.)\nDeal 3 to a unit at a battlefield. Play a Gold gear token exhausted."
     }
   ],
   "unl-130-219": [
@@ -29406,12 +29071,7 @@
             "count": 1,
             "upTo": false,
             "scope": null,
-            "filters": [
-              {
-                "kind": "NAME_CONTAINS",
-                "value": "a"
-              }
-            ]
+            "filters": []
           }
         }
       ],
@@ -29622,12 +29282,7 @@
             "count": 1,
             "upTo": false,
             "scope": null,
-            "filters": [
-              {
-                "kind": "NAME_CONTAINS",
-                "value": "me"
-              }
-            ]
+            "filters": []
           }
         },
         {
@@ -30245,16 +29900,11 @@
             "count": 1,
             "upTo": false,
             "scope": null,
-            "filters": [
-              {
-                "kind": "NAME_CONTAINS",
-                "value": "attached"
-              }
-            ]
+            "filters": []
           }
         }
       ],
-      "text": "you may [Equip] one of your Equipment to me for  less, even if it's already attached.)"
+      "text": "you may [Equip] one of your Equipment to me for 1 less, even if it's already attached.)"
     },
     {
       "id": "trigger-on_conquer",
@@ -30327,16 +29977,11 @@
             "count": 1,
             "upTo": false,
             "scope": null,
-            "filters": [
-              {
-                "kind": "NAME_CONTAINS",
-                "value": "attached"
-              }
-            ]
+            "filters": []
           }
         }
       ],
-      "text": "you may [Equip] one of your Equipment to me for  less, even if it's already attached.)"
+      "text": "you may [Equip] one of your Equipment to me for 1 less, even if it's already attached.)"
     },
     {
       "id": "trigger-on_conquer",
@@ -30409,16 +30054,11 @@
             "count": 1,
             "upTo": false,
             "scope": null,
-            "filters": [
-              {
-                "kind": "NAME_CONTAINS",
-                "value": "attached"
-              }
-            ]
+            "filters": []
           }
         }
       ],
-      "text": "you may [Equip] one of your Equipment to me for  less, even if it's already attached.)"
+      "text": "you may [Equip] one of your Equipment to me for 1 less, even if it's already attached.)"
     },
     {
       "id": "trigger-on_conquer",
@@ -30464,7 +30104,7 @@
           "player": "CONTROLLER"
         }
       ],
-      "text": "or more, draw 1."
+      "text": "1 or more, draw 1."
     }
   ],
   "unl-056-219": [

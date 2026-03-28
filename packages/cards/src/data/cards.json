@@ -662,7 +662,7 @@
     "might": 4,
     "keywords": [],
     "abilities": [],
-    "text": "[Weaponmaster]\nYou may pay  as an additional cost to play me.\nWhen you play me, if you paid the additional cost, move an enemy gear to your base. You control it until I leave the board. If it's an Equipment, attach it to me.",
+    "text": "[Weaponmaster]\nYou may pay 0 as an additional cost to play me.\nWhen you play me, if you paid the additional cost, move an enemy gear to your base. You control it until I leave the board. If it's an Equipment, attach it to me.",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/f9e79f88463c1d516b9f1b053661937676e0e1f4-744x1039.png?accountingTag=RB",
@@ -1018,7 +1018,7 @@
       }
     ],
     "abilities": [],
-    "text": "[Accelerate] (You may pay  as an additional cost to have me enter ready.)\nI have [Assault] equal to the number of enemy units here. (+1 Might while I'm an attacker for each instance of Assault.)",
+    "text": "[Accelerate] (You may pay 0 as an additional cost to have me enter ready.)\nI have [Assault] equal to the number of enemy units here. (+1 Might while I'm an attacker for each instance of Assault.)",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/8ba05afcfbe6901fb4bdb736d5e61656a551f668-744x1039.png?accountingTag=RB",
@@ -1620,7 +1620,7 @@
       }
     ],
     "abilities": [],
-    "text": "[Accelerate] (You may pay  as an additional cost to have me enter ready.)\n[Weaponmaster] (When you play me, you may [Equip] one of your Equipment to me for  less, even if it's already attached.)",
+    "text": "[Accelerate] (You may pay 1 as an additional cost to have me enter ready.)\n[Weaponmaster] (When you play me, you may [Equip] one of your Equipment to me for 1 less, even if it's already attached.)",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/1debdef1d45f7b2a452951db39674aeb01a8dc2b-744x1039.png?accountingTag=RB",
@@ -1942,7 +1942,7 @@
     "might": 4,
     "keywords": [],
     "abilities": [],
-    "text": "When I attack, you may pay  to play a card with [Hidden] from your hand, ignoring its cost. If it’s a unit, play it here.",
+    "text": "When I attack, you may pay 1 to play a card with [Hidden] from your hand, ignoring its cost. If it’s a unit, play it here.",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/93e91aa99eb09baa68dd95b0013a89d9ffde5240-744x1039.png?accountingTag=RB",
@@ -1961,7 +1961,7 @@
         "effects": [
           {
             "type": "MANUAL",
-            "description": "you may pay  to play a card with [Hidden] from your hand, ignoring its cost. If it’s a unit, play it here."
+            "description": "you may pay 1 to play a card with [Hidden] from your hand, ignoring its cost. If it’s a unit, play it here."
           }
         ],
         "text": "you may pay  to play a card with [Hidden] from your hand, ignoring its cost. If it’s a unit, play it here."
@@ -2070,7 +2070,7 @@
       }
     ],
     "abilities": [],
-    "text": "[Accelerate] (You may pay  as an additional cost to have me enter ready.)\nWhen I attack, you may move any number of your token units to this battlefield.",
+    "text": "[Accelerate] (You may pay 0 as an additional cost to have me enter ready.)\nWhen I attack, you may move any number of your token units to this battlefield.",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/62c75543213df186d3f05236fda6abe8992c948e-744x1039.png?accountingTag=RB",
@@ -2141,7 +2141,7 @@
       }
     ],
     "abilities": [],
-    "text": "[Accelerate] (You may pay  as an additional cost to have me enter ready.)\nWhen I attack, you may move any number of your token units to this battlefield.",
+    "text": "[Accelerate] (You may pay 0 as an additional cost to have me enter ready.)\nWhen I attack, you may move any number of your token units to this battlefield.",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/088970936fc800bd2c4b36636734e16c83e1c8f9-744x1039.png?accountingTag=RB",
@@ -2207,7 +2207,7 @@
     "might": null,
     "keywords": [],
     "abilities": [],
-    "text": "[Equip]  (: Attach this to a unit you control.)",
+    "text": "[Equip] 4 (: Attach this to a unit you control.)",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/97cd20e414c7282abb18cf7691eb1a5a2435af90-744x1039.png?accountingTag=RB",
@@ -2226,7 +2226,7 @@
         "effects": [
           {
             "type": "MANUAL",
-            "description": "[Equip]  (: Attach this to a unit you control.)"
+            "description": "[Equip] 4 (: Attach this to a unit you control.)"
           }
         ],
         "text": "[Equip]  (: Attach this to a unit you control.)"
@@ -2995,7 +2995,7 @@
     "might": 5,
     "keywords": [],
     "abilities": [],
-    "text": "I cost  less for each card you've played this turn, to a minimum of .",
+    "text": "I cost 1 less for each card you've played this turn, to a minimum of 0.",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/5661f07778201b236b014a6078003cde9af57cdd-744x1039.png?accountingTag=RB",
@@ -3014,7 +3014,7 @@
         "effects": [
           {
             "type": "MANUAL",
-            "description": "I cost  less for each card you've played this turn, to a minimum of ."
+            "description": "I cost 1 less for each card you've played this turn, to a minimum of 0."
           }
         ],
         "text": "I cost  less for each card you've played this turn, to a minimum of ."
@@ -3168,7 +3168,7 @@
     "might": null,
     "keywords": [],
     "abilities": [],
-    "text": "[Action] (Play on your turn or in showdowns.)\n[Repeat]  (You may pay the additional cost to repeat this spell's effect.)\nDeal 1 to up to three units at the same location.",
+    "text": "[Action] (Play on your turn or in showdowns.)\n[Repeat] 1 (You may pay the additional cost to repeat this spell's effect.)\nDeal 1 to up to three units at the same location.",
     "flavorText": "",
     "spellSpeed": "ACTION",
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/f0ae1c4bb788f6fadc251c9d9b36f3f92eef4c56-744x1039.png?accountingTag=RB",
@@ -3457,7 +3457,7 @@
     "might": null,
     "keywords": [],
     "abilities": [],
-    "text": "When you choose a friendly unit, you may exhaust me and pay  to ready it.\nWhen you conquer, you may pay  to ready me.",
+    "text": "When you choose a friendly unit, you may exhaust me and pay 1 to ready it.\nWhen you conquer, you may pay 1 to ready me.",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/8258072391bbb8d24e9d6e603c3ba1434979a911-744x1039.png?accountingTag=RB",
@@ -3506,7 +3506,7 @@
     "might": null,
     "keywords": [],
     "abilities": [],
-    "text": "When you choose a friendly unit, you may exhaust me and pay  to ready it.\nWhen you conquer, you may pay  to ready me.",
+    "text": "When you choose a friendly unit, you may exhaust me and pay 1 to ready it.\nWhen you conquer, you may pay 1 to ready me.",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/656ef2d1724b818e9e737ec5dcce923de067a316-744x1039.png?accountingTag=RB",
@@ -3595,7 +3595,7 @@
     "might": 2,
     "keywords": [],
     "abilities": [],
-    "text": "You may pay  as an additional cost to play me.\nWhen you play me, if you paid the additional cost, deal 2 to a unit at a battlefield.",
+    "text": "You may pay 0 as an additional cost to play me.\nWhen you play me, if you paid the additional cost, deal 2 to a unit at a battlefield.",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/9efe5a8322a90822650ff18578cd5e1a8561fac5-744x1039.png?accountingTag=RB",
@@ -3693,7 +3693,7 @@
     "might": 2,
     "keywords": [],
     "abilities": [],
-    "text": "[Hidden] (Hide now for  to react with later for .)\nWhen you play me, give a unit -2 Might this turn, to a minimum of 1 Might.",
+    "text": "[Hidden] (Hide now for 2 to react with later for 1.)\nWhen you play me, give a unit -2 Might this turn, to a minimum of 1 Might.",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/fac53b2216490c99ad7ce11dc5e663a692d6c104-744x1039.png?accountingTag=RB",
@@ -3749,7 +3749,7 @@
       }
     ],
     "abilities": [],
-    "text": "[Accelerate] (You may pay  as an additional cost to have me enter ready.)",
+    "text": "[Accelerate] (You may pay 0 as an additional cost to have me enter ready.)",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/15ed971e4029a92b362a81ccadf309fb81e40b81-744x1039.png?accountingTag=RB",
@@ -4103,7 +4103,7 @@
       }
     ],
     "abilities": [],
-    "text": "[Hidden] (Hide now for  to react with later for .)\n[Action] (Play on your turn or in showdowns.)\nGive a unit [Shield 3] and [Tank] this turn. (+3 Might while it's a defender. It must be assigned combat damage first.)",
+    "text": "[Hidden] (Hide now for 2 to react with later for 0.)\n[Action] (Play on your turn or in showdowns.)\nGive a unit [Shield 3] and [Tank] this turn. (+3 Might while it's a defender. It must be assigned combat damage first.)",
     "flavorText": "",
     "spellSpeed": "ACTION",
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/36f7352e715fe073631ed85be41408c9a38ab865-744x1039.png?accountingTag=RB",
@@ -4322,7 +4322,7 @@
       }
     ],
     "abilities": [],
-    "text": "[Action] (Play on your turn or in showdowns.)\n[Repeat]  (You may pay the additional cost to repeat this spell's effect.)\nGive a unit [Assault 2] this turn. (+2 Might while it's an attacker.)",
+    "text": "[Action] (Play on your turn or in showdowns.)\n[Repeat] 0 (You may pay the additional cost to repeat this spell's effect.)\nGive a unit [Assault 2] this turn. (+2 Might while it's an attacker.)",
     "flavorText": "",
     "spellSpeed": "ACTION",
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/931b77b9ab56c3abc85686be4d2452c450f9b3e0-744x1039.png?accountingTag=RB",
@@ -4680,7 +4680,7 @@
       }
     ],
     "abilities": [],
-    "text": "[Reaction] (Play any time, even before spells and abilities resolve.)\n[Repeat]  (You may pay the additional cost to repeat this spell's effect.)\nGive two friendly units each +1 Might this turn.",
+    "text": "[Reaction] (Play any time, even before spells and abilities resolve.)\n[Repeat] 0 (You may pay the additional cost to repeat this spell's effect.)\nGive two friendly units each +1 Might this turn.",
     "flavorText": "",
     "spellSpeed": "REACTION",
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/344034c00d9fad558e98a64efab0310ad4bac37c-744x1039.png?accountingTag=RB",
@@ -4755,7 +4755,7 @@
     "might": null,
     "keywords": [],
     "abilities": [],
-    "text": "[Equip]  (: Attach this to a unit you control.)",
+    "text": "[Equip] 3 (: Attach this to a unit you control.)",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/c3e4d8c3f3975a7429428ac90e5ebcffa1f8e5a9-744x1039.png?accountingTag=RB",
@@ -4774,7 +4774,7 @@
         "effects": [
           {
             "type": "MANUAL",
-            "description": "[Equip]  (: Attach this to a unit you control.)"
+            "description": "[Equip] 3 (: Attach this to a unit you control.)"
           }
         ],
         "text": "[Equip]  (: Attach this to a unit you control.)"
@@ -4796,7 +4796,7 @@
     "might": null,
     "keywords": [],
     "abilities": [],
-    "text": "[Equip]  (: Attach this to a unit you control.)",
+    "text": "[Equip] 3 (: Attach this to a unit you control.)",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/a8a8e977f7427227adac69b5d2db07f643d0df09-744x1039.png?accountingTag=RB",
@@ -4815,7 +4815,7 @@
         "effects": [
           {
             "type": "MANUAL",
-            "description": "[Equip]  (: Attach this to a unit you control.)"
+            "description": "[Equip] 3 (: Attach this to a unit you control.)"
           }
         ],
         "text": "[Equip]  (: Attach this to a unit you control.)"
@@ -5103,7 +5103,7 @@
       }
     ],
     "abilities": [],
-    "text": "Your Mechs have [Deflect] and [Ganking]. (Opponents must pay  to choose us with a spell or ability. We can move from battlefield to battlefield.)\nI enter ready if you control another Mech.",
+    "text": "Your Mechs have [Deflect] and [Ganking]. (Opponents must pay 1 to choose us with a spell or ability. We can move from battlefield to battlefield.)\nI enter ready if you control another Mech.",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/8564fc233cfcb4fc774ac4bc4ee72085d7586163-744x1039.png?accountingTag=RB",
@@ -5209,7 +5209,7 @@
     "might": null,
     "keywords": [],
     "abilities": [],
-    "text": "[Equip]  (: Attach this to a unit you control.)",
+    "text": "[Equip] 2 (: Attach this to a unit you control.)",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/3a0de7eec3de501f79f33c09b43c7fe42721d10d-744x1039.png?accountingTag=RB",
@@ -5228,7 +5228,7 @@
         "effects": [
           {
             "type": "MANUAL",
-            "description": "[Equip]  (: Attach this to a unit you control.)"
+            "description": "[Equip] 2 (: Attach this to a unit you control.)"
           }
         ],
         "text": "[Equip]  (: Attach this to a unit you control.)"
@@ -5411,7 +5411,7 @@
     "might": null,
     "keywords": [],
     "abilities": [],
-    "text": "[Action] (Play on your turn or in showdowns.)\nPay any amount of  to deal that much damage to all enemy units at a battlefield.",
+    "text": "[Action] (Play on your turn or in showdowns.)\nPay any amount of energy to deal that much damage to all enemy units at a battlefield.",
     "flavorText": "",
     "spellSpeed": "ACTION",
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/96ed7f6b121a7f46003534393350838efe2776f0-744x1039.png?accountingTag=RB",
@@ -5461,7 +5461,7 @@
     "might": null,
     "keywords": [],
     "abilities": [],
-    "text": "[Hidden] (Hide now for  to react with later for .)\nFriendly units enter ready this turn. Play a Gold gear token exhausted.",
+    "text": "[Hidden] (Hide now for 2 to react with later for 1.)\nFriendly units enter ready this turn. Play a Gold gear token exhausted.",
     "flavorText": "",
     "spellSpeed": "ACTION",
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/f728959ad6d4ee6c507310000c3c9e02c0772a16-744x1039.png?accountingTag=RB",
@@ -5675,7 +5675,7 @@
     "might": null,
     "keywords": [],
     "abilities": [],
-    "text": "[Action] (Play on your turn or in showdowns.)\n[Repeat]  (You may pay the additional cost to repeat this spell's effect.)\nLook at the top 2 cards of your Main Deck. Draw one and recycle the other.",
+    "text": "[Action] (Play on your turn or in showdowns.)\n[Repeat] 1 (You may pay the additional cost to repeat this spell's effect.)\nLook at the top 2 cards of your Main Deck. Draw one and recycle the other.",
     "flavorText": "",
     "spellSpeed": "ACTION",
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/08b859c0e21eba5a033f480702bcdd1045f6294b-744x1039.png?accountingTag=RB",
@@ -6569,7 +6569,7 @@
     "might": 2,
     "keywords": [],
     "abilities": [],
-    "text": "You may pay  as an additional cost to play me.\nWhen you play me, if you paid the additional cost, draw 1.",
+    "text": "You may pay 0 as an additional cost to play me.\nWhen you play me, if you paid the additional cost, draw 1.",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/417e606418349bb25d4b07d460fa043ad85f2778-744x1039.png?accountingTag=RB",
@@ -6620,7 +6620,7 @@
       }
     ],
     "abilities": [],
-    "text": "[Quick-Draw] (This has [Reaction]. When you play it, attach it to a unit you control.)\n[Equip]  (: Attach this to a unit you control.)",
+    "text": "[Quick-Draw] (This has [Reaction]. When you play it, attach it to a unit you control.)\n[Equip] 1 (: Attach this to a unit you control.)",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/fe02bf01609ff2e6cc6fa8fbd578fd596ab5cb84-744x1039.png?accountingTag=RB",
@@ -6671,7 +6671,7 @@
     "might": 5,
     "keywords": [],
     "abilities": [],
-    "text": "[Weaponmaster] (When you play me, you may [Equip] one of your Equipment to me for  less, even if it's already attached.)",
+    "text": "[Weaponmaster] (When you play me, you may [Equip] one of your Equipment to me for 1 less, even if it's already attached.)",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/dffa05408c0b53f62dfbb9452986342ff2d4352d-744x1039.png?accountingTag=RB",
@@ -6833,7 +6833,7 @@
       }
     ],
     "abilities": [],
-    "text": "As you play me, you may kill any number of friendly units as an additional cost. Reduce my cost by  for each killed this way.\n[Deflect] (Opponents must pay  to choose me with a spell or ability.)\n[Ganking] (I can move from battlefield to battlefield.)",
+    "text": "As you play me, you may kill any number of friendly units as an additional cost. Reduce my cost by 1 for each killed this way.\n[Deflect] (Opponents must pay 1 to choose me with a spell or ability.)\n[Ganking] (I can move from battlefield to battlefield.)",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/1183be5effc6275f17da09b983feb36632752af4-744x1039.png?accountingTag=RB",
@@ -6987,7 +6987,7 @@
       }
     ],
     "abilities": [],
-    "text": "[Hidden] (Hide now for  to react with later for .)\n[Reaction] (Play any time, even before spells and abilities resolve.)\nDraw 2.",
+    "text": "[Hidden] (Hide now for 4 to react with later for 0.)\n[Reaction] (Play any time, even before spells and abilities resolve.)\nDraw 2.",
     "flavorText": "",
     "spellSpeed": "REACTION",
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/198d950d3933972273ec714e9264cbd563ea6920-744x1039.png?accountingTag=RB",
@@ -7130,7 +7130,7 @@
       }
     ],
     "abilities": [],
-    "text": "[Accelerate] (You may pay  as an additional cost to have me enter ready.)\nWhen I move to a battlefield, play three 1 Might Recruit unit tokens here.",
+    "text": "[Accelerate] (You may pay 1 as an additional cost to have me enter ready.)\nWhen I move to a battlefield, play three 1 Might Recruit unit tokens here.",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/6b0f55aee4b4f9d0074c808e0fff00dcb7e35377-744x1039.png?accountingTag=RB",
@@ -7616,7 +7616,7 @@
     "might": null,
     "keywords": [],
     "abilities": [],
-    "text": "[Equip]  (: Attach this to a unit you control.)",
+    "text": "[Equip] 1 (: Attach this to a unit you control.)",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/885ee56a4153b4f9fd064e9d24c9d55400e1291f-744x1039.png?accountingTag=RB",
@@ -7635,7 +7635,7 @@
         "effects": [
           {
             "type": "MANUAL",
-            "description": "[Equip]  (: Attach this to a unit you control.)"
+            "description": "[Equip] 1 (: Attach this to a unit you control.)"
           }
         ],
         "text": "[Equip]  (: Attach this to a unit you control.)"
@@ -7876,7 +7876,7 @@
       }
     ],
     "abilities": [],
-    "text": "[Reaction] (Play any time, even before spells and abilities resolve.)\n[Repeat]  (You may pay the additional cost to repeat this spell's effect.)\nGive your Mechs +1 Might this turn.",
+    "text": "[Reaction] (Play any time, even before spells and abilities resolve.)\n[Repeat] 1 (You may pay the additional cost to repeat this spell's effect.)\nGive your Mechs +1 Might this turn.",
     "flavorText": "",
     "spellSpeed": "REACTION",
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/c4652150ba885dd346b8f3622fd0e4ada7cf767f-744x1039.png?accountingTag=RB",
@@ -8911,7 +8911,7 @@
       }
     ],
     "abilities": [],
-    "text": "[Deflect] (Opponents must pay  to choose me with a spell or ability.)\nYou may play me to an occupied enemy battlefield.",
+    "text": "[Deflect] (Opponents must pay 1 to choose me with a spell or ability.)\nYou may play me to an occupied enemy battlefield.",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/112b4b3847b26ea2d245ac0976717d109be7b032-744x1039.png?accountingTag=RB",
@@ -9353,7 +9353,7 @@
       }
     ],
     "abilities": [],
-    "text": "[Reaction] (Play any time, even before spells and abilities resolve.)\nCounter a spell that costs no more than  and no more than .",
+    "text": "[Reaction] (Play any time, even before spells and abilities resolve.)\nCounter a spell that costs no more than 3 energy and no more than 0 power.",
     "flavorText": "",
     "spellSpeed": "REACTION",
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/4989bfcc4bd7be77051f0c2c349a981ba9c273e0-744x1039.png?accountingTag=RB",
@@ -9467,7 +9467,7 @@
     "might": null,
     "keywords": [],
     "abilities": [],
-    "text": "[Repeat]  (You may pay the additional cost to repeat this spell's effect.)\nPlay a 2 Might Sand Soldier unit token.",
+    "text": "[Repeat] 0 (You may pay the additional cost to repeat this spell's effect.)\nPlay a 2 Might Sand Soldier unit token.",
     "flavorText": "",
     "spellSpeed": "ACTION",
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/b38ab6c02238b5a8e456cdad9b5108bb30e718bc-744x1039.png?accountingTag=RB",
@@ -10050,7 +10050,7 @@
     "might": null,
     "keywords": [],
     "abilities": [],
-    "text": "[Equip]  (: Attach this to a unit you control.)",
+    "text": "[Equip] 2 (: Attach this to a unit you control.)",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/53fc0c307c83871c9755a496764ef7d6aa11f510-744x1039.png?accountingTag=RB",
@@ -10069,7 +10069,7 @@
         "effects": [
           {
             "type": "MANUAL",
-            "description": "[Equip]  (: Attach this to a unit you control.)"
+            "description": "[Equip] 2 (: Attach this to a unit you control.)"
           }
         ],
         "text": "[Equip]  (: Attach this to a unit you control.)"
@@ -10091,7 +10091,7 @@
     "might": null,
     "keywords": [],
     "abilities": [],
-    "text": "[Equip]  (: Attach this to a unit you control.)",
+    "text": "[Equip] 1 (: Attach this to a unit you control.)",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/054df5a11967b768430a2f763e1b5d4dbbac3b50-744x1039.png?accountingTag=RB",
@@ -10110,7 +10110,7 @@
         "effects": [
           {
             "type": "MANUAL",
-            "description": "[Equip]  (: Attach this to a unit you control.)"
+            "description": "[Equip] 1 (: Attach this to a unit you control.)"
           }
         ],
         "text": "[Equip]  (: Attach this to a unit you control.)"
@@ -10132,7 +10132,7 @@
     "might": null,
     "keywords": [],
     "abilities": [],
-    "text": "[Equip]  (: Attach this to a unit you control.)",
+    "text": "[Equip] 1 (: Attach this to a unit you control.)",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/49a24d4c6d770ed233c4a69bf8d87385bfc997d8-744x1039.png?accountingTag=RB",
@@ -10151,7 +10151,7 @@
         "effects": [
           {
             "type": "MANUAL",
-            "description": "[Equip]  (: Attach this to a unit you control.)"
+            "description": "[Equip] 1 (: Attach this to a unit you control.)"
           }
         ],
         "text": "[Equip]  (: Attach this to a unit you control.)"
@@ -10334,7 +10334,7 @@
     "might": null,
     "keywords": [],
     "abilities": [],
-    "text": "[Action] (Play on your turn or in showdowns.)\nI cost  less to play from anywhere other than your hand.\nKill a unit at a battlefield.",
+    "text": "[Action] (Play on your turn or in showdowns.)\nI cost 1 less to play from anywhere other than your hand.\nKill a unit at a battlefield.",
     "flavorText": "",
     "spellSpeed": "ACTION",
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/2400881960412ada4c1d1066105f206b02f8998a-744x1039.png?accountingTag=RB",
@@ -10462,7 +10462,7 @@
       }
     ],
     "abilities": [],
-    "text": "[Deflect] (Opponents must pay  to choose me with a spell or ability.)\nThe first time I win a combat each turn, you score 1 point.\nWhen I die in combat, choose an opponent. They score 1 point.",
+    "text": "[Deflect] (Opponents must pay 1 to choose me with a spell or ability.)\nThe first time I win a combat each turn, you score 1 point.\nWhen I die in combat, choose an opponent. They score 1 point.",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/8247622cbe90eadada8d0660ea31d146b1207a87-744x1039.png?accountingTag=RB",
@@ -10533,7 +10533,7 @@
       }
     ],
     "abilities": [],
-    "text": "[Deflect] (Opponents must pay  to choose me with a spell or ability.)\nThe first time I win a combat each turn, you score 1 point.\nWhen I die in combat, choose an opponent. They score 1 point.",
+    "text": "[Deflect] (Opponents must pay 1 to choose me with a spell or ability.)\nThe first time I win a combat each turn, you score 1 point.\nWhen I die in combat, choose an opponent. They score 1 point.",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/2b2c2a20cd22c8799b211dd4d7f95c95a8be33ea-744x1039.png?accountingTag=RB",
@@ -11007,7 +11007,7 @@
     "might": 3,
     "keywords": [],
     "abilities": [],
-    "text": "While I'm at a battlefield, the Energy costs for spells you play is reduced by , to a minimum of .",
+    "text": "While I'm at a battlefield, the Energy costs for spells you play is reduced by 1, to a minimum of 0.",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/cf6d5447ff3634d8c2c0216cb2e5802fb5ca0b2e-744x1039.png?accountingTag=RB",
@@ -11137,7 +11137,7 @@
     "might": null,
     "keywords": [],
     "abilities": [],
-    "text": "[Hidden] (Hide now for  to react with later for .)\nWhen you play this from face down, attach it to a unit you control (here).\n[Equip]  (: Attach this to a unit you control.)",
+    "text": "[Hidden] (Hide now for 3 to react with later for 0.)\nWhen you play this from face down, attach it to a unit you control (here).\n[Equip] 3 (: Attach this to a unit you control.)",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/b3e385162bf3566618bb58b7a866eef846beefba-744x1039.png",
@@ -11187,7 +11187,7 @@
       }
     ],
     "abilities": [],
-    "text": "[Accelerate] (You may pay  as an additional cost to have me enter ready.)\n[Deathknell] — Recycle me to ready your runes. (When I die, get the effect.)",
+    "text": "[Accelerate] (You may pay 1 as an additional cost to have me enter ready.)\n[Deathknell] — Recycle me to ready your runes. (When I die, get the effect.)",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/65da19325b6def53d33c07bc1aa8f91fd2f1e723-744x1039.png",
@@ -11503,7 +11503,7 @@
     "might": null,
     "keywords": [],
     "abilities": [],
-    "text": "Sand Soldiers you play have [Weaponmaster]. (When they're played, you may [Equip] one of your Equipment to them for  less.)\n, : Play a 2 Might Sand Soldier unit token to your base. Use only if you've played an Equipment this turn.",
+    "text": "Sand Soldiers you play have [Weaponmaster]. (When they're played, you may [Equip] one of your Equipment to them for 1 less.)\n, : Play a 2 Might Sand Soldier unit token to your base. Use only if you've played an Equipment this turn.",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/42c04e4d7ef5d7395494587c2e15ac945b37b71e-744x1039.png",
@@ -11569,7 +11569,7 @@
     "might": null,
     "keywords": [],
     "abilities": [],
-    "text": "When you conquer here, you may pay  and return a unit you control here to its owner's hand. If you do, play a 2 Might Sand Soldier unit token here.",
+    "text": "When you conquer here, you may pay 1 and return a unit you control here to its owner's hand. If you do, play a 2 Might Sand Soldier unit token here.",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/c1ea4f6f58a62fc2b62647aa3459109e3d10297a-1039x744.png",
@@ -11661,7 +11661,7 @@
     "might": null,
     "keywords": [],
     "abilities": [],
-    "text": "[Hidden] (Hide now for  to react with later for .)\n[Action] (Play on your turn or in showdowns.)\nMove any number of friendly units at a battlefield to their base.",
+    "text": "[Hidden] (Hide now for 2 to react with later for 0.)\n[Action] (Play on your turn or in showdowns.)\nMove any number of friendly units at a battlefield to their base.",
     "flavorText": "",
     "spellSpeed": "ACTION",
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/80f367f06549d597c7b5a77be73eb647eab34f59-744x1039.png",
@@ -12000,7 +12000,7 @@
     "might": null,
     "keywords": [],
     "abilities": [],
-    "text": "[Equip]  (: Attach this to a unit you control.)",
+    "text": "[Equip] 1 (: Attach this to a unit you control.)",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/940a5e9796d4ac10a238d9b2612545c04bd9a570-744x1039.png",
@@ -12019,7 +12019,7 @@
         "effects": [
           {
             "type": "MANUAL",
-            "description": "[Equip]  (: Attach this to a unit you control.)"
+            "description": "[Equip] 1 (: Attach this to a unit you control.)"
           }
         ],
         "text": "[Equip]  (: Attach this to a unit you control.)"
@@ -12041,7 +12041,7 @@
     "might": null,
     "keywords": [],
     "abilities": [],
-    "text": "[Equip]  (: Attach this to a unit you control.)",
+    "text": "[Equip] 1 (: Attach this to a unit you control.)",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/fc3e26e0e4ff94de360f1163c41641daf81c1900-744x1039.png",
@@ -12060,7 +12060,7 @@
         "effects": [
           {
             "type": "MANUAL",
-            "description": "[Equip]  (: Attach this to a unit you control.)"
+            "description": "[Equip] 1 (: Attach this to a unit you control.)"
           }
         ],
         "text": "[Equip]  (: Attach this to a unit you control.)"
@@ -12246,7 +12246,7 @@
     "might": 3,
     "keywords": [],
     "abilities": [],
-    "text": "When you play me, discard 1, then draw 2.\nOptional additional costs you pay cost  or  less.",
+    "text": "When you play me, discard 1, then draw 2.\nOptional additional costs you pay cost 1 energy or 1 power less.",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/b48d6242ceb84c3eae7109317d51efaf1e56c9c3-744x1039.png",
@@ -12312,7 +12312,7 @@
     "might": 3,
     "keywords": [],
     "abilities": [],
-    "text": "When you play me, discard 1, then draw 2.\nOptional additional costs you pay cost  or  less.",
+    "text": "When you play me, discard 1, then draw 2.\nOptional additional costs you pay cost 1 energy or 1 power less.",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/b371832f41cd8b15cd4f29828081dd030c48d7ac-744x1039.png",
@@ -12378,7 +12378,7 @@
     "might": null,
     "keywords": [],
     "abilities": [],
-    "text": "[Hidden] (Hide now for  to react with later for .)\n[Action] (Play on your turn or in showdowns.)\nStun a friendly unit and an enemy unit at the same battlefield. (They don't deal combat damage this turn.)",
+    "text": "[Hidden] (Hide now for 2 to react with later for 0.)\n[Action] (Play on your turn or in showdowns.)\nStun a friendly unit and an enemy unit at the same battlefield. (They don't deal combat damage this turn.)",
     "flavorText": "",
     "spellSpeed": "ACTION",
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/b7cddc717b886bb955b900ffaae4db9154a19280-744x1039.png",
@@ -12576,7 +12576,7 @@
     "might": 4,
     "keywords": [],
     "abilities": [],
-    "text": "When I move to a battlefield, you may pay  to move a unit you control to the same battlefield.",
+    "text": "When I move to a battlefield, you may pay 1 to move a unit you control to the same battlefield.",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/4d233b11d4efb2652d7ede556dd9f730903cdba9-744x1039.png",
@@ -12595,7 +12595,7 @@
         "effects": [
           {
             "type": "MANUAL",
-            "description": "to a battlefield, you may pay  to move a unit you control to the same battlefield."
+            "description": "to a battlefield, you may pay 1 to move a unit you control to the same battlefield."
           }
         ],
         "text": "to a battlefield, you may pay  to move a unit you control to the same battlefield."
@@ -12768,7 +12768,7 @@
       }
     ],
     "abilities": [],
-    "text": "[Reaction] (Play any time, even before spells and abilities resolve.)\n[Repeat]  (You may pay the additional cost to repeat this spell's effect.)\nGive a unit +2 Might this turn.",
+    "text": "[Reaction] (Play any time, even before spells and abilities resolve.)\n[Repeat] 0 (You may pay the additional cost to repeat this spell's effect.)\nGive a unit +2 Might this turn.",
     "flavorText": "",
     "spellSpeed": "REACTION",
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/f07842b38914f6bc73235fe07788a3fce89b4785-744x1039.png",
@@ -12889,7 +12889,7 @@
     "might": null,
     "keywords": [],
     "abilities": [],
-    "text": "[Hidden] (Hide now for  to react with later for .)\n[Action] (Play on your turn or in showdowns.)\nMove a unit from a battlefield to its base.",
+    "text": "[Hidden] (Hide now for 2 to react with later for 0.)\n[Action] (Play on your turn or in showdowns.)\nMove a unit from a battlefield to its base.",
     "flavorText": "",
     "spellSpeed": "ACTION",
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/2c3d543ab6c3809f45f3e410d59d376b4bee6de7-744x1039.png",
@@ -12988,7 +12988,7 @@
     "might": null,
     "keywords": [],
     "abilities": [],
-    "text": "[Action] (Play on your turn or in showdowns.)\nIf an opponent's score is within 3 points of the Victory Score, this costs  less.\nDraw 1 and channel 1 rune exhausted.",
+    "text": "[Action] (Play on your turn or in showdowns.)\nIf an opponent's score is within 3 points of the Victory Score, this costs 1 less.\nDraw 1 and channel 1 rune exhausted.",
     "flavorText": "",
     "spellSpeed": "ACTION",
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/cd9d798b496fdce133c5b0106d636a230b6e7ebe-744x1039.png",
@@ -13387,7 +13387,7 @@
     "might": 3,
     "keywords": [],
     "abilities": [],
-    "text": "When a unit you control becomes [Mighty], you may pay  to ready it. (A unit is Mighty while it has 5+ Might.)",
+    "text": "When a unit you control becomes [Mighty], you may pay 1 to ready it. (A unit is Mighty while it has 5+ Might.)",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/e38428b921717edf676bd7f9628fc61b1355814c-744x1039.png",
@@ -13438,7 +13438,7 @@
     "might": 3,
     "keywords": [],
     "abilities": [],
-    "text": "When a unit you control becomes [Mighty], you may pay  to ready it. (A unit is Mighty while it has 5+ Might.)",
+    "text": "When a unit you control becomes [Mighty], you may pay 1 to ready it. (A unit is Mighty while it has 5+ Might.)",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/7339e76b7796242a15e97cfddbe04c32d5a05063-744x1039.png",
@@ -13772,7 +13772,7 @@
     "might": 3,
     "keywords": [],
     "abilities": [],
-    "text": "When you discard me, you may pay  to play me.",
+    "text": "When you discard me, you may pay 1 to play me.",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/1f6f5ebd18e5daac30d62626fddd785c4b457c2b-744x1039.png",
@@ -14156,7 +14156,7 @@
     "might": null,
     "keywords": [],
     "abilities": [],
-    "text": "[Unique] (Your deck can have only 1 card with this name.)\n[Equip]  (: Attach this to a unit you control.)",
+    "text": "[Unique] (Your deck can have only 1 card with this name.)\n[Equip] 4 (: Attach this to a unit you control.)",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/9bc49433a6ec5a8f4f1b44351094523d51b6bc11-744x1039.png",
@@ -14380,7 +14380,7 @@
     "might": null,
     "keywords": [],
     "abilities": [],
-    "text": "[Hidden] (Hide now for  to react with later for .)\n[Action] (Play on your turn or in showdowns.)\nKill any number of units at a battlefield with total Might 4 or less.",
+    "text": "[Hidden] (Hide now for 3 to react with later for 0.)\n[Action] (Play on your turn or in showdowns.)\nKill any number of units at a battlefield with total Might 4 or less.",
     "flavorText": "",
     "spellSpeed": "ACTION",
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/7ad9d6a46a1c54080d54950a0044da3a82e32b45-744x1039.png",
@@ -14588,7 +14588,7 @@
       }
     ],
     "abilities": [],
-    "text": "[Reaction] (Play any time, even before spells and abilities resolve.)\n[Repeat]  (You may pay the additional cost to repeat this spell's effect.)\nGive a unit -2 Might this turn.",
+    "text": "[Reaction] (Play any time, even before spells and abilities resolve.)\n[Repeat] 0 (You may pay the additional cost to repeat this spell's effect.)\nGive a unit -2 Might this turn.",
     "flavorText": "",
     "spellSpeed": "REACTION",
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/1caaf42d4cc12ab9acc57dc8c572448f8d8dd34d-744x1039.png",
@@ -14664,7 +14664,7 @@
     "might": 3,
     "keywords": [],
     "abilities": [],
-    "text": "You may pay  as an additional cost to play me.\nWhen you play me, if you paid the additional cost, give a unit -2 Might this turn.",
+    "text": "You may pay 0 as an additional cost to play me.\nWhen you play me, if you paid the additional cost, give a unit -2 Might this turn.",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/0b5f1f6ed65e070d2878b8aa21fd95e43688fc1d-744x1039.png",
@@ -15105,7 +15105,7 @@
       }
     ],
     "abilities": [],
-    "text": "[Accelerate] (You may pay  as an additional cost to have me enter ready.)\nEach Equipment attached to me gives double its base Might bonus.",
+    "text": "[Accelerate] (You may pay 0 as an additional cost to have me enter ready.)\nEach Equipment attached to me gives double its base Might bonus.",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/355b97bf135b8c60afabca7e4c6ecbf1aa25b4d9-744x1039.png",
@@ -15462,7 +15462,7 @@
       }
     ],
     "abilities": [],
-    "text": "[Deathknell] — You may play a unit with cost no more than  and no more than  from your trash, ignoring its cost. (When I die, get the effect.)",
+    "text": "[Deathknell] — You may play a unit with cost no more than 5 energy and no more than 0 power from your trash, ignoring its cost. (When I die, get the effect.)",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/e7422fee71796aa61f8d9691d07654b901fc20f2-744x1039.png",
@@ -16193,7 +16193,7 @@
     "might": null,
     "keywords": [],
     "abilities": [],
-    "text": "[Equip]  (: Attach this to a unit you control.)",
+    "text": "[Equip] 2 (: Attach this to a unit you control.)",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/d09a797345659a1853d6d12910cf3c634990ea0c-744x1039.png",
@@ -16212,7 +16212,7 @@
         "effects": [
           {
             "type": "MANUAL",
-            "description": "[Equip]  (: Attach this to a unit you control.)"
+            "description": "[Equip] 2 (: Attach this to a unit you control.)"
           }
         ],
         "text": "[Equip]  (: Attach this to a unit you control.)"
@@ -16282,7 +16282,7 @@
     "might": null,
     "keywords": [],
     "abilities": [],
-    "text": "[Hidden] (Hide now for  to react with later for .)\nPlay a 2 Might Sand Soldier unit token. You may pay  to ready it.",
+    "text": "[Hidden] (Hide now for 3 to react with later for 0.)\nPlay a 2 Might Sand Soldier unit token. You may pay 1 to ready it.",
     "flavorText": "",
     "spellSpeed": "ACTION",
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/1dc4fef81d018c6cf14f0344b51ebcdec968aab9-744x1039.png",
@@ -16623,7 +16623,7 @@
     "might": null,
     "keywords": [],
     "abilities": [],
-    "text": "When you conquer here, you may pay  to ready your legend.",
+    "text": "When you conquer here, you may pay 1 to ready your legend.",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/3b6438877bd2bd95e7a3a8921ddf6bca26d3fd95-1039x744.png",
@@ -17012,7 +17012,7 @@
       }
     ],
     "abilities": [],
-    "text": "[Reaction] (Play any time, even before spells and abilities resolve.)\n[Repeat]  (You may pay the additional cost to repeat this spell's effect.)\nCounter a spell unless its controller pays .",
+    "text": "[Reaction] (Play any time, even before spells and abilities resolve.)\n[Repeat] 0 (You may pay the additional cost to repeat this spell's effect.)\nCounter a spell unless its controller pays .",
     "flavorText": "",
     "spellSpeed": "REACTION",
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/2b09887a6e0d2f109aefea62ca6744488794c233-744x1039.png",
@@ -17306,7 +17306,7 @@
     "might": 3,
     "keywords": [],
     "abilities": [],
-    "text": "I have all  abilities of all friendly legends, units, and gear.",
+    "text": "I have all activated abilities of all friendly legends, units, and gear.",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/5b14a5f9d567c90329c151a8cc72d870b47b1434-744x1039.png",
@@ -17325,7 +17325,7 @@
         "effects": [
           {
             "type": "MANUAL",
-            "description": "I have all  abilities of all friendly legends, units, and gear."
+            "description": "I have all activated abilities of all friendly legends, units, and gear."
           }
         ],
         "text": "I have all  abilities of all friendly legends, units, and gear."
@@ -17347,7 +17347,7 @@
     "might": 3,
     "keywords": [],
     "abilities": [],
-    "text": "Your Dragons' Energy costs are reduced by , to a minimum of .",
+    "text": "Your Dragons' Energy costs are reduced by 1, to a minimum of 0.",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/be49bceea1d328769774fb4daac4732861f6e4fd-744x1039.png",
@@ -17610,7 +17610,7 @@
     "might": null,
     "keywords": [],
     "abilities": [],
-    "text": "[Hidden] (Hide now for  to react with later for .)\n[Action] (Play on your turn or in showdowns.)\nYou may play a unit from hand to a battlefield you control, reducing its cost by .",
+    "text": "[Hidden] (Hide now for 2 to react with later for 1.)\n[Action] (Play on your turn or in showdowns.)\nYou may play a unit from hand to a battlefield you control, reducing its cost by .",
     "flavorText": "",
     "spellSpeed": "ACTION",
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/6daa8caf27f76f2b0bce189fb9df196129582afa-744x1039.png",
@@ -17651,7 +17651,7 @@
     "might": null,
     "keywords": [],
     "abilities": [],
-    "text": "[Equip]  (: Attach this to a unit you control.)",
+    "text": "[Equip] 2 (: Attach this to a unit you control.)",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/e7fdd555cbf9ef8c4ff8bd3ba38d187842de563d-744x1039.png",
@@ -17670,7 +17670,7 @@
         "effects": [
           {
             "type": "MANUAL",
-            "description": "[Equip]  (: Attach this to a unit you control.)"
+            "description": "[Equip] 2 (: Attach this to a unit you control.)"
           }
         ],
         "text": "[Equip]  (: Attach this to a unit you control.)"
@@ -17697,7 +17697,7 @@
       }
     ],
     "abilities": [],
-    "text": ": [Reaction] — Pay any amount of  to [Add] that much Energy. (Abilities that add resources can't be reacted to.)",
+    "text": ": [Reaction] — Pay any amount of energy to [Add] that much Energy. (Abilities that add resources can't be reacted to.)",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/32a46943778755e2b6210e5adb4507780f08e2c8-744x1039.png",
@@ -17743,7 +17743,7 @@
         "effects": [
           {
             "type": "MANUAL",
-            "description": "[Reaction] — Pay any amount of  to [Add] that much Energy."
+            "description": "[Reaction] — Pay any amount of energy to [Add] that much Energy."
           }
         ],
         "text": "[Reaction] — Pay any amount of  to [Add] that much Energy."
@@ -17857,7 +17857,7 @@
     "might": null,
     "keywords": [],
     "abilities": [],
-    "text": "[Hidden] (Hide now for  to react with later for .)\n[Action] (Play on your turn or in showdowns.)\nKill a unit at a battlefield. Its controller draws 2.",
+    "text": "[Hidden] (Hide now for 2 to react with later for 1.)\n[Action] (Play on your turn or in showdowns.)\nKill a unit at a battlefield. Its controller draws 2.",
     "flavorText": "",
     "spellSpeed": "ACTION",
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/0437ab8a0b67f43ef5483a103bbae9e57fd05822-744x1039.png",
@@ -18032,7 +18032,7 @@
     "might": null,
     "keywords": [],
     "abilities": [],
-    "text": "[Hidden] (Hide now for  to react with later for .)\nTake control of an enemy unit at a battlefield. Ready it. (Start a combat if other enemies are there. Otherwise, conquer.)\nLose control of that unit and recall it at end of turn. (Send it to base. This isn't a move.)",
+    "text": "[Hidden] (Hide now for 5 to react with later for 2.)\nTake control of an enemy unit at a battlefield. Ready it. (Start a combat if other enemies are there. Otherwise, conquer.)\nLose control of that unit and recall it at end of turn. (Send it to base. This isn't a move.)",
     "flavorText": "",
     "spellSpeed": "ACTION",
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/56651a87166df7108ce9f945bd71390d4926770a-744x1039.png",
@@ -18331,7 +18331,7 @@
       }
     ],
     "abilities": [],
-    "text": "[Assault 2] (+2 Might while I'm an attacker.)\nWhen you kill a unit with a spell, you may pay  to play me from your trash.",
+    "text": "[Assault 2] (+2 Might while I'm an attacker.)\nWhen you kill a unit with a spell, you may pay 1 to play me from your trash.",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/7b623ae985bf5f362b6d8d4a17e9b8146aeae3c3-744x1039.png",
@@ -18700,7 +18700,7 @@
       }
     ],
     "abilities": [],
-    "text": "[Deflect] (Opponents must pay  to choose me with a spell or ability.)\nWhen you choose or ready me, give me +1 Might this turn.",
+    "text": "[Deflect] (Opponents must pay 1 to choose me with a spell or ability.)\nWhen you choose or ready me, give me +1 Might this turn.",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/cef4f73541e0623b4024b483d141d0396f1dddcb-744x1039.png",
@@ -18756,7 +18756,7 @@
       }
     ],
     "abilities": [],
-    "text": "[Deflect] (Opponents must pay  to choose me with a spell or ability.)\nWhen you choose or ready me, give me +1 Might this turn.",
+    "text": "[Deflect] (Opponents must pay 1 to choose me with a spell or ability.)\nWhen you choose or ready me, give me +1 Might this turn.",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/e064a9017b5d6bf0e18c4452acfca4ed8c279657-744x1039.png",
@@ -18812,7 +18812,7 @@
       }
     ],
     "abilities": [],
-    "text": "[Deflect] (Opponents must pay  to choose me with a spell or ability.)\nWhen you choose or ready me, give me +1 Might this turn.",
+    "text": "[Deflect] (Opponents must pay 1 to choose me with a spell or ability.)\nWhen you choose or ready me, give me +1 Might this turn.",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/40454a8534f7c9444bafd000ffbfc0e5bcc847f0-744x1039.png",
@@ -18868,7 +18868,7 @@
       }
     ],
     "abilities": [],
-    "text": "[Deflect] (Opponents must pay  to choose me with a spell or ability.)\nWhen you choose or ready me, give me +1 Might this turn.",
+    "text": "[Deflect] (Opponents must pay 1 to choose me with a spell or ability.)\nWhen you choose or ready me, give me +1 Might this turn.",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/fe05fa55781f8036f8bfc9c10bba94326a0c8cc9-744x1039.png",
@@ -18919,7 +18919,7 @@
     "might": 4,
     "keywords": [],
     "abilities": [],
-    "text": "Your spells that choose me cost  or  less.",
+    "text": "Your spells that choose me cost 1 energy or 1 power less.",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/03b9d73a7ef02447d7f4b67381a76616249061cc-744x1039.png",
@@ -18938,7 +18938,7 @@
         "effects": [
           {
             "type": "MANUAL",
-            "description": "Your spells that choose me cost  or  less."
+            "description": "Your spells that choose me cost 1 energy or 1 power less."
           }
         ],
         "text": "Your spells that choose me cost  or  less."
@@ -18960,7 +18960,7 @@
     "might": 4,
     "keywords": [],
     "abilities": [],
-    "text": "Your spells that choose me cost  or  less.",
+    "text": "Your spells that choose me cost 1 energy or 1 power less.",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/08419c2b5b7aa7e5f63854e324d5dabe0b5997a2-744x1039.png",
@@ -18979,7 +18979,7 @@
         "effects": [
           {
             "type": "MANUAL",
-            "description": "Your spells that choose me cost  or  less."
+            "description": "Your spells that choose me cost 1 energy or 1 power less."
           }
         ],
         "text": "Your spells that choose me cost  or  less."
@@ -19462,7 +19462,7 @@
       }
     ],
     "abilities": [],
-    "text": "[Accelerate] (You may pay  as an additional cost to have me enter ready.)\nI cost  less for each of your [Mighty] units. (A unit is Mighty while it has 5+ Might.)",
+    "text": "[Accelerate] (You may pay 2 as an additional cost to have me enter ready.)\nI cost 1 less for each of your [Mighty] units. (A unit is Mighty while it has 5+ Might.)",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/56a31630910179a1fb2f2ddf3e6e5c9627bddf5e-744x1039.png",
@@ -19540,7 +19540,7 @@
       }
     ],
     "abilities": [],
-    "text": "[Deflect] (Opponents must pay  to choose me with a spell or ability.)\nYour Equipment everywhere have [Quick-Draw]. (Each gains [Reaction]. When you play it, attach it to a unit you control.)",
+    "text": "[Deflect] (Opponents must pay 1 to choose me with a spell or ability.)\nYour Equipment everywhere have [Quick-Draw]. (Each gains [Reaction]. When you play it, attach it to a unit you control.)",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/3d425589c74dbff818fa09db134fdd8bb7136420-744x1039.png",
@@ -19618,7 +19618,7 @@
       }
     ],
     "abilities": [],
-    "text": "[Deflect] (Opponents must pay  to choose me with a spell or ability.)\nYour Equipment everywhere have [Quick-Draw]. (Each gains [Reaction]. When you play it, attach it to a unit you control.)",
+    "text": "[Deflect] (Opponents must pay 1 to choose me with a spell or ability.)\nYour Equipment everywhere have [Quick-Draw]. (Each gains [Reaction]. When you play it, attach it to a unit you control.)",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/1d2eae793e415c5f53d7b11c335b5f0ed08c2086-744x1039.png",
@@ -19683,7 +19683,7 @@
     "might": 3,
     "keywords": [],
     "abilities": [],
-    "text": "[Weaponmaster] (When you play me, you may [Equip] one of your Equipment to me for  less, even if it's already attached.)\nWhen you attach an Equipment to me, you may pay  to draw 1.",
+    "text": "[Weaponmaster] (When you play me, you may [Equip] one of your Equipment to me for 1 less, even if it's already attached.)\nWhen you attach an Equipment to me, you may pay 1 to draw 1.",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/e63ab3370a6e4ce4baddfba12ab92468f6cc9541-744x1039.png",
@@ -19772,7 +19772,7 @@
     "might": 3,
     "keywords": [],
     "abilities": [],
-    "text": "[Weaponmaster] (When you play me, you may [Equip] one of your Equipment to me for  less, even if it's already attached.)\nWhen you attach an Equipment to me, you may pay  to draw 1.",
+    "text": "[Weaponmaster] (When you play me, you may [Equip] one of your Equipment to me for 1 less, even if it's already attached.)\nWhen you attach an Equipment to me, you may pay 1 to draw 1.",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/a5796125bdb0af8ceb60cd0c5c273c6417e0f7da-744x1039.png",
@@ -19861,7 +19861,7 @@
     "might": 4,
     "keywords": [],
     "abilities": [],
-    "text": "When you play me, you may kill a friendly gear. If you do, you may play a gear with Energy cost no more than  from hand this turn, ignoring its Energy cost. (You must still pay its Power cost.)",
+    "text": "When you play me, you may kill a friendly gear. If you do, you may play a gear with Energy cost no more than 3 from hand this turn, ignoring its Energy cost. (You must still pay its Power cost.)",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/b508fa4e52ebbd5f66e1fc7df28cfb70acdfe1f5-744x1039.png",
@@ -20250,7 +20250,7 @@
       }
     ],
     "abilities": [],
-    "text": "[Accelerate] (You may pay  as an additional cost to have me enter ready.)\n[Assault 2] (+2 Might while I'm an attacker.)\nWhen you play me, discard 2.",
+    "text": "[Accelerate] (You may pay 1 as an additional cost to have me enter ready.)\n[Assault 2] (+2 Might while I'm an attacker.)\nWhen you play me, discard 2.",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/60ff1aec7ecb1b11ff89fdb620c6182897a8b402-744x1039.png",
@@ -20341,7 +20341,7 @@
       }
     ],
     "abilities": [],
-    "text": "[Accelerate] (You may pay  as an additional cost to have me enter ready.)\n[Assault 2] (+2 Might while I'm an attacker.)\nWhen you play me, discard 2.",
+    "text": "[Accelerate] (You may pay 1 as an additional cost to have me enter ready.)\n[Assault 2] (+2 Might while I'm an attacker.)\nWhen you play me, discard 2.",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/d6cac988aa7798945e550eba6841d3993868c4a4-744x1039.png",
@@ -20759,7 +20759,7 @@
       }
     ],
     "abilities": [],
-    "text": "[Accelerate] (You may pay  as an additional cost to have me enter ready.)\nWhen I conquer, draw 1.",
+    "text": "[Accelerate] (You may pay 0 as an additional cost to have me enter ready.)\nWhen I conquer, draw 1.",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/ad69bde670ce218adee1d2a618a7295d2fb7bd4c-744x1039.png",
@@ -20831,7 +20831,7 @@
       }
     ],
     "abilities": [],
-    "text": "[Accelerate] (You may pay  as an additional cost to have me enter ready.)\nWhen I conquer, draw 1.",
+    "text": "[Accelerate] (You may pay 0 as an additional cost to have me enter ready.)\nWhen I conquer, draw 1.",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/3d942c02ad4e96a36dba14d663c5105bb6614500-744x1039.png",
@@ -21069,7 +21069,7 @@
       }
     ],
     "abilities": [],
-    "text": "[Deflect] (Opponents must pay  to choose me with a spell or ability.)\nWhen I move to a battlefield, give another friendly unit my keywords and +Might equal to my Might this turn.",
+    "text": "[Deflect] (Opponents must pay 1 to choose me with a spell or ability.)\nWhen I move to a battlefield, give another friendly unit my keywords and +Might equal to my Might this turn.",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/f4ea4f2f5169a3813d9eb7f0d3d2f41bdddebfc7-744x1039.png",
@@ -21926,7 +21926,7 @@
       }
     ],
     "abilities": [],
-    "text": "[Accelerate] (You may pay  as an additional cost to have me enter ready.)\n[Assault] (+1 Might while I'm an attacker.)\nAs you play me, you may spend any number of buffs as an additional cost. Reduce my cost by  for each buff you spend.",
+    "text": "[Accelerate] (You may pay 2 as an additional cost to have me enter ready.)\n[Assault] (+1 Might while I'm an attacker.)\nAs you play me, you may spend any number of buffs as an additional cost. Reduce my cost by 1 for each buff you spend.",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/51aab4710d000a9c1e665a37ef8c919ff11b0282-744x1039.png",
@@ -22664,7 +22664,7 @@
       }
     ],
     "abilities": [],
-    "text": "[Accelerate] (You may pay  as an additional cost to have me enter ready.)\nOther buffed friendly units at my battlefield have +2 Might.",
+    "text": "[Accelerate] (You may pay 0 as an additional cost to have me enter ready.)\nOther buffed friendly units at my battlefield have +2 Might.",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/68d9364d3138e06a25724a0aaae0b7226472cd68-744x1039.png",
@@ -22720,7 +22720,7 @@
       }
     ],
     "abilities": [],
-    "text": "[Accelerate] (You may pay  as an additional cost to have me enter ready.)\nOther buffed friendly units at my battlefield have +2 Might.",
+    "text": "[Accelerate] (You may pay 0 as an additional cost to have me enter ready.)\nOther buffed friendly units at my battlefield have +2 Might.",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/eca1aec1304de9c237751eb0aeed620b9ad0408e-744x1039.png",
@@ -22817,7 +22817,7 @@
       }
     ],
     "abilities": [],
-    "text": "[Accelerate] (You may pay  as an additional cost to have me enter ready.)",
+    "text": "[Accelerate] (You may pay 0 as an additional cost to have me enter ready.)",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/aedece01c7792c689050460db1670e6b9b15b61f-744x1039.png",
@@ -23398,7 +23398,7 @@
       }
     ],
     "abilities": [],
-    "text": "[Quick-Draw] (This has [Reaction]. When you play it, attach it to a unit you control.)\n[Equip]  (: Attach this to a unit you control.)",
+    "text": "[Quick-Draw] (This has [Reaction]. When you play it, attach it to a unit you control.)\n[Equip] 2 (: Attach this to a unit you control.)",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/48d798bf93afd1ef139dcafc6cd8705742b93169-744x1039.png",
@@ -23816,7 +23816,7 @@
     "might": 3,
     "keywords": [],
     "abilities": [],
-    "text": "[Weaponmaster] (When you play me, you may [Equip] one of your Equipment to me for  less, even if it's already attached.)\nThe first time I conquer each turn, ready me.",
+    "text": "[Weaponmaster] (When you play me, you may [Equip] one of your Equipment to me for 1 less, even if it's already attached.)\nThe first time I conquer each turn, ready me.",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/e05478b8081b3694a795ab0308b1e2c2a7748715-744x1039.png",
@@ -23889,7 +23889,7 @@
     "might": 3,
     "keywords": [],
     "abilities": [],
-    "text": "[Weaponmaster] (When you play me, you may [Equip] one of your Equipment to me for  less, even if it's already attached.)\nThe first time I conquer each turn, ready me.",
+    "text": "[Weaponmaster] (When you play me, you may [Equip] one of your Equipment to me for 1 less, even if it's already attached.)\nThe first time I conquer each turn, ready me.",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/bc192b6e22e7a277c53f035809c59db4548a0fd5-744x1039.png",
@@ -24377,7 +24377,7 @@
     "might": null,
     "keywords": [],
     "abilities": [],
-    "text": "While you control this battlefield, friendly [Repeat] costs cost  less.",
+    "text": "While you control this battlefield, friendly [Repeat] costs cost 1 less.",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/ff64dcbac9b392d4f6930a7359114aa68aa14ebe-1039x744.png",
@@ -24398,7 +24398,7 @@
         "effects": [
           {
             "type": "COST_MODIFIER",
-            "description": "friendly [Repeat] costs cost  less.",
+            "description": "friendly [Repeat] costs cost 1 less.",
             "modifier": "REDUCE_FIRST_GEAR"
           }
         ],
@@ -24441,7 +24441,7 @@
     "might": null,
     "keywords": [],
     "abilities": [],
-    "text": "[Action] (Play on your turn or in showdowns.)\n[Repeat]  (You may pay the additional cost to repeat this spell's effect.)\nChoose a friendly unit anywhere and an enemy unit at a battlefield. They deal damage equal to their Mights to each other.",
+    "text": "[Action] (Play on your turn or in showdowns.)\n[Repeat] 0 (You may pay the additional cost to repeat this spell's effect.)\nChoose a friendly unit anywhere and an enemy unit at a battlefield. They deal damage equal to their Mights to each other.",
     "flavorText": "",
     "spellSpeed": "ACTION",
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/b553f8e16e0ff1aaa57f74121e68954fbe45a07b-744x1039.png",
@@ -24547,7 +24547,7 @@
     "might": 6,
     "keywords": [],
     "abilities": [],
-    "text": "[Weaponmaster] (When you play me, you may [Equip] one of your Equipment to me for  less, even if it's already attached.)",
+    "text": "[Weaponmaster] (When you play me, you may [Equip] one of your Equipment to me for 1 less, even if it's already attached.)",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/52c7f0fe49f24c29cb797613444f86a810292ec2-744x1039.png",
@@ -25707,7 +25707,7 @@
       }
     ],
     "abilities": [],
-    "text": "[Accelerate] (You may pay  as an additional cost to have me enter ready.)\n[Ganking] (I can move from battlefield to battlefield.)\nThe first time I move each turn, you may ready something else that's exhausted.",
+    "text": "[Accelerate] (You may pay 1 as an additional cost to have me enter ready.)\n[Ganking] (I can move from battlefield to battlefield.)\nThe first time I move each turn, you may ready something else that's exhausted.",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/6a7a0dfa952259993fa0d8998a820585ff4f81c6-744x1039.png",
@@ -25781,7 +25781,7 @@
       }
     ],
     "abilities": [],
-    "text": "[Accelerate] (You may pay  as an additional cost to have me enter ready.)\n[Ganking] (I can move from battlefield to battlefield.)\nThe first time I move each turn, you may ready something else that's exhausted.",
+    "text": "[Accelerate] (You may pay 1 as an additional cost to have me enter ready.)\n[Ganking] (I can move from battlefield to battlefield.)\nThe first time I move each turn, you may ready something else that's exhausted.",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/3c7b219245cd6c6ee835974dd74771bc605289de-744x1039.png",
@@ -25846,7 +25846,7 @@
     "might": null,
     "keywords": [],
     "abilities": [],
-    "text": "When you buff a friendly unit, you may pay  and exhaust this to ready it.",
+    "text": "When you buff a friendly unit, you may pay 1 and exhaust this to ready it.",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/1cedf0dcd6c4a44ae867e9f04f9f179d9b91c357-744x1039.png",
@@ -25865,7 +25865,7 @@
         "effects": [
           {
             "type": "MANUAL",
-            "description": "When you buff a friendly unit, you may pay  and exhaust this to ready it."
+            "description": "When you buff a friendly unit, you may pay 1 and exhaust this to ready it."
           }
         ],
         "text": "When you buff a friendly unit, you may pay  and exhaust this to ready it."
@@ -26590,7 +26590,7 @@
       }
     ],
     "abilities": [],
-    "text": "[Deflect] (Opponents must pay  to choose me with a spell or ability.)",
+    "text": "[Deflect] (Opponents must pay 1 to choose me with a spell or ability.)",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/038625518f5b46f5217d300d9dc9fbf507c4ae09-744x1039.png",
@@ -26650,7 +26650,7 @@
       }
     ],
     "abilities": [],
-    "text": "[Shield 5] (+5 Might while I'm a defender.)\n[Tank] (I must be assigned combat damage first.)\nI cost  less for each point you scored from holding this turn.",
+    "text": "[Shield 5] (+5 Might while I'm a defender.)\n[Tank] (I must be assigned combat damage first.)\nI cost 1 less for each point you scored from holding this turn.",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/952dcaf9fd4b5f3e8592d140c11d792175597da1-744x1039.png",
@@ -27281,7 +27281,7 @@
       }
     ],
     "abilities": [],
-    "text": "[Legion] — I cost  less. (Get the effect if you've played another card this turn.)",
+    "text": "[Legion] — I cost 1 less. (Get the effect if you've played another card this turn.)",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/c3bb6f4cb58feeb50e396d12ec9865c5434025af-744x1039.png",
@@ -27300,7 +27300,7 @@
         "effects": [
           {
             "type": "MANUAL",
-            "description": "[Legion] — I cost  less. (Get the effect if you've played another card this turn.)"
+            "description": "[Legion] — I cost 1 less. (Get the effect if you've played another card this turn.)"
           }
         ],
         "text": "[Legion] — I cost  less. (Get the effect if you've played another card this turn.)"
@@ -27573,7 +27573,7 @@
     "might": null,
     "keywords": [],
     "abilities": [],
-    "text": "While you control this battlefield, the first friendly non-token gear played each turn costs  less.",
+    "text": "While you control this battlefield, the first friendly non-token gear played each turn costs 1 less.",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/e228948bc7a6d8ee858fbc0bed3d93a53f467097-1039x744.png",
@@ -27594,7 +27594,7 @@
         "effects": [
           {
             "type": "COST_MODIFIER",
-            "description": "the first friendly non-token gear played each turn costs  less.",
+            "description": "the first friendly non-token gear played each turn costs 1 less.",
             "modifier": "REDUCE_FIRST_GEAR"
           }
         ],
@@ -27742,7 +27742,7 @@
       }
     ],
     "abilities": [],
-    "text": "[Deflect 2] (Opponents must pay  to choose me with a spell or ability.)\n[Weaponmaster] (When you play me, you may [Equip] one of your Equipment to me for  less, even if it's already attached.)\nI have +1 Might for each friendly gear.",
+    "text": "[Deflect 2] (Opponents must pay 2 to choose me with a spell or ability.)\n[Weaponmaster] (When you play me, you may [Equip] one of your Equipment to me for 1 less, even if it's already attached.)\nI have +1 Might for each friendly gear.",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/22af72b06cb92d4a0078dddfb87cc9c21c92231d-744x1039.png",
@@ -27834,7 +27834,7 @@
       }
     ],
     "abilities": [],
-    "text": "[Deflect 2] (Opponents must pay  to choose me with a spell or ability.)\n[Weaponmaster] (When you play me, you may [Equip] one of your Equipment to me for  less, even if it's already attached.)\nI have +1 Might for each friendly gear.",
+    "text": "[Deflect 2] (Opponents must pay 2 to choose me with a spell or ability.)\n[Weaponmaster] (When you play me, you may [Equip] one of your Equipment to me for 1 less, even if it's already attached.)\nI have +1 Might for each friendly gear.",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/f33c4ea9010ea5f440d4470554845c0ecae2c893-744x1039.png",
@@ -28053,7 +28053,7 @@
     "might": 3,
     "keywords": [],
     "abilities": [],
-    "text": "[Hidden] (Hide now for  to react with later for .)",
+    "text": "[Hidden] (Hide now for 3 to react with later for 0.)",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/156a66d7d44165367cc5a470fb35c86f337f9429-744x1039.png",
@@ -28072,7 +28072,7 @@
         "effects": [
           {
             "type": "MANUAL",
-            "description": "[Hidden] (Hide now for  to react with later for .)"
+            "description": "[Hidden] (Hide now for 3 to react with later for 0.)"
           }
         ],
         "text": "[Hidden] (Hide now for  to react with later for .)"
@@ -28249,7 +28249,7 @@
       }
     ],
     "abilities": [],
-    "text": "[Temporary] (Kill this at the start of its controller's Beginning Phase, before scoring.)\nFriendly units have [Deflect]. (Opponents must pay  to choose them with a spell or ability.)",
+    "text": "[Temporary] (Kill this at the start of its controller's Beginning Phase, before scoring.)\nFriendly units have [Deflect]. (Opponents must pay 1 to choose them with a spell or ability.)",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/c994dcefe24e00f8033bc31327bf7dbe4a8703d1-744x1039.png",
@@ -28426,7 +28426,7 @@
     "might": null,
     "keywords": [],
     "abilities": [],
-    "text": "[Repeat]  (You may pay the additional cost to repeat this spell's effect.)\nDeal 2 to a unit at a battlefield, then deal 2 to up to one other unit.",
+    "text": "[Repeat] 1 (You may pay the additional cost to repeat this spell's effect.)\nDeal 2 to a unit at a battlefield, then deal 2 to up to one other unit.",
     "flavorText": "",
     "spellSpeed": "ACTION",
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/7fb3283b11fb8e5b5b08f9ead9b98c695b75bff0-744x1039.png",
@@ -29060,7 +29060,7 @@
       }
     ],
     "abilities": [],
-    "text": "[Deflect] (Opponents must pay  to choose me with a spell or ability.)",
+    "text": "[Deflect] (Opponents must pay 1 to choose me with a spell or ability.)",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/d541bf3bcb5aa3ad0d48d87f5753569b72ac426f-744x1039.png",
@@ -29111,7 +29111,7 @@
     "might": null,
     "keywords": [],
     "abilities": [],
-    "text": "When you hold here, you may pay  to score 1 point.",
+    "text": "When you hold here, you may pay 1 to score 1 point.",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/653db9a5f2aead0191c8d61da3d1876fb894b545-1039x744.png",
@@ -29130,7 +29130,7 @@
         "effects": [
           {
             "type": "MANUAL",
-            "description": "you may pay  to score 1 point."
+            "description": "you may pay 1 to score 1 point."
           }
         ],
         "text": "you may pay  to score 1 point."
@@ -29145,7 +29145,7 @@
         "effects": [
           {
             "type": "MANUAL",
-            "description": "you may pay  to score 1 point."
+            "description": "you may pay 1 to score 1 point."
           }
         ],
         "text": "you may pay  to score 1 point."
@@ -29516,7 +29516,7 @@
     "might": null,
     "keywords": [],
     "abilities": [],
-    "text": "This costs  less if you control a Mech.\nPlay a 3 Might Mech unit token to your base.\nDraw 1.",
+    "text": "This costs 1 less if you control a Mech.\nPlay a 3 Might Mech unit token to your base.\nDraw 1.",
     "flavorText": "",
     "spellSpeed": "ACTION",
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/78783854dd9372138e599affbe96a269d8908c29-744x1039.png",
@@ -30139,7 +30139,7 @@
       }
     ],
     "abilities": [],
-    "text": "[Deflect] (Opponents must pay  to choose me with a spell or ability.)\nWhen I conquer, draw 1 or channel 1 rune exhausted.",
+    "text": "[Deflect] (Opponents must pay 1 to choose me with a spell or ability.)\nWhen I conquer, draw 1 or channel 1 rune exhausted.",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/90d1a07ef0c6c8282e6eee77e479254f50752eb2-744x1039.png",
@@ -30212,7 +30212,7 @@
     "might": null,
     "keywords": [],
     "abilities": [],
-    "text": "[Unique] (Your deck can have only 1 card with this name.)\n[Equip]  (: Attach this to a unit you control.)",
+    "text": "[Unique] (Your deck can have only 1 card with this name.)\n[Equip] 4 (: Attach this to a unit you control.)",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/e93d11bdae446762b1932f0327d2ffe489fa4481-744x1039.png",
@@ -30389,7 +30389,7 @@
     "might": 4,
     "keywords": [],
     "abilities": [],
-    "text": "When you play me, the next spell you play this turn costs  less.",
+    "text": "When you play me, the next spell you play this turn costs 1 less.",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/9566fc064c098bd7f3540f3074dc6353c7ca5663-744x1039.png",
@@ -30408,7 +30408,7 @@
         "effects": [
           {
             "type": "MANUAL",
-            "description": "the next spell you play this turn costs  less."
+            "description": "the next spell you play this turn costs 1 less."
           }
         ],
         "text": "the next spell you play this turn costs  less."
@@ -30987,7 +30987,7 @@
     "might": null,
     "keywords": [],
     "abilities": [],
-    "text": "[Equip]  (: Attach this to a unit you control.)",
+    "text": "[Equip] 2 (: Attach this to a unit you control.)",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/763604237b4b59df5df98f61528be2233b850dd5-744x1039.png",
@@ -31006,7 +31006,7 @@
         "effects": [
           {
             "type": "MANUAL",
-            "description": "[Equip]  (: Attach this to a unit you control.)"
+            "description": "[Equip] 2 (: Attach this to a unit you control.)"
           }
         ],
         "text": "[Equip]  (: Attach this to a unit you control.)"
@@ -31121,7 +31121,7 @@
       }
     ],
     "abilities": [],
-    "text": "[Accelerate] (You may pay  as an additional cost to have me enter ready.)\n[Assault] (+1 Might while I'm an attacker.)\nFriendly units played from anywhere other than a player's hand have [Accelerate].",
+    "text": "[Accelerate] (You may pay 0 as an additional cost to have me enter ready.)\n[Assault] (+1 Might while I'm an attacker.)\nFriendly units played from anywhere other than a player's hand have [Accelerate].",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/8ef898e761ab44c43cb1cba11109a02d9cb5ce10-744x1039.png",
@@ -31195,7 +31195,7 @@
       }
     ],
     "abilities": [],
-    "text": "[Accelerate] (You may pay  as an additional cost to have me enter ready.)\n[Assault] (+1 Might while I'm an attacker.)\nFriendly units played from anywhere other than a player's hand have [Accelerate].",
+    "text": "[Accelerate] (You may pay 0 as an additional cost to have me enter ready.)\n[Assault] (+1 Might while I'm an attacker.)\nFriendly units played from anywhere other than a player's hand have [Accelerate].",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/999e2d25ea32da971e7b99b6e75558286c17949e-744x1039.png",
@@ -32327,7 +32327,7 @@
     "might": 6,
     "keywords": [],
     "abilities": [],
-    "text": "I cost  less for each card in your trash.",
+    "text": "I cost 1 less for each card in your trash.",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/e34fe8a9ee533dee99f96b4e6677d1edbd6a262d-744x1039.png",
@@ -32346,7 +32346,7 @@
         "effects": [
           {
             "type": "MANUAL",
-            "description": "I cost  less for each card in your trash."
+            "description": "I cost 1 less for each card in your trash."
           }
         ],
         "text": "I cost  less for each card in your trash."
@@ -32755,7 +32755,7 @@
     "might": null,
     "keywords": [],
     "abilities": [],
-    "text": "[Repeat]  (You may pay the additional cost to repeat this spell's effect, and may make different choices.)\nChoose one —Deal 4 to a unit in a base.Kill a gear.",
+    "text": "[Repeat] 1 (You may pay the additional cost to repeat this spell's effect, and may make different choices.)\nChoose one —Deal 4 to a unit in a base.Kill a gear.",
     "flavorText": "",
     "spellSpeed": "ACTION",
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/0378f9adf9df08fed264fdd217ce0e94c3f611cb-744x1039.png",
@@ -33316,7 +33316,7 @@
     "might": null,
     "keywords": [],
     "abilities": [],
-    "text": "[Equip]  (: Attach this to a unit you control.)",
+    "text": "[Equip] 2 (: Attach this to a unit you control.)",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/af1069aef68d413127dfa84e4e96b8d66a8720ca-744x1039.png",
@@ -33335,7 +33335,7 @@
         "effects": [
           {
             "type": "MANUAL",
-            "description": "[Equip]  (: Attach this to a unit you control.)"
+            "description": "[Equip] 2 (: Attach this to a unit you control.)"
           }
         ],
         "text": "[Equip]  (: Attach this to a unit you control.)"
@@ -33962,7 +33962,7 @@
     "might": 2,
     "keywords": [],
     "abilities": [],
-    "text": "You may pay  as an additional cost to play me.\nWhen you play me, if you paid the additional cost, buff me. (Give me a +1 Might buff if I don't already have one.)",
+    "text": "You may pay 0 as an additional cost to play me.\nWhen you play me, if you paid the additional cost, buff me. (Give me a +1 Might buff if I don't already have one.)",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/0ef7f1de2bc7845f5e3dace1634c6c58a8765452-744x1039.png",
@@ -34973,7 +34973,7 @@
     "might": 3,
     "keywords": [],
     "abilities": [],
-    "text": "[Weaponmaster] (When you play me, you may [Equip] one of your Equipment to me for  less, even if it's already attached.)",
+    "text": "[Weaponmaster] (When you play me, you may [Equip] one of your Equipment to me for 1 less, even if it's already attached.)",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/94e213b77131d9a67e51743a35fc5dff80fd79ec-744x1039.png",
@@ -35046,7 +35046,7 @@
     "might": null,
     "keywords": [],
     "abilities": [],
-    "text": "[Equip]  (: Attach this to a unit you control.)",
+    "text": "[Equip] 1 (: Attach this to a unit you control.)",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/9498c8146745124fc45a7b55184854a9c9da21f5-744x1039.png",
@@ -35065,7 +35065,7 @@
         "effects": [
           {
             "type": "MANUAL",
-            "description": "[Equip]  (: Attach this to a unit you control.)"
+            "description": "[Equip] 1 (: Attach this to a unit you control.)"
           }
         ],
         "text": "[Equip]  (: Attach this to a unit you control.)"
@@ -35932,7 +35932,7 @@
     "might": null,
     "keywords": [],
     "abilities": [],
-    "text": "[Unique] (Your deck can have only 1 card with this name.)\n[Equip]  (: Attach this to a unit you control.)\nWhen you play this, ready your units.",
+    "text": "[Unique] (Your deck can have only 1 card with this name.)\n[Equip] 4 (: Attach this to a unit you control.)\nWhen you play this, ready your units.",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/6f2f7175e61486859d7f5da804e41733d66b2254-744x1039.png",
@@ -36315,7 +36315,7 @@
       }
     ],
     "abilities": [],
-    "text": "[Deflect 2] (Opponents must pay  to choose me with a spell or Ability.)\nWhen I conquer after an attack, if you assigned 5 or more excess damage to enemy units, you may deal that much to an enemy unit.",
+    "text": "[Deflect 2] (Opponents must pay 2 to choose me with a spell or Ability.)\nWhen I conquer after an attack, if you assigned 5 or more excess damage to enemy units, you may deal that much to an enemy unit.",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/bd3f242c9ca59cfc2d7dc5b146877c66bb310bb7-744x1039.png",
@@ -36401,7 +36401,7 @@
       }
     ],
     "abilities": [],
-    "text": "[Deflect 2] (Opponents must pay  to choose me with a spell or Ability.)\nWhen I conquer after an attack, if you assigned 5 or more excess damage to enemy units, you may deal that much to an enemy unit.",
+    "text": "[Deflect 2] (Opponents must pay 2 to choose me with a spell or Ability.)\nWhen I conquer after an attack, if you assigned 5 or more excess damage to enemy units, you may deal that much to an enemy unit.",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/484adbe28bafadf0ac37d7787c916013bd106793-744x1039.png",
@@ -36491,7 +36491,7 @@
       }
     ],
     "abilities": [],
-    "text": "[Accelerate] (You may pay  as an additional cost to have me enter ready.)\nIf you've spent at least  this turn, I have +2 Might and [Ganking]. (I can move from battlefield to battlefield.)",
+    "text": "[Accelerate] (You may pay 1 as an additional cost to have me enter ready.)\nIf you've spent at least 6 this turn, I have +2 Might and [Ganking]. (I can move from battlefield to battlefield.)",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/cb07b4adc6e301fae973ab13156028390facbad2-744x1039.png",
@@ -36565,7 +36565,7 @@
       }
     ],
     "abilities": [],
-    "text": "[Accelerate] (You may pay  as an additional cost to have me enter ready.)\nIf you've spent at least  this turn, I have +2 Might and [Ganking]. (I can move from battlefield to battlefield.)",
+    "text": "[Accelerate] (You may pay 1 as an additional cost to have me enter ready.)\nIf you've spent at least 6 this turn, I have +2 Might and [Ganking]. (I can move from battlefield to battlefield.)",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/6c0eeb81da597528625d458cb4c560298b5bea50-744x1039.png",
@@ -36680,7 +36680,7 @@
     "might": null,
     "keywords": [],
     "abilities": [],
-    "text": "[Equip]  (: Attach this to a unit you control.)",
+    "text": "[Equip] 3 (: Attach this to a unit you control.)",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/bea8390beb651502413cf644319c8ca6a8db1102-744x1039.png",
@@ -36699,7 +36699,7 @@
         "effects": [
           {
             "type": "MANUAL",
-            "description": "[Equip]  (: Attach this to a unit you control.)"
+            "description": "[Equip] 3 (: Attach this to a unit you control.)"
           }
         ],
         "text": "[Equip]  (: Attach this to a unit you control.)"
@@ -37469,7 +37469,7 @@
     "might": 4,
     "keywords": [],
     "abilities": [],
-    "text": "When you play me, you may play a unit costing no more than  and no more than  from your trash, ignoring its cost.",
+    "text": "When you play me, you may play a unit costing no more than 5 energy and no more than 2 power from your trash, ignoring its cost.",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/c8aebd03c8722d485ebfc38774488778c756ff5c-744x1039.png",
@@ -37488,7 +37488,7 @@
         "effects": [
           {
             "type": "MANUAL",
-            "description": "you may play a unit costing no more than  and no more than  from your trash, ignoring its cost."
+            "description": "you may play a unit costing no more than 5 energy and no more than 2 power from your trash, ignoring its cost."
           }
         ],
         "text": "you may play a unit costing no more than  and no more than  from your trash, ignoring its cost."
@@ -37520,7 +37520,7 @@
       }
     ],
     "abilities": [],
-    "text": "[Quick-Draw] (This has [Reaction]. When you play it, attach it to a unit you control.)\n[Equip]  (: Attach this to a unit you control.)\n[Temporary] (If this is unattached, kill it at the start of its controller's Beginning Phase, before scoring.)",
+    "text": "[Quick-Draw] (This has [Reaction]. When you play it, attach it to a unit you control.)\n[Equip] 2 (: Attach this to a unit you control.)\n[Temporary] (If this is unattached, kill it at the start of its controller's Beginning Phase, before scoring.)",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/e4e0328034e605d000e23ac5e820d233f0e3b520-744x1039.png",
@@ -37585,7 +37585,7 @@
     "might": null,
     "keywords": [],
     "abilities": [],
-    "text": "When you choose a friendly unit, you may pay  and exhaust this to draw 1.",
+    "text": "When you choose a friendly unit, you may pay 1 and exhaust this to draw 1.",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/d83d994e6dc7949eb783da16f4bbdb64342a8dfb-744x1039.png",
@@ -37632,7 +37632,7 @@
       }
     ],
     "abilities": [],
-    "text": "When you play this, buff a friendly unit. (If it doesn't have a buff, it gets a +1 Might buff.)\nFriendly buffed units have [Deflect] if they didn't already. (Opponents must pay  to choose those units with a spell or ability.)",
+    "text": "When you play this, buff a friendly unit. (If it doesn't have a buff, it gets a +1 Might buff.)\nFriendly buffed units have [Deflect] if they didn't already. (Opponents must pay 1 to choose those units with a spell or ability.)",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/26d5e54580d1f17ed6c35a66ac6a90ce56c99ec8-744x1039.png",
@@ -37712,7 +37712,7 @@
       }
     ],
     "abilities": [],
-    "text": "[Reaction] (Play any time, even before spells and abilities resolve.)\nIf an enemy unit has died this turn, this costs  less.\nDraw 2.",
+    "text": "[Reaction] (Play any time, even before spells and abilities resolve.)\nIf an enemy unit has died this turn, this costs 1 less.\nDraw 2.",
     "flavorText": "",
     "spellSpeed": "REACTION",
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/b8d59d015d6b8e15822b360447fcb364e14d550f-744x1039.png",
@@ -37911,7 +37911,7 @@
     "might": null,
     "keywords": [],
     "abilities": [],
-    "text": "[Hidden] (Hide now for  to react with later for .)\n[Action] (Play on your turn or in showdowns.)\nPlay a ready 3 Might Sprite unit token with [Temporary]. (Kill it at the start of its controller's Beginning Phase, before scoring.)",
+    "text": "[Hidden] (Hide now for 3 to react with later for 0.)\n[Action] (Play on your turn or in showdowns.)\nPlay a ready 3 Might Sprite unit token with [Temporary]. (Kill it at the start of its controller's Beginning Phase, before scoring.)",
     "flavorText": "",
     "spellSpeed": "ACTION",
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/ab3db48dcbb12b01151d3a08c2412020380b7ca5-744x1039.png",
@@ -38244,7 +38244,7 @@
     "might": null,
     "keywords": [],
     "abilities": [],
-    "text": "[Hidden] (Hide now for  to react with later for .)\n[Action] (Play on your turn or in showdowns.)\nBuff a friendly unit. Buffs give an additional +1 Might to friendly units this turn. (To buff a unit, give it a +1 Might buff if it doesn't already have one.)",
+    "text": "[Hidden] (Hide now for 3 to react with later for 0.)\n[Action] (Play on your turn or in showdowns.)\nBuff a friendly unit. Buffs give an additional +1 Might to friendly units this turn. (To buff a unit, give it a +1 Might buff if it doesn't already have one.)",
     "flavorText": "",
     "spellSpeed": "ACTION",
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/4d10570e70a998de520d4baba254c3b726caa4f0-744x1039.png",
@@ -38521,7 +38521,7 @@
       }
     ],
     "abilities": [],
-    "text": "[Quick-Draw] (This has [Reaction]. When you play it, attach it to a unit you control.)\n[Equip]  (: Attach this to a unit you control.)",
+    "text": "[Quick-Draw] (This has [Reaction]. When you play it, attach it to a unit you control.)\n[Equip] 3 (: Attach this to a unit you control.)",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/df16e6b668fc6771ff657512deba1bf48363e23a-744x1039.png",
@@ -38826,7 +38826,7 @@
     "might": null,
     "keywords": [],
     "abilities": [],
-    "text": "[Hidden] (Hide now for  to react with later for .)\n[Action] (Play on your turn or in showdowns.)\nDeal 2 to a unit at a battlefield. If it's attacking, deal 4 to it instead.",
+    "text": "[Hidden] (Hide now for 3 to react with later for 0.)\n[Action] (Play on your turn or in showdowns.)\nDeal 2 to a unit at a battlefield. If it's attacking, deal 4 to it instead.",
     "flavorText": "",
     "spellSpeed": "ACTION",
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/ba3e8c3e95137a289dbdec88e96e5c5a9a45f2c7-744x1039.png",
@@ -38929,7 +38929,7 @@
     "might": null,
     "keywords": [],
     "abilities": [],
-    "text": "When you conquer here with one or more [Mighty] units, you may pay  to draw 1. (A unit is Mighty while it has 5+ Might.)",
+    "text": "When you conquer here with one or more [Mighty] units, you may pay 1 to draw 1. (A unit is Mighty while it has 5+ Might.)",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/06f6d17929d19000006cf281d013ecbe1543af0e-1039x744.png",
@@ -39176,7 +39176,7 @@
     "might": null,
     "keywords": [],
     "abilities": [],
-    "text": "[Equip]  (: Attach this to a unit you control.)\nAs this is attached to a unit, copy that unit's text to this Equipment's effect text for as long as this is attached to it.",
+    "text": "[Equip] 3 (: Attach this to a unit you control.)\nAs this is attached to a unit, copy that unit's text to this Equipment's effect text for as long as this is attached to it.",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/bc254398dfb5db217327b56862011a2fd6020789-744x1039.png",
@@ -39195,7 +39195,7 @@
         "effects": [
           {
             "type": "MANUAL",
-            "description": "[Equip]  (: Attach this to a unit you control.)\nAs this is attached to a unit, copy that unit's text to this Equipment's effect text for as long as this is attached to it."
+            "description": "[Equip] 3 (: Attach this to a unit you control.)\nAs this is attached to a unit, copy that unit's text to this Equipment's effect text for as long as this is attached to it."
           }
         ],
         "text": "[Equip]  (: Attach this to a unit you control.)\nAs this is attached to a unit, copy that unit's text to this Equipment's effect text for as long as this is attached to it."
@@ -39218,7 +39218,7 @@
     "might": null,
     "keywords": [],
     "abilities": [],
-    "text": "You may pay  to hide a card with [Hidden] instead of .\n, : Put a Teemo unit you own into your hand from your Champion Zone or the board.",
+    "text": "You may pay 1 to hide a card with [Hidden] instead of .\n, : Put a Teemo unit you own into your hand from your Champion Zone or the board.",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/9723181e3392bb61c2aabc804a44f7b0558cedf1-744x1039.png",
@@ -39237,7 +39237,7 @@
         "effects": [
           {
             "type": "MANUAL",
-            "description": "You may pay  to hide a card with [Hidden] instead of .\n, : Put a Teemo unit you own into your hand from your Champion Zone or the board."
+            "description": "You may pay 1 to hide a card with [Hidden] instead of .\n, : Put a Teemo unit you own into your hand from your Champion Zone or the board."
           }
         ],
         "text": "You may pay  to hide a card with [Hidden] instead of .\n, : Put a Teemo unit you own into your hand from your Champion Zone or the board."
@@ -39260,7 +39260,7 @@
     "might": null,
     "keywords": [],
     "abilities": [],
-    "text": "You may pay  to hide a card with [Hidden] instead of .\n, : Put a Teemo unit you own into your hand from your Champion Zone or the board.",
+    "text": "You may pay 1 to hide a card with [Hidden] instead of .\n, : Put a Teemo unit you own into your hand from your Champion Zone or the board.",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/4fd9e82cbd96010e2556430970d433022b541a51-1488x2078.png",
@@ -39279,7 +39279,7 @@
         "effects": [
           {
             "type": "MANUAL",
-            "description": "You may pay  to hide a card with [Hidden] instead of .\n, : Put a Teemo unit you own into your hand from your Champion Zone or the board."
+            "description": "You may pay 1 to hide a card with [Hidden] instead of .\n, : Put a Teemo unit you own into your hand from your Champion Zone or the board."
           }
         ],
         "text": "You may pay  to hide a card with [Hidden] instead of .\n, : Put a Teemo unit you own into your hand from your Champion Zone or the board."
@@ -39302,7 +39302,7 @@
     "might": null,
     "keywords": [],
     "abilities": [],
-    "text": "You may pay  to hide a card with [Hidden] instead of .\n, : Put a Teemo unit you own into your hand from your Champion Zone or the board.",
+    "text": "You may pay 1 to hide a card with [Hidden] instead of .\n, : Put a Teemo unit you own into your hand from your Champion Zone or the board.",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/e2fbf10efaddbabe9241bd2c7b4d059accd1d5a7-1488x2078.png",
@@ -39321,7 +39321,7 @@
         "effects": [
           {
             "type": "MANUAL",
-            "description": "You may pay  to hide a card with [Hidden] instead of .\n, : Put a Teemo unit you own into your hand from your Champion Zone or the board."
+            "description": "You may pay 1 to hide a card with [Hidden] instead of .\n, : Put a Teemo unit you own into your hand from your Champion Zone or the board."
           }
         ],
         "text": "You may pay  to hide a card with [Hidden] instead of .\n, : Put a Teemo unit you own into your hand from your Champion Zone or the board."
@@ -39343,7 +39343,7 @@
     "might": null,
     "keywords": [],
     "abilities": [],
-    "text": "[Hidden] (Hide now for  to react with later for .)\n[Action] (Play on your turn or in showdowns.)\nSwap the Might of two units at the same battlefield this turn.",
+    "text": "[Hidden] (Hide now for 2 to react with later for 2.)\n[Action] (Play on your turn or in showdowns.)\nSwap the Might of two units at the same battlefield this turn.",
     "flavorText": "",
     "spellSpeed": "ACTION",
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/a4338f495feff5eee46d5349b5fded5e35e76176-744x1039.png",
@@ -39594,7 +39594,7 @@
       }
     ],
     "abilities": [],
-    "text": "[Accelerate] (You may pay  as an additional cost to have me enter ready.)\n[Deathknell] — Channel 2 runes exhausted and draw 1. (When I die, get the effect.)",
+    "text": "[Accelerate] (You may pay 0 as an additional cost to have me enter ready.)\n[Deathknell] — Channel 2 runes exhausted and draw 1. (When I die, get the effect.)",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/65f69ca9a1087deb12e91fb6fdee7b6efd0c088f-744x1039.png",
@@ -39660,7 +39660,7 @@
     "might": 1,
     "keywords": [],
     "abilities": [],
-    "text": "[Hidden] (Hide now for  to react with later for .)\nWhen you play me, give me +3 Might this turn.",
+    "text": "[Hidden] (Hide now for 2 to react with later for 0.)\nWhen you play me, give me +3 Might this turn.",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/404a8aa0061b58611bd913b58dd01d99fdb8087d-744x1039.png",
@@ -39710,7 +39710,7 @@
     "might": 1,
     "keywords": [],
     "abilities": [],
-    "text": "[Hidden] (Hide now for  to react with later for .)\nWhen you play me, give me +3 Might this turn.",
+    "text": "[Hidden] (Hide now for 2 to react with later for 0.)\nWhen you play me, give me +3 Might this turn.",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/ca8a2e11dd78dd09ad1c9ad3a23e5699254b947e-744x1039.png",
@@ -39760,7 +39760,7 @@
     "might": 2,
     "keywords": [],
     "abilities": [],
-    "text": "[Hidden] (Hide now for  to react with later for .)\nWhen I defend or I'm played from [Hidden], reveal the top 5 cards of your Main Deck. Deal 1 to an enemy unit here for each card with [Hidden], then recycle them.",
+    "text": "[Hidden] (Hide now for 2 to react with later for 1.)\nWhen I defend or I'm played from [Hidden], reveal the top 5 cards of your Main Deck. Deal 1 to an enemy unit here for each card with [Hidden], then recycle them.",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/5e31f0ea037604aa531d84c1d56d26f255210b7c-744x1039.png",
@@ -39818,7 +39818,7 @@
     "might": 2,
     "keywords": [],
     "abilities": [],
-    "text": "[Hidden] (Hide now for  to react with later for .)\nWhen I defend or I'm played from [Hidden], reveal the top 5 cards of your Main Deck. Deal 1 to an enemy unit here for each card with [Hidden], then recycle them.",
+    "text": "[Hidden] (Hide now for 2 to react with later for 1.)\nWhen I defend or I'm played from [Hidden], reveal the top 5 cards of your Main Deck. Deal 1 to an enemy unit here for each card with [Hidden], then recycle them.",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/7f0962b840d228ad551fb9334fe9bdf76d209e7d-744x1039.png",
@@ -39876,7 +39876,7 @@
     "might": 2,
     "keywords": [],
     "abilities": [],
-    "text": "[Hidden] (Hide now for  to react with later for .)\nWhen I defend, choose an enemy unit here and reveal the top 5 cards of your Main Deck. Deal 1 to that unit for each card with [Hidden] revealed this way, then recycle the revealed cards.",
+    "text": "[Hidden] (Hide now for 2 to react with later for 1.)\nWhen I defend, choose an enemy unit here and reveal the top 5 cards of your Main Deck. Deal 1 to that unit for each card with [Hidden] revealed this way, then recycle the revealed cards.",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/b05f31bf744972983f61a9f5801b4ffd68fb9ebf-744x1039.png",
@@ -39934,7 +39934,7 @@
     "might": 2,
     "keywords": [],
     "abilities": [],
-    "text": "[Hidden] (Hide now for  to react with later for .)\nWhen I defend, choose an enemy unit here and reveal the top 5 cards of your Main Deck. Deal 1 to that unit for each card with [Hidden] revealed this way, then recycle the revealed cards.",
+    "text": "[Hidden] (Hide now for 2 to react with later for 1.)\nWhen I defend, choose an enemy unit here and reveal the top 5 cards of your Main Deck. Deal 1 to that unit for each card with [Hidden] revealed this way, then recycle the revealed cards.",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/0709ab02b75d9acc8f3c4037ec3a4140323150d8-744x1039.png",
@@ -40033,7 +40033,7 @@
     "might": null,
     "keywords": [],
     "abilities": [],
-    "text": "[Repeat]  (You may pay the additional cost to repeat this spell's effect.)\nMove an enemy unit to a location where there's a unit with the same controller.",
+    "text": "[Repeat] 0 (You may pay the additional cost to repeat this spell's effect.)\nMove an enemy unit to a location where there's a unit with the same controller.",
     "flavorText": "",
     "spellSpeed": "ACTION",
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/4d5075a540ff5e4a2daec598cb6400fbb6570673-744x1039.png",
@@ -40187,7 +40187,7 @@
     "might": null,
     "keywords": [],
     "abilities": [],
-    "text": "When a buffed unit you control would die, you may pay  and exhaust me to spend its buff and recall it exhausted instead. (Send it to base. This isn't a move.)\nWhen you conquer, ready me.",
+    "text": "When a buffed unit you control would die, you may pay 1 and exhaust me to spend its buff and recall it exhausted instead. (Send it to base. This isn't a move.)\nWhen you conquer, ready me.",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/6e8efcd343dfd37d9d108243a86c2a5a6412f698-744x1039.png",
@@ -40236,7 +40236,7 @@
     "might": null,
     "keywords": [],
     "abilities": [],
-    "text": "When a buffed unit you control would die, you may pay  and exhaust me to spend its buff and recall it exhausted instead. (Send it to base. This isn't a move.)\nWhen you conquer, ready me.",
+    "text": "When a buffed unit you control would die, you may pay 1 and exhaust me to spend its buff and recall it exhausted instead. (Send it to base. This isn't a move.)\nWhen you conquer, ready me.",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/af042a5ee9ca9cca47b6f9736b33aaa599353516-1488x2078.png",
@@ -40735,7 +40735,7 @@
     "might": null,
     "keywords": [],
     "abilities": [],
-    "text": "[Equip]  (: Attach this to a unit you control.)\n, Banish this: Play all units banished with this, ignoring their costs. (Use only if unattached.)",
+    "text": "[Equip] 3 (: Attach this to a unit you control.)\n, Banish this: Play all units banished with this, ignoring their costs. (Use only if unattached.)",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/cc80cbfa1a64ad22dc5f7df870e9206f6938f7f5-744x1039.png",
@@ -40754,7 +40754,7 @@
         "effects": [
           {
             "type": "MANUAL",
-            "description": "[Equip]  (: Attach this to a unit you control.)\n, Banish this: Play all units banished with this, ignoring their costs. (Use only if unattached.)"
+            "description": "[Equip] 3 (: Attach this to a unit you control.)\n, Banish this: Play all units banished with this, ignoring their costs. (Use only if unattached.)"
           }
         ],
         "text": "[Equip]  (: Attach this to a unit you control.)\n, Banish this: Play all units banished with this, ignoring their costs. (Use only if unattached.)"
@@ -40822,7 +40822,7 @@
       }
     ],
     "abilities": [],
-    "text": "[Accelerate] (You may pay  as an additional cost to have me enter ready.)\nWhen you play me, give enemy units -3 Might this turn, to a minimum of 1 Might.",
+    "text": "[Accelerate] (You may pay 1 as an additional cost to have me enter ready.)\nWhen you play me, give enemy units -3 Might this turn, to a minimum of 1 Might.",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/b20e5644c33924a58e0497dd9f7db19723147003-744x1039.png",
@@ -40970,7 +40970,7 @@
     "might": null,
     "keywords": [],
     "abilities": [],
-    "text": "[Action] (Play on your turn or in showdowns.)\n[Repeat]  (You may pay the additional cost to repeat this spell's effect.)\nStun an attacking unit. (It doesn't deal combat damage this turn.)",
+    "text": "[Action] (Play on your turn or in showdowns.)\n[Repeat] 0 (You may pay the additional cost to repeat this spell's effect.)\nStun an attacking unit. (It doesn't deal combat damage this turn.)",
     "flavorText": "",
     "spellSpeed": "ACTION",
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/c414fdba5e47db294b8364a07f1258bc3e204c51-744x1039.png",
@@ -41016,7 +41016,7 @@
       }
     ],
     "abilities": [],
-    "text": "[Deflect] (Opponents must pay  to choose me with a spell or ability.)\nWhile I'm at a battlefield, opponents can't gain points.",
+    "text": "[Deflect] (Opponents must pay 1 to choose me with a spell or ability.)\nWhile I'm at a battlefield, opponents can't gain points.",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/2a1876aeedae7310409d0eaaf453507188b0c82b-744x1039.png",
@@ -41118,7 +41118,7 @@
     "might": 2,
     "keywords": [],
     "abilities": [],
-    "text": "[Hidden] (Hide now for  to react with later for .)\nWhen you play me, you may choose a unit you control at another location. Move me to its location and it to my original location.",
+    "text": "[Hidden] (Hide now for 2 to react with later for 0.)\nWhen you play me, you may choose a unit you control at another location. Move me to its location and it to my original location.",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/bad355dba8b32d1fba33dc3924cad6a34b61b5af-744x1039.png",
@@ -41423,7 +41423,7 @@
     "might": null,
     "keywords": [],
     "abilities": [],
-    "text": "When you conquer here, you may pay  to play a Gold gear token exhausted.",
+    "text": "When you conquer here, you may pay 1 to play a Gold gear token exhausted.",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/cb39bf9f8c30d1ed756ba1b83c975a89d3635159-1039x744.png",
@@ -41688,7 +41688,7 @@
     "might": null,
     "keywords": [],
     "abilities": [],
-    "text": "[Equip]  (: Attach this to a unit you control.)",
+    "text": "[Equip] 4 (: Attach this to a unit you control.)",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/e8b64985389e5792afc2a2fe0dc23ae7590d7709-744x1039.png",
@@ -41707,7 +41707,7 @@
         "effects": [
           {
             "type": "MANUAL",
-            "description": "[Equip]  (: Attach this to a unit you control.)"
+            "description": "[Equip] 4 (: Attach this to a unit you control.)"
           }
         ],
         "text": "[Equip]  (: Attach this to a unit you control.)"
@@ -42414,7 +42414,7 @@
     "might": null,
     "keywords": [],
     "abilities": [],
-    "text": "Discard 1, : Choose a friendly unit. The next time it would die this turn, you may pay  to heal it, exhaust it, and recall it instead. (Send it to base. This isn't a move.)",
+    "text": "Discard 1, : Choose a friendly unit. The next time it would die this turn, you may pay 1 to heal it, exhaust it, and recall it instead. (Send it to base. This isn't a move.)",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/1a80bedd893d9024fc90f108da36b4fd1d496ad6-744x1039.png",
@@ -42433,7 +42433,7 @@
         "effects": [
           {
             "type": "MANUAL",
-            "description": "Discard 1, : Choose a friendly unit. The next time it would die this turn, you may pay  to heal it, exhaust it, and recall it instead. (Send it to base. This isn't a move.)"
+            "description": "Discard 1, : Choose a friendly unit. The next time it would die this turn, you may pay 1 to heal it, exhaust it, and recall it instead. (Send it to base. This isn't a move.)"
           }
         ],
         "text": "Discard 1, : Choose a friendly unit. The next time it would die this turn, you may pay  to heal it, exhaust it, and recall it instead. (Send it to base. This isn't a move.)"
@@ -42920,7 +42920,7 @@
       }
     ],
     "abilities": [],
-    "text": "[Assault 3] (+3 Might while I'm an attacker.)\nIf an opponent controls a battlefield, I enter ready.\nWhen I conquer, you may pay  to return me to my owner's hand.",
+    "text": "[Assault 3] (+3 Might while I'm an attacker.)\nIf an opponent controls a battlefield, I enter ready.\nWhen I conquer, you may pay 1 to return me to my owner's hand.",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/75f9eac062e43105ee602b6050fe230fb8d2dce5-744x1039.png",
@@ -42964,7 +42964,7 @@
         "effects": [
           {
             "type": "MANUAL",
-            "description": "you may pay  to return me to my owner's hand."
+            "description": "you may pay 1 to return me to my owner's hand."
           }
         ],
         "text": "you may pay  to return me to my owner's hand."
@@ -42991,7 +42991,7 @@
       }
     ],
     "abilities": [],
-    "text": "[Assault 3] (+3 Might while I'm an attacker.)\nIf an opponent controls a battlefield, I enter ready.\nWhen I conquer, you may pay  to return me to my owner's hand.",
+    "text": "[Assault 3] (+3 Might while I'm an attacker.)\nIf an opponent controls a battlefield, I enter ready.\nWhen I conquer, you may pay 1 to return me to my owner's hand.",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/6f8caecc98cb5dae1b818677ef5baaaa4a5f7cb2-744x1039.png",
@@ -43035,7 +43035,7 @@
         "effects": [
           {
             "type": "MANUAL",
-            "description": "you may pay  to return me to my owner's hand."
+            "description": "you may pay 1 to return me to my owner's hand."
           }
         ],
         "text": "you may pay  to return me to my owner's hand."
@@ -43062,7 +43062,7 @@
       }
     ],
     "abilities": [],
-    "text": "[Assault 3] (+3 Might while I'm an attacker.)\nIf an opponent controls a battlefield, I enter ready.\nWhen I conquer, you may pay  to return me to my owner's hand.",
+    "text": "[Assault 3] (+3 Might while I'm an attacker.)\nIf an opponent controls a battlefield, I enter ready.\nWhen I conquer, you may pay 1 to return me to my owner's hand.",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/b38a22e6f4bfaa8589f32754a7466fe5214e81b5-744x1039.png",
@@ -43106,7 +43106,7 @@
         "effects": [
           {
             "type": "MANUAL",
-            "description": "you may pay  to return me to my owner's hand."
+            "description": "you may pay 1 to return me to my owner's hand."
           }
         ],
         "text": "you may pay  to return me to my owner's hand."
@@ -43268,7 +43268,7 @@
     "might": 2,
     "keywords": [],
     "abilities": [],
-    "text": "[Weaponmaster] (When you play me, you may [Equip] one of your Equipment to me for  less, even if it's already attached.)",
+    "text": "[Weaponmaster] (When you play me, you may [Equip] one of your Equipment to me for 1 less, even if it's already attached.)",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/54b8aa5aa80e74e0c545d4c484353c5b9e78bdfc-744x1039.png",
@@ -43392,7 +43392,7 @@
     "might": 5,
     "keywords": [],
     "abilities": [],
-    "text": "While I'm in combat, friendly spells cost  less to a minimum of , and enemy spells cost  more.",
+    "text": "While I'm in combat, friendly spells cost 1 less to a minimum of 0, and enemy spells cost 1 more.",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/e9025578c7b5845a1a9c9a83e045bcbe71a76e71-744x1039.png",
@@ -43415,7 +43415,7 @@
             "type": "COST_MODIFIER_AURA",
             "friendlySpellReduction": true,
             "enemySpellIncrease": true,
-            "description": "friendly spells cost  less to a minimum of , and enemy spells cost  more."
+            "description": "friendly spells cost 1 less to a minimum of 0, and enemy spells cost 1 more."
           }
         ],
         "text": "While I'm in combat, friendly spells cost  less to a minimum of , and enemy spells cost  more."
@@ -44135,7 +44135,7 @@
     "might": 3,
     "keywords": [],
     "abilities": [],
-    "text": "I cost  less to play from anywhere other than your hand.",
+    "text": "I cost 1 less to play from anywhere other than your hand.",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/589dde45bc610eb83bc808803e4becf8a6d2da84-744x1039.png",
@@ -44498,7 +44498,7 @@
       }
     ],
     "abilities": [],
-    "text": "[Deflect 2] (Opponents must pay  to choose me with a spell or ability.)\nWhen I attack, deal 5 damage split among any number of enemy units here.",
+    "text": "[Deflect 2] (Opponents must pay 2 to choose me with a spell or ability.)\nWhen I attack, deal 5 damage split among any number of enemy units here.",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/c9165d49b8caae9a856433cd5151e8b368eb80b5-744x1039.png",
@@ -44569,7 +44569,7 @@
       }
     ],
     "abilities": [],
-    "text": "[Deflect 2] (Opponents must pay  to choose me with a spell or ability.)\nWhen I attack, deal 5 damage split among any number of enemy units here.",
+    "text": "[Deflect 2] (Opponents must pay 2 to choose me with a spell or ability.)\nWhen I attack, deal 5 damage split among any number of enemy units here.",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/744d1b950ae7ef1e6e5b244538a6afb9802e5e3d-744x1039.png",
@@ -44783,7 +44783,7 @@
     "might": null,
     "keywords": [],
     "abilities": [],
-    "text": "[Hidden] (Hide now for  to react with later for .)\n[Action] (Play on your turn or in showdowns.)\nDeal 3 to a unit at a battlefield. Play a Gold gear token exhausted.",
+    "text": "[Hidden] (Hide now for 3 to react with later for 0.)\n[Action] (Play on your turn or in showdowns.)\nDeal 3 to a unit at a battlefield. Play a Gold gear token exhausted.",
     "flavorText": "",
     "spellSpeed": "ACTION",
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/aef5c891bd6f7cbc3a97b1e01688868316599929-744x1039.png",
@@ -44965,7 +44965,7 @@
     "might": null,
     "keywords": [],
     "abilities": [],
-    "text": "[Equip]  (: Attach this to a unit you control.)",
+    "text": "[Equip] 1 (: Attach this to a unit you control.)",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/0d680867670dd75a66a632cd6f044a7f7e39b42b-744x1039.png",
@@ -44984,7 +44984,7 @@
         "effects": [
           {
             "type": "MANUAL",
-            "description": "[Equip]  (: Attach this to a unit you control.)"
+            "description": "[Equip] 1 (: Attach this to a unit you control.)"
           }
         ],
         "text": "[Equip]  (: Attach this to a unit you control.)"
@@ -45438,7 +45438,7 @@
     "might": 1,
     "keywords": [],
     "abilities": [],
-    "text": "Hidden (Hide now for  to react with later for .)\nWhen you play me, you may return another unit at a battlefield with 3 Might or less to its owner's hand.",
+    "text": "Hidden (Hide now for 2 to react with later for 0.)\nWhen you play me, you may return another unit at a battlefield with 3 Might or less to its owner's hand.",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/e47c9a3956f8fbb77daa5fdb2ee433dd1772f247-744x1039.png",
@@ -45609,7 +45609,7 @@
     "might": null,
     "keywords": [],
     "abilities": [],
-    "text": "[Equip]  (: Attach this to a unit you control.)",
+    "text": "[Equip] 3 (: Attach this to a unit you control.)",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/7b8d96e128c19c5ff368119a60759cffa644e942-744x1039.png",
@@ -45628,7 +45628,7 @@
         "effects": [
           {
             "type": "MANUAL",
-            "description": "[Equip]  (: Attach this to a unit you control.)"
+            "description": "[Equip] 3 (: Attach this to a unit you control.)"
           }
         ],
         "text": "[Equip]  (: Attach this to a unit you control.)"
@@ -46261,7 +46261,7 @@
     "might": 5,
     "keywords": [],
     "abilities": [],
-    "text": "[Weaponmaster] (When you play me, you may [Equip] one of your Equipment to me for  less, even if it's already attached.)\nWhen I conquer an open battlefield, deal damage equal to my Might to an enemy unit in a base.",
+    "text": "[Weaponmaster] (When you play me, you may [Equip] one of your Equipment to me for 1 less, even if it's already attached.)\nWhen I conquer an open battlefield, deal damage equal to my Might to an enemy unit in a base.",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/0bb6fd6e7d1e6fefeeccc82059bdae2eaa000730-744x1039.png",
@@ -46362,7 +46362,7 @@
     "might": 5,
     "keywords": [],
     "abilities": [],
-    "text": "[Weaponmaster] (When you play me, you may [Equip] one of your Equipment to me for  less, even if it's already attached.)\nWhen I conquer a battlefield that was uncontrolled, deal damage equal to my Might to an enemy unit in a base.",
+    "text": "[Weaponmaster] (When you play me, you may [Equip] one of your Equipment to me for 1 less, even if it's already attached.)\nWhen I conquer a battlefield that was uncontrolled, deal damage equal to my Might to an enemy unit in a base.",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/0e8efd9af74b65170e04eed45844e6d7e2c4d70b-744x1039.png",
@@ -46463,7 +46463,7 @@
     "might": 5,
     "keywords": [],
     "abilities": [],
-    "text": "[Weaponmaster] (When you play me, you may [Equip] one of your Equipment to me for  less, even if it's already attached.)\nWhen I conquer an open battlefield, deal damage equal to my Might to an enemy unit in a base.",
+    "text": "[Weaponmaster] (When you play me, you may [Equip] one of your Equipment to me for 1 less, even if it's already attached.)\nWhen I conquer an open battlefield, deal damage equal to my Might to an enemy unit in a base.",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/8b190a0e419af24797408f0df4c17b48e8d86e5f-744x1039.png",
@@ -46564,7 +46564,7 @@
     "might": 4,
     "keywords": [],
     "abilities": [],
-    "text": "When you play a card with Power cost  or more, draw 1.",
+    "text": "When you play a card with Power cost 1 or more, draw 1.",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/556b20c8c605545f13a8990dca36586a287ebb29-744x1039.png",
@@ -47031,7 +47031,7 @@
     "might": null,
     "keywords": [],
     "abilities": [],
-    "text": "[Hidden] (Hide now for  to react with later for .)\nIf a friendly unit would die, kill this instead. Heal that unit, exhaust it, and recall it. (Send it to base. This isn't a move.)",
+    "text": "[Hidden] (Hide now for 2 to react with later for 0.)\nIf a friendly unit would die, kill this instead. Heal that unit, exhaust it, and recall it. (Send it to base. This isn't a move.)",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/dc38172c56f838b407fc9f170ba973da32d7cd4d-744x1039.png",
@@ -47050,7 +47050,7 @@
         "effects": [
           {
             "type": "MANUAL",
-            "description": "[Hidden] (Hide now for  to react with later for .)\nIf a friendly unit would die, kill this instead. Heal that unit, exhaust it, and recall it. (Send it to base. This isn't a move.)"
+            "description": "[Hidden] (Hide now for 2 to react with later for 0.)\nIf a friendly unit would die, kill this instead. Heal that unit, exhaust it, and recall it. (Send it to base. This isn't a move.)"
           }
         ],
         "text": "[Hidden] (Hide now for  to react with later for .)\nIf a friendly unit would die, kill this instead. Heal that unit, exhaust it, and recall it. (Send it to base. This isn't a move.)"
