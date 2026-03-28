@@ -20433,16 +20433,36 @@
     "isSignature": false,
     "structuredAbilities": [
       {
-        "id": "manual",
+        "id": "trigger-on_discard",
         "trigger": {
-          "kind": "ALWAYS"
+          "kind": "ON_DISCARD"
         },
         "cost": null,
         "condition": null,
         "effects": [
           {
-            "type": "MANUAL",
-            "description": "When you discard one or more cards, ready me and give me +1 Might this turn."
+            "type": "READY",
+            "target": {
+              "targetType": "SELF",
+              "location": "ANY",
+              "count": 0,
+              "upTo": false,
+              "scope": "SELF",
+              "filters": []
+            }
+          },
+          {
+            "type": "BUFF_MIGHT",
+            "target": {
+              "targetType": "SELF",
+              "location": "ANY",
+              "count": 0,
+              "upTo": false,
+              "scope": "SELF",
+              "filters": []
+            },
+            "amount": 1,
+            "temporary": true
           }
         ],
         "text": "When you discard one or more cards, ready me and give me +1 Might this turn."
@@ -20474,16 +20494,36 @@
     "isSignature": false,
     "structuredAbilities": [
       {
-        "id": "manual",
+        "id": "trigger-on_discard",
         "trigger": {
-          "kind": "ALWAYS"
+          "kind": "ON_DISCARD"
         },
         "cost": null,
         "condition": null,
         "effects": [
           {
-            "type": "MANUAL",
-            "description": "When you discard one or more cards, ready me and give me +1 Might this turn."
+            "type": "READY",
+            "target": {
+              "targetType": "SELF",
+              "location": "ANY",
+              "count": 0,
+              "upTo": false,
+              "scope": "SELF",
+              "filters": []
+            }
+          },
+          {
+            "type": "BUFF_MIGHT",
+            "target": {
+              "targetType": "SELF",
+              "location": "ANY",
+              "count": 0,
+              "upTo": false,
+              "scope": "SELF",
+              "filters": []
+            },
+            "amount": 1,
+            "temporary": true
           }
         ],
         "text": "When you discard one or more cards, ready me and give me +1 Might this turn."

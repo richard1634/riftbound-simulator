@@ -776,7 +776,7 @@ export function fireTrigger(
 
   let board = game.board;
 
-  // If pendingDiscard, auto-discard first N cards from hand
+  // If pendingDiscard, auto-discard first N cards from hand, then fire ON_DISCARD globally
   if (result.pendingDiscard) {
     const pd = result.pendingDiscard;
     const player = board.players.find(p => p.id === pd.playerId);
@@ -788,6 +788,18 @@ export function fireTrigger(
           cardInstanceId: player.hand[i]!,
           toZone: { playerId: pd.playerId, zone: Zone.GRAVEYARD },
         });
+      }
+      // Fire ON_DISCARD globally (for cards like Jinx that react to discards)
+      for (const [cid, cc] of Object.entries(board.cards)) {
+        if (cc.zone !== Zone.FIELD && cc.zone !== Zone.BASE) continue;
+        if (cc.ownerId !== pd.playerId) continue;
+        const cDef = cardDefs.get(cc.definitionId);
+        if (!cDef) continue;
+        if (!hasStructuredAbilities(cardDefs, cDef.id, 'ON_DISCARD')) continue;
+        const discardGame: GameState = { board, cardDefs, log };
+        const afterTrigger = fireTrigger(discardGame, 'ON_DISCARD', cid, cc.ownerId);
+        board = afterTrigger.board;
+        log = afterTrigger.log;
       }
     }
   }

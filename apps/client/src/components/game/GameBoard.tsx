@@ -2222,6 +2222,8 @@ export function GameBoard() {
                           if (newSelected.length >= pd.count) {
                             setPendingDiscard(null);
                             pd.onComplete();
+                            // Fire ON_DISCARD globally so cards like Jinx react
+                            fireGlobalTrigger('ON_DISCARD', pd.playerId);
                           } else {
                             setPendingDiscard({ ...pd, selected: newSelected });
                           }
