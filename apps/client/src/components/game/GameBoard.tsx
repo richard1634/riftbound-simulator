@@ -1274,8 +1274,8 @@ export function GameBoard() {
                 }
               }
 
-              // If engine needs targets, enter targeting mode
-              if (result.needsTargets) {
+              // If engine needs targets (and not a discard — discard has its own prompt), enter targeting mode
+              if (result.needsTargets && !result.pendingDiscard) {
                 setTargetingSpell(cardId);
                 let remaining = result.remainingTargets;
                 useGameStore.setState({
