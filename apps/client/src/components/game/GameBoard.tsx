@@ -1216,29 +1216,23 @@ export function GameBoard() {
                 gameLog(`ETB: ${def.name} — ${result.actions.length} action(s)`);
               }
 
-              // Dispatch all auto-resolved actions
-              for (const action of result.actions) {
-                dispatchBoardAction(action);
-              }
-
-              // Handle pending UI interactions from the ETB effect
+              // Handle pending discard: defer ALL actions until after discard
               if (result.pendingDiscard) {
                 const pd = result.pendingDiscard;
-                const etbDef = def;
-                const afterActions = () => {
-                  const drawEffect = etbDef.structuredAbilities?.flatMap((a: any) =>
-                    a.trigger.kind === 'ETB' ? a.effects : []
-                  ).find((e: any) => e.type === 'DRAW');
-                  if (drawEffect) {
-                    dispatchBoardAction({ type: 'DRAW_CARD', playerId: cardOwnerId, count: (drawEffect as any).count ?? 1 });
-                    gameLog(`  ETB ${etbDef.name}: draw ${(drawEffect as any).count ?? 1}`);
-                  }
+                const deferredActions = result.actions;
+                const afterDiscard = () => {
+                  for (const action of deferredActions) dispatchBoardAction(action);
                 };
                 const ownerForDiscard = currentState.players.find(p => p.id === pd.playerId);
                 if (ownerForDiscard && ownerForDiscard.hand.length > 0) {
-                  setPendingDiscard({ playerId: pd.playerId, count: pd.count, selected: [], onComplete: afterActions });
+                  setPendingDiscard({ playerId: pd.playerId, count: pd.count, selected: [], onComplete: afterDiscard });
                 } else {
-                  afterActions();
+                  afterDiscard();
+                }
+              } else {
+                // No pending discard — dispatch actions immediately
+                for (const action of result.actions) {
+                  dispatchBoardAction(action);
                 }
               }
               if (result.pendingPredict) {
