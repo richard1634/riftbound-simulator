@@ -167,7 +167,8 @@
         {
           "type": "SCORE",
           "amount": 1,
-          "player": "CONTROLLER"
+          "player": "CONTROLLER",
+          "condition": null
         }
       ],
       "text": "you score 1 point."
@@ -185,7 +186,8 @@
         {
           "type": "SCORE",
           "amount": 1,
-          "player": "CONTROLLER"
+          "player": "CONTROLLER",
+          "condition": null
         }
       ],
       "text": "you score 1 point."
@@ -488,8 +490,9 @@
       "condition": null,
       "effects": [
         {
-          "type": "MANUAL",
-          "description": "Choose a friendly unit. It deals damage equal to its Might split among enemy units at battlefields. Then for each unit this kills, do this: Gain 1 XP."
+          "type": "GAIN_XP",
+          "amount": 1,
+          "forEach": null
         }
       ],
       "text": "[Action] (Play on your turn or in showdowns.)\nChoose a friendly unit. It deals damage equal to its Might split among enemy units at battlefields. Then for each unit this kills, do this: Gain 1 XP."
@@ -727,19 +730,33 @@
   ],
   "ogs-001-024": [
     {
-      "id": "manual",
+      "id": "static-bonus-damage",
       "trigger": {
-        "kind": "ALWAYS"
+        "kind": "STATIC"
       },
       "cost": null,
       "condition": null,
       "effects": [
         {
-          "type": "MANUAL",
-          "description": "Your spells and abilities deal 1 Bonus Damage. (Each instance of damage the spell deals is increased by 1.)"
+          "type": "AURA",
+          "grantedEffects": [
+            {
+              "type": "BONUS_DAMAGE",
+              "amount": 1
+            }
+          ],
+          "target": {
+            "targetType": "SPELL",
+            "location": "ANY",
+            "count": 0,
+            "upTo": false,
+            "scope": "ALL_FRIENDLY_SPELLS",
+            "filters": []
+          },
+          "excludeSelf": false
         }
       ],
-      "text": "Your spells and abilities deal 1 Bonus Damage. (Each instance of damage the spell deals is increased by 1.)"
+      "text": "Your spells and abilities deal 1 Bonus Damage"
     }
   ],
   "ogs-010-024": [
@@ -752,8 +769,10 @@
       "condition": null,
       "effects": [
         {
-          "type": "MANUAL",
-          "description": "return a spell from your trash to your hand."
+          "type": "RETURN_FROM_TRASH",
+          "cardFilter": "SPELL",
+          "count": 1,
+          "to": "HAND"
         }
       ],
       "text": "return a spell from your trash to your hand."
@@ -1862,6 +1881,22 @@
   ],
   "unl-t01": [
     {
+      "id": "allow-move-from-anywhere",
+      "trigger": {
+        "kind": "STATIC"
+      },
+      "cost": null,
+      "condition": null,
+      "effects": [
+        {
+          "type": "RESTRICTION",
+          "restriction": "UNITS_CAN_MOVE_HERE_FROM_ANYWHERE",
+          "description": "Units can move here from anywhere."
+        }
+      ],
+      "text": "Units can move here from anywhere."
+    },
+    {
       "id": "manual",
       "trigger": {
         "kind": "STATIC"
@@ -2921,8 +2956,9 @@
       "condition": null,
       "effects": [
         {
-          "type": "MANUAL",
-          "description": "you may pay  to gain 1 XP."
+          "type": "GAIN_XP",
+          "amount": 1,
+          "forEach": null
         }
       ],
       "text": "you may pay  to gain 1 XP."
@@ -4965,19 +5001,30 @@
   ],
   "unl-154-219": [
     {
-      "id": "manual",
+      "id": "static-buff-attacking-with-other",
       "trigger": {
-        "kind": "ALWAYS"
+        "kind": "STATIC"
       },
       "cost": null,
-      "condition": null,
+      "condition": {
+        "kind": "ATTACKING_WITH_ANOTHER_UNIT"
+      },
       "effects": [
         {
-          "type": "MANUAL",
-          "description": "I have +2 Might while I'm attacking with another unit."
+          "type": "BUFF_MIGHT",
+          "target": {
+            "targetType": "SELF",
+            "location": "ANY",
+            "count": 0,
+            "upTo": false,
+            "scope": "SELF",
+            "filters": []
+          },
+          "amount": 2,
+          "temporary": true
         }
       ],
-      "text": "I have +2 Might while I'm attacking with another unit."
+      "text": "I have +2 Might while I'm attacking with another unit"
     }
   ],
   "unl-102-219": [
@@ -5015,8 +5062,9 @@
       "condition": null,
       "effects": [
         {
-          "type": "MANUAL",
-          "description": "gain 1 XP.)"
+          "type": "GAIN_XP",
+          "amount": 1,
+          "forEach": null
         }
       ],
       "text": "gain 1 XP.)"
@@ -5030,8 +5078,9 @@
       "condition": null,
       "effects": [
         {
-          "type": "MANUAL",
-          "description": "or hold, gain 1 XP.)"
+          "type": "GAIN_XP",
+          "amount": 1,
+          "forEach": null
         }
       ],
       "text": "or hold, gain 1 XP.)"
@@ -6036,9 +6085,9 @@
       "text": "[TEMPORARY]"
     },
     {
-      "id": "legend-on_conquer-0",
+      "id": "legend-on_conquer_or_hold-0",
       "trigger": {
-        "kind": "ON_CONQUER"
+        "kind": "ON_CONQUER_OR_HOLD"
       },
       "cost": null,
       "condition": null,
@@ -6061,7 +6110,7 @@
           "chooser": "CONTROLLER"
         }
       ],
-      "text": "or hold, you may discard 1 and exhaust me to play a ready Reflection unit token there. It becomes a copy of another unit there. Give it [Temporary]."
+      "text": "you may discard 1 and exhaust me to play a ready Reflection unit token there. It becomes a copy of another unit there. Give it [Temporary]."
     }
   ],
   "ogs-024-024": [
@@ -6214,8 +6263,9 @@
       "condition": null,
       "effects": [
         {
-          "type": "MANUAL",
-          "description": "gain 1 XP."
+          "type": "GAIN_XP",
+          "amount": 1,
+          "forEach": null
         }
       ],
       "text": "gain 1 XP."
@@ -6269,19 +6319,23 @@
   ],
   "unl-079-219": [
     {
-      "id": "manual",
+      "id": "trigger-on_showdown_begin_here",
       "trigger": {
-        "kind": "ALWAYS"
+        "kind": "ON_SHOWDOWN_BEGIN_HERE"
       },
       "cost": null,
       "condition": null,
       "effects": [
         {
-          "type": "MANUAL",
-          "description": "When a showdown begins here, you may pay . If you do, [Predict], then reveal the top card of your Main Deck. If it's a spell, draw it. (To Predict, look at the top card of your Main Deck. You may recycle it.)"
+          "type": "REVEAL_TOP",
+          "count": 1,
+          "thenChoose": "CONDITIONAL_DRAW",
+          "filter": "spell",
+          "recycleRest": true,
+          "drawIfMatch": true
         }
       ],
-      "text": "When a showdown begins here, you may pay . If you do, [Predict], then reveal the top card of your Main Deck. If it's a spell, draw it. (To Predict, look at the top card of your Main Deck. You may recycle it.)"
+      "text": "you may pay . If you do, [Predict], then reveal the top card of your Main Deck. If it's a spell, draw it. (To Predict, look at the top card of your Main Deck. You may recycle it.)"
     }
   ],
   "unl-149-219": [
@@ -6893,8 +6947,10 @@
       "condition": null,
       "effects": [
         {
-          "type": "MANUAL",
-          "description": "in combat, choose an opponent. They score 1 point."
+          "type": "SCORE",
+          "amount": 1,
+          "player": "CONTROLLER",
+          "condition": null
         }
       ],
       "text": "in combat, choose an opponent. They score 1 point."
@@ -6935,8 +6991,10 @@
       "condition": null,
       "effects": [
         {
-          "type": "MANUAL",
-          "description": "in combat, choose an opponent. They score 1 point."
+          "type": "SCORE",
+          "amount": 1,
+          "player": "CONTROLLER",
+          "condition": null
         }
       ],
       "text": "in combat, choose an opponent. They score 1 point."
@@ -9683,19 +9741,28 @@
   ],
   "unl-074-219": [
     {
-      "id": "manual",
+      "id": "trigger-on_draw_second_card",
       "trigger": {
-        "kind": "ALWAYS"
+        "kind": "ON_DRAW_SECOND_CARD"
       },
       "cost": null,
       "condition": null,
       "effects": [
         {
-          "type": "MANUAL",
-          "description": "When you draw your second card each turn, give a friendly unit +2 Might this turn."
+          "type": "BUFF_MIGHT",
+          "target": {
+            "targetType": "FRIENDLY_UNIT",
+            "location": "ANY",
+            "count": 1,
+            "upTo": false,
+            "scope": null,
+            "filters": []
+          },
+          "amount": 2,
+          "temporary": true
         }
       ],
-      "text": "When you draw your second card each turn, give a friendly unit +2 Might this turn."
+      "text": "give a friendly unit +2 Might this turn."
     }
   ],
   "sfd-066-221": [
@@ -9798,19 +9865,28 @@
   ],
   "unl-212-219": [
     {
-      "id": "manual",
+      "id": "each-beginning-phase",
       "trigger": {
-        "kind": "STATIC"
+        "kind": "AT_START_OF_EACH_BEGINNING_PHASE"
       },
       "cost": null,
       "condition": null,
       "effects": [
         {
-          "type": "MANUAL",
-          "description": "At the start of each player's Beginning Phase, deal 1 to each unit here. (This happens before scoring.)"
+          "type": "DAMAGE",
+          "target": {
+            "targetType": "UNIT",
+            "location": "HERE",
+            "count": 0,
+            "upTo": false,
+            "scope": "ALL_UNITS_HERE",
+            "filters": []
+          },
+          "amount": 1,
+          "splitAmong": false
         }
       ],
-      "text": "At the start of each player's Beginning Phase, deal 1 to each unit here. (This happens before scoring.)"
+      "text": "deal 1 to each unit here."
     }
   ],
   "unl-171-219": [
@@ -9877,7 +9953,7 @@
   ],
   "unl-213-219": [
     {
-      "id": "manual",
+      "id": "bf-static-0",
       "trigger": {
         "kind": "STATIC"
       },
@@ -9885,8 +9961,9 @@
       "condition": null,
       "effects": [
         {
-          "type": "MANUAL",
-          "description": "Units here have &quot;: Gain 1 XP.&quot;"
+          "type": "GAIN_XP",
+          "amount": 1,
+          "forEach": null
         }
       ],
       "text": "Units here have &quot;: Gain 1 XP.&quot;"
@@ -10177,8 +10254,9 @@
       "condition": null,
       "effects": [
         {
-          "type": "MANUAL",
-          "description": "gain 1 XP.)"
+          "type": "GAIN_XP",
+          "amount": 1,
+          "forEach": null
         }
       ],
       "text": "gain 1 XP.)"
@@ -10192,8 +10270,9 @@
       "condition": null,
       "effects": [
         {
-          "type": "MANUAL",
-          "description": "or hold, gain 1 XP.)"
+          "type": "GAIN_XP",
+          "amount": 1,
+          "forEach": null
         }
       ],
       "text": "or hold, gain 1 XP.)"
@@ -10581,53 +10660,62 @@
   ],
   "unl-233-star-219": [
     {
-      "id": "legend-ability",
+      "id": "legend-on_conquer_or_hold-0",
       "trigger": {
-        "kind": "ACTIVATED"
+        "kind": "ON_CONQUER_OR_HOLD"
       },
-      "cost": null,
+      "cost": {
+        "type": "EXHAUST_SELF"
+      },
       "condition": null,
       "effects": [
         {
-          "type": "MANUAL",
-          "description": "When you conquer or hold, you may exhaust me to replace that battlefield with a Brush battlefield token."
+          "type": "REPLACE_BATTLEFIELD",
+          "tokenName": "Brush",
+          "description": "replace that battlefield with a Brush battlefield token."
         }
       ],
-      "text": "When you conquer or hold, you may exhaust me to replace that battlefield with a Brush battlefield token."
+      "text": "replace that battlefield with a Brush battlefield token."
     }
   ],
   "unl-195-219": [
     {
-      "id": "legend-ability",
+      "id": "legend-on_conquer_or_hold-0",
       "trigger": {
-        "kind": "ACTIVATED"
+        "kind": "ON_CONQUER_OR_HOLD"
       },
-      "cost": null,
+      "cost": {
+        "type": "EXHAUST_SELF"
+      },
       "condition": null,
       "effects": [
         {
-          "type": "MANUAL",
-          "description": "When you conquer or hold, you may exhaust me to replace that battlefield with a Brush battlefield token."
+          "type": "REPLACE_BATTLEFIELD",
+          "tokenName": "Brush",
+          "description": "replace that battlefield with a Brush battlefield token."
         }
       ],
-      "text": "When you conquer or hold, you may exhaust me to replace that battlefield with a Brush battlefield token."
+      "text": "replace that battlefield with a Brush battlefield token."
     }
   ],
   "unl-233-219": [
     {
-      "id": "legend-ability",
+      "id": "legend-on_conquer_or_hold-0",
       "trigger": {
-        "kind": "ACTIVATED"
+        "kind": "ON_CONQUER_OR_HOLD"
       },
-      "cost": null,
+      "cost": {
+        "type": "EXHAUST_SELF"
+      },
       "condition": null,
       "effects": [
         {
-          "type": "MANUAL",
-          "description": "When you conquer or hold, you may exhaust me to replace that battlefield with a Brush battlefield token."
+          "type": "REPLACE_BATTLEFIELD",
+          "tokenName": "Brush",
+          "description": "replace that battlefield with a Brush battlefield token."
         }
       ],
-      "text": "When you conquer or hold, you may exhaust me to replace that battlefield with a Brush battlefield token."
+      "text": "replace that battlefield with a Brush battlefield token."
     }
   ],
   "ogn-280-298": [
@@ -10919,8 +11007,9 @@
       "condition": null,
       "effects": [
         {
-          "type": "MANUAL",
-          "description": "gain 2 XP.)"
+          "type": "GAIN_XP",
+          "amount": 2,
+          "forEach": null
         }
       ],
       "text": "gain 2 XP.)"
@@ -10934,8 +11023,9 @@
       "condition": null,
       "effects": [
         {
-          "type": "MANUAL",
-          "description": "or hold, gain 2 XP.)"
+          "type": "GAIN_XP",
+          "amount": 2,
+          "forEach": null
         }
       ],
       "text": "or hold, gain 2 XP.)"
@@ -11492,8 +11582,9 @@
       "condition": null,
       "effects": [
         {
-          "type": "MANUAL",
-          "description": "gain 2 XP."
+          "type": "GAIN_XP",
+          "amount": 2,
+          "forEach": null
         }
       ],
       "text": "gain 2 XP."
@@ -11507,8 +11598,9 @@
       "condition": null,
       "effects": [
         {
-          "type": "MANUAL",
-          "description": "gain 1 XP.)"
+          "type": "GAIN_XP",
+          "amount": 1,
+          "forEach": null
         }
       ],
       "text": "gain 1 XP.)"
@@ -11522,8 +11614,9 @@
       "condition": null,
       "effects": [
         {
-          "type": "MANUAL",
-          "description": "or hold, gain 1 XP.)"
+          "type": "GAIN_XP",
+          "amount": 1,
+          "forEach": null
         }
       ],
       "text": "or hold, gain 1 XP.)"
@@ -12461,8 +12554,13 @@
       "condition": null,
       "effects": [
         {
-          "type": "MANUAL",
-          "description": "score 1 point if your units have all of the following tags among them — Bird, Cat, Dog, and Poro."
+          "type": "SCORE",
+          "amount": 1,
+          "player": "CONTROLLER",
+          "condition": {
+            "kind": "CUSTOM",
+            "description": "your units have all of the following tags among them — Bird, Cat, Dog, and Poro"
+          }
         }
       ],
       "text": "score 1 point if your units have all of the following tags among them — Bird, Cat, Dog, and Poro."
@@ -12476,8 +12574,13 @@
       "condition": null,
       "effects": [
         {
-          "type": "MANUAL",
-          "description": "or hold, score 1 point if your units have all of the following tags among them — Bird, Cat, Dog, and Poro."
+          "type": "SCORE",
+          "amount": 1,
+          "player": "CONTROLLER",
+          "condition": {
+            "kind": "CUSTOM",
+            "description": "your units have all of the following tags among them — Bird, Cat, Dog, and Poro"
+          }
         }
       ],
       "text": "or hold, score 1 point if your units have all of the following tags among them — Bird, Cat, Dog, and Poro."
@@ -12493,8 +12596,13 @@
       "condition": null,
       "effects": [
         {
-          "type": "MANUAL",
-          "description": "score 1 point if your units have all of the following tags among them — Bird, Cat, Dog, and Poro."
+          "type": "SCORE",
+          "amount": 1,
+          "player": "CONTROLLER",
+          "condition": {
+            "kind": "CUSTOM",
+            "description": "your units have all of the following tags among them — Bird, Cat, Dog, and Poro"
+          }
         }
       ],
       "text": "score 1 point if your units have all of the following tags among them — Bird, Cat, Dog, and Poro."
@@ -12508,8 +12616,13 @@
       "condition": null,
       "effects": [
         {
-          "type": "MANUAL",
-          "description": "or hold, score 1 point if your units have all of the following tags among them — Bird, Cat, Dog, and Poro."
+          "type": "SCORE",
+          "amount": 1,
+          "player": "CONTROLLER",
+          "condition": {
+            "kind": "CUSTOM",
+            "description": "your units have all of the following tags among them — Bird, Cat, Dog, and Poro"
+          }
         }
       ],
       "text": "or hold, score 1 point if your units have all of the following tags among them — Bird, Cat, Dog, and Poro."
@@ -14048,12 +14161,29 @@
   ],
   "unl-203-219": [
     {
-      "id": "legend-activated-0",
+      "id": "legend-on_hold-0",
+      "trigger": {
+        "kind": "ON_HOLD"
+      },
+      "cost": null,
+      "condition": null,
+      "effects": [
+        {
+          "type": "GAIN_XP",
+          "amount": 1,
+          "forEach": null
+        }
+      ],
+      "text": "gain 1 XP."
+    },
+    {
+      "id": "legend-activated-xp-1",
       "trigger": {
         "kind": "ACTIVATED"
       },
       "cost": {
-        "type": "ENERGY_COST"
+        "type": "SPEND_XP",
+        "amount": 3
       },
       "condition": null,
       "effects": [
@@ -14068,12 +14198,29 @@
   ],
   "unl-237-star-219": [
     {
-      "id": "legend-activated-0",
+      "id": "legend-on_hold-0",
+      "trigger": {
+        "kind": "ON_HOLD"
+      },
+      "cost": null,
+      "condition": null,
+      "effects": [
+        {
+          "type": "GAIN_XP",
+          "amount": 1,
+          "forEach": null
+        }
+      ],
+      "text": "gain 1 XP."
+    },
+    {
+      "id": "legend-activated-xp-1",
       "trigger": {
         "kind": "ACTIVATED"
       },
       "cost": {
-        "type": "ENERGY_COST"
+        "type": "SPEND_XP",
+        "amount": 3
       },
       "condition": null,
       "effects": [
@@ -14088,12 +14235,29 @@
   ],
   "unl-237-219": [
     {
-      "id": "legend-activated-0",
+      "id": "legend-on_hold-0",
+      "trigger": {
+        "kind": "ON_HOLD"
+      },
+      "cost": null,
+      "condition": null,
+      "effects": [
+        {
+          "type": "GAIN_XP",
+          "amount": 1,
+          "forEach": null
+        }
+      ],
+      "text": "gain 1 XP."
+    },
+    {
+      "id": "legend-activated-xp-1",
       "trigger": {
         "kind": "ACTIVATED"
       },
       "cost": {
-        "type": "ENERGY_COST"
+        "type": "SPEND_XP",
+        "amount": 3
       },
       "condition": null,
       "effects": [
@@ -14116,7 +14280,16 @@
       "condition": null,
       "effects": [
         {
-          "type": "MANUAL",
+          "type": "TUCK_TO_DECK",
+          "target": {
+            "targetType": "ENEMY_UNIT",
+            "location": "BATTLEFIELD",
+            "count": 1,
+            "upTo": false,
+            "scope": null,
+            "filters": []
+          },
+          "position": "TOP_OR_BOTTOM",
           "description": "Choose an enemy unit at a battlefield. Its owner places it on the top or bottom of their Main Deck."
         }
       ],
@@ -14186,8 +14359,9 @@
       "condition": null,
       "effects": [
         {
-          "type": "MANUAL",
-          "description": "gain 1 XP.)"
+          "type": "GAIN_XP",
+          "amount": 1,
+          "forEach": null
         }
       ],
       "text": "gain 1 XP.)"
@@ -14201,8 +14375,9 @@
       "condition": null,
       "effects": [
         {
-          "type": "MANUAL",
-          "description": "or hold, gain 1 XP.)"
+          "type": "GAIN_XP",
+          "amount": 1,
+          "forEach": null
         }
       ],
       "text": "or hold, gain 1 XP.)"
@@ -14271,8 +14446,9 @@
       "condition": null,
       "effects": [
         {
-          "type": "MANUAL",
-          "description": "gain 1 XP.)"
+          "type": "GAIN_XP",
+          "amount": 1,
+          "forEach": null
         }
       ],
       "text": "gain 1 XP.)"
@@ -14286,8 +14462,9 @@
       "condition": null,
       "effects": [
         {
-          "type": "MANUAL",
-          "description": "or hold, gain 1 XP.)"
+          "type": "GAIN_XP",
+          "amount": 1,
+          "forEach": null
         }
       ],
       "text": "or hold, gain 1 XP.)"
@@ -14339,6 +14516,11 @@
           },
           "amount": 2,
           "temporary": true
+        },
+        {
+          "type": "GAIN_XP",
+          "amount": 2,
+          "forEach": null
         }
       ],
       "text": "if an enemy unit is alone here, give me +2 Might this turn and gain 2 XP."
@@ -14363,6 +14545,11 @@
           },
           "amount": 2,
           "temporary": true
+        },
+        {
+          "type": "GAIN_XP",
+          "amount": 2,
+          "forEach": null
         }
       ],
       "text": "or defend, if an enemy unit is alone here, give me +2 Might this turn and gain 2 XP."
@@ -14414,6 +14601,11 @@
           },
           "amount": 2,
           "temporary": true
+        },
+        {
+          "type": "GAIN_XP",
+          "amount": 2,
+          "forEach": null
         }
       ],
       "text": "if an enemy unit is alone here, give me +2 Might this turn and gain 2 XP."
@@ -14438,6 +14630,11 @@
           },
           "amount": 2,
           "temporary": true
+        },
+        {
+          "type": "GAIN_XP",
+          "amount": 2,
+          "forEach": null
         }
       ],
       "text": "or defend, if an enemy unit is alone here, give me +2 Might this turn and gain 2 XP."
@@ -14586,19 +14783,20 @@
   ],
   "ogs-021-024": [
     {
-      "id": "legend-ability",
+      "id": "legend-on_play_spell-0",
       "trigger": {
-        "kind": "ACTIVATED"
+        "kind": "ON_PLAY_SPELL"
       },
       "cost": null,
       "condition": null,
       "effects": [
         {
-          "type": "MANUAL",
-          "description": "When you play a spell that costs  or more, draw 1."
+          "type": "DRAW",
+          "count": 1,
+          "player": "CONTROLLER"
         }
       ],
-      "text": "When you play a spell that costs  or more, draw 1."
+      "text": "or more, draw 1."
     }
   ],
   "ogn-260-298": [
@@ -15384,19 +15582,22 @@
   ],
   "unl-221-219": [
     {
-      "id": "manual",
+      "id": "deathknell",
       "trigger": {
-        "kind": "ALWAYS"
+        "kind": "ON_DEATH"
       },
       "cost": null,
-      "condition": null,
+      "condition": {
+        "kind": "DIED_ALONE"
+      },
       "effects": [
         {
-          "type": "MANUAL",
-          "description": "[Deathknell][>] If I died alone, draw 1."
+          "type": "DRAW",
+          "count": 1,
+          "player": "CONTROLLER"
         }
       ],
-      "text": "[Deathknell][>] If I died alone, draw 1."
+      "text": "If I died alone, draw 1."
     }
   ],
   "sfd-022-221": [
@@ -15514,6 +15715,24 @@
     }
   ],
   "unl-156-219": [
+    {
+      "id": "deathknell",
+      "trigger": {
+        "kind": "ON_DEATH"
+      },
+      "cost": null,
+      "condition": {
+        "kind": "DIDNT_DIE_ALONE"
+      },
+      "effects": [
+        {
+          "type": "DRAW",
+          "count": 1,
+          "player": "CONTROLLER"
+        }
+      ],
+      "text": "If I didn't die alone, draw 1. (When I die, get the effect. I wasn't alone if there were other friendly units here.)"
+    },
     {
       "id": "trigger-on_death",
       "trigger": {
@@ -15897,19 +16116,20 @@
   ],
   "unl-163-219": [
     {
-      "id": "manual",
+      "id": "restrict-mass-move",
       "trigger": {
-        "kind": "ALWAYS"
+        "kind": "STATIC"
       },
       "cost": null,
       "condition": null,
       "effects": [
         {
-          "type": "MANUAL",
-          "description": "Opponents must pay  for each unit beyond the first to move multiple units to my battlefield at the same time."
+          "type": "RESTRICTION",
+          "restriction": "OPPONENTS_PAY_PER_EXTRA_UNIT_MOVE",
+          "description": "Opponents must pay extra to move multiple units here."
         }
       ],
-      "text": "Opponents must pay  for each unit beyond the first to move multiple units to my battlefield at the same time."
+      "text": "Opponents must pay extra to move multiple units here."
     }
   ],
   "ogn-070-298": [
@@ -16190,8 +16410,9 @@
       "condition": null,
       "effects": [
         {
-          "type": "MANUAL",
-          "description": "gain 2 XP.)"
+          "type": "GAIN_XP",
+          "amount": 2,
+          "forEach": null
         }
       ],
       "text": "gain 2 XP.)"
@@ -16205,8 +16426,9 @@
       "condition": null,
       "effects": [
         {
-          "type": "MANUAL",
-          "description": "or hold, gain 2 XP.)"
+          "type": "GAIN_XP",
+          "amount": 2,
+          "forEach": null
         }
       ],
       "text": "or hold, gain 2 XP.)"
@@ -16275,8 +16497,9 @@
       "condition": null,
       "effects": [
         {
-          "type": "MANUAL",
-          "description": "gain 2 XP.)"
+          "type": "GAIN_XP",
+          "amount": 2,
+          "forEach": null
         }
       ],
       "text": "gain 2 XP.)"
@@ -16290,8 +16513,9 @@
       "condition": null,
       "effects": [
         {
-          "type": "MANUAL",
-          "description": "or hold, gain 2 XP.)"
+          "type": "GAIN_XP",
+          "amount": 2,
+          "forEach": null
         }
       ],
       "text": "or hold, gain 2 XP.)"
@@ -17115,8 +17339,9 @@
       "condition": null,
       "effects": [
         {
-          "type": "MANUAL",
-          "description": "gain 2 XP.)"
+          "type": "GAIN_XP",
+          "amount": 2,
+          "forEach": null
         }
       ],
       "text": "gain 2 XP.)"
@@ -17130,8 +17355,9 @@
       "condition": null,
       "effects": [
         {
-          "type": "MANUAL",
-          "description": "or hold, gain 2 XP.)"
+          "type": "GAIN_XP",
+          "amount": 2,
+          "forEach": null
         }
       ],
       "text": "or hold, gain 2 XP.)"
@@ -17568,8 +17794,9 @@
       "condition": null,
       "effects": [
         {
-          "type": "MANUAL",
-          "description": "gain 1 XP."
+          "type": "GAIN_XP",
+          "amount": 1,
+          "forEach": null
         }
       ],
       "text": "gain 1 XP."
@@ -18863,6 +19090,12 @@
       "condition": null,
       "effects": [
         {
+          "type": "SCORE",
+          "amount": 1,
+          "player": "CONTROLLER",
+          "condition": null
+        },
+        {
           "type": "OPTIONAL_PAY_TO_SCORE",
           "amount": 1,
           "description": "you may pay 1 to score 1 point."
@@ -18878,6 +19111,12 @@
       "cost": null,
       "condition": null,
       "effects": [
+        {
+          "type": "SCORE",
+          "amount": 1,
+          "player": "CONTROLLER",
+          "condition": null
+        },
         {
           "type": "OPTIONAL_PAY_TO_SCORE",
           "amount": 1,
@@ -18932,19 +19171,28 @@
   ],
   "unl-183-219": [
     {
-      "id": "legend-ability",
+      "id": "legend-on_play_unit-0",
       "trigger": {
-        "kind": "ACTIVATED"
+        "kind": "ON_PLAY_UNIT"
       },
       "cost": null,
       "condition": null,
       "effects": [
         {
-          "type": "MANUAL",
-          "description": "When you play a unit, give a unit +1 Might this turn."
+          "type": "BUFF_MIGHT",
+          "target": {
+            "targetType": "UNIT",
+            "location": "ANY",
+            "count": 1,
+            "upTo": false,
+            "scope": null,
+            "filters": []
+          },
+          "amount": 1,
+          "temporary": true
         }
       ],
-      "text": "When you play a unit, give a unit +1 Might this turn."
+      "text": "give a unit +1 Might this turn."
     }
   ],
   "ogn-154-298": [
@@ -20510,6 +20758,29 @@
         }
       ],
       "text": "Draw 1."
+    },
+    {
+      "id": "unit-activated-1",
+      "trigger": {
+        "kind": "ACTIVATED"
+      },
+      "cost": {
+        "type": "ENERGY_COST",
+        "costText": ","
+      },
+      "condition": {
+        "kind": "USE_ONLY_WHILE",
+        "description": "I'm at a battlefield"
+      },
+      "effects": [
+        {
+          "type": "SCORE",
+          "amount": 1,
+          "player": "CONTROLLER",
+          "condition": null
+        }
+      ],
+      "text": "Score 1 point."
     }
   ],
   "sfd-088a-221": [
@@ -20534,6 +20805,29 @@
         }
       ],
       "text": "Draw 1."
+    },
+    {
+      "id": "unit-activated-1",
+      "trigger": {
+        "kind": "ACTIVATED"
+      },
+      "cost": {
+        "type": "ENERGY_COST",
+        "costText": ","
+      },
+      "condition": {
+        "kind": "USE_ONLY_WHILE",
+        "description": "I'm at a battlefield"
+      },
+      "effects": [
+        {
+          "type": "SCORE",
+          "amount": 1,
+          "player": "CONTROLLER",
+          "condition": null
+        }
+      ],
+      "text": "Score 1 point."
     }
   ],
   "sfd-025-221": [
@@ -20931,6 +21225,21 @@
   ],
   "unl-179-219": [
     {
+      "id": "deathknell",
+      "trigger": {
+        "kind": "ON_DEATH"
+      },
+      "cost": null,
+      "condition": null,
+      "effects": [
+        {
+          "type": "MANUAL",
+          "description": "Play a unit from your hand to your base, ignoring its Energy cost. (When I die, get the effect. You must still pay its Power cost.)"
+        }
+      ],
+      "text": "Play a unit from your hand to your base, ignoring its Energy cost. (When I die, get the effect. You must still pay its Power cost.)"
+    },
+    {
       "id": "trigger-on_move",
       "trigger": {
         "kind": "ON_MOVE"
@@ -20981,6 +21290,21 @@
     }
   ],
   "unl-179a-219": [
+    {
+      "id": "deathknell",
+      "trigger": {
+        "kind": "ON_DEATH"
+      },
+      "cost": null,
+      "condition": null,
+      "effects": [
+        {
+          "type": "MANUAL",
+          "description": "Play a unit from your hand to your base, ignoring its Energy cost. (When I die, get the effect. You must still pay its Power cost.)"
+        }
+      ],
+      "text": "Play a unit from your hand to your base, ignoring its Energy cost. (When I die, get the effect. You must still pay its Power cost.)"
+    },
     {
       "id": "trigger-on_move",
       "trigger": {
@@ -21850,8 +22174,12 @@
       "condition": null,
       "effects": [
         {
-          "type": "MANUAL",
-          "description": "gain 1 XP for each friendly unit."
+          "type": "GAIN_XP",
+          "amount": 1,
+          "forEach": {
+            "kind": "CUSTOM",
+            "description": "friendly unit"
+          }
         }
       ],
       "text": "gain 1 XP for each friendly unit."
@@ -22834,19 +23162,28 @@
   ],
   "unl-037-219": [
     {
-      "id": "manual",
+      "id": "enter-ready-conditional-death",
       "trigger": {
-        "kind": "ALWAYS"
+        "kind": "STATIC"
       },
       "cost": null,
-      "condition": null,
+      "condition": {
+        "kind": "FRIENDLY_DIED_BEGINNING_PHASE"
+      },
       "effects": [
         {
-          "type": "MANUAL",
-          "description": "If a friendly unit died during your Beginning Phase this turn, I enter ready."
+          "type": "ENTER_READY",
+          "target": {
+            "targetType": "SELF",
+            "location": "ANY",
+            "count": 0,
+            "upTo": false,
+            "scope": "SELF",
+            "filters": []
+          }
         }
       ],
-      "text": "If a friendly unit died during your Beginning Phase this turn, I enter ready."
+      "text": "I enter ready if a friendly unit died during your Beginning Phase this turn."
     }
   ],
   "unl-165-219": [
@@ -23291,9 +23628,9 @@
           "target": {
             "targetType": "UNIT",
             "location": "ANY",
-            "count": 1,
+            "count": 0,
             "upTo": false,
-            "scope": null,
+            "scope": "ALL_UNITS",
             "filters": []
           },
           "amount": 6,
@@ -24022,19 +24359,38 @@
   ],
   "unl-077-219": [
     {
-      "id": "manual",
+      "id": "aura-token-might",
       "trigger": {
-        "kind": "ALWAYS"
+        "kind": "STATIC"
       },
       "cost": null,
       "condition": null,
       "effects": [
         {
-          "type": "MANUAL",
-          "description": "Your token units have +1 Might."
+          "type": "AURA",
+          "grantedEffects": [
+            {
+              "type": "BUFF_MIGHT",
+              "amount": 1,
+              "temporary": false
+            }
+          ],
+          "target": {
+            "targetType": "FRIENDLY_UNIT",
+            "location": "ANY",
+            "count": 0,
+            "upTo": false,
+            "scope": "ALL_FRIENDLY",
+            "filters": [
+              {
+                "kind": "IS_TOKEN"
+              }
+            ]
+          },
+          "excludeSelf": false
         }
       ],
-      "text": "Your token units have +1 Might."
+      "text": "Your token units have +1 Might"
     }
   ],
   "unl-039-219": [
@@ -26033,7 +26389,9 @@
       "condition": null,
       "effects": [
         {
-          "type": "MANUAL",
+          "type": "SET_BOARD_FLAG",
+          "flag": "NEXT_SPELL_REPEAT",
+          "duration": "THIS_TURN",
           "description": "give your next spell this turn [Repeat] equal to its base cost. (You may pay the additional cost to repeat the spell's effect.)"
         }
       ],
@@ -26048,7 +26406,9 @@
       "condition": null,
       "effects": [
         {
-          "type": "MANUAL",
+          "type": "SET_BOARD_FLAG",
+          "flag": "NEXT_SPELL_REPEAT",
+          "duration": "THIS_TURN",
           "description": "give your next spell this turn [Repeat] equal to its base cost. (You may pay the additional cost to repeat the spell's effect.)"
         }
       ],
@@ -26379,8 +26739,15 @@
       "condition": null,
       "effects": [
         {
-          "type": "MANUAL",
-          "description": "Kill all units."
+          "type": "KILL",
+          "target": {
+            "targetType": "UNIT",
+            "location": "ANY",
+            "count": 0,
+            "upTo": false,
+            "scope": "ALL_UNITS",
+            "filters": []
+          }
         }
       ],
       "text": "Kill all units."
@@ -27137,7 +27504,8 @@
         {
           "type": "SCORE",
           "amount": 1,
-          "player": "CONTROLLER"
+          "player": "CONTROLLER",
+          "condition": null
         }
       ],
       "text": "if you assigned 5 or more excess damage to enemy units, you score 1 point."
@@ -27153,7 +27521,8 @@
         {
           "type": "SCORE",
           "amount": 1,
-          "player": "CONTROLLER"
+          "player": "CONTROLLER",
+          "condition": null
         }
       ],
       "text": "after an attack, if you assigned 5 or more excess damage to enemy units, you score 1 point."
@@ -27824,7 +28193,9 @@
       "condition": null,
       "effects": [
         {
-          "type": "MANUAL",
+          "type": "COST_MODIFIER",
+          "modifier": "INCREASE_NON_TOKEN_UNIT_COST",
+          "duration": "THIS_TURN",
           "description": "your non-token units cost  more to play this turn."
         }
       ],
@@ -27839,7 +28210,9 @@
       "condition": null,
       "effects": [
         {
-          "type": "MANUAL",
+          "type": "COST_MODIFIER",
+          "modifier": "INCREASE_NON_TOKEN_UNIT_COST",
+          "duration": "THIS_TURN",
           "description": "your non-token units cost  more to play this turn."
         }
       ],
@@ -28733,53 +29106,218 @@
   ],
   "unl-201-219": [
     {
-      "id": "legend-ability",
+      "id": "legend-on_win_combat-0",
       "trigger": {
-        "kind": "ACTIVATED"
+        "kind": "ON_WIN_COMBAT"
       },
       "cost": null,
       "condition": null,
       "effects": [
         {
-          "type": "MANUAL",
-          "description": "When you win a combat, gain 1 XP.\nSpend 1 XP, : [Buff] a unit.\nSpend 2 XP, : Move an exhausted friendly unit from a battlefield to its base."
+          "type": "GAIN_XP",
+          "amount": 1,
+          "forEach": null
         }
       ],
-      "text": "When you win a combat, gain 1 XP.\nSpend 1 XP, : [Buff] a unit.\nSpend 2 XP, : Move an exhausted friendly unit from a battlefield to its base."
+      "text": "gain 1 XP."
+    },
+    {
+      "id": "legend-activated-xp-1",
+      "trigger": {
+        "kind": "ACTIVATED"
+      },
+      "cost": {
+        "type": "SPEND_XP",
+        "amount": 1
+      },
+      "condition": null,
+      "effects": [
+        {
+          "type": "ADD_BUFF",
+          "target": {
+            "targetType": "UNIT",
+            "location": "ANY",
+            "count": 1,
+            "upTo": false,
+            "scope": null,
+            "filters": []
+          }
+        }
+      ],
+      "text": "[Buff] a unit."
+    },
+    {
+      "id": "legend-activated-xp-2",
+      "trigger": {
+        "kind": "ACTIVATED"
+      },
+      "cost": {
+        "type": "SPEND_XP",
+        "amount": 2
+      },
+      "condition": null,
+      "effects": [
+        {
+          "type": "RECALL_BASE",
+          "target": {
+            "targetType": "FRIENDLY_UNIT",
+            "location": "BATTLEFIELD",
+            "count": 1,
+            "upTo": false,
+            "scope": null,
+            "filters": [
+              {
+                "kind": "IS_EXHAUSTED"
+              }
+            ]
+          }
+        }
+      ],
+      "text": "Move an exhausted friendly unit from a battlefield to its base."
     }
   ],
   "unl-236-219": [
     {
-      "id": "legend-ability",
+      "id": "legend-on_win_combat-0",
       "trigger": {
-        "kind": "ACTIVATED"
+        "kind": "ON_WIN_COMBAT"
       },
       "cost": null,
       "condition": null,
       "effects": [
         {
-          "type": "MANUAL",
-          "description": "When you win a combat, gain 1 XP.\nSpend 1 XP, : [Buff] a unit.\nSpend 2 XP, : Move an exhausted friendly unit from a battlefield to its base."
+          "type": "GAIN_XP",
+          "amount": 1,
+          "forEach": null
         }
       ],
-      "text": "When you win a combat, gain 1 XP.\nSpend 1 XP, : [Buff] a unit.\nSpend 2 XP, : Move an exhausted friendly unit from a battlefield to its base."
+      "text": "gain 1 XP."
+    },
+    {
+      "id": "legend-activated-xp-1",
+      "trigger": {
+        "kind": "ACTIVATED"
+      },
+      "cost": {
+        "type": "SPEND_XP",
+        "amount": 1
+      },
+      "condition": null,
+      "effects": [
+        {
+          "type": "ADD_BUFF",
+          "target": {
+            "targetType": "UNIT",
+            "location": "ANY",
+            "count": 1,
+            "upTo": false,
+            "scope": null,
+            "filters": []
+          }
+        }
+      ],
+      "text": "[Buff] a unit."
+    },
+    {
+      "id": "legend-activated-xp-2",
+      "trigger": {
+        "kind": "ACTIVATED"
+      },
+      "cost": {
+        "type": "SPEND_XP",
+        "amount": 2
+      },
+      "condition": null,
+      "effects": [
+        {
+          "type": "RECALL_BASE",
+          "target": {
+            "targetType": "FRIENDLY_UNIT",
+            "location": "BATTLEFIELD",
+            "count": 1,
+            "upTo": false,
+            "scope": null,
+            "filters": [
+              {
+                "kind": "IS_EXHAUSTED"
+              }
+            ]
+          }
+        }
+      ],
+      "text": "Move an exhausted friendly unit from a battlefield to its base."
     }
   ],
   "unl-236-star-219": [
     {
-      "id": "legend-ability",
+      "id": "legend-on_win_combat-0",
       "trigger": {
-        "kind": "ACTIVATED"
+        "kind": "ON_WIN_COMBAT"
       },
       "cost": null,
       "condition": null,
       "effects": [
         {
-          "type": "MANUAL",
-          "description": "When you win a combat, gain 1 XP.\nSpend 1 XP, : [Buff] a unit.\nSpend 2 XP, : Move an exhausted friendly unit from a battlefield to its base."
+          "type": "GAIN_XP",
+          "amount": 1,
+          "forEach": null
         }
       ],
-      "text": "When you win a combat, gain 1 XP.\nSpend 1 XP, : [Buff] a unit.\nSpend 2 XP, : Move an exhausted friendly unit from a battlefield to its base."
+      "text": "gain 1 XP."
+    },
+    {
+      "id": "legend-activated-xp-1",
+      "trigger": {
+        "kind": "ACTIVATED"
+      },
+      "cost": {
+        "type": "SPEND_XP",
+        "amount": 1
+      },
+      "condition": null,
+      "effects": [
+        {
+          "type": "ADD_BUFF",
+          "target": {
+            "targetType": "UNIT",
+            "location": "ANY",
+            "count": 1,
+            "upTo": false,
+            "scope": null,
+            "filters": []
+          }
+        }
+      ],
+      "text": "[Buff] a unit."
+    },
+    {
+      "id": "legend-activated-xp-2",
+      "trigger": {
+        "kind": "ACTIVATED"
+      },
+      "cost": {
+        "type": "SPEND_XP",
+        "amount": 2
+      },
+      "condition": null,
+      "effects": [
+        {
+          "type": "RECALL_BASE",
+          "target": {
+            "targetType": "FRIENDLY_UNIT",
+            "location": "BATTLEFIELD",
+            "count": 1,
+            "upTo": false,
+            "scope": null,
+            "filters": [
+              {
+                "kind": "IS_EXHAUSTED"
+              }
+            ]
+          }
+        }
+      ],
+      "text": "Move an exhausted friendly unit from a battlefield to its base."
     }
   ],
   "ogn-041-298": [
@@ -29518,6 +30056,39 @@
   ],
   "ogs-019-024": [
     {
+      "id": "static-buff-defend-alone",
+      "trigger": {
+        "kind": "STATIC"
+      },
+      "cost": null,
+      "condition": null,
+      "effects": [
+        {
+          "type": "AURA",
+          "grantedEffects": [
+            {
+              "type": "BUFF_MIGHT",
+              "amount": 2,
+              "temporary": true,
+              "condition": {
+                "kind": "IS_DEFENDING_ALONE"
+              }
+            }
+          ],
+          "target": {
+            "targetType": "FRIENDLY_UNIT",
+            "location": "ANY",
+            "count": 0,
+            "upTo": false,
+            "scope": "ALL_FRIENDLY",
+            "filters": []
+          },
+          "excludeSelf": false
+        }
+      ],
+      "text": "While a friendly unit defends alone, it gets +2 Might"
+    },
+    {
       "id": "legend-ability",
       "trigger": {
         "kind": "ACTIVATED"
@@ -29535,19 +30106,68 @@
   ],
   "unl-191-219": [
     {
-      "id": "legend-ability",
+      "id": "legend-level-6-0",
       "trigger": {
-        "kind": "ACTIVATED"
+        "kind": "STATIC"
       },
       "cost": null,
-      "condition": null,
+      "condition": {
+        "kind": "XP_LEVEL",
+        "minimum": 6
+      },
       "effects": [
         {
-          "type": "MANUAL",
-          "description": "[Level 6][>] Your units have +1 Might. (While you have 6+ XP, get the effect.)\n[Level 11][>] Your units enter ready."
+          "type": "AURA",
+          "grantedEffects": [
+            {
+              "type": "BUFF_MIGHT",
+              "amount": 1,
+              "temporary": false
+            }
+          ],
+          "target": {
+            "targetType": "FRIENDLY_UNIT",
+            "location": "ANY",
+            "count": 0,
+            "upTo": false,
+            "scope": "ALL_FRIENDLY",
+            "filters": []
+          },
+          "excludeSelf": false
         }
       ],
-      "text": "[Level 6][>] Your units have +1 Might. (While you have 6+ XP, get the effect.)\n[Level 11][>] Your units enter ready."
+      "text": "Your units have +1 Might. (While you have 6+ XP, get the effect.)"
+    },
+    {
+      "id": "legend-level-11-1",
+      "trigger": {
+        "kind": "STATIC"
+      },
+      "cost": null,
+      "condition": {
+        "kind": "XP_LEVEL",
+        "minimum": 11
+      },
+      "effects": [
+        {
+          "type": "AURA",
+          "grantedEffects": [
+            {
+              "type": "ENTER_READY"
+            }
+          ],
+          "target": {
+            "targetType": "FRIENDLY_UNIT",
+            "location": "ANY",
+            "count": 0,
+            "upTo": false,
+            "scope": "ALL_FRIENDLY",
+            "filters": []
+          },
+          "excludeSelf": false
+        }
+      ],
+      "text": "Your units enter ready."
     }
   ],
   "sfd-176-221": [
@@ -29843,19 +30463,31 @@
   ],
   "ogs-004-024": [
     {
-      "id": "manual",
+      "id": "static-buff-rune-count",
       "trigger": {
-        "kind": "ALWAYS"
+        "kind": "STATIC"
       },
       "cost": null,
-      "condition": null,
+      "condition": {
+        "kind": "RUNE_COUNT",
+        "minimum": 8
+      },
       "effects": [
         {
-          "type": "MANUAL",
-          "description": "While you have 8+ runes, I have +4 Might."
+          "type": "BUFF_MIGHT",
+          "target": {
+            "targetType": "SELF",
+            "location": "ANY",
+            "count": 0,
+            "upTo": false,
+            "scope": "SELF",
+            "filters": []
+          },
+          "amount": 4,
+          "temporary": false
         }
       ],
-      "text": "While you have 8+ runes, I have +4 Might."
+      "text": "While you have 8+ runes, I have +4 Might"
     }
   ],
   "sfd-233-221": [

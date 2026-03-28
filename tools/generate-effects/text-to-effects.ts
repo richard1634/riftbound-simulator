@@ -166,6 +166,31 @@ export function convertCardToAbilities(card: CardDef): StructuredAbility[] {
   }
 
   // ── Parse [Deathknell] abilities (on-death triggered effects) ──
+  // Also handle [Deathknell][>] variant (UNL set format without reminder text)
+  const deathknellAltMatch = text.match(/\[Deathknell\]\[>\]\s*(.*?)$/is);
+  if (deathknellAltMatch && !text.match(/\[Deathknell\]\s*[—–-]/i)) {
+    const dkText = deathknellAltMatch[1]!.trim();
+    const dkEffects = parseEffectText(dkText, card);
+    if (dkEffects.length > 0) {
+      let dkCondition: any = null;
+      if (/if I died alone/i.test(dkText)) {
+        dkCondition = { kind: 'DIED_ALONE' };
+      } else if (/if I didn't die alone/i.test(dkText)) {
+        dkCondition = { kind: 'DIDNT_DIE_ALONE' };
+      } else if (/if I was \[Mighty\]/i.test(dkText)) {
+        dkCondition = { kind: 'WAS_MIGHTY' };
+      }
+      abilities.push({
+        id: 'deathknell',
+        trigger: { kind: 'ON_DEATH' },
+        cost: null,
+        condition: dkCondition,
+        effects: dkEffects,
+        text: dkText,
+      });
+    }
+  }
+
   const deathknellMatch = text.match(/\[Deathknell\]\s*[—–-]\s*(.*?)(?:\s*\(When I die)/is);
   if (deathknellMatch) {
     const dkText = deathknellMatch[1]!.trim();
@@ -275,6 +300,21 @@ export function convertCardToAbilities(card: CardDef): StructuredAbility[] {
     });
   }
 
+  // ── Parse "If a friendly unit died during your Beginning Phase this turn, I enter ready" (Shadow Watcher) ──
+  if (/if a friendly unit died during your Beginning Phase this turn,?\s*I enter ready/i.test(text)) {
+    abilities.push({
+      id: 'enter-ready-conditional-death',
+      trigger: { kind: 'STATIC' },
+      cost: null,
+      condition: { kind: 'FRIENDLY_DIED_BEGINNING_PHASE' },
+      effects: [{
+        type: 'ENTER_READY',
+        target: { targetType: 'SELF', location: 'ANY', count: 0, upTo: false, scope: 'SELF', filters: [] },
+      }],
+      text: 'I enter ready if a friendly unit died during your Beginning Phase this turn.',
+    });
+  }
+
   // ── Parse "Other friendly units enter ready" (Magma Wurm) ──
   if (/other friendly units enter ready/i.test(text)) {
     abilities.push({
@@ -343,6 +383,22 @@ export function convertCardToAbilities(card: CardDef): StructuredAbility[] {
     });
   }
 
+  // ── Parse "Units can move here from anywhere" (Baron Pit) ──
+  if (/units can move here from anywhere/i.test(text)) {
+    abilities.push({
+      id: 'allow-move-from-anywhere',
+      trigger: { kind: 'STATIC' },
+      cost: null,
+      condition: null,
+      effects: [{
+        type: 'RESTRICTION',
+        restriction: 'UNITS_CAN_MOVE_HERE_FROM_ANYWHERE',
+        description: 'Units can move here from anywhere.',
+      }],
+      text: 'Units can move here from anywhere.',
+    });
+  }
+
   // ── Parse "Units can't be played here" (Rockfall Path) ──
   if (/units can't be played here/i.test(text)) {
     abilities.push({
@@ -372,6 +428,22 @@ export function convertCardToAbilities(card: CardDef): StructuredAbility[] {
         description: "Units can't move to base.",
       }],
       text: "Units can't move to base.",
+    });
+  }
+
+  // ── Parse "Opponents must pay for each unit beyond the first" (Mageseeker Investigator) ──
+  if (/opponents must pay.*?for each unit beyond the first/i.test(text)) {
+    abilities.push({
+      id: 'restrict-mass-move',
+      trigger: { kind: 'STATIC' },
+      cost: null,
+      condition: null,
+      effects: [{
+        type: 'RESTRICTION',
+        restriction: 'OPPONENTS_PAY_PER_EXTRA_UNIT_MOVE',
+        description: 'Opponents must pay extra to move multiple units here.',
+      }],
+      text: 'Opponents must pay extra to move multiple units here.',
     });
   }
 
@@ -497,6 +569,46 @@ export function convertCardToAbilities(card: CardDef): StructuredAbility[] {
         description: asYouPlayMatch[0].trim(),
       }],
       text: asYouPlayMatch[0].trim(),
+    });
+  }
+
+  // ── Parse "Your spells and abilities deal N Bonus Damage" (Annie Fiery) ──
+  const yourBonusDamageMatch = text.match(/your spells (?:and abilities )?deal (\d+) Bonus Damage/i);
+  if (yourBonusDamageMatch) {
+    abilities.push({
+      id: 'static-bonus-damage',
+      trigger: { kind: 'STATIC' },
+      cost: null,
+      condition: null,
+      effects: [{
+        type: 'AURA',
+        grantedEffects: [{ type: 'BONUS_DAMAGE', amount: parseInt(yourBonusDamageMatch[1]!, 10) }],
+        target: { targetType: 'SPELL', location: 'ANY', count: 0, upTo: false, scope: 'ALL_FRIENDLY_SPELLS', filters: [] },
+        excludeSelf: false,
+      }],
+      text: yourBonusDamageMatch[0],
+    });
+  }
+
+  // ── Parse "Your token units have +N Might" (Soul Shepherd) ──
+  const tokenMightMatch = text.match(/your token units have \+(\d+) Might/i);
+  if (tokenMightMatch) {
+    abilities.push({
+      id: 'aura-token-might',
+      trigger: { kind: 'STATIC' },
+      cost: null,
+      condition: null,
+      effects: [{
+        type: 'AURA',
+        grantedEffects: [{
+          type: 'BUFF_MIGHT',
+          amount: parseInt(tokenMightMatch[1]!, 10),
+          temporary: false,
+        }],
+        target: { targetType: 'FRIENDLY_UNIT', location: 'ANY', count: 0, upTo: false, scope: 'ALL_FRIENDLY', filters: [{ kind: 'IS_TOKEN' }] },
+        excludeSelf: false,
+      }],
+      text: tokenMightMatch[0],
     });
   }
 
@@ -702,6 +814,8 @@ export function convertCardToAbilities(card: CardDef): StructuredAbility[] {
     [/when you stun (?:an|one or more) enemy units?,?\s*(.*?)(?:\n|$)/i, 'ON_STUN_ENEMY'],
     [/when you recycle one or more cards?,?\s*(.*?)(?:\n|$)/i, 'ON_RECYCLE'],
     [/when you discard one or more cards?,?\s*(.*?)(?:\n|$)/i, 'ON_DISCARD'],
+    [/when you draw your second card each turn,?\s*(.*?)(?:\n|$)/i, 'ON_DRAW_SECOND_CARD'],
+    [/when a showdown begins here,?\s*(.*?)(?:\n|$)/i, 'ON_SHOWDOWN_BEGIN_HERE'],
     [/when you defend (?:at a battlefield|here),?\s*(.*?)(?:\n|$)/i, 'ON_DEFEND_HERE'],
     [/when you ready a friendly unit,?\s*(.*?)(?:\n|$)/i, 'ON_READY_FRIENDLY'],
     [/when you use an activated ability of a gear,?\s*(.*?)(?:\n|$)/i, 'ON_USE_GEAR_ABILITY'],
@@ -1071,8 +1185,27 @@ function parseEffectText(text: string, card: CardDef): any[] {
     });
   }
 
+  // ── Damage: "deal N to each unit here" (Frozen Fortress) ──
+  const damageEachHereMatch = t.match(/deal\s+(\d+)\s+(?:damage\s+)?to\s+each\s+(.*?)(?:\.|,|$)/i);
+  if (damageEachHereMatch) {
+    const amount = parseInt(damageEachHereMatch[1]!, 10);
+    const targetText = damageEachHereMatch[2]!;
+    const isHere = /here/i.test(targetText);
+    const isUnit = /unit/i.test(targetText);
+    effects.push({
+      type: 'DAMAGE',
+      target: {
+        targetType: isUnit ? 'UNIT' : 'ANY',
+        location: isHere ? 'HERE' : 'ANY',
+        count: 0, upTo: false, scope: isHere ? 'ALL_UNITS_HERE' : 'ALL_UNITS', filters: [],
+      },
+      amount,
+      splitAmong: false,
+    });
+  }
+
   // ── Damage ──
-  const damageMatch = t.match(/deal\s+(\d+)\s+(?:damage\s+)?to\s+(.*?)(?:\.|,|$)/i);
+  const damageMatch = !damageEachHereMatch ? t.match(/deal\s+(\d+)\s+(?:damage\s+)?to\s+(.*?)(?:\.|,|$)/i) : null;
   if (damageMatch) {
     const amount = parseInt(damageMatch[1]!, 10);
     const targetText = damageMatch[2]!;
@@ -1416,13 +1549,20 @@ function parseEffectText(text: string, card: CardDef): any[] {
   }
 
   // ── Score ──
-  if (/you score (\d+) point/i.test(t)) {
-    const scoreMatch = t.match(/you score (\d+)/i);
+  if (/(?:you )?score (\d+) point/i.test(t)) {
+    const scoreMatch = t.match(/score (\d+)/i);
     if (scoreMatch) {
+      // Check for conditional scoring (Ivern pattern)
+      let condition: any = null;
+      const condMatch = t.match(/score \d+ points? if (.*?)(?:\.|$)/is);
+      if (condMatch) {
+        condition = { kind: 'CUSTOM', description: condMatch[1]!.trim() };
+      }
       effects.push({
         type: 'SCORE',
         amount: parseInt(scoreMatch[1]!, 10),
         player: 'CONTROLLER',
+        condition,
       });
     }
   }
@@ -1466,6 +1606,12 @@ function parseEffectText(text: string, card: CardDef): any[] {
   }
 
   // ── Buff (spendable) ──
+  if (/\[Buff\]\s+(?:a|an)\s+unit/i.test(t) && !effects.some(e => e.type === 'ADD_BUFF')) {
+    effects.push({
+      type: 'ADD_BUFF',
+      target: { targetType: 'UNIT', location: 'ANY', count: 1, upTo: false, scope: null, filters: [] },
+    });
+  }
   if (/buff\s+me|buff\s+it|get\s+a\s+.*buff/i.test(t) && !effects.some(e => e.type === 'BUFF_MIGHT' || e.type === 'ADD_BUFF')) {
     effects.push({
       type: 'ADD_BUFF',
@@ -1631,6 +1777,16 @@ function parseEffectText(text: string, card: CardDef): any[] {
     });
   }
 
+  // ── "Return a spell from your trash to your hand" (Annie Stubborn) ──
+  if (/return a spell from your trash to your hand/i.test(t)) {
+    effects.push({
+      type: 'RETURN_FROM_TRASH',
+      cardFilter: 'SPELL',
+      count: 1,
+      to: 'HAND',
+    });
+  }
+
   // ── "Return up to N cards with [Hidden] from your trash" (Guerilla Warfare) ──
   if (/return up to (?:two|(\d+)) cards? with \[Hidden\] from your trash/i.test(t)) {
     const countMatch = t.match(/up to (?:two|(\d+))/i);
@@ -1692,6 +1848,14 @@ function parseEffectText(text: string, card: CardDef): any[] {
     });
   }
 
+  // ── "Kill all units" (The Ruination) ──
+  if (/kill all units/i.test(t) && !effects.some(e => e.type === 'KILL')) {
+    effects.push({
+      type: 'KILL',
+      target: { targetType: 'UNIT', location: 'ANY', count: 0, upTo: false, scope: 'ALL_UNITS', filters: [] },
+    });
+  }
+
   // ── "Kill all damaged enemy units here" (Warwick) ──
   if (/kill all damaged enemy units here/i.test(t)) {
     effects.push({
@@ -1731,6 +1895,16 @@ function parseEffectText(text: string, card: CardDef): any[] {
       targetPlayer: 'OPPONENT',
       revealHand: true,
       chooseAndDiscard: { filter: 'ANY', count: 1 },
+      description: t.trim(),
+    });
+  }
+
+  // ── "Its owner places it on the top or bottom of their Main Deck" (Keeper's Verdict) ──
+  if (/owner places it on the top or bottom of their Main Deck/i.test(t)) {
+    effects.push({
+      type: 'TUCK_TO_DECK',
+      target: { targetType: 'ENEMY_UNIT', location: 'BATTLEFIELD', count: 1, upTo: false, scope: null, filters: [] },
+      position: 'TOP_OR_BOTTOM',
       description: t.trim(),
     });
   }
@@ -1779,6 +1953,28 @@ function parseEffectText(text: string, card: CardDef): any[] {
       type: 'SCORE',
       amount: parseInt(gainMatch![1]!, 10),
       player: 'ACTIVE_PLAYER',
+    });
+  }
+
+  // ── "Gain N XP" (Demacian Diplomat, Scrutinizing Sergeant) ──
+  const gainXPMatch = t.match(/gain (\d+) XP(?:\s+for each (.*?))?(?:\.|,|$)/i);
+  if (gainXPMatch) {
+    const amount = parseInt(gainXPMatch[1]!, 10);
+    const forEachSource = gainXPMatch[2]?.trim() || null;
+    effects.push({
+      type: 'GAIN_XP',
+      amount,
+      forEach: forEachSource ? { kind: 'CUSTOM', description: forEachSource } : null,
+    });
+  }
+
+  // ── "Your non-token units cost more to play this turn" (Vaults of Helia) ──
+  if (/your non-token units cost.*?more to play this turn/i.test(t)) {
+    effects.push({
+      type: 'COST_MODIFIER',
+      modifier: 'INCREASE_NON_TOKEN_UNIT_COST',
+      duration: 'THIS_TURN',
+      description: t.trim(),
     });
   }
 
@@ -1950,8 +2146,8 @@ function parseEffectText(text: string, card: CardDef): any[] {
     });
   }
 
-  // ── "Give the next spell [Repeat]" (Temporal Portal) ──
-  if (/give the next spell.*?\[Repeat\]/i.test(t)) {
+  // ── "Give the/your next spell [Repeat]" (Temporal Portal, The Academy) ──
+  if (/give (?:the|your) next spell.*?\[Repeat\]/i.test(t)) {
     effects.push({
       type: 'SET_BOARD_FLAG',
       flag: 'NEXT_SPELL_REPEAT',
@@ -2011,6 +2207,17 @@ function parseEffectText(text: string, card: CardDef): any[] {
         ? { targetType: 'SELF', location: 'ANY', count: 0, upTo: false, scope: 'SELF', filters: [] }
         : { targetType: 'FRIENDLY_UNIT', location: 'ANY', count: 1, upTo: false, scope: null, filters: [] },
       description: t.trim(),
+    });
+  }
+
+  // ── "Move an exhausted friendly unit from a battlefield to its base" (Voidreaver) ──
+  if (/move an exhausted friendly unit from a battlefield to its base/i.test(t) && !effects.some(e => e.type === 'RECALL_BASE' || e.type === 'MOVE_UNIT')) {
+    effects.push({
+      type: 'RECALL_BASE',
+      target: {
+        targetType: 'FRIENDLY_UNIT', location: 'BATTLEFIELD', count: 1, upTo: false, scope: null,
+        filters: [{ kind: 'IS_EXHAUSTED' }],
+      },
     });
   }
 
@@ -2147,6 +2354,16 @@ function parseEffectText(text: string, card: CardDef): any[] {
     });
   }
 
+  // ── "Replace that battlefield with a X battlefield token" (Green Father) ──
+  if (/replace that battlefield with a (\w+) battlefield token/i.test(t)) {
+    const bfTokenMatch = t.match(/replace that battlefield with a (\w+) battlefield token/i);
+    effects.push({
+      type: 'REPLACE_BATTLEFIELD',
+      tokenName: bfTokenMatch ? bfTokenMatch[1] : 'Brush',
+      description: t.trim(),
+    });
+  }
+
   // ── "Copy that unit's text to this" (Svellsongur) ──
   if (/copy that unit's text/i.test(t)) {
     effects.push({
@@ -2246,6 +2463,65 @@ function parseStaticSelfBuffs(text: string, abilities: StructuredAbility[]): voi
         temporary: false,
       }],
       text: whileBuffedMatch[0],
+    });
+  }
+
+  // "While you have N+ runes, I have +M Might" (Yi, Meditative)
+  const whileRunesMatch = text.match(/while you have (\d+)\+?\s*runes?,?\s*I have \+(\d+) Might/i);
+  if (whileRunesMatch) {
+    abilities.push({
+      id: 'static-buff-rune-count',
+      trigger: { kind: 'STATIC' },
+      cost: null,
+      condition: { kind: 'RUNE_COUNT', minimum: parseInt(whileRunesMatch[1]!, 10) },
+      effects: [{
+        type: 'BUFF_MIGHT',
+        target: { targetType: 'SELF', location: 'ANY', count: 0, upTo: false, scope: 'SELF', filters: [] },
+        amount: parseInt(whileRunesMatch[2]!, 10),
+        temporary: false,
+      }],
+      text: whileRunesMatch[0],
+    });
+  }
+
+  // "I have +N Might while I'm attacking with another unit" (Crimson Pigeons)
+  const whileAttackingWithOtherMatch = text.match(/I have \+(\d+) Might while I'm attacking with another unit/i);
+  if (whileAttackingWithOtherMatch) {
+    abilities.push({
+      id: 'static-buff-attacking-with-other',
+      trigger: { kind: 'STATIC' },
+      cost: null,
+      condition: { kind: 'ATTACKING_WITH_ANOTHER_UNIT' },
+      effects: [{
+        type: 'BUFF_MIGHT',
+        target: { targetType: 'SELF', location: 'ANY', count: 0, upTo: false, scope: 'SELF', filters: [] },
+        amount: parseInt(whileAttackingWithOtherMatch[1]!, 10),
+        temporary: true,
+      }],
+      text: whileAttackingWithOtherMatch[0],
+    });
+  }
+
+  // "While a friendly unit defends alone, it gets +N Might" (Wuju Bladesman)
+  const whileDefendsAloneMatch = text.match(/while a friendly unit defends alone,?\s*it (?:gets?|has) \+(\d+) Might/i);
+  if (whileDefendsAloneMatch) {
+    abilities.push({
+      id: 'static-buff-defend-alone',
+      trigger: { kind: 'STATIC' },
+      cost: null,
+      condition: null,
+      effects: [{
+        type: 'AURA',
+        grantedEffects: [{
+          type: 'BUFF_MIGHT',
+          amount: parseInt(whileDefendsAloneMatch[1]!, 10),
+          temporary: true,
+          condition: { kind: 'IS_DEFENDING_ALONE' },
+        }],
+        target: { targetType: 'FRIENDLY_UNIT', location: 'ANY', count: 0, upTo: false, scope: 'ALL_FRIENDLY', filters: [] },
+        excludeSelf: false,
+      }],
+      text: whileDefendsAloneMatch[0],
     });
   }
 
@@ -2604,6 +2880,23 @@ function parseBattlefieldEffects(text: string, card: CardDef): StructuredAbility
     }
   }
 
+  // ── "At the start of each player's Beginning Phase, EFFECT" (Frozen Fortress) ──
+  const eachBeginPhaseMatch = text.match(/at the start of each player's Beginning Phase,?\s*(.*?)(?:\s*\(.*?\))?\s*(?:\n|$)/i);
+  if (eachBeginPhaseMatch && !obeliskMatch) {
+    const effectText = eachBeginPhaseMatch[1]!.trim();
+    const effects = parseEffectText(effectText, card);
+    if (effects.length > 0) {
+      abilities.push({
+        id: 'each-beginning-phase',
+        trigger: { kind: 'AT_START_OF_EACH_BEGINNING_PHASE' },
+        cost: null,
+        condition: null,
+        effects,
+        text: effectText,
+      });
+    }
+  }
+
   // ── "While you control this battlefield, ..." (Ornn's Forge style) ──
   const whileControlMatch = text.match(/while you control this battlefield,?\s*(.*?)(?:\n|$)/is);
   if (whileControlMatch) {
@@ -2815,6 +3108,24 @@ function parseLegendAbilities(text: string, card: CardDef): StructuredAbility[] 
       }
     }
 
+    // "Spend N XP, E: EFFECT" legend activated (Voidreaver, Keeper of the Hammer)
+    const spendXPMatch = line.match(/^spend (\d+) XP,?\s*.*?:\s*(?:\[Action\]\s*[—–-]\s*)?(.+)/i);
+    if (spendXPMatch) {
+      const effectText = spendXPMatch[2]!.trim();
+      const effects = parseEffectText(effectText, card);
+      if (effects.length > 0 && !effects.every((e: any) => e.type === 'MANUAL')) {
+        abilities.push({
+          id: `legend-activated-xp-${abilities.length}`,
+          trigger: { kind: 'ACTIVATED' },
+          cost: { type: 'SPEND_XP', amount: parseInt(spendXPMatch[1]!, 10) },
+          condition: null,
+          effects,
+          text: effectText,
+        });
+        continue;
+      }
+    }
+
     // "E, E: EFFECT" or "E: EFFECT" legend activated
     const activatedMatch = line.match(/^(?:.*?,\s*)?:\s*(?:\[Action\]\s*[—–-]\s*)?(.+)/i);
     if (activatedMatch && !/when /i.test(line) && !/while /i.test(line) && !/\[Equip\]/i.test(line)) {
@@ -2845,12 +3156,15 @@ function parseLegendAbilities(text: string, card: CardDef): StructuredAbility[] 
       [/when you stun (?:one or more )?enemy units?,?\s*(.+)/i, 'ON_STUN_ENEMY'],
       [/when you win a combat,?\s*(.+)/i, 'ON_WIN_COMBAT'],
       [/when you or an ally (?:hold|conquer),?\s*(?:you may exhaust me to\s*)?(.+)/i, 'ON_HOLD_OR_CONQUER'],
+      [/when you conquer or hold,?\s*(?:you may exhaust me to\s*)?(.+)/i, 'ON_CONQUER_OR_HOLD'],
       [/when you conquer,?\s*(.+)/i, 'ON_CONQUER'],
       [/when you hold,?\s*(.+)/i, 'ON_HOLD'],
       [/at the start of your Beginning Phase,?\s*(.+)/i, 'AT_START_OF_BEGINNING_PHASE'],
       [/at the end of your turn,?\s*(.+)/i, 'AT_END_OF_TURN'],
       [/when you discard one or more cards?,?\s*(.+)/i, 'ON_DISCARD'],
       [/when you play a card from (?:face down|\[Hidden\]),?\s*(.+)/i, 'ON_PLAY_FROM_HIDDEN'],
+      [/when you play a spell (?:that costs?.*?),?\s*(.+)/i, 'ON_PLAY_SPELL'],
+      [/when you play a unit,?\s*(.+)/i, 'ON_PLAY_UNIT'],
     ];
 
     let matched = false;
@@ -2889,6 +3203,62 @@ function parseLegendAbilities(text: string, card: CardDef): StructuredAbility[] 
         text: effectText,
       });
       continue;
+    }
+
+    // "[Level N][>] EFFECT" (Wuju Master, Master Yi)
+    const levelMatch = line.match(/\[Level (\d+)\]\[>\]\s*(.+)/i);
+    if (levelMatch) {
+      const level = parseInt(levelMatch[1]!, 10);
+      const effectText = levelMatch[2]!.trim();
+      // Parse the effect
+      let levelEffects: any[] = [];
+      if (/your units have \+(\d+) Might/i.test(effectText)) {
+        const mightMatch = effectText.match(/\+(\d+) Might/i);
+        levelEffects = [{
+          type: 'AURA',
+          grantedEffects: [{
+            type: 'BUFF_MIGHT',
+            amount: mightMatch ? parseInt(mightMatch[1]!, 10) : 1,
+            temporary: false,
+          }],
+          target: { targetType: 'FRIENDLY_UNIT', location: 'ANY', count: 0, upTo: false, scope: 'ALL_FRIENDLY', filters: [] },
+          excludeSelf: false,
+        }];
+      } else if (/your units enter ready/i.test(effectText)) {
+        levelEffects = [{
+          type: 'AURA',
+          grantedEffects: [{ type: 'ENTER_READY' }],
+          target: { targetType: 'FRIENDLY_UNIT', location: 'ANY', count: 0, upTo: false, scope: 'ALL_FRIENDLY', filters: [] },
+          excludeSelf: false,
+        }];
+      } else if (/I can't be chosen by enemy/i.test(effectText)) {
+        levelEffects = [{
+          type: 'GRANT_KEYWORD',
+          target: { targetType: 'SELF', location: 'ANY', count: 0, upTo: false, scope: 'SELF', filters: [] },
+          keyword: 'UNTARGETABLE',
+          value: null,
+          temporary: false,
+        }];
+      } else if (/I cost.*?less/i.test(effectText)) {
+        levelEffects = [{
+          type: 'COST_REDUCTION',
+          reductionSource: { kind: 'LEVEL', level },
+          description: effectText,
+        }];
+      } else {
+        levelEffects = parseEffectText(effectText, card);
+      }
+      if (levelEffects.length > 0 && !levelEffects.every((e: any) => e.type === 'MANUAL')) {
+        abilities.push({
+          id: `legend-level-${level}-${abilities.length}`,
+          trigger: { kind: 'STATIC' },
+          cost: null,
+          condition: { kind: 'XP_LEVEL', minimum: level },
+          effects: levelEffects,
+          text: effectText,
+        });
+        continue;
+      }
     }
 
     // "You may pay E to hide a card" (Swift Scout)
