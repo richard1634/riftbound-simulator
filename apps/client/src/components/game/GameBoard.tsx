@@ -2571,9 +2571,19 @@ function BattlefieldCards({ cardIds, boardState }: { cardIds: string[]; boardSta
 }
 
 function getDeckBattlefields() {
-  const cardDefs = useGameStore.getState().cardDefs;
-  const allBattlefields = [...cardDefs.values()].filter((c: any) => c.cardType === 'BATTLEFIELD');
-  return allBattlefields.slice(0, 12);
+  const store = useGameStore.getState();
+  const cardDefs = store.cardDefs;
+  const boardState = store.boardState;
+  const playerIndex = store.playerIndex;
+  const player = boardState?.players[playerIndex];
+
+  if (player?.battlefieldOptions?.length) {
+    return player.battlefieldOptions
+      .map(id => cardDefs.get(id))
+      .filter((c): c is NonNullable<typeof c> => !!c);
+  }
+
+  return [...cardDefs.values()].filter((c: any) => c.cardType === 'BATTLEFIELD').slice(0, 3);
 }
 
 const s: Record<string, React.CSSProperties> = {
