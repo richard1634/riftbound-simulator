@@ -1521,14 +1521,17 @@ export function GameBoard() {
       && (card?.zone === Zone.FIELD || card?.zone === Zone.BASE)
       && (target.zone === Zone.FIELD || target.zone === Zone.BASE);
     if ((isToPlayArea || target.battlefieldId || target.zone === Zone.FIELD) && !stayingInBase) {
-      // Board flag: NEXT_UNIT_ENTERS_READY — skip exhaustion for the next unit played
+      // Board flag: NEXT_UNIT_ENTERS_READY — skip exhaustion for units played
       let unitEntersReady = false;
       if (isFromHand && def?.cardType === 'UNIT') {
         const enterReadyFlag = boardFlagsRef.current['NEXT_UNIT_ENTERS_READY'];
         if (enterReadyFlag && enterReadyFlag.playerId === cardOwnerId) {
           unitEntersReady = true;
-          delete boardFlagsRef.current['NEXT_UNIT_ENTERS_READY'];
-          gameLog(`Board flag consumed: next unit enters ready — ${def.name} enters untapped!`);
+          // Only consume flag if it's a one-shot (no duration). THIS_TURN flags persist.
+          if (!enterReadyFlag.duration || enterReadyFlag.duration !== 'THIS_TURN') {
+            delete boardFlagsRef.current['NEXT_UNIT_ENTERS_READY'];
+          }
+          gameLog(`${def.name} enters ready! (${enterReadyFlag.duration === 'THIS_TURN' ? 'all units this turn' : 'one-shot'})`);
         }
       }
 

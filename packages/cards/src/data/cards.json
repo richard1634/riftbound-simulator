@@ -6313,6 +6313,12 @@
         "condition": null,
         "effects": [
           {
+            "type": "SET_BOARD_FLAG",
+            "flag": "NEXT_UNIT_ENTERS_READY",
+            "duration": "THIS_TURN",
+            "description": "Friendly units enter ready this turn."
+          },
+          {
             "type": "CREATE_GEAR_TOKEN",
             "tokenName": "Gold",
             "mightBonus": 0,
