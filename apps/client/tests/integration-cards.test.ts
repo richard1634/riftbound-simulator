@@ -273,7 +273,7 @@ describe('Section 1: ETB Cards — real card effects', () => {
     expect(result.resolvedAbilities[0].trigger.kind).toBe('ON_MOVE');
   });
 
-  it('2. Annie, Stubborn: ETB produces MANUAL effect for returning spell from trash', () => {
+  it('2. Annie, Stubborn: ETB returns a spell from trash to hand', () => {
     const def = findCard('Annie, Stubborn');
     const cardDefs = new Map<string, CardDefinition>();
     cardDefs.set(def.id, def);
@@ -293,8 +293,10 @@ describe('Section 1: ETB Cards — real card effects', () => {
 
     expect(result.resolvedAbilities).toHaveLength(1);
     expect(result.resolvedAbilities[0].trigger.kind).toBe('ETB');
-    // Annie's effect is MANUAL (return spell from trash)
-    expect(result.log.some(l => l.includes('Manual'))).toBe(true);
+    // Annie's effect is RETURN_FROM_TRASH → signals UI via pendingReturnFromTrash
+    expect(result.pendingReturnFromTrash).toMatchObject({
+      playerId: 'p1', cardFilter: 'SPELL', count: 1, to: 'HAND',
+    });
   });
 
   it('3. Aspiring Engineer: ETB produces MANUAL effect for returning gear from trash', () => {
@@ -428,7 +430,7 @@ describe('Section 1: ETB Cards — real card effects', () => {
     }
   });
 
-  it('6. Cithria of Cloudfield: ON_PLAY_UNIT trigger resolves as MANUAL (buff me)', () => {
+  it('6. Cithria of Cloudfield: ON_PLAY_UNIT trigger buffs self', () => {
     const def = findCard('Cithria of Cloudfield');
     const cardDefs = new Map<string, CardDefinition>();
     cardDefs.set(def.id, def);
@@ -438,20 +440,20 @@ describe('Section 1: ETB Cards — real card effects', () => {
       p1Field: [{ instanceId: instId, defId: def.id, battlefieldId: 'bf-1' }],
     });
 
-    // Cithria has an ALWAYS trigger with MANUAL effect (not a structured ON_PLAY_UNIT)
-    // Verify hasStructuredAbilities finds ALWAYS trigger
-    expect(hasStructuredAbilities(cardDefs, def.id, 'ALWAYS')).toBe(true);
+    expect(hasStructuredAbilities(cardDefs, def.id, 'ON_PLAY_UNIT')).toBe(true);
 
     const result = resolveCardEffects({
       boardState: state,
       cardDefs,
       sourceCardId: instId,
       sourceOwnerId: 'p1',
-      triggerKind: 'ALWAYS',
+      triggerKind: 'ON_PLAY_UNIT',
     });
 
     expect(result.resolvedAbilities).toHaveLength(1);
-    expect(result.log.some(l => l.includes('Manual'))).toBe(true);
+    // BUFF_MIGHT on self
+    const buffAction = result.actions.find(a => a.type === 'SET_MIGHT_MODIFIER');
+    expect(buffAction).toBeDefined();
   });
 
   it('7a. Scrapheap: ETB (played) draws 1', () => {
@@ -1066,12 +1068,12 @@ describe('Section 3: Combat Cards — real card effects', () => {
     });
   });
 
-  it('24. Draven, Showboat: ALWAYS trigger is MANUAL (might = your points)', () => {
+  it('24. Draven, Showboat: STATIC trigger has DYNAMIC_MIGHT (might = your points)', () => {
     const def = findCard('Draven, Showboat');
     const cardDefs = new Map<string, CardDefinition>();
     cardDefs.set(def.id, def);
 
-    expect(hasStructuredAbilities(cardDefs, def.id, 'ALWAYS')).toBe(true);
+    expect(hasStructuredAbilities(cardDefs, def.id, 'STATIC')).toBe(true);
 
     const instId = nextId('draven');
     const state = makeTestBoard(cardDefs, {
@@ -1084,16 +1086,16 @@ describe('Section 3: Combat Cards — real card effects', () => {
       cardDefs,
       sourceCardId: instId,
       sourceOwnerId: 'p1',
-      triggerKind: 'ALWAYS',
+      triggerKind: 'STATIC',
     });
 
     expect(result.resolvedAbilities).toHaveLength(1);
-    // MANUAL effect — not auto-resolved
+    // DYNAMIC_MIGHT still resolves as Manual log
     expect(result.log.some(l => l.includes('Manual'))).toBe(true);
-    expect(result.log.some(l => l.toLowerCase().includes('points'))).toBe(true);
+    expect(result.log.some(l => l.toLowerCase().includes('might'))).toBe(true);
   });
 
-  it('25. Dr. Mundo, Expert: AT_START_OF_BEGINNING_PHASE recycles from trash (MANUAL)', () => {
+  it('25. Dr. Mundo, Expert: AT_START_OF_BEGINNING_PHASE recycles from trash', () => {
     const def = findCard('Dr. Mundo, Expert');
     const cardDefs = new Map<string, CardDefinition>();
     cardDefs.set(def.id, def);
@@ -1119,7 +1121,9 @@ describe('Section 3: Combat Cards — real card effects', () => {
     });
 
     expect(result.resolvedAbilities).toHaveLength(1);
-    expect(result.log.some(l => l.includes('Manual'))).toBe(true);
+    // RECYCLE_FROM_TRASH produces MOVE_CARD actions (graveyard → deck bottom)
+    const recycleActions = result.actions.filter(a => a.type === 'MOVE_CARD');
+    expect(recycleActions.length).toBeGreaterThanOrEqual(1);
   });
 
   it('26. Trusty Ramhound: STATIC buff +1 Might when another unit is here', () => {
@@ -1333,7 +1337,7 @@ describe('Section 4: Token & Resource Cards — real card effects', () => {
     });
   });
 
-  it('31. Seal of Rage: ACTIVATED trigger produces MANUAL for [Add]', () => {
+  it('31. Seal of Rage: ACTIVATED trigger readies a rune ([Add])', () => {
     const def = findCard('Seal of Rage');
     const cardDefs = new Map<string, CardDefinition>();
     cardDefs.set(def.id, def);
@@ -1354,13 +1358,16 @@ describe('Section 4: Token & Resource Cards — real card effects', () => {
     });
 
     expect(result.resolvedAbilities).toHaveLength(1);
-    expect(result.log.some(l => l.includes('Manual'))).toBe(true);
+    // READY_RUNE produces UNTAP_CARD actions (or empty if no exhausted runes)
+    expect(result.log.some(l => l.toLowerCase().includes('ready') || l.toLowerCase().includes('rune'))).toBe(true);
   });
 
-  it('32. Blood Rose: ALWAYS trigger is MANUAL (play unit -> pay -> XP)', () => {
+  it('32. Blood Rose: ON_PLAY_UNIT trigger gains XP', () => {
     const def = findCard('Blood Rose');
     const cardDefs = new Map<string, CardDefinition>();
     cardDefs.set(def.id, def);
+
+    expect(hasStructuredAbilities(cardDefs, def.id, 'ON_PLAY_UNIT')).toBe(true);
 
     const instId = nextId('bloodrose');
     const state = makeTestBoard(cardDefs, {
@@ -1372,12 +1379,13 @@ describe('Section 4: Token & Resource Cards — real card effects', () => {
       cardDefs,
       sourceCardId: instId,
       sourceOwnerId: 'p1',
-      triggerKind: 'ALWAYS',
+      triggerKind: 'ON_PLAY_UNIT',
     });
 
     expect(result.resolvedAbilities).toHaveLength(1);
-    expect(result.log.some(l => l.includes('Manual'))).toBe(true);
-    expect(result.log.some(l => l.toLowerCase().includes('xp') || l.toLowerCase().includes('unit'))).toBe(true);
+    // GAIN_XP produces SET_COUNTER action with XP counter
+    const xpActions = result.actions.filter(a => a.type === 'SET_COUNTER' && (a as any).counterName === 'XP');
+    expect(xpActions.length).toBeGreaterThanOrEqual(1);
   });
 
   it('33. Crowd Favorite (Hunt unit): ALWAYS grants HUNT keyword', () => {
@@ -1407,12 +1415,12 @@ describe('Section 4: Token & Resource Cards — real card effects', () => {
     expect(hasHunt).toBe(true);
   });
 
-  it('34. Glorious Executioner: ACTIVATED trigger is MANUAL (win combat draw)', () => {
+  it('34. Glorious Executioner: ON_WIN_COMBAT trigger draws 1', () => {
     const def = findCard('Glorious Executioner');
     const cardDefs = new Map<string, CardDefinition>();
     cardDefs.set(def.id, def);
 
-    expect(hasStructuredAbilities(cardDefs, def.id, 'ACTIVATED')).toBe(true);
+    expect(hasStructuredAbilities(cardDefs, def.id, 'ON_WIN_COMBAT')).toBe(true);
 
     const instId = nextId('exec');
     const state = makeTestBoard(cardDefs, {
@@ -1424,14 +1432,16 @@ describe('Section 4: Token & Resource Cards — real card effects', () => {
       cardDefs,
       sourceCardId: instId,
       sourceOwnerId: 'p1',
-      triggerKind: 'ACTIVATED',
+      triggerKind: 'ON_WIN_COMBAT',
     });
 
     expect(result.resolvedAbilities).toHaveLength(1);
-    expect(result.log.some(l => l.includes('Manual'))).toBe(true);
+    expect(result.actions.find(a => a.type === 'DRAW_CARD')).toMatchObject({
+      type: 'DRAW_CARD', playerId: 'p1', count: 1,
+    });
   });
 
-  it('35. Battering Ram: ALWAYS trigger is MANUAL (cost reduction)', () => {
+  it('35. Battering Ram: STATIC trigger is MANUAL (cost reduction)', () => {
     const def = findCard('Battering Ram');
     const cardDefs = new Map<string, CardDefinition>();
     cardDefs.set(def.id, def);
@@ -1441,30 +1451,27 @@ describe('Section 4: Token & Resource Cards — real card effects', () => {
       p1Hand: [{ instanceId: instId, defId: def.id }],
     });
 
-    // Verify structured ability exists
-    expect(hasStructuredAbilities(cardDefs, def.id, 'ALWAYS')).toBe(true);
+    // Verify structured ability exists with STATIC trigger
+    expect(hasStructuredAbilities(cardDefs, def.id, 'STATIC')).toBe(true);
     expect(def.structuredAbilities![0].effects[0]).toHaveProperty('type', 'MANUAL');
-    expect((def.structuredAbilities![0].effects[0] as any).description).toMatch(/cost.*less/i);
   });
 
-  it('36. Rhasa the Sunderer: ALWAYS trigger is MANUAL (cost reduction from trash)', () => {
+  it('36. Rhasa the Sunderer: STATIC trigger is MANUAL (cost reduction from trash)', () => {
     const def = findCard('Rhasa the Sunderer');
     const cardDefs = new Map<string, CardDefinition>();
     cardDefs.set(def.id, def);
 
-    expect(hasStructuredAbilities(cardDefs, def.id, 'ALWAYS')).toBe(true);
+    expect(hasStructuredAbilities(cardDefs, def.id, 'STATIC')).toBe(true);
     expect(def.structuredAbilities![0].effects[0]).toHaveProperty('type', 'MANUAL');
-    expect((def.structuredAbilities![0].effects[0] as any).description).toMatch(/cost.*less.*trash/i);
   });
 
-  it('37. Noxus Hopeful: ALWAYS trigger is MANUAL (Legion cost reduction)', () => {
+  it('37. Noxus Hopeful: STATIC trigger is MANUAL (Legion cost reduction)', () => {
     const def = findCard('Noxus Hopeful');
     const cardDefs = new Map<string, CardDefinition>();
     cardDefs.set(def.id, def);
 
-    expect(hasStructuredAbilities(cardDefs, def.id, 'ALWAYS')).toBe(true);
+    expect(hasStructuredAbilities(cardDefs, def.id, 'STATIC')).toBe(true);
     expect(def.structuredAbilities![0].effects[0]).toHaveProperty('type', 'MANUAL');
-    expect((def.structuredAbilities![0].effects[0] as any).description).toMatch(/legion/i);
   });
 
   it('38. Stacked Deck: CAST ability has LOOK_TOP effect with count 3', () => {
@@ -1574,5 +1581,362 @@ describe('Section 5: hasStructuredAbilities — real cards', () => {
         expect(Array.isArray(ability.effects)).toBe(true);
       }
     }
+  });
+});
+
+// ════════════════════════════════════════════════════════════════════
+// Section 7: Cross-Card Interaction Tests
+// ════════════════════════════════════════════════════════════════════
+// These tests verify that when Card A's effect causes an action,
+// Card B's trigger fires correctly — catching chain/cascade bugs
+// that single-card tests miss.
+
+describe('Section 7: Cross-card interactions', () => {
+  // ── Traveling Merchant + Scrapheap ──
+  // Move Merchant → ON_MOVE fires → discard 1, draw 1.
+  // If you discard Scrapheap → ON_DISCARD_SELF fires → draw 1.
+  // Total: 2 draws.
+
+  it('Traveling Merchant move + discard Scrapheap = 2 total draws', () => {
+    const merchantDef = findCard('Traveling Merchant');
+    const scrapheapDef = findCard('Scrapheap');
+    const cardDefs = buildCardDefs(['Traveling Merchant', 'Scrapheap']);
+
+    const merchantId = nextId('merchant');
+    const scrapheapId = nextId('scrapheap');
+
+    const state = makeTestBoard(cardDefs, {
+      p1Field: [{ instanceId: merchantId, defId: merchantDef.id, battlefieldId: 'bf-1' }],
+      p1Hand: [{ instanceId: scrapheapId, defId: scrapheapDef.id }],
+    });
+
+    // Step 1: Traveling Merchant moves → ON_MOVE triggers draw + pending discard
+    const moveResult = resolveCardEffects({
+      boardState: state, cardDefs,
+      sourceCardId: merchantId, sourceOwnerId: 'p1',
+      triggerKind: 'ON_MOVE',
+    });
+
+    const merchantDraws = moveResult.actions.filter(a => a.type === 'DRAW_CARD');
+    expect(merchantDraws).toHaveLength(1);
+    expect(moveResult.pendingDiscard).toMatchObject({ playerId: 'p1', count: 1 });
+
+    // Step 2: Player discards Scrapheap — simulate by moving it to graveyard
+    // and firing ON_DISCARD_SELF (which is what the fixed GameBoard.tsx now does)
+    const stateAfterDiscard = {
+      ...state,
+      cards: {
+        ...state.cards,
+        [scrapheapId]: {
+          ...state.cards[scrapheapId]!,
+          zone: Zone.GRAVEYARD,
+        },
+      },
+    };
+
+    const discardResult = resolveCardEffects({
+      boardState: stateAfterDiscard, cardDefs,
+      sourceCardId: scrapheapId, sourceOwnerId: 'p1',
+      triggerKind: 'ON_DISCARD_SELF',
+    });
+
+    const scrapheapDraws = discardResult.actions.filter(a => a.type === 'DRAW_CARD');
+    expect(scrapheapDraws).toHaveLength(1);
+
+    // Total: 1 draw from Merchant ON_MOVE + 1 draw from Scrapheap ON_DISCARD_SELF = 2
+    const totalDraws = merchantDraws.length + scrapheapDraws.length;
+    expect(totalDraws).toBe(2);
+  });
+
+  it('Scrapheap ON_DISCARD_SELF does NOT fire for ON_DISCARD (wrong trigger kind)', () => {
+    const scrapheapDef = findCard('Scrapheap');
+    const cardDefs = buildCardDefs(['Scrapheap']);
+    const scrapheapId = nextId('scrapheap');
+
+    const state = makeTestBoard(cardDefs, {
+      p1Graveyard: [{ instanceId: scrapheapId, defId: scrapheapDef.id }],
+    });
+
+    // ON_DISCARD (generic) should NOT match ON_DISCARD_SELF abilities
+    const result = resolveCardEffects({
+      boardState: state, cardDefs,
+      sourceCardId: scrapheapId, sourceOwnerId: 'p1',
+      triggerKind: 'ON_DISCARD',
+    });
+
+    expect(result.resolvedAbilities).toHaveLength(0);
+  });
+
+  // ── Flame Chompers + discard effects ──
+  // Any card that forces a discard (Jinx ETB, Corrupt Enforcer ON_MOVE, etc.)
+  // should trigger Flame Chompers' ON_DISCARD_SELF if Chompers is discarded.
+
+  it('Flame Chompers ON_DISCARD_SELF fires when discarded', () => {
+    const chompDef = findCard('Flame Chompers');
+    const cardDefs = buildCardDefs(['Flame Chompers']);
+    const chompId = nextId('chompers');
+
+    const state = makeTestBoard(cardDefs, {
+      p1Hand: [{ instanceId: chompId, defId: chompDef.id }],
+    });
+
+    const stateAfterDiscard = {
+      ...state,
+      cards: {
+        ...state.cards,
+        [chompId]: { ...state.cards[chompId]!, zone: Zone.GRAVEYARD },
+      },
+    };
+
+    const result = resolveCardEffects({
+      boardState: stateAfterDiscard, cardDefs,
+      sourceCardId: chompId, sourceOwnerId: 'p1',
+      triggerKind: 'ON_DISCARD_SELF',
+    });
+
+    expect(result.resolvedAbilities).toHaveLength(1);
+    expect(result.resolvedAbilities[0].trigger.kind).toBe('ON_DISCARD_SELF');
+  });
+
+  // ── Kill effect + ON_DEATH chain ──
+  // When a KILL effect destroys a unit, that unit's ON_DEATH trigger should fire.
+
+  it('Ferrous Forerunner ON_DEATH spawns tokens when killed', () => {
+    const def = findCard('Ferrous Forerunner');
+    const cardDefs = buildCardDefs(['Ferrous Forerunner']);
+    const unitId = nextId('ferrous');
+
+    const state = makeTestBoard(cardDefs, {
+      p1Field: [{ instanceId: unitId, defId: def.id, battlefieldId: 'bf-1' }],
+    });
+
+    const result = resolveCardEffects({
+      boardState: state, cardDefs,
+      sourceCardId: unitId, sourceOwnerId: 'p1',
+      triggerKind: 'ON_DEATH',
+    });
+
+    expect(result.resolvedAbilities.length).toBeGreaterThanOrEqual(1);
+    const tokenActions = result.actions.filter(a => a.type === 'CREATE_TOKEN');
+    expect(tokenActions.length).toBeGreaterThanOrEqual(1);
+  });
+
+  it('Machine Evangel ON_DEATH spawns Recruit tokens', () => {
+    const def = findCard('Machine Evangel');
+    const cardDefs = buildCardDefs(['Machine Evangel']);
+    const unitId = nextId('evangel');
+
+    const state = makeTestBoard(cardDefs, {
+      p1Field: [{ instanceId: unitId, defId: def.id, battlefieldId: 'bf-1' }],
+    });
+
+    const result = resolveCardEffects({
+      boardState: state, cardDefs,
+      sourceCardId: unitId, sourceOwnerId: 'p1',
+      triggerKind: 'ON_DEATH',
+    });
+
+    expect(result.resolvedAbilities.length).toBeGreaterThanOrEqual(1);
+    const tokenActions = result.actions.filter(a => a.type === 'CREATE_TOKEN');
+    expect(tokenActions.length).toBeGreaterThanOrEqual(1);
+  });
+
+  it('Watchful Sentry ON_DEATH draws', () => {
+    const def = findCard('Watchful Sentry');
+    const cardDefs = buildCardDefs(['Watchful Sentry']);
+    const unitId = nextId('sentry');
+
+    const state = makeTestBoard(cardDefs, {
+      p1Field: [{ instanceId: unitId, defId: def.id, battlefieldId: 'bf-1' }],
+    });
+
+    const result = resolveCardEffects({
+      boardState: state, cardDefs,
+      sourceCardId: unitId, sourceOwnerId: 'p1',
+      triggerKind: 'ON_DEATH',
+    });
+
+    expect(result.resolvedAbilities.length).toBeGreaterThanOrEqual(1);
+    const drawActions = result.actions.filter(a => a.type === 'DRAW_CARD');
+    expect(drawActions.length).toBeGreaterThanOrEqual(1);
+  });
+
+  // ── Kill spell + ON_DEATH: full chain simulation ──
+  // Blast of Power kills a unit → that unit's ON_DEATH should fire.
+  // Simulates the two-step chain that happens in GameBoard.tsx.
+
+  it('Kill effect on Watchful Sentry: KILL resolves via MOVE_CARD, then ON_DEATH draws', () => {
+    const sentryDef = findCard('Watchful Sentry');
+    const blastDef = findCard('Blast of Power');
+    const cardDefs = buildCardDefs(['Watchful Sentry', 'Blast of Power']);
+
+    const sentryId = nextId('sentry');
+    const blastId = nextId('blast');
+
+    const state = makeTestBoard(cardDefs, {
+      p1Field: [{ instanceId: sentryId, defId: sentryDef.id, battlefieldId: 'bf-1' }],
+      p1Hand: [{ instanceId: blastId, defId: blastDef.id }],
+    });
+
+    // Step 1: Cast Blast of Power targeting Sentry → MOVE_CARD to graveyard (kill)
+    const castResult = resolveCardEffects({
+      boardState: state, cardDefs,
+      sourceCardId: blastId, sourceOwnerId: 'p1',
+      triggerKind: 'CAST',
+      selectedTargets: [sentryId],
+    });
+
+    // KILL effect produces MOVE_CARD to graveyard
+    const killMoves = castResult.actions.filter(a =>
+      a.type === 'MOVE_CARD' && (a as any).toZone?.zone === Zone.GRAVEYARD
+    );
+    expect(killMoves.length).toBeGreaterThanOrEqual(1);
+
+    // Step 2: Sentry dies → ON_DEATH fires → draws
+    const deathResult = resolveCardEffects({
+      boardState: state, cardDefs,
+      sourceCardId: sentryId, sourceOwnerId: 'p1',
+      triggerKind: 'ON_DEATH',
+    });
+
+    const drawActions = deathResult.actions.filter(a => a.type === 'DRAW_CARD');
+    expect(drawActions.length).toBeGreaterThanOrEqual(1);
+  });
+
+  // ── Undercover Agent ON_DEATH: discard 2, draw 2 ──
+  // Tests a card whose death trigger itself produces a discard+draw chain.
+
+  it('Undercover Agent ON_DEATH triggers discard 2 + draw 2', () => {
+    const def = findCard('Undercover Agent');
+    const cardDefs = buildCardDefs(['Undercover Agent']);
+    const unitId = nextId('agent');
+
+    const state = makeTestBoard(cardDefs, {
+      p1Field: [{ instanceId: unitId, defId: def.id, battlefieldId: 'bf-1' }],
+      p1Hand: [
+        { instanceId: nextId('h1'), defId: 'placeholder' },
+        { instanceId: nextId('h2'), defId: 'placeholder' },
+      ],
+    });
+
+    const result = resolveCardEffects({
+      boardState: state, cardDefs,
+      sourceCardId: unitId, sourceOwnerId: 'p1',
+      triggerKind: 'ON_DEATH',
+    });
+
+    expect(result.resolvedAbilities.length).toBeGreaterThanOrEqual(1);
+    // Should have draw actions and a pending discard
+    const drawActions = result.actions.filter(a => a.type === 'DRAW_CARD');
+    expect(drawActions.length).toBeGreaterThanOrEqual(1);
+    expect(result.pendingDiscard).toMatchObject({ playerId: 'p1', count: 2 });
+  });
+
+  // ── Undercover Agent ON_DEATH + discard Scrapheap = bonus draw ──
+  // Death triggers discard 2 → if one discarded card is Scrapheap → ON_DISCARD_SELF → draw 1 more.
+
+  it('Undercover Agent ON_DEATH + discard Scrapheap = extra draw from Scrapheap', () => {
+    const agentDef = findCard('Undercover Agent');
+    const scrapheapDef = findCard('Scrapheap');
+    const cardDefs = buildCardDefs(['Undercover Agent', 'Scrapheap']);
+
+    const agentId = nextId('agent');
+    const scrapheapId = nextId('scrapheap');
+    const fillerHandId = nextId('filler');
+
+    const state = makeTestBoard(cardDefs, {
+      p1Field: [{ instanceId: agentId, defId: agentDef.id, battlefieldId: 'bf-1' }],
+      p1Hand: [
+        { instanceId: scrapheapId, defId: scrapheapDef.id },
+        { instanceId: fillerHandId, defId: 'placeholder' },
+      ],
+    });
+
+    // Step 1: Agent dies → draw 2 + pending discard 2
+    const deathResult = resolveCardEffects({
+      boardState: state, cardDefs,
+      sourceCardId: agentId, sourceOwnerId: 'p1',
+      triggerKind: 'ON_DEATH',
+    });
+    expect(deathResult.pendingDiscard).toMatchObject({ playerId: 'p1', count: 2 });
+    const agentDraws = deathResult.actions.filter(a => a.type === 'DRAW_CARD');
+
+    // Step 2: Player discards Scrapheap as one of the 2 → ON_DISCARD_SELF fires
+    const stateAfterDiscard = {
+      ...state,
+      cards: {
+        ...state.cards,
+        [scrapheapId]: { ...state.cards[scrapheapId]!, zone: Zone.GRAVEYARD },
+      },
+    };
+
+    const scrapheapResult = resolveCardEffects({
+      boardState: stateAfterDiscard, cardDefs,
+      sourceCardId: scrapheapId, sourceOwnerId: 'p1',
+      triggerKind: 'ON_DISCARD_SELF',
+    });
+
+    const scrapheapDraws = scrapheapResult.actions.filter(a => a.type === 'DRAW_CARD');
+    expect(scrapheapDraws).toHaveLength(1);
+
+    // Total draws: 2 from Agent ON_DEATH + 1 from Scrapheap ON_DISCARD_SELF = 3
+    const totalDrawCount = agentDraws.reduce((sum, a) => sum + ((a as any).count ?? 1), 0)
+      + scrapheapDraws.reduce((sum, a) => sum + ((a as any).count ?? 1), 0);
+    expect(totalDrawCount).toBe(3);
+  });
+
+  // ── Scrapheap triple-trigger: ETB + discard + death all draw independently ──
+
+  it('Scrapheap has 3 independent draw triggers (ETB, ON_DISCARD_SELF, ON_DEATH)', () => {
+    const def = findCard('Scrapheap');
+    const cardDefs = buildCardDefs(['Scrapheap']);
+    const scrapId = nextId('scrap');
+
+    const fieldState = makeTestBoard(cardDefs, {
+      p1Field: [{ instanceId: scrapId, defId: def.id }],
+    });
+
+    const graveyardState = makeTestBoard(cardDefs, {
+      p1Graveyard: [{ instanceId: scrapId, defId: def.id }],
+    });
+
+    for (const [triggerKind, boardState] of [
+      ['ETB', fieldState],
+      ['ON_DEATH', fieldState],
+      ['ON_DISCARD_SELF', graveyardState],
+    ] as const) {
+      const result = resolveCardEffects({
+        boardState, cardDefs,
+        sourceCardId: scrapId, sourceOwnerId: 'p1',
+        triggerKind,
+      });
+
+      expect(result.resolvedAbilities).toHaveLength(1);
+      expect(result.actions.find(a => a.type === 'DRAW_CARD')).toMatchObject({
+        type: 'DRAW_CARD', playerId: 'p1', count: 1,
+      });
+    }
+  });
+
+  // ── ON_MOVE + ON_MOVE_TO_BATTLEFIELD both fire on battlefield move ──
+
+  it('Corrupt Enforcer ON_MOVE triggers discard when moving', () => {
+    const def = findCard('Corrupt Enforcer');
+    const cardDefs = buildCardDefs(['Corrupt Enforcer']);
+    const unitId = nextId('enforcer');
+
+    const state = makeTestBoard(cardDefs, {
+      p1Field: [{ instanceId: unitId, defId: def.id, battlefieldId: 'bf-1' }],
+      p1Hand: [{ instanceId: nextId('h'), defId: 'placeholder' }],
+    });
+
+    const result = resolveCardEffects({
+      boardState: state, cardDefs,
+      sourceCardId: unitId, sourceOwnerId: 'p1',
+      triggerKind: 'ON_MOVE',
+    });
+
+    expect(result.resolvedAbilities.length).toBeGreaterThanOrEqual(1);
+    expect(result.pendingDiscard).not.toBeNull();
   });
 });

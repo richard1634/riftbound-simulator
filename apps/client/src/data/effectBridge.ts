@@ -6,31 +6,8 @@
  */
 
 import type { BoardState, BoardAction } from '@riftbound/shared';
-import type { CardDefinition, StructuredAbility, ResolverBoardState, ResolverAction } from '@riftbound/engine';
-import { resolveAbility, findAbilitiesForTrigger, createEffectContext } from '@riftbound/engine';
-
-/**
- * Convert the full BoardState to the lightweight ResolverBoardState.
- */
-function toResolverState(boardState: BoardState): ResolverBoardState {
-  return {
-    players: boardState.players.map(p => ({
-      id: p.id,
-      name: p.name,
-      score: p.score,
-      hand: [...p.hand],
-      deck: [...p.deck],
-      field: [...p.field],
-      base: [...p.base],
-      graveyard: [...p.graveyard],
-      runePool: [...p.runePool],
-      runeDeck: [...p.runeDeck],
-    })) as [any, any],
-    cards: boardState.cards as any,
-    battlefields: boardState.battlefields as any,
-    showdown: boardState.showdown ? { battlefieldId: boardState.showdown.battlefieldId } : null,
-  };
-}
+import type { CardDefinition, StructuredAbility, ResolverAction } from '@riftbound/engine';
+import { resolveAbility, findAbilitiesForTrigger, createEffectContext, toResolverState } from '@riftbound/engine';
 
 /**
  * Convert a ResolverAction to a BoardAction (they're the same shape).

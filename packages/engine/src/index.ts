@@ -115,3 +115,16 @@ export {
   addLogEntry,
   moveCardBetweenZones,
 } from './state-helpers.js';
+
+// Effects bridge (BoardState → ResolverBoardState conversion)
+export { toResolverState } from './effects/bridge.js';
+export type { BoardStateLike } from './effects/bridge.js';
+
+// Headless (AI training)
+export {
+  isCoreSetCard,
+  filterCoreSet,
+  buildCoreSetIndex,
+  validateDeckCoreSet,
+  UNSAFE_EFFECT_TYPES,
+} from './headless/core-set.js';

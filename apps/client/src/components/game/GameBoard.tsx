@@ -1484,6 +1484,7 @@ export function GameBoard() {
     // Discard from hand to graveyard
     if (isFromHand && target.zone === Zone.GRAVEYARD) {
       fireTrigger('ON_DISCARD', cardId, cardOwnerId);
+      fireTrigger('ON_DISCARD_SELF', cardId, cardOwnerId);
       // Fire ON_DISCARD globally for field cards that react to discards (Jinx, etc.)
       fireGlobalTrigger('ON_DISCARD', cardOwnerId);
     }
@@ -2594,7 +2595,7 @@ export function GameBoard() {
                             }
                           }
                         }}>
-                          <DraggableCard card={r} small />
+                          <Card card={r} small />
                         </div>
                       );
                     })}
@@ -2634,13 +2635,14 @@ export function GameBoard() {
                             // Fire ON_DISCARD for each discarded card + globally for reactive cards (Jinx)
                             for (const discardedId of newSelected) {
                               fireTrigger('ON_DISCARD', discardedId, pd.playerId);
+                              fireTrigger('ON_DISCARD_SELF', discardedId, pd.playerId);
                             }
                             fireGlobalTrigger('ON_DISCARD', pd.playerId);
                           } else {
                             setPendingDiscard({ ...pd, selected: newSelected });
                           }
                         }}>
-                          <DraggableCard card={c} small />
+                          <Card card={c} small />
                         </div>
                       );
                     })}
@@ -2776,7 +2778,7 @@ export function GameBoard() {
                             setHandDisruption({ ...hd, selected: newSelected });
                           }
                         }}>
-                          <DraggableCard card={c} small />
+                          <Card card={c} small />
                         </div>
                       );
                     })}
