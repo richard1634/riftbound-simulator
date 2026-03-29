@@ -709,11 +709,21 @@
         "condition": null,
         "effects": [
           {
-            "type": "MANUAL",
-            "description": "if you paid the additional cost, move an enemy gear to your base. You control it until I leave the board. If it's an Equipment, attach it to me."
+            "type": "CHANGE_OWNER",
+            "target": {
+              "targetType": "ENEMY_GEAR",
+              "location": "ANY",
+              "count": 1,
+              "upTo": false,
+              "scope": null,
+              "filters": []
+            },
+            "destination": "CONTROLLER_BASE",
+            "temporary": true,
+            "description": "If you paid the additional cost, move an enemy gear to your base. You control it until I leave the board. If it's an Equipment, attach it to me."
           }
         ],
-        "text": "if you paid the additional cost, move an enemy gear to your base. You control it until I leave the board. If it's an Equipment, attach it to me."
+        "text": "Move an enemy gear to your base. You control it until I leave the board."
       },
       {
         "id": "additional-cost",
@@ -1847,11 +1857,13 @@
         "condition": null,
         "effects": [
           {
-            "type": "MANUAL",
-            "description": "choose an opponent. They reveal their hand. Choose a card revealed this way and banish it. When they hold, return it to their hand (even if I'm no longer on the board)."
+            "type": "OPPONENT_REVEAL_AND_BANISH",
+            "count": 1,
+            "returnOnHold": true,
+            "description": "Choose an opponent. They reveal their hand. Choose a card and banish it. When they hold, return it to their hand."
           }
         ],
-        "text": "choose an opponent. They reveal their hand. Choose a card revealed this way and banish it. When they hold, return it to their hand (even if I'm no longer on the board)."
+        "text": "Choose an opponent. They reveal their hand. Banish a card. Return it when they hold."
       }
     ]
   },
@@ -2089,11 +2101,20 @@
         "condition": null,
         "effects": [
           {
-            "type": "MANUAL",
-            "description": "the defender must kill one of their units here."
+            "type": "OPPONENT_CHOOSE_KILL",
+            "target": {
+              "targetType": "ENEMY_UNIT",
+              "location": "HERE",
+              "count": 1,
+              "upTo": false,
+              "scope": null,
+              "filters": []
+            },
+            "chooser": "DEFENDER",
+            "description": "The defender must kill one of their units here."
           }
         ],
-        "text": "the defender must kill one of their units here."
+        "text": "The defender must kill one of their units here."
       }
     ]
   },
@@ -2332,11 +2353,25 @@
         "condition": null,
         "effects": [
           {
-            "type": "MANUAL",
-            "description": "you may move any number of your token units to this battlefield."
+            "type": "MOVE_UNITS_TO_BF",
+            "target": {
+              "targetType": "FRIENDLY_UNIT",
+              "location": "ANY",
+              "count": 0,
+              "upTo": true,
+              "scope": "ALL_FRIENDLY",
+              "filters": [
+                {
+                  "kind": "IS_TOKEN"
+                }
+              ]
+            },
+            "destination": "HERE",
+            "optional": true,
+            "description": "Move any number of your token units to this battlefield."
           }
         ],
-        "text": "you may move any number of your token units to this battlefield."
+        "text": "Move any number of your token units to this battlefield."
       }
     ]
   },
@@ -2403,11 +2438,25 @@
         "condition": null,
         "effects": [
           {
-            "type": "MANUAL",
-            "description": "you may move any number of your token units to this battlefield."
+            "type": "MOVE_UNITS_TO_BF",
+            "target": {
+              "targetType": "FRIENDLY_UNIT",
+              "location": "ANY",
+              "count": 0,
+              "upTo": true,
+              "scope": "ALL_FRIENDLY",
+              "filters": [
+                {
+                  "kind": "IS_TOKEN"
+                }
+              ]
+            },
+            "destination": "HERE",
+            "optional": true,
+            "description": "Move any number of your token units to this battlefield."
           }
         ],
-        "text": "you may move any number of your token units to this battlefield."
+        "text": "Move any number of your token units to this battlefield."
       }
     ]
   },
@@ -3177,7 +3226,7 @@
         "text": "Units can move here from anywhere."
       },
       {
-        "id": "manual",
+        "id": "restriction-move-here-from-anywhere",
         "trigger": {
           "kind": "STATIC"
         },
@@ -3185,11 +3234,12 @@
         "condition": null,
         "effects": [
           {
-            "type": "MANUAL",
-            "description": "(You can't start the game with a token battlefield.)\nUnits can move here from anywhere."
+            "type": "RESTRICTION",
+            "restriction": "UNITS_CAN_MOVE_HERE_FROM_ANYWHERE",
+            "description": "Units can move here from anywhere."
           }
         ],
-        "text": "(You can't start the game with a token battlefield.)\nUnits can move here from anywhere."
+        "text": "Units can move here from anywhere."
       }
     ]
   },
@@ -4715,11 +4765,18 @@
         "condition": null,
         "effects": [
           {
-            "type": "MANUAL",
-            "description": "return me to my owner's hand."
+            "type": "BOUNCE_HAND",
+            "target": {
+              "targetType": "SELF",
+              "location": "ANY",
+              "count": 0,
+              "upTo": false,
+              "scope": "SELF",
+              "filters": []
+            }
           }
         ],
-        "text": "return me to my owner's hand."
+        "text": "Return me to my owner's hand."
       }
     ]
   },
@@ -6454,11 +6511,35 @@
         "condition": null,
         "effects": [
           {
-            "type": "MANUAL",
-            "description": "Move a unit you control to a battlefield you control. Then, choose an opponent. They move a unit they control to the same battlefield."
+            "type": "MOVE_UNIT",
+            "target": {
+              "targetType": "FRIENDLY_UNIT",
+              "location": "ANY",
+              "count": 1,
+              "upTo": false,
+              "scope": null,
+              "filters": []
+            },
+            "destination": "CONTROLLED_BATTLEFIELD",
+            "description": "Move a unit you control to a battlefield you control."
+          },
+          {
+            "type": "OPPONENT_CHOOSE_KILL",
+            "target": {
+              "targetType": "ENEMY_UNIT",
+              "location": "ANY",
+              "count": 1,
+              "upTo": false,
+              "scope": null,
+              "filters": []
+            },
+            "chooser": "OPPONENT",
+            "action": "MOVE",
+            "destination": "SAME_BATTLEFIELD",
+            "description": "Then, choose an opponent. They move a unit they control to the same battlefield."
           }
         ],
-        "text": "Move a unit you control to a battlefield you control. Then, choose an opponent. They move a unit they control to the same battlefield."
+        "text": "Move a unit to a controlled battlefield. An opponent moves a unit to the same battlefield."
       }
     ]
   },
@@ -7180,11 +7261,36 @@
         },
         "effects": [
           {
-            "type": "MANUAL",
-            "description": "your Gold [ADD] an additional"
+            "type": "AURA",
+            "grantedEffects": [
+              {
+                "type": "ADD_RESOURCE",
+                "resource": "ENERGY",
+                "amount": 1
+              }
+            ],
+            "target": {
+              "targetType": "GEAR",
+              "location": "ANY",
+              "count": 0,
+              "upTo": false,
+              "scope": "ALL_FRIENDLY",
+              "filters": [
+                {
+                  "kind": "TOKEN_NAME",
+                  "value": "Gold"
+                }
+              ]
+            },
+            "excludeSelf": false,
+            "condition": {
+              "kind": "SCORE_WITHIN",
+              "amount": 3
+            },
+            "description": "While your score is within 3 points of the Victory Score, your Gold add an additional energy."
           }
         ],
-        "text": "your Gold [ADD] an additional"
+        "text": "While your score is within 3 points of the Victory Score, your Gold add an additional energy."
       }
     ]
   },
@@ -7246,11 +7352,36 @@
         },
         "effects": [
           {
-            "type": "MANUAL",
-            "description": "your Gold [ADD] an additional"
+            "type": "AURA",
+            "grantedEffects": [
+              {
+                "type": "ADD_RESOURCE",
+                "resource": "ENERGY",
+                "amount": 1
+              }
+            ],
+            "target": {
+              "targetType": "GEAR",
+              "location": "ANY",
+              "count": 0,
+              "upTo": false,
+              "scope": "ALL_FRIENDLY",
+              "filters": [
+                {
+                  "kind": "TOKEN_NAME",
+                  "value": "Gold"
+                }
+              ]
+            },
+            "excludeSelf": false,
+            "condition": {
+              "kind": "SCORE_WITHIN",
+              "amount": 3
+            },
+            "description": "While your score is within 3 points of the Victory Score, your Gold add an additional energy."
           }
         ],
-        "text": "your Gold [ADD] an additional"
+        "text": "While your score is within 3 points of the Victory Score, your Gold add an additional energy."
       }
     ]
   },
@@ -8137,11 +8268,21 @@
         "condition": null,
         "effects": [
           {
-            "type": "MANUAL",
+            "type": "BUFF_MIGHT",
+            "target": {
+              "targetType": "FRIENDLY_UNIT",
+              "location": "ANY",
+              "count": 1,
+              "upTo": false,
+              "scope": null,
+              "filters": []
+            },
+            "amount": "MATCH_ANOTHER_FRIENDLY",
+            "temporary": true,
             "description": "Choose a friendly unit. This turn, increase its Might to the Might of another friendly unit."
           }
         ],
-        "text": "[Reaction] (Play any time, even before spells and abilities resolve.)\nChoose a friendly unit. This turn, increase its Might to the Might of another friendly unit."
+        "text": "Increase a friendly unit's Might to match another friendly unit this turn."
       }
     ]
   },
@@ -8824,11 +8965,15 @@
         "condition": null,
         "effects": [
           {
-            "type": "MANUAL",
-            "description": "banish all units from your trash."
+            "type": "MASS_REVEAL_BANISH_PLAY",
+            "from": "TRASH",
+            "cardFilter": "UNIT",
+            "action": "BANISH",
+            "all": true,
+            "description": "Banish all units from your trash."
           }
         ],
-        "text": "banish all units from your trash."
+        "text": "Banish all units from your trash."
       },
       {
         "id": "gear-activated-0",
@@ -8841,8 +8986,8 @@
         "condition": null,
         "effects": [
           {
-            "type": "MANUAL",
-            "description": "Play a unit banished with this."
+            "type": "PLAY_BANISHED_UNITS",
+            "description": "Play a unit banished with this. You must pay its costs."
           }
         ],
         "text": "Play a unit banished with this."
@@ -12278,19 +12423,34 @@
         "text": "you may kill a unit you control here to draw 1. (This happens before scoring.)"
       },
       {
-        "id": "manual",
+        "id": "beginning-phase-kill-draw",
         "trigger": {
-          "kind": "STATIC"
+          "kind": "AT_START_OF_BEGINNING_PHASE"
         },
         "cost": null,
         "condition": null,
         "effects": [
           {
-            "type": "MANUAL",
-            "description": "At the start of your Beginning Phase, you may kill a unit you control here to draw 1. (This happens before scoring.)"
+            "type": "OPTIONAL_SELF_SACRIFICE",
+            "target": {
+              "targetType": "FRIENDLY_UNIT",
+              "location": "HERE",
+              "count": 1,
+              "upTo": false,
+              "scope": null,
+              "filters": []
+            },
+            "thenEffects": [
+              {
+                "type": "DRAW",
+                "count": 1,
+                "player": "CONTROLLER"
+              }
+            ],
+            "description": "You may kill a unit you control here to draw 1."
           }
         ],
-        "text": "At the start of your Beginning Phase, you may kill a unit you control here to draw 1. (This happens before scoring.)"
+        "text": "You may kill a unit you control here to draw 1."
       }
     ]
   },
@@ -12505,11 +12665,22 @@
         "condition": null,
         "effects": [
           {
-            "type": "MANUAL",
-            "description": "from face down, attach it to a unit you control (here)."
+            "type": "ATTACH_TO_UNIT",
+            "target": {
+              "targetType": "FRIENDLY_UNIT",
+              "location": "HERE",
+              "count": 1,
+              "upTo": false,
+              "scope": null,
+              "filters": []
+            },
+            "condition": {
+              "kind": "PLAYED_FROM_FACE_DOWN"
+            },
+            "description": "From face down, attach to a unit you control here."
           }
         ],
-        "text": "from face down, attach it to a unit you control (here)."
+        "text": "From face down, attach to a unit you control here."
       },
       {
         "id": "equip",
@@ -12635,11 +12806,16 @@
         "condition": null,
         "effects": [
           {
-            "type": "MANUAL",
-            "description": "get the effect.)"
+            "type": "RECYCLE_SELF"
+          },
+          {
+            "type": "READY_RUNE",
+            "count": 99,
+            "upTo": false,
+            "player": "CONTROLLER"
           }
         ],
-        "text": "get the effect.)"
+        "text": "Recycle me to ready your runes."
       }
     ]
   },
@@ -14073,11 +14249,21 @@
         "condition": null,
         "effects": [
           {
-            "type": "MANUAL",
-            "description": "Give a unit at a battlefield or a gear [Temporary]. (Kill it at the start of its controller's Beginning Phase, before scoring.)"
+            "type": "GRANT_KEYWORD",
+            "target": {
+              "targetType": "UNIT_OR_GEAR",
+              "location": "BATTLEFIELD",
+              "count": 1,
+              "upTo": false,
+              "scope": null,
+              "filters": []
+            },
+            "keyword": "TEMPORARY",
+            "value": null,
+            "temporary": false
           }
         ],
-        "text": "Give a unit at a battlefield or a gear [Temporary]. (Kill it at the start of its controller's Beginning Phase, before scoring.)"
+        "text": "Give a unit at a battlefield or a gear [Temporary]."
       }
     ]
   },
@@ -14489,11 +14675,16 @@
         "condition": null,
         "effects": [
           {
-            "type": "MANUAL",
-            "description": "get the effect.)"
+            "type": "CREATE_UNIT_TOKEN",
+            "tokenName": "Mech",
+            "might": 3,
+            "keywords": [],
+            "destination": "BASE",
+            "count": 2,
+            "enterReady": false
           }
         ],
-        "text": "get the effect.)"
+        "text": "Play two 3 Might Mech unit tokens to your base."
       }
     ]
   },
@@ -15517,11 +15708,19 @@
         "condition": null,
         "effects": [
           {
-            "type": "MANUAL",
+            "type": "RECALL_BASE",
+            "target": {
+              "targetType": "FRIENDLY_UNIT",
+              "location": "ANY",
+              "count": 2,
+              "upTo": true,
+              "scope": null,
+              "filters": []
+            },
             "description": "Move up to 2 friendly units to base."
           }
         ],
-        "text": "[Reaction] (Play any time, even before spells and abilities resolve.)\nMove up to 2 friendly units to base."
+        "text": "Move up to 2 friendly units to base."
       }
     ]
   },
@@ -15859,11 +16058,25 @@
         "condition": null,
         "effects": [
           {
-            "type": "MANUAL",
+            "type": "KILL",
+            "target": {
+              "targetType": "SELF",
+              "location": "ANY",
+              "count": 0,
+              "upTo": false,
+              "scope": "SELF",
+              "filters": []
+            }
+          },
+          {
+            "type": "RECYCLE_FROM_TRASH",
+            "count": 4,
+            "upTo": true,
+            "anyTrash": true,
             "description": "Recycle up to 4 cards from trashes."
           }
         ],
-        "text": "Recycle up to 4 cards from trashes."
+        "text": "Kill this. Recycle up to 4 cards from trashes."
       },
       {
         "id": "gear-activated-1",
@@ -15876,11 +16089,25 @@
         "condition": null,
         "effects": [
           {
-            "type": "MANUAL",
+            "type": "KILL",
+            "target": {
+              "targetType": "SELF",
+              "location": "ANY",
+              "count": 0,
+              "upTo": false,
+              "scope": "SELF",
+              "filters": []
+            }
+          },
+          {
+            "type": "RECYCLE_FROM_TRASH",
+            "count": 4,
+            "upTo": true,
+            "anyTrash": true,
             "description": "Recycle up to 4 cards from trashes."
           }
         ],
-        "text": "Recycle up to 4 cards from trashes."
+        "text": "Kill this. Recycle up to 4 cards from trashes."
       }
     ]
   },
@@ -15993,11 +16220,23 @@
         "condition": null,
         "effects": [
           {
-            "type": "MANUAL",
-            "description": "if you spent  or more, [Predict]. (Look at the top card of your Main Deck. You may recycle it.)"
+            "type": "CONDITIONAL",
+            "condition": {
+              "kind": "SPENT_ENERGY_GTE",
+              "amount": 3
+            },
+            "then": [
+              {
+                "type": "LOOK_TOP",
+                "count": 1,
+                "mayRecycle": true,
+                "reorder": false
+              }
+            ],
+            "else": []
           }
         ],
-        "text": "if you spent  or more, [Predict]. (Look at the top card of your Main Deck. You may recycle it.)"
+        "text": "If you spent 3 or more, [Predict]."
       },
       {
         "id": "static-while-control",
@@ -16124,26 +16363,21 @@
         "condition": null,
         "effects": [
           {
-            "type": "MANUAL",
-            "description": "choose a unit. It gains [Shield 2] this combat. (+2 Might while it's a defender.)"
+            "type": "GRANT_KEYWORD",
+            "target": {
+              "targetType": "FRIENDLY_UNIT",
+              "location": "HERE",
+              "count": 1,
+              "upTo": false,
+              "scope": null,
+              "filters": []
+            },
+            "keyword": "SHIELD",
+            "value": 2,
+            "temporary": true
           }
         ],
-        "text": "choose a unit. It gains [Shield 2] this combat. (+2 Might while it's a defender.)"
-      },
-      {
-        "id": "on-defend-here",
-        "trigger": {
-          "kind": "ON_DEFEND_HERE"
-        },
-        "cost": null,
-        "condition": null,
-        "effects": [
-          {
-            "type": "MANUAL",
-            "description": "choose a unit. It gains [Shield 2] this combat. (+2 Might while it's a defender.)"
-          }
-        ],
-        "text": "choose a unit. It gains [Shield 2] this combat. (+2 Might while it's a defender.)"
+        "text": "Choose a unit. It gains [Shield 2] this combat."
       }
     ]
   },
@@ -17140,11 +17374,13 @@
         "condition": null,
         "effects": [
           {
-            "type": "MANUAL",
-            "description": "look at the top card of your Main Deck. You may recycle it.)"
+            "type": "LOOK_TOP",
+            "count": 1,
+            "mayRecycle": true,
+            "reorder": false
           }
         ],
-        "text": "look at the top card of your Main Deck. You may recycle it.)"
+        "text": "Look at the top card of your Main Deck. You may recycle it."
       },
       {
         "id": "vision-etb",
@@ -17434,11 +17670,16 @@
         "condition": null,
         "effects": [
           {
-            "type": "MANUAL",
-            "description": "get the effect.)"
+            "type": "PLAY_FROM_TRASH",
+            "cardFilter": "UNIT",
+            "maxEnergyCost": 5,
+            "maxPowerCost": 0,
+            "ignoreCost": true,
+            "optional": true,
+            "description": "Play a unit (cost ≤5E, ≤0P) from your trash, ignoring its cost."
           }
         ],
-        "text": "get the effect.)"
+        "text": "Play a unit (cost ≤5E, ≤0P) from your trash, ignoring its cost."
       }
     ]
   },
@@ -17772,17 +18013,20 @@
       {
         "id": "legend-ability",
         "trigger": {
-          "kind": "ACTIVATED"
+          "kind": "ON_FRIENDLY_BECOMES_MIGHTY"
         },
-        "cost": null,
+        "cost": {
+          "type": "EXHAUST_SELF"
+        },
         "condition": null,
         "effects": [
           {
-            "type": "MANUAL",
-            "description": "When one of your units becomes [Mighty], you may exhaust me to channel 1 rune exhausted. (A unit is Mighty while it has 5+ Might.)"
+            "type": "CHANNEL_RUNE",
+            "count": 1,
+            "exhausted": true
           }
         ],
-        "text": "When one of your units becomes [Mighty], you may exhaust me to channel 1 rune exhausted. (A unit is Mighty while it has 5+ Might.)"
+        "text": "When one of your units becomes [Mighty], you may exhaust me to channel 1 rune exhausted."
       }
     ]
   },
@@ -17839,17 +18083,20 @@
       {
         "id": "legend-ability",
         "trigger": {
-          "kind": "ACTIVATED"
+          "kind": "ON_FRIENDLY_BECOMES_MIGHTY"
         },
-        "cost": null,
+        "cost": {
+          "type": "EXHAUST_SELF"
+        },
         "condition": null,
         "effects": [
           {
-            "type": "MANUAL",
-            "description": "When one of your units becomes [Mighty], you may exhaust me to channel 1 rune exhausted. (A unit is Mighty while it has 5+ Might.)"
+            "type": "CHANNEL_RUNE",
+            "count": 1,
+            "exhausted": true
           }
         ],
-        "text": "When one of your units becomes [Mighty], you may exhaust me to channel 1 rune exhausted. (A unit is Mighty while it has 5+ Might.)"
+        "text": "When one of your units becomes [Mighty], you may exhaust me to channel 1 rune exhausted."
       }
     ]
   },
@@ -19797,11 +20044,17 @@
         "condition": null,
         "effects": [
           {
-            "type": "MANUAL",
-            "description": "You may play a unit from hand to a battlefield you control, reducing its cost by ."
+            "type": "PLAY_FROM_HAND",
+            "cardFilter": "UNIT",
+            "destination": "CONTROLLED_BATTLEFIELD",
+            "costReduction": {
+              "energy": 2
+            },
+            "optional": true,
+            "description": "You may play a unit from hand to a battlefield you control, reducing its cost by 2 energy."
           }
         ],
-        "text": "[Hidden] (Hide now for 2 to react with later for 1.)\n[Action] (Play on your turn or in showdowns.)\nYou may play a unit from hand to a battlefield you control, reducing its cost by ."
+        "text": "Play a unit from hand to a controlled battlefield, reducing its cost."
       }
     ]
   },
@@ -20239,11 +20492,15 @@
         "condition": null,
         "effects": [
           {
-            "type": "MANUAL",
-            "description": "get the effect.)"
+            "type": "CREATE_GEAR_TOKEN",
+            "tokenName": "Gold",
+            "mightBonus": 0,
+            "keywords": [],
+            "destination": "BASE",
+            "count": 1
           }
         ],
-        "text": "get the effect.)"
+        "text": "Play a Gold gear token exhausted."
       }
     ]
   },
@@ -22300,11 +22557,13 @@
         "condition": null,
         "effects": [
           {
-            "type": "MANUAL",
-            "description": "look at the top card of your Main Deck. You may recycle it.)"
+            "type": "LOOK_TOP",
+            "count": 1,
+            "mayRecycle": true,
+            "reorder": false
           }
         ],
-        "text": "look at the top card of your Main Deck. You may recycle it.)"
+        "text": "Look at the top card of your Main Deck. You may recycle it."
       },
       {
         "id": "vision-etb",
@@ -23358,11 +23617,13 @@
         "condition": null,
         "effects": [
           {
-            "type": "MANUAL",
-            "description": "look at the top card of your Main Deck. You may recycle it.)"
+            "type": "LOOK_TOP",
+            "count": 1,
+            "mayRecycle": true,
+            "reorder": false
           }
         ],
-        "text": "look at the top card of your Main Deck. You may recycle it.)"
+        "text": "Look at the top card of your Main Deck. You may recycle it."
       },
       {
         "id": "vision-etb",
@@ -23465,11 +23726,13 @@
         "condition": null,
         "effects": [
           {
-            "type": "MANUAL",
-            "description": "look at the top card of your Main Deck. You may recycle it.)"
+            "type": "LOOK_TOP",
+            "count": 1,
+            "mayRecycle": true,
+            "reorder": false
           }
         ],
-        "text": "look at the top card of your Main Deck. You may recycle it.)"
+        "text": "Look at the top card of your Main Deck. You may recycle it."
       },
       {
         "id": "vision-etb",
@@ -23572,11 +23835,13 @@
         "condition": null,
         "effects": [
           {
-            "type": "MANUAL",
-            "description": "look at the top card of your Main Deck. You may recycle it.)"
+            "type": "LOOK_TOP",
+            "count": 1,
+            "mayRecycle": true,
+            "reorder": false
           }
         ],
-        "text": "look at the top card of your Main Deck. You may recycle it.)"
+        "text": "Look at the top card of your Main Deck. You may recycle it."
       },
       {
         "id": "vision-etb",
@@ -23722,21 +23987,6 @@
         "text": "[DEFLECT]"
       },
       {
-        "id": "trigger-on_move",
-        "trigger": {
-          "kind": "ON_MOVE"
-        },
-        "cost": null,
-        "condition": null,
-        "effects": [
-          {
-            "type": "MANUAL",
-            "description": "to a battlefield, give another friendly unit my keywords and +Might equal to my Might this turn."
-          }
-        ],
-        "text": "to a battlefield, give another friendly unit my keywords and +Might equal to my Might this turn."
-      },
-      {
         "id": "trigger-on_move_to_bf",
         "trigger": {
           "kind": "ON_MOVE_TO_BF"
@@ -23745,11 +23995,25 @@
         "condition": null,
         "effects": [
           {
-            "type": "MANUAL",
-            "description": "give another friendly unit my keywords and +Might equal to my Might this turn."
+            "type": "BUFF_MIGHT",
+            "target": {
+              "targetType": "FRIENDLY_UNIT",
+              "location": "ANY",
+              "count": 1,
+              "upTo": false,
+              "scope": null,
+              "filters": [
+                {
+                  "kind": "NOT_SELF"
+                }
+              ]
+            },
+            "amount": "SELF_MIGHT",
+            "temporary": true,
+            "description": "Give another friendly unit my keywords and +Might equal to my Might this turn."
           }
         ],
-        "text": "give another friendly unit my keywords and +Might equal to my Might this turn."
+        "text": "Give another friendly unit my keywords and +Might equal to my Might this turn."
       }
     ]
   },
@@ -24644,11 +24908,20 @@
         "condition": null,
         "effects": [
           {
-            "type": "MANUAL",
-            "description": "get the effect.)"
+            "type": "DAMAGE",
+            "target": {
+              "targetType": "UNIT",
+              "location": "HERE",
+              "count": 0,
+              "upTo": false,
+              "scope": "ALL_UNITS_HERE",
+              "filters": []
+            },
+            "amount": 4,
+            "splitAmong": false
           }
         ],
-        "text": "get the effect.)"
+        "text": "Deal 4 to all units at my battlefield."
       }
     ]
   },
@@ -24944,11 +25217,33 @@
         "condition": null,
         "effects": [
           {
-            "type": "MANUAL",
-            "description": "Double a friendly unit's Might this turn. Give it [Temporary]. (Kill it at the start of its controller's Beginning Phase, before scoring.)"
+            "type": "DOUBLE_MIGHT",
+            "target": {
+              "targetType": "FRIENDLY_UNIT",
+              "location": "ANY",
+              "count": 1,
+              "upTo": false,
+              "scope": null,
+              "filters": []
+            },
+            "temporary": true
+          },
+          {
+            "type": "GRANT_KEYWORD",
+            "target": {
+              "targetType": "SAME_TARGET",
+              "location": "ANY",
+              "count": 0,
+              "upTo": false,
+              "scope": null,
+              "filters": []
+            },
+            "keyword": "TEMPORARY",
+            "value": null,
+            "temporary": false
           }
         ],
-        "text": "[Action] (Play on your turn or in showdowns.)\nDouble a friendly unit's Might this turn. Give it [Temporary]. (Kill it at the start of its controller's Beginning Phase, before scoring.)"
+        "text": "Double a friendly unit's Might this turn. Give it [Temporary]."
       }
     ]
   },
@@ -26207,11 +26502,22 @@
         "condition": null,
         "effects": [
           {
-            "type": "MANUAL",
-            "description": "get the effect. I'm alone if there are no other friendly units here.)"
+            "type": "CONDITIONAL",
+            "condition": {
+              "kind": "IS_ALONE",
+              "target": "SELF"
+            },
+            "then": [
+              {
+                "type": "DRAW",
+                "count": 1,
+                "player": "CONTROLLER"
+              }
+            ],
+            "else": []
           }
         ],
-        "text": "get the effect. I'm alone if there are no other friendly units here.)"
+        "text": "If I died alone, draw 1."
       }
     ]
   },
@@ -26542,11 +26848,22 @@
         "condition": null,
         "effects": [
           {
-            "type": "MANUAL",
-            "description": "get the effect. I wasn't alone if there were other friendly units here.)"
+            "type": "CONDITIONAL",
+            "condition": {
+              "kind": "IS_NOT_ALONE",
+              "target": "SELF"
+            },
+            "then": [
+              {
+                "type": "DRAW",
+                "count": 1,
+                "player": "CONTROLLER"
+              }
+            ],
+            "else": []
           }
         ],
-        "text": "get the effect. I wasn't alone if there were other friendly units here.)"
+        "text": "If I didn't die alone, draw 1."
       }
     ]
   },
@@ -26663,11 +26980,21 @@
         "condition": null,
         "effects": [
           {
-            "type": "MANUAL",
-            "description": "deal damage equal to my [Assault] to an enemy unit here."
+            "type": "DAMAGE",
+            "target": {
+              "targetType": "ENEMY_UNIT",
+              "location": "HERE",
+              "count": 1,
+              "upTo": false,
+              "scope": null,
+              "filters": []
+            },
+            "amount": "SELF_ASSAULT",
+            "splitAmong": false,
+            "description": "Deal damage equal to my [Assault] to an enemy unit here."
           }
         ],
-        "text": "deal damage equal to my [Assault] to an enemy unit here."
+        "text": "Deal damage equal to my [Assault] to an enemy unit here."
       }
     ]
   },
@@ -26734,11 +27061,21 @@
         "condition": null,
         "effects": [
           {
-            "type": "MANUAL",
-            "description": "deal damage equal to my [Assault] to an enemy unit here."
+            "type": "DAMAGE",
+            "target": {
+              "targetType": "ENEMY_UNIT",
+              "location": "HERE",
+              "count": 1,
+              "upTo": false,
+              "scope": null,
+              "filters": []
+            },
+            "amount": "SELF_ASSAULT",
+            "splitAmong": false,
+            "description": "Deal damage equal to my [Assault] to an enemy unit here."
           }
         ],
-        "text": "deal damage equal to my [Assault] to an enemy unit here."
+        "text": "Deal damage equal to my [Assault] to an enemy unit here."
       }
     ]
   },
@@ -27070,11 +27407,16 @@
         "condition": null,
         "effects": [
           {
-            "type": "MANUAL",
-            "description": "get the effect.)"
+            "type": "CREATE_UNIT_TOKEN",
+            "tokenName": "Recruit",
+            "might": 1,
+            "keywords": [],
+            "destination": "BASE",
+            "count": 3,
+            "enterReady": false
           }
         ],
-        "text": "get the effect.)"
+        "text": "Play three 1 Might Recruit unit tokens into your base."
       }
     ]
   },
@@ -28001,17 +28343,38 @@
       {
         "id": "legend-ability",
         "trigger": {
-          "kind": "ACTIVATED"
+          "kind": "STATIC"
         },
         "cost": null,
         "condition": null,
         "effects": [
           {
-            "type": "MANUAL",
-            "description": "Your Mechs have [Shield]. (+1 Might while they're defenders.)"
+            "type": "AURA",
+            "grantedEffects": [
+              {
+                "type": "GRANT_KEYWORD",
+                "keyword": "SHIELD",
+                "value": null,
+                "temporary": false
+              }
+            ],
+            "target": {
+              "targetType": "FRIENDLY_UNIT",
+              "location": "ANY",
+              "count": 0,
+              "upTo": false,
+              "scope": "ALL_FRIENDLY",
+              "filters": [
+                {
+                  "kind": "SUBTYPE",
+                  "value": "Mech"
+                }
+              ]
+            },
+            "excludeSelf": false
           }
         ],
-        "text": "Your Mechs have [Shield]. (+1 Might while they're defenders.)"
+        "text": "Your Mechs have [Shield]."
       }
     ]
   },
@@ -28073,17 +28436,38 @@
       {
         "id": "legend-ability",
         "trigger": {
-          "kind": "ACTIVATED"
+          "kind": "STATIC"
         },
         "cost": null,
         "condition": null,
         "effects": [
           {
-            "type": "MANUAL",
-            "description": "Your Mechs have [Shield]. (+1 Might while they're defenders.)"
+            "type": "AURA",
+            "grantedEffects": [
+              {
+                "type": "GRANT_KEYWORD",
+                "keyword": "SHIELD",
+                "value": null,
+                "temporary": false
+              }
+            ],
+            "target": {
+              "targetType": "FRIENDLY_UNIT",
+              "location": "ANY",
+              "count": 0,
+              "upTo": false,
+              "scope": "ALL_FRIENDLY",
+              "filters": [
+                {
+                  "kind": "SUBTYPE",
+                  "value": "Mech"
+                }
+              ]
+            },
+            "excludeSelf": false
           }
         ],
-        "text": "Your Mechs have [Shield]. (+1 Might while they're defenders.)"
+        "text": "Your Mechs have [Shield]."
       }
     ]
   },
@@ -29623,11 +30007,13 @@
         "condition": null,
         "effects": [
           {
-            "type": "MANUAL",
-            "description": "look at the top card of your Main Deck. You may recycle it.)"
+            "type": "LOOK_TOP",
+            "count": 1,
+            "mayRecycle": true,
+            "reorder": false
           }
         ],
-        "text": "look at the top card of your Main Deck. You may recycle it.)"
+        "text": "Look at the top card of your Main Deck. You may recycle it."
       },
       {
         "id": "vision-etb",
@@ -29712,10 +30098,10 @@
         "effects": [
           {
             "type": "MANUAL",
-            "description": "Gain control of a spell. You may make new choices for it."
+            "description": "PLAYER: Gain control of a target spell on the stack. You may change all choices made for that spell (new targets, etc.)."
           }
         ],
-        "text": "[Reaction] (Play any time, even before spells and abilities resolve.)\nGain control of a spell. You may make new choices for it."
+        "text": "Gain control of a spell. You may make new choices for it."
       }
     ]
   },
@@ -33168,17 +33554,33 @@
       {
         "id": "legend-ability",
         "trigger": {
-          "kind": "ACTIVATED"
+          "kind": "STATIC"
         },
         "cost": null,
         "condition": null,
         "effects": [
           {
-            "type": "MANUAL",
-            "description": "Your Equipment each give [Assault]. (+1 Might while equipped unit is an attacker.)"
+            "type": "AURA",
+            "grantedEffects": [
+              {
+                "type": "GRANT_KEYWORD",
+                "keyword": "ASSAULT",
+                "value": null,
+                "temporary": false
+              }
+            ],
+            "target": {
+              "targetType": "GEAR",
+              "location": "ANY",
+              "count": 0,
+              "upTo": false,
+              "scope": "ALL_FRIENDLY_EQUIPMENT",
+              "filters": []
+            },
+            "excludeSelf": false
           }
         ],
-        "text": "Your Equipment each give [Assault]. (+1 Might while equipped unit is an attacker.)"
+        "text": "Your Equipment each give [Assault]."
       }
     ]
   },
@@ -33240,17 +33642,33 @@
       {
         "id": "legend-ability",
         "trigger": {
-          "kind": "ACTIVATED"
+          "kind": "STATIC"
         },
         "cost": null,
         "condition": null,
         "effects": [
           {
-            "type": "MANUAL",
-            "description": "Your Equipment each give [Assault]. (+1 Might while equipped unit is an attacker.)"
+            "type": "AURA",
+            "grantedEffects": [
+              {
+                "type": "GRANT_KEYWORD",
+                "keyword": "ASSAULT",
+                "value": null,
+                "temporary": false
+              }
+            ],
+            "target": {
+              "targetType": "GEAR",
+              "location": "ANY",
+              "count": 0,
+              "upTo": false,
+              "scope": "ALL_FRIENDLY_EQUIPMENT",
+              "filters": []
+            },
+            "excludeSelf": false
           }
         ],
-        "text": "Your Equipment each give [Assault]. (+1 Might while equipped unit is an attacker.)"
+        "text": "Your Equipment each give [Assault]."
       }
     ]
   },
@@ -34677,7 +35095,7 @@
     "isSignature": false,
     "structuredAbilities": [
       {
-        "id": "manual",
+        "id": "token-info",
         "trigger": {
           "kind": "ALWAYS"
         },
@@ -34685,11 +35103,12 @@
         "condition": null,
         "effects": [
           {
-            "type": "MANUAL",
-            "description": "(I become a copy of something when played. I don't get that card's play effects.)"
+            "type": "RESTRICTION",
+            "restriction": "COPY_ON_PLAY",
+            "description": "I become a copy of something when played. I don't get that card's play effects."
           }
         ],
-        "text": "(I become a copy of something when played. I don't get that card's play effects.)"
+        "text": "I become a copy of something when played. I don't get that card's play effects."
       }
     ]
   },
@@ -35105,17 +35524,20 @@
       {
         "id": "legend-ability",
         "trigger": {
-          "kind": "ACTIVATED"
+          "kind": "ON_PLAY_MIGHTY_UNIT"
         },
-        "cost": null,
+        "cost": {
+          "type": "EXHAUST_SELF"
+        },
         "condition": null,
         "effects": [
           {
-            "type": "MANUAL",
-            "description": "When you play a [Mighty] unit, you may exhaust me to channel 1 rune exhausted. (A unit is Mighty while it has 5+ Might.)"
+            "type": "CHANNEL_RUNE",
+            "count": 1,
+            "exhausted": true
           }
         ],
-        "text": "When you play a [Mighty] unit, you may exhaust me to channel 1 rune exhausted. (A unit is Mighty while it has 5+ Might.)"
+        "text": "When you play a [Mighty] unit, you may exhaust me to channel 1 rune exhausted."
       }
     ]
   },
@@ -35172,17 +35594,20 @@
       {
         "id": "legend-ability",
         "trigger": {
-          "kind": "ACTIVATED"
+          "kind": "ON_PLAY_MIGHTY_UNIT"
         },
-        "cost": null,
+        "cost": {
+          "type": "EXHAUST_SELF"
+        },
         "condition": null,
         "effects": [
           {
-            "type": "MANUAL",
-            "description": "When you play a [Mighty] unit, you may exhaust me to channel 1 rune exhausted. (A unit is Mighty while it has 5+ Might.)"
+            "type": "CHANNEL_RUNE",
+            "count": 1,
+            "exhausted": true
           }
         ],
-        "text": "When you play a [Mighty] unit, you may exhaust me to channel 1 rune exhausted. (A unit is Mighty while it has 5+ Might.)"
+        "text": "When you play a [Mighty] unit, you may exhaust me to channel 1 rune exhausted."
       }
     ]
   },
@@ -35239,17 +35664,20 @@
       {
         "id": "legend-ability",
         "trigger": {
-          "kind": "ACTIVATED"
+          "kind": "ON_PLAY_MIGHTY_UNIT"
         },
-        "cost": null,
+        "cost": {
+          "type": "EXHAUST_SELF"
+        },
         "condition": null,
         "effects": [
           {
-            "type": "MANUAL",
-            "description": "When you play a [Mighty] unit, you may exhaust me to channel 1 rune exhausted. (A unit is Mighty while it has 5+ Might.)"
+            "type": "CHANNEL_RUNE",
+            "count": 1,
+            "exhausted": true
           }
         ],
-        "text": "When you play a [Mighty] unit, you may exhaust me to channel 1 rune exhausted. (A unit is Mighty while it has 5+ Might.)"
+        "text": "When you play a [Mighty] unit, you may exhaust me to channel 1 rune exhausted."
       }
     ]
   },
@@ -35316,11 +35744,19 @@
         "condition": null,
         "effects": [
           {
-            "type": "MANUAL",
-            "description": "you may play an Equipment with Energy cost no more than , ignoring its cost. If you do, then do this: Attach it to me."
+            "type": "PLAY_FROM_HAND",
+            "cardFilter": "EQUIPMENT",
+            "ignoreCost": true,
+            "maxEnergyCost": "SELF_MIGHT",
+            "optional": true,
+            "thenEffect": {
+              "type": "ATTACH_EQUIPMENT",
+              "target": "SELF"
+            },
+            "description": "You may play an Equipment (cost ≤ my Might), ignoring its cost, and attach it to me."
           }
         ],
-        "text": "you may play an Equipment with Energy cost no more than , ignoring its cost. If you do, then do this: Attach it to me."
+        "text": "Play an Equipment (cost ≤ my Might), ignoring its cost, and attach to me."
       }
     ]
   },
@@ -36282,11 +36718,14 @@
         "condition": null,
         "effects": [
           {
-            "type": "MANUAL",
-            "description": "Play a unit from your hand to your base, ignoring its Energy cost. (When I die, get the effect. You must still pay its Power cost.)"
+            "type": "PLAY_FROM_HAND",
+            "cardFilter": "UNIT",
+            "destination": "BASE",
+            "ignoreCost": "ENERGY_ONLY",
+            "description": "Play a unit from your hand to your base, ignoring its Energy cost. You must still pay its Power cost."
           }
         ],
-        "text": "Play a unit from your hand to your base, ignoring its Energy cost. (When I die, get the effect. You must still pay its Power cost.)"
+        "text": "Play a unit from your hand to your base, ignoring its Energy cost."
       },
       {
         "id": "trigger-on_move",
@@ -36314,11 +36753,14 @@
         "condition": null,
         "effects": [
           {
-            "type": "MANUAL",
-            "description": "get the effect. You must still pay its Power cost.)"
+            "type": "PLAY_FROM_HAND",
+            "cardFilter": "UNIT",
+            "destination": "BASE",
+            "ignoreCost": "ENERGY_ONLY",
+            "description": "Play a unit from your hand to your base, ignoring its Energy cost. You must still pay its Power cost."
           }
         ],
-        "text": "get the effect. You must still pay its Power cost.)"
+        "text": "Play a unit from your hand to your base, ignoring its Energy cost."
       },
       {
         "id": "trigger-on_move_to_bf",
@@ -36377,11 +36819,14 @@
         "condition": null,
         "effects": [
           {
-            "type": "MANUAL",
-            "description": "Play a unit from your hand to your base, ignoring its Energy cost. (When I die, get the effect. You must still pay its Power cost.)"
+            "type": "PLAY_FROM_HAND",
+            "cardFilter": "UNIT",
+            "destination": "BASE",
+            "ignoreCost": "ENERGY_ONLY",
+            "description": "Play a unit from your hand to your base, ignoring its Energy cost. You must still pay its Power cost."
           }
         ],
-        "text": "Play a unit from your hand to your base, ignoring its Energy cost. (When I die, get the effect. You must still pay its Power cost.)"
+        "text": "Play a unit from your hand to your base, ignoring its Energy cost."
       },
       {
         "id": "trigger-on_move",
@@ -36409,11 +36854,14 @@
         "condition": null,
         "effects": [
           {
-            "type": "MANUAL",
-            "description": "get the effect. You must still pay its Power cost.)"
+            "type": "PLAY_FROM_HAND",
+            "cardFilter": "UNIT",
+            "destination": "BASE",
+            "ignoreCost": "ENERGY_ONLY",
+            "description": "Play a unit from your hand to your base, ignoring its Energy cost. You must still pay its Power cost."
           }
         ],
-        "text": "get the effect. You must still pay its Power cost.)"
+        "text": "Play a unit from your hand to your base, ignoring its Energy cost."
       },
       {
         "id": "trigger-on_move_to_bf",
@@ -36499,10 +36947,10 @@
         "effects": [
           {
             "type": "MANUAL",
-            "description": "Choose a friendly unit and a spell. Counter that spell and give that unit +Might equal to that spell's Energy cost this turn."
+            "description": "PLAYER: Choose a friendly unit and a spell on the stack. Counter that spell. Give the chosen unit +Might equal to the countered spell's Energy cost this turn."
           }
         ],
-        "text": "[Reaction] (Play any time, even before spells and abilities resolve.)\nChoose a friendly unit and a spell. Counter that spell and give that unit +Might equal to that spell's Energy cost this turn."
+        "text": "Counter a spell and buff a friendly unit by the spell's Energy cost."
       }
     ]
   },
@@ -36683,21 +37131,6 @@
           {
             "type": "RESTRICTION",
             "restriction": "CANT_PLAY_UNITS_HERE",
-            "description": "Units can't be played here."
-          }
-        ],
-        "text": "Units can't be played here."
-      },
-      {
-        "id": "manual",
-        "trigger": {
-          "kind": "STATIC"
-        },
-        "cost": null,
-        "condition": null,
-        "effects": [
-          {
-            "type": "MANUAL",
             "description": "Units can't be played here."
           }
         ],
@@ -36925,10 +37358,10 @@
         "effects": [
           {
             "type": "MANUAL",
-            "description": "you may recycle another friendly unit to play a Mech from your trash. Reduce its Energy cost by the Might of the unit you recycled."
+            "description": "PLAYER: You may recycle another friendly unit to play a Mech from your trash. Reduce its Energy cost by the Might of the unit you recycled."
           }
         ],
-        "text": "you may recycle another friendly unit to play a Mech from your trash. Reduce its Energy cost by the Might of the unit you recycled."
+        "text": "You may recycle another friendly unit to play a Mech from your trash."
       }
     ]
   },
@@ -36996,10 +37429,10 @@
         "effects": [
           {
             "type": "MANUAL",
-            "description": "you may recycle another friendly unit to play a Mech from your trash. Reduce its Energy cost by the Might of the unit you recycled."
+            "description": "PLAYER: You may recycle another friendly unit to play a Mech from your trash. Reduce its Energy cost by the Might of the unit you recycled."
           }
         ],
-        "text": "you may recycle another friendly unit to play a Mech from your trash. Reduce its Energy cost by the Might of the unit you recycled."
+        "text": "You may recycle another friendly unit to play a Mech from your trash."
       }
     ]
   },
@@ -37389,11 +37822,13 @@
         "condition": null,
         "effects": [
           {
-            "type": "MANUAL",
-            "description": "look at the top card of your Main Deck. You may recycle it.)"
+            "type": "LOOK_TOP",
+            "count": 1,
+            "mayRecycle": true,
+            "reorder": false
           }
         ],
-        "text": "look at the top card of your Main Deck. You may recycle it.)"
+        "text": "Look at the top card of your Main Deck. You may recycle it."
       },
       {
         "id": "vision-etb",
@@ -37580,15 +38015,20 @@
         "trigger": {
           "kind": "ACTIVATED"
         },
-        "cost": null,
+        "cost": {
+          "type": "EXHAUST_SELF"
+        },
         "condition": null,
         "effects": [
           {
-            "type": "MANUAL",
-            "description": "[Reaction][>] : [Add] . Spend this Energy only during showdowns. (Abilities that add resources can't be reacted to.)"
+            "type": "ADD_RESOURCE",
+            "resource": "ENERGY",
+            "amount": 1,
+            "restriction": "SHOWDOWN_ONLY",
+            "description": "Add energy. Spend this Energy only during showdowns."
           }
         ],
-        "text": "[Reaction][>] : [Add] . Spend this Energy only during showdowns. (Abilities that add resources can't be reacted to.)"
+        "text": "Add energy. Spend this Energy only during showdowns."
       }
     ]
   },
@@ -37652,15 +38092,20 @@
         "trigger": {
           "kind": "ACTIVATED"
         },
-        "cost": null,
+        "cost": {
+          "type": "EXHAUST_SELF"
+        },
         "condition": null,
         "effects": [
           {
-            "type": "MANUAL",
-            "description": "[Reaction][>] : [Add] . Spend this Energy only during showdowns. (Abilities that add resources can't be reacted to.)"
+            "type": "ADD_RESOURCE",
+            "resource": "ENERGY",
+            "amount": 1,
+            "restriction": "SHOWDOWN_ONLY",
+            "description": "Add energy. Spend this Energy only during showdowns."
           }
         ],
-        "text": "[Reaction][>] : [Add] . Spend this Energy only during showdowns. (Abilities that add resources can't be reacted to.)"
+        "text": "Add energy. Spend this Energy only during showdowns."
       }
     ]
   },
@@ -37724,15 +38169,20 @@
         "trigger": {
           "kind": "ACTIVATED"
         },
-        "cost": null,
+        "cost": {
+          "type": "EXHAUST_SELF"
+        },
         "condition": null,
         "effects": [
           {
-            "type": "MANUAL",
-            "description": "[Reaction][>] : [Add] . Spend this Energy only during showdowns. (Abilities that add resources can't be reacted to.)"
+            "type": "ADD_RESOURCE",
+            "resource": "ENERGY",
+            "amount": 1,
+            "restriction": "SHOWDOWN_ONLY",
+            "description": "Add energy. Spend this Energy only during showdowns."
           }
         ],
-        "text": "[Reaction][>] : [Add] . Spend this Energy only during showdowns. (Abilities that add resources can't be reacted to.)"
+        "text": "Add energy. Spend this Energy only during showdowns."
       }
     ]
   },
@@ -40513,11 +40963,31 @@
         "condition": null,
         "effects": [
           {
-            "type": "MANUAL",
-            "description": "if you assigned 5 or more excess damage to enemy units, you may deal that much to an enemy unit."
+            "type": "CONDITIONAL",
+            "condition": {
+              "kind": "EXCESS_DAMAGE_GTE",
+              "amount": 5
+            },
+            "then": [
+              {
+                "type": "DAMAGE",
+                "target": {
+                  "targetType": "ENEMY_UNIT",
+                  "location": "ANY",
+                  "count": 1,
+                  "upTo": false,
+                  "scope": null,
+                  "filters": []
+                },
+                "amount": "EXCESS_DAMAGE",
+                "splitAmong": false,
+                "description": "Deal excess damage to an enemy unit."
+              }
+            ],
+            "else": []
           }
         ],
-        "text": "if you assigned 5 or more excess damage to enemy units, you may deal that much to an enemy unit."
+        "text": "If 5+ excess damage assigned, deal that much to an enemy unit."
       },
       {
         "id": "trigger-on_conquer",
@@ -40528,11 +40998,31 @@
         "condition": null,
         "effects": [
           {
-            "type": "MANUAL",
-            "description": "after an attack, if you assigned 5 or more excess damage to enemy units, you may deal that much to an enemy unit."
+            "type": "CONDITIONAL",
+            "condition": {
+              "kind": "EXCESS_DAMAGE_GTE",
+              "amount": 5
+            },
+            "then": [
+              {
+                "type": "DAMAGE",
+                "target": {
+                  "targetType": "ENEMY_UNIT",
+                  "location": "ANY",
+                  "count": 1,
+                  "upTo": false,
+                  "scope": null,
+                  "filters": []
+                },
+                "amount": "EXCESS_DAMAGE",
+                "splitAmong": false,
+                "description": "Deal excess damage to an enemy unit."
+              }
+            ],
+            "else": []
           }
         ],
-        "text": "after an attack, if you assigned 5 or more excess damage to enemy units, you may deal that much to an enemy unit."
+        "text": "If 5+ excess damage assigned, deal that much to an enemy unit."
       }
     ]
   },
@@ -40599,11 +41089,31 @@
         "condition": null,
         "effects": [
           {
-            "type": "MANUAL",
-            "description": "if you assigned 5 or more excess damage to enemy units, you may deal that much to an enemy unit."
+            "type": "CONDITIONAL",
+            "condition": {
+              "kind": "EXCESS_DAMAGE_GTE",
+              "amount": 5
+            },
+            "then": [
+              {
+                "type": "DAMAGE",
+                "target": {
+                  "targetType": "ENEMY_UNIT",
+                  "location": "ANY",
+                  "count": 1,
+                  "upTo": false,
+                  "scope": null,
+                  "filters": []
+                },
+                "amount": "EXCESS_DAMAGE",
+                "splitAmong": false,
+                "description": "Deal excess damage to an enemy unit."
+              }
+            ],
+            "else": []
           }
         ],
-        "text": "if you assigned 5 or more excess damage to enemy units, you may deal that much to an enemy unit."
+        "text": "If 5+ excess damage assigned, deal that much to an enemy unit."
       },
       {
         "id": "trigger-on_conquer",
@@ -40614,11 +41124,31 @@
         "condition": null,
         "effects": [
           {
-            "type": "MANUAL",
-            "description": "after an attack, if you assigned 5 or more excess damage to enemy units, you may deal that much to an enemy unit."
+            "type": "CONDITIONAL",
+            "condition": {
+              "kind": "EXCESS_DAMAGE_GTE",
+              "amount": 5
+            },
+            "then": [
+              {
+                "type": "DAMAGE",
+                "target": {
+                  "targetType": "ENEMY_UNIT",
+                  "location": "ANY",
+                  "count": 1,
+                  "upTo": false,
+                  "scope": null,
+                  "filters": []
+                },
+                "amount": "EXCESS_DAMAGE",
+                "splitAmong": false,
+                "description": "Deal excess damage to an enemy unit."
+              }
+            ],
+            "else": []
           }
         ],
-        "text": "after an attack, if you assigned 5 or more excess damage to enemy units, you may deal that much to an enemy unit."
+        "text": "If 5+ excess damage assigned, deal that much to an enemy unit."
       }
     ]
   },
@@ -41097,11 +41627,12 @@
         "condition": null,
         "effects": [
           {
-            "type": "MANUAL",
-            "description": "get the effect.)"
+            "type": "CHANNEL_RUNE",
+            "count": 1,
+            "exhausted": true
           }
         ],
-        "text": "get the effect.)"
+        "text": "Channel 1 rune exhausted."
       }
     ]
   },
@@ -42068,11 +42599,18 @@
         "condition": null,
         "effects": [
           {
-            "type": "MANUAL",
-            "description": "before scoring.)"
+            "type": "KILL",
+            "target": {
+              "targetType": "SELF",
+              "location": "ANY",
+              "count": 0,
+              "upTo": false,
+              "scope": "SELF",
+              "filters": []
+            }
           }
         ],
-        "text": "before scoring.)"
+        "text": "Kill me at the start of your Beginning Phase."
       }
     ]
   },
@@ -42134,11 +42672,18 @@
         "condition": null,
         "effects": [
           {
-            "type": "MANUAL",
-            "description": "before scoring.)"
+            "type": "KILL",
+            "target": {
+              "targetType": "SELF",
+              "location": "ANY",
+              "count": 0,
+              "upTo": false,
+              "scope": "SELF",
+              "filters": []
+            }
           }
         ],
-        "text": "before scoring.)"
+        "text": "Kill me at the start of your Beginning Phase."
       }
     ]
   },
@@ -44168,11 +44713,17 @@
         "condition": null,
         "effects": [
           {
-            "type": "MANUAL",
-            "description": "get the effect.)"
+            "type": "CHANNEL_RUNE",
+            "count": 2,
+            "exhausted": true
+          },
+          {
+            "type": "DRAW",
+            "count": 1,
+            "player": "CONTROLLER"
           }
         ],
-        "text": "get the effect.)"
+        "text": "Channel 2 runes exhausted and draw 1."
       }
     ]
   },
@@ -46430,8 +46981,15 @@
         "condition": null,
         "effects": [
           {
-            "type": "MANUAL",
-            "description": "Kill this."
+            "type": "KILL",
+            "target": {
+              "targetType": "SELF",
+              "location": "ANY",
+              "count": 0,
+              "upTo": false,
+              "scope": "SELF",
+              "filters": []
+            }
           }
         ],
         "text": "Kill this."
@@ -46811,11 +47369,21 @@
         "condition": null,
         "effects": [
           {
-            "type": "MANUAL",
-            "description": "Give a gear [Temporary]. (Kill it at the start of its controller's Beginning Phase, before scoring.)"
+            "type": "GRANT_KEYWORD",
+            "target": {
+              "targetType": "GEAR",
+              "location": "ANY",
+              "count": 1,
+              "upTo": false,
+              "scope": null,
+              "filters": []
+            },
+            "keyword": "TEMPORARY",
+            "value": null,
+            "temporary": false
           }
         ],
-        "text": "Give a gear [Temporary]. (Kill it at the start of its controller's Beginning Phase, before scoring.)"
+        "text": "Give a gear [Temporary]."
       }
     ]
   },
@@ -47170,11 +47738,18 @@
         "condition": null,
         "effects": [
           {
-            "type": "MANUAL",
-            "description": "get the effect.)"
+            "type": "DISCARD",
+            "count": 2,
+            "player": "CONTROLLER",
+            "chooser": "CONTROLLER"
+          },
+          {
+            "type": "DRAW",
+            "count": 2,
+            "player": "CONTROLLER"
           }
         ],
-        "text": "get the effect.)"
+        "text": "Discard 2, then draw 2."
       }
     ]
   },
@@ -47261,11 +47836,19 @@
         "condition": null,
         "effects": [
           {
-            "type": "MANUAL",
-            "description": "This costs  less if you choose a Bird, Cat, Dog, or Poro.\nPlay a unit with cost no more than  and no more than  from your trash, ignoring its cost."
+            "type": "PLAY_FROM_TRASH",
+            "cardFilter": "UNIT",
+            "maxEnergyCost": 4,
+            "maxPowerCost": 1,
+            "ignoreCost": true,
+            "optional": false,
+            "costReduction": {
+              "petType": true
+            },
+            "description": "Play a unit (cost ≤4E, ≤1P) from your trash, ignoring its cost. Costs 1 less if Bird/Cat/Dog/Poro."
           }
         ],
-        "text": "This costs  less if you choose a Bird, Cat, Dog, or Poro.\nPlay a unit with cost no more than  and no more than  from your trash, ignoring its cost."
+        "text": "Play a unit from your trash, ignoring its cost. Costs 1 less for Bird/Cat/Dog/Poro."
       }
     ]
   },
@@ -47558,11 +48141,22 @@
         "condition": null,
         "effects": [
           {
-            "type": "MANUAL",
-            "description": "get the effect. I'm Mighty while I have 5+ Might.)"
+            "type": "CONDITIONAL",
+            "condition": {
+              "kind": "IS_MIGHTY",
+              "target": "SELF"
+            },
+            "then": [
+              {
+                "type": "DRAW",
+                "count": 2,
+                "player": "CONTROLLER"
+              }
+            ],
+            "else": []
           }
         ],
-        "text": "get the effect. I'm Mighty while I have 5+ Might.)"
+        "text": "If I was [Mighty], draw 2."
       }
     ]
   },
@@ -47630,10 +48224,10 @@
         "effects": [
           {
             "type": "MANUAL",
-            "description": "Prevent all spell and ability damage this turn."
+            "description": "PLAYER: All spell and ability damage is prevented for the rest of this turn. Combat damage still applies."
           }
         ],
-        "text": "[Reaction] (Play any time, even before spells and abilities resolve.)\nPrevent all spell and ability damage this turn."
+        "text": "Prevent all spell and ability damage this turn."
       }
     ]
   },
@@ -48056,11 +48650,23 @@
         "condition": null,
         "effects": [
           {
-            "type": "MANUAL",
-            "description": "you may pay 1 to return me to my owner's hand."
+            "type": "BOUNCE_HAND",
+            "target": {
+              "targetType": "SELF",
+              "location": "ANY",
+              "count": 0,
+              "upTo": false,
+              "scope": "SELF",
+              "filters": []
+            },
+            "optional": true,
+            "cost": {
+              "type": "PAY_ENERGY",
+              "amount": 1
+            }
           }
         ],
-        "text": "you may pay 1 to return me to my owner's hand."
+        "text": "You may pay 1 to return me to my owner's hand."
       }
     ]
   },
@@ -48127,11 +48733,23 @@
         "condition": null,
         "effects": [
           {
-            "type": "MANUAL",
-            "description": "you may pay 1 to return me to my owner's hand."
+            "type": "BOUNCE_HAND",
+            "target": {
+              "targetType": "SELF",
+              "location": "ANY",
+              "count": 0,
+              "upTo": false,
+              "scope": "SELF",
+              "filters": []
+            },
+            "optional": true,
+            "cost": {
+              "type": "PAY_ENERGY",
+              "amount": 1
+            }
           }
         ],
-        "text": "you may pay 1 to return me to my owner's hand."
+        "text": "You may pay 1 to return me to my owner's hand."
       }
     ]
   },
@@ -48198,11 +48816,23 @@
         "condition": null,
         "effects": [
           {
-            "type": "MANUAL",
-            "description": "you may pay 1 to return me to my owner's hand."
+            "type": "BOUNCE_HAND",
+            "target": {
+              "targetType": "SELF",
+              "location": "ANY",
+              "count": 0,
+              "upTo": false,
+              "scope": "SELF",
+              "filters": []
+            },
+            "optional": true,
+            "cost": {
+              "type": "PAY_ENERGY",
+              "amount": 1
+            }
           }
         ],
-        "text": "you may pay 1 to return me to my owner's hand."
+        "text": "You may pay 1 to return me to my owner's hand."
       }
     ]
   },
@@ -49152,21 +49782,6 @@
           }
         ],
         "text": "Units can't move from here to base."
-      },
-      {
-        "id": "manual",
-        "trigger": {
-          "kind": "STATIC"
-        },
-        "cost": null,
-        "condition": null,
-        "effects": [
-          {
-            "type": "MANUAL",
-            "description": "Units can't move from here to base."
-          }
-        ],
-        "text": "Units can't move from here to base."
       }
     ]
   },
@@ -49205,10 +49820,10 @@
         "effects": [
           {
             "type": "MANUAL",
-            "description": "When you play a spell, if you spent  or more, you may banish it. Then, if there are four spells banished with me, put each in its trash, channel 4 runes, and draw 1."
+            "description": "PLAYER: When you play a spell costing 3+ energy, you may banish it with this legend. When 4 spells are banished with this legend, put each in its trash, channel 4 runes, and draw 1."
           }
         ],
-        "text": "When you play a spell, if you spent  or more, you may banish it. Then, if there are four spells banished with me, put each in its trash, channel 4 runes, and draw 1."
+        "text": "When you play a spell costing 3+ energy, you may banish it. At 4 banished spells, trash them all, channel 4 runes, draw 1."
       }
     ]
   },
@@ -49895,11 +50510,21 @@
         "condition": null,
         "effects": [
           {
-            "type": "MANUAL",
-            "description": "deal 5 damage split among any number of enemy units here."
+            "type": "DAMAGE",
+            "target": {
+              "targetType": "ENEMY_UNIT",
+              "location": "HERE",
+              "count": 0,
+              "upTo": true,
+              "scope": null,
+              "filters": []
+            },
+            "amount": 5,
+            "splitAmong": true,
+            "description": "Deal 5 damage split among any number of enemy units here."
           }
         ],
-        "text": "deal 5 damage split among any number of enemy units here."
+        "text": "Deal 5 damage split among any number of enemy units here."
       }
     ]
   },
@@ -49966,11 +50591,21 @@
         "condition": null,
         "effects": [
           {
-            "type": "MANUAL",
-            "description": "deal 5 damage split among any number of enemy units here."
+            "type": "DAMAGE",
+            "target": {
+              "targetType": "ENEMY_UNIT",
+              "location": "HERE",
+              "count": 0,
+              "upTo": true,
+              "scope": null,
+              "filters": []
+            },
+            "amount": 5,
+            "splitAmong": true,
+            "description": "Deal 5 damage split among any number of enemy units here."
           }
         ],
-        "text": "deal 5 damage split among any number of enemy units here."
+        "text": "Deal 5 damage split among any number of enemy units here."
       }
     ]
   },
@@ -50507,11 +51142,12 @@
         "condition": null,
         "effects": [
           {
-            "type": "MANUAL",
-            "description": "get the effect.)"
+            "type": "DRAW",
+            "count": 1,
+            "player": "CONTROLLER"
           }
         ],
-        "text": "get the effect.)"
+        "text": "Draw 1."
       }
     ]
   },
@@ -50963,7 +51599,7 @@
         "text": "[GANKING]"
       },
       {
-        "id": "manual",
+        "id": "aura-ganking",
         "trigger": {
           "kind": "STATIC"
         },
@@ -50971,11 +51607,27 @@
         "condition": null,
         "effects": [
           {
-            "type": "MANUAL",
-            "description": "Units here have [Ganking]. (They can move from battlefield to battlefield.)"
+            "type": "AURA",
+            "grantedEffects": [
+              {
+                "type": "GRANT_KEYWORD",
+                "keyword": "GANKING",
+                "value": null,
+                "temporary": false
+              }
+            ],
+            "target": {
+              "targetType": "UNIT",
+              "location": "HERE",
+              "count": 0,
+              "upTo": false,
+              "scope": "ALL_UNITS_HERE",
+              "filters": []
+            },
+            "excludeSelf": false
           }
         ],
-        "text": "Units here have [Ganking]. (They can move from battlefield to battlefield.)"
+        "text": "Units here have [Ganking]."
       }
     ]
   },
@@ -51180,21 +51832,6 @@
           }
         ],
         "text": "While a friendly unit defends alone, it gets +2 Might"
-      },
-      {
-        "id": "legend-ability",
-        "trigger": {
-          "kind": "ACTIVATED"
-        },
-        "cost": null,
-        "condition": null,
-        "effects": [
-          {
-            "type": "MANUAL",
-            "description": "While a friendly unit defends alone, it gets +2 Might."
-          }
-        ],
-        "text": "While a friendly unit defends alone, it gets +2 Might."
       }
     ]
   },
@@ -52753,7 +53390,7 @@
     "isSignature": false,
     "structuredAbilities": [
       {
-        "id": "manual",
+        "id": "token-doubler",
         "trigger": {
           "kind": "ALWAYS"
         },
@@ -52761,11 +53398,25 @@
         "condition": null,
         "effects": [
           {
-            "type": "MANUAL",
-            "description": "Once each turn, if you would play a token unit while I'm at a battlefield, you may play that token and an additional copy of it instead."
+            "type": "AURA",
+            "grantedEffects": [
+              {
+                "type": "DOUBLE_TOKEN_PLAY"
+              }
+            ],
+            "target": {
+              "targetType": "SELF",
+              "location": "BATTLEFIELD",
+              "count": 0,
+              "upTo": false,
+              "scope": "SELF",
+              "filters": []
+            },
+            "excludeSelf": false,
+            "description": "Once each turn, when you play a token unit while I'm at a battlefield, play an additional copy."
           }
         ],
-        "text": "Once each turn, if you would play a token unit while I'm at a battlefield, you may play that token and an additional copy of it instead."
+        "text": "Once each turn, when you play a token unit while I'm at a battlefield, play an additional copy."
       }
     ]
   }

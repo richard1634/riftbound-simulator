@@ -641,6 +641,8 @@ function testCard(
       const conditionalAbility = ability.condition !== null;
       const hasConditionalEffects = leafEffects.some(
         e => (e as { type: string }).type === 'CONDITIONAL',
+      ) || (ability.effects ?? []).some(
+        e => (e as { type: string }).type === 'CONDITIONAL',
       );
       // Some targeted effects return empty when no valid targets exist
       const allTargeted = resolvableLeaves.every(e => {
