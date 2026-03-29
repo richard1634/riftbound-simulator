@@ -128,42 +128,42 @@ export function resolveEffect(effect: StructuredEffect, ctx: EffectContext): Eff
     case 'DETACH_EQUIPMENT': return actionsResult([], ['Detach equipment from unit']);
 
     // ── Log-only (declarative / passive — handled by UI or state) ──
-    case 'RE_TRIGGER_CONQUER': return actionsResult([], ['Re-trigger conquer: resolve the conquer effect again']);
-    case 'MOVE_UNITS_TO_BF': return actionsResult([], ['Move units to this battlefield']);
-    case 'WIN_CONDITION': return actionsResult([], ['Win condition: check if victory condition is met']);
-    case 'SAVE_ALLY': return actionsResult([], ['Save ally: prevent an ally from dying']);
+    case 'RE_TRIGGER_CONQUER': return actionsResult([], [`Manual: PLAYER: Re-trigger the conquer effect on this battlefield (fire ON_CONQUER for your surviving units again).`]);
+    case 'MOVE_UNITS_TO_BF': return actionsResult([], [`Manual: PLAYER: Move any number of your units from base to a battlefield.`]);
+    case 'WIN_CONDITION': return actionsResult([], [`Manual: PLAYER: Check if the win condition on this card is met. If so, you win the game.`]);
+    case 'SAVE_ALLY': return actionsResult([], [`SAVE_ALLY:${ctx.sourceOwnerId}:${ctx.sourceCardId}:${(effect as any).sacrificeSelf ? 'SACRIFICE' : 'KEEP'}:${(effect as any).description ?? ''}`]);
     case 'SET_BOARD_FLAG': return actionsResult([], [`SET_BOARD_FLAG:${ctx.sourceOwnerId}:${(effect as any).flag ?? 'UNKNOWN'}:${(effect as any).duration ?? 'THIS_TURN'}`]);
-    case 'RESTRICTION': return actionsResult([], [`Restriction: ${(effect as any).restriction ?? 'unknown'}`]);
-    case 'EXTRA_HIDDEN_SLOT': return actionsResult([], ['Extra hidden slot: gain an additional hidden zone slot']);
-    case 'MASS_CHOOSE_AND_RECYCLE': return actionsResult([], ['Mass choose and recycle: look at cards, keep some, recycle rest']);
-    case 'SCORING_RESTRICTION': return actionsResult([], [`Scoring restriction: ${(effect as any).description ?? ''}`]);
-    case 'CONDITIONAL_SACRIFICE_GEAR': return actionsResult([], ['Conditional sacrifice gear: you may sacrifice a gear for an effect']);
-    case 'OPPONENT_CHOOSE_KILL': return actionsResult([], ['Opponent chooses a unit to kill']);
-    case 'MARK_FOR_DEATH': return actionsResult([], ['Mark for death: target is killed if condition met']);
-    case 'PLAY_RESTRICTION': return actionsResult([], [`Play restriction: ${(effect as any).restriction ?? ''}`]);
-    case 'MASS_REVEAL_BANISH_PLAY': return actionsResult([], ['Mass reveal, banish, and play: reveal cards and resolve']);
-    case 'MOVE_SELF_WITH': return actionsResult([], ['Move self with: move together with another unit']);
+    case 'RESTRICTION': return actionsResult([], [`Manual: PLAYER: Restriction active — ${(effect as any).restriction ?? 'see card text'}.`]);
+    case 'EXTRA_HIDDEN_SLOT': return actionsResult([], [`Manual: PLAYER: You gain an additional hidden zone slot this turn.`]);
+    case 'MASS_CHOOSE_AND_RECYCLE': return actionsResult([], [`Manual: PLAYER: Look at the revealed cards, choose which to keep (draw), recycle the rest to the bottom of your deck.`]);
+    case 'SCORING_RESTRICTION': return actionsResult([], [`Manual: PLAYER: Scoring restriction — ${(effect as any).description ?? 'see card text'}.`]);
+    case 'CONDITIONAL_SACRIFICE_GEAR': return actionsResult([], [`Manual: PLAYER: You may sacrifice (kill) a gear you control to activate this effect. Drag the gear to graveyard if you choose to.`]);
+    case 'OPPONENT_CHOOSE_KILL': return actionsResult([], [`Manual: OPPONENT: Choose one of your units and move it to the graveyard (kill it).`]);
+    case 'MARK_FOR_DEATH': return actionsResult([], [`Manual: PLAYER: Mark the target unit — if the condition on this card is met before end of turn, kill that unit (move to graveyard).`]);
+    case 'PLAY_RESTRICTION': return actionsResult([], [`Manual: PLAYER: Play restriction active — ${(effect as any).restriction ?? 'see card text'}.`]);
+    case 'MASS_REVEAL_BANISH_PLAY': return actionsResult([], [`Manual: PLAYER: Reveal cards from top of deck, banish the ones that don't match, and play one that does (ignoring its cost).`]);
+    case 'MOVE_SELF_WITH': return actionsResult([], [`Manual: PLAYER: When this unit moves, move it together with the attached/paired unit to the same location.`]);
     case 'COST_MODIFIER_AURA': return actionsResult([], [`COST_MODIFIER_AURA:${ctx.sourceOwnerId}`]);
-    case 'VICTORY_SCORE_MODIFIER': return actionsResult([], [`Victory score modifier: ${(effect as any).amount ?? 0}`]);
+    case 'VICTORY_SCORE_MODIFIER': return actionsResult([], [`Manual: PLAYER: This card modifies how many points you need to win (or grants bonus points). Adjust score by ${(effect as any).amount ?? 0}.`]);
 
     // ── Declarative / passive types (handled by UI, card text, or game state) ──
-    case 'ATTACH_TO_UNIT': return actionsResult([], ['Attach to unit (handled by UI drag-and-drop)']);
-    case 'ADD_RESOURCE': return actionsResult([], [`Add resource (${(effect as any).description ?? 'rune system'})`]);
-    case 'ADDITIONAL_PLAY_COST': return actionsResult([], [`Additional play cost: ${(effect as any).description ?? ''}`]);
-    case 'COST_REDUCTION': return actionsResult([], [`Cost reduction: ${(effect as any).description ?? ''}`]);
-    case 'PLAY_RESTRICTION_OVERRIDE': return actionsResult([], [`Play restriction override: ${(effect as any).restriction ?? ''}`]);
-    case 'OPTIONAL_ADDITIONAL_COST': return actionsResult([], [`Optional additional cost: ${(effect as any).costDescription ?? ''}`]);
-    case 'DYNAMIC_MIGHT': return actionsResult([], [`Dynamic might: ${(effect as any).description ?? ''}`]);
+    case 'ATTACH_TO_UNIT': return actionsResult([], ['Manual: PLAYER: Drag this gear onto a friendly unit to equip it.']);
+    case 'ADD_RESOURCE': return actionsResult([], [`Manual: PLAYER: Add resource — ${(effect as any).description ?? 'channel a rune or gain a resource per card text'}.`]);
+    case 'ADDITIONAL_PLAY_COST': return actionsResult([], [`Manual: PLAYER: Additional play cost required — ${(effect as any).description ?? 'see card text'}.`]);
+    case 'COST_REDUCTION': return actionsResult([], [`Manual: PLAYER: Cost reduction active — ${(effect as any).description ?? 'see card text'}.`]);
+    case 'PLAY_RESTRICTION_OVERRIDE': return actionsResult([], [`Manual: PLAYER: Play restriction override — ${(effect as any).restriction ?? 'you may play this card despite normal restrictions'}.`]);
+    case 'OPTIONAL_ADDITIONAL_COST': return actionsResult([], [`Manual: PLAYER: You may pay an additional cost — ${(effect as any).costDescription ?? 'see card text'} — for a bonus effect.`]);
+    case 'DYNAMIC_MIGHT': return actionsResult([], [`Manual: PLAYER: This unit's Might changes dynamically — ${(effect as any).description ?? 'adjust Might based on card text conditions'}.`]);
     case 'OPTIONAL_PAY_TO_SCORE': return actionsResult([], [`OPTIONAL_PAY_TO_SCORE:${ctx.sourceOwnerId}:${(effect as any).amount ?? 1}`]);
-    case 'COPY_ALL_ABILITIES': return actionsResult([], [`Copy all abilities from ${(effect as any).source ?? 'friendly cards'}`]);
-    case 'DEATHKNELL_EXTRA_TRIGGER': return actionsResult([], [`Deathknell triggers ${(effect as any).count ?? 1} extra time(s)`]);
-    case 'OPTIONAL_SELF_SACRIFICE': return actionsResult([], [`Optional: you may kill ${ctx.sourceCardId} for an effect`]);
-    case 'BONUS_DAMAGE_ZONE': return actionsResult([], [`Bonus damage zone: +${(effect as any).amount ?? 1} here`]);
-    case 'REPLACE_BATTLEFIELD': return actionsResult([], [`Replace battlefield with ${(effect as any).tokenName ?? 'token'}`]);
+    case 'COPY_ALL_ABILITIES': return actionsResult([], [`Manual: PLAYER: This unit copies all abilities from ${(effect as any).source ?? 'friendly cards'}. Apply their ETB/triggers as if this card had them.`]);
+    case 'DEATHKNELL_EXTRA_TRIGGER': return actionsResult([], [`Manual: PLAYER: When a friendly unit with [Deathknell] dies, trigger its Deathknell ${(effect as any).count ?? 1} extra time(s).`]);
+    case 'OPTIONAL_SELF_SACRIFICE': return actionsResult([], [`Manual: PLAYER: You may kill this unit (move to graveyard) to activate its sacrifice effect. See card text.`]);
+    case 'BONUS_DAMAGE_ZONE': return actionsResult([], [`Manual: PLAYER: Your units at this battlefield deal +${(effect as any).amount ?? 1} bonus damage in combat.`]);
+    case 'REPLACE_BATTLEFIELD': return actionsResult([], [`Manual: PLAYER: Replace the current battlefield with ${(effect as any).tokenName ?? 'a new battlefield token'}. Remove the old one and place the new one.`]);
     case 'PLAY_FROM_HAND': return actionsResult([], [`PLAY_FROM_HAND:${ctx.sourceOwnerId}:${(effect as any).cardFilter ?? 'ANY'}`]);
-    case 'OPPONENT_REVEAL_AND_BANISH': return actionsResult([], ['Opponent reveals top card — choose one to banish and play']);
-    case 'REVEAL_UNTIL': return actionsResult([], [`Reveal cards until you find a ${(effect as any).cardFilter ?? 'card'}`]);
-    case 'PLAY_BANISHED_UNITS': return actionsResult([], ['Play all units banished with this card']);
+    case 'OPPONENT_REVEAL_AND_BANISH': return actionsResult([], [`Manual: PLAYER: Opponent reveals cards from top of deck. Choose one to banish and play for free.`]);
+    case 'REVEAL_UNTIL': return actionsResult([], [`Manual: PLAYER: Reveal cards from top of deck until you find a ${(effect as any).cardFilter ?? 'card'}. Draw it, recycle the rest.`]);
+    case 'PLAY_BANISHED_UNITS': return actionsResult([], [`Manual: PLAYER: Play all units that were banished with this card back onto the field (ignoring costs). Fire their ETB effects.`]);
 
     default:
       return emptyResult();
@@ -930,12 +930,22 @@ function resolveBanishAndReplay(effect: BanishAndReplayEffect, ctx: EffectContex
   for (const targetId of targets) {
     const card = ctx.boardState.cards[targetId];
     if (!card) continue;
-    // Remove the card (banish)
+    // Step 1: Remove the card (banish)
     actions.push({ type: 'REMOVE_CARD', playerId: ctx.sourceOwnerId, cardInstanceId: targetId });
+    // Step 2: Re-play the card to the field (ignoring cost) — move from removed back to field
+    // The card gets a fresh ETB trigger since it's re-entering
+    actions.push({
+      type: 'MOVE_CARD', playerId: card.ownerId,
+      cardInstanceId: targetId,
+      toZone: {
+        playerId: card.ownerId,
+        zone: Zone.FIELD,
+        battlefieldId: card.battlefieldId ?? undefined,
+      },
+    });
   }
 
-  // The replay part would need to re-create the card — for now log it
-  return actionsResult(actions, [`Banish and replay ${targets.length} unit(s)`]);
+  return actionsResult(actions, [`BANISH_AND_REPLAY:${ctx.sourceOwnerId}:${targets.join(',')}`]);
 }
 
 function resolveSwapPositions(effect: SwapPositionsEffect, ctx: EffectContext): EffectResult {
@@ -1193,5 +1203,8 @@ function resolveHandDisruption(effect: HandDisruptionEffect, ctx: EffectContext)
     ? ctx.boardState.players.find(p => p.id !== ctx.sourceOwnerId)?.id ?? ctx.sourceOwnerId
     : ctx.sourceOwnerId;
 
-  return actionsResult([], [`HAND_DISRUPTION:${ctx.sourceOwnerId}:${targetPlayerId}:${effect.chooseAndDiscard.count}`]);
+  // Support both chooseAndDiscard and chooseAndRecycle (Sabotage uses recycle)
+  const count = effect.chooseAndDiscard?.count ?? (effect as any).chooseAndRecycle?.count ?? 1;
+  const mode = effect.chooseAndDiscard ? 'DISCARD' : 'RECYCLE';
+  return actionsResult([], [`HAND_DISRUPTION:${ctx.sourceOwnerId}:${targetPlayerId}:${count}:${mode}`]);
 }

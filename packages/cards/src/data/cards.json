@@ -734,12 +734,8 @@
         "condition": null,
         "effects": [
           {
-            "type": "ADDITIONAL_PLAY_COST",
-            "additionalCost": {
-              "kind": "CUSTOM",
-              "description": ""
-            },
-            "description": "as an additional cost to play me."
+            "type": "MANUAL",
+            "description": "PLAYER: as an additional cost to play me."
           }
         ],
         "text": "as an additional cost to play me."
@@ -1020,8 +1016,16 @@
         "condition": null,
         "effects": [
           {
-            "type": "ADD_RESOURCE",
-            "description": "[Reaction] — Pay any amount of Energy to [Add] that much ."
+            "type": "READY_RUNE",
+            "target": {
+              "targetType": "FRIENDLY_RUNE",
+              "location": "RUNE_POOL",
+              "count": 1,
+              "upTo": false,
+              "scope": null,
+              "filters": []
+            },
+            "count": 1
           }
         ],
         "text": "[Reaction] — Pay any amount of Energy to [Add] that much ."
@@ -2063,12 +2067,8 @@
         "condition": null,
         "effects": [
           {
-            "type": "COST_REDUCTION",
-            "reductionSource": {
-              "kind": "CUSTOM",
-              "description": "Energy it costs and  less for each Power it costs"
-            },
-            "description": "I cost  less for each Energy it costs and  less for each Power it costs."
+            "type": "MANUAL",
+            "description": "PLAYER: I cost  less for each Energy it costs and  less for each Power it costs."
           }
         ],
         "text": "I cost  less for each Energy it costs and  less for each Power it costs."
@@ -2082,12 +2082,8 @@
         "condition": null,
         "effects": [
           {
-            "type": "ADDITIONAL_PLAY_COST",
-            "additionalCost": {
-              "kind": "CUSTOM",
-              "description": ""
-            },
-            "description": "as an additional cost to play me."
+            "type": "MANUAL",
+            "description": "PLAYER: as an additional cost to play me."
           }
         ],
         "text": "as an additional cost to play me."
@@ -2176,10 +2172,8 @@
         "condition": null,
         "effects": [
           {
-            "type": "PLAY_FROM_HAND",
-            "cardFilter": "HAS_HIDDEN",
-            "costReduction": true,
-            "description": "you may pay 1 to play a card with [Hidden] from your hand, ignoring its cost. If it’s a unit, play it here."
+            "type": "MANUAL",
+            "description": "PLAYER: you may pay 1 to play a card with [Hidden] from your hand, ignoring its cost. If it’s a unit, play it here."
           }
         ],
         "text": "you may pay 1 to play a card with [Hidden] from your hand, ignoring its cost. If it’s a unit, play it here."
@@ -2493,19 +2487,7 @@
           "type": "EQUIP"
         },
         "condition": null,
-        "effects": [
-          {
-            "type": "ATTACH_TO_UNIT",
-            "target": {
-              "targetType": "FRIENDLY_UNIT",
-              "location": "ANY",
-              "count": 1,
-              "upTo": false,
-              "scope": null,
-              "filters": []
-            }
-          }
-        ],
+        "effects": [],
         "text": "[Equip]"
       }
     ]
@@ -2869,12 +2851,8 @@
         "condition": null,
         "effects": [
           {
-            "type": "ADDITIONAL_PLAY_COST",
-            "additionalCost": {
-              "kind": "CUSTOM",
-              "description": ""
-            },
-            "description": "as an additional cost to play me."
+            "type": "MANUAL",
+            "description": "PLAYER: as an additional cost to play me."
           }
         ],
         "text": "as an additional cost to play me."
@@ -2932,12 +2910,8 @@
         "condition": null,
         "effects": [
           {
-            "type": "ADDITIONAL_PLAY_COST",
-            "additionalCost": {
-              "kind": "CUSTOM",
-              "description": ""
-            },
-            "description": "as an additional cost to play me."
+            "type": "MANUAL",
+            "description": "PLAYER: as an additional cost to play me."
           }
         ],
         "text": "as an additional cost to play me."
@@ -2995,12 +2969,8 @@
         "condition": null,
         "effects": [
           {
-            "type": "ADDITIONAL_PLAY_COST",
-            "additionalCost": {
-              "kind": "CUSTOM",
-              "description": ""
-            },
-            "description": "as an additional cost to play me."
+            "type": "MANUAL",
+            "description": "PLAYER: as an additional cost to play me."
           }
         ],
         "text": "as an additional cost to play me."
@@ -3531,11 +3501,8 @@
         "condition": null,
         "effects": [
           {
-            "type": "COST_REDUCTION",
-            "reductionSource": {
-              "kind": "CARDS_PLAYED_THIS_TURN"
-            },
-            "description": "I cost 1 less for each card you've played this turn,"
+            "type": "MANUAL",
+            "description": "PLAYER: I cost 1 less for each card you've played this turn,"
           }
         ],
         "text": "I cost 1 less for each card you've played this turn,"
@@ -4163,19 +4130,7 @@
           "additionalCost": "KILL_FRIENDLY_UNIT"
         },
         "condition": null,
-        "effects": [
-          {
-            "type": "ATTACH_TO_UNIT",
-            "target": {
-              "targetType": "FRIENDLY_UNIT",
-              "location": "ANY",
-              "count": 1,
-              "upTo": false,
-              "scope": null,
-              "filters": []
-            }
-          }
-        ],
+        "effects": [],
         "text": "[Equip]"
       }
     ]
@@ -4237,12 +4192,8 @@
         "condition": null,
         "effects": [
           {
-            "type": "ADDITIONAL_PLAY_COST",
-            "additionalCost": {
-              "kind": "CUSTOM",
-              "description": ""
-            },
-            "description": "as an additional cost to play me."
+            "type": "MANUAL",
+            "description": "PLAYER: as an additional cost to play me."
           }
         ],
         "text": "as an additional cost to play me."
@@ -4462,19 +4413,7 @@
           "type": "EQUIP"
         },
         "condition": null,
-        "effects": [
-          {
-            "type": "ATTACH_TO_UNIT",
-            "target": {
-              "targetType": "FRIENDLY_UNIT",
-              "location": "ANY",
-              "count": 1,
-              "upTo": false,
-              "scope": null,
-              "filters": []
-            }
-          }
-        ],
+        "effects": [],
         "text": "[Equip]"
       }
     ]
@@ -5222,8 +5161,16 @@
             "count": 1
           },
           {
-            "type": "ADD_RESOURCE",
-            "description": "Return a friendly unit at a battlefield to its owner's hand. Play a Gold gear token exhausted. (It has &quot;[Reaction][>] Kill this, : [Add] .&quot;)"
+            "type": "READY_RUNE",
+            "target": {
+              "targetType": "FRIENDLY_RUNE",
+              "location": "RUNE_POOL",
+              "count": 1,
+              "upTo": false,
+              "scope": null,
+              "filters": []
+            },
+            "count": 1
           }
         ],
         "text": "Return a friendly unit at a battlefield to its owner's hand. Play a Gold gear token exhausted. (It has &quot;[Reaction][>] Kill this, : [Add] .&quot;)"
@@ -5293,8 +5240,16 @@
         "condition": null,
         "effects": [
           {
-            "type": "ADD_RESOURCE",
-            "description": "[Add]  at the start of your next Main Phase."
+            "type": "READY_RUNE",
+            "target": {
+              "targetType": "FRIENDLY_RUNE",
+              "location": "RUNE_POOL",
+              "count": 1,
+              "upTo": false,
+              "scope": null,
+              "filters": []
+            },
+            "count": 1
           }
         ],
         "text": "[Add]  at the start of your next Main Phase."
@@ -5364,8 +5319,16 @@
         "condition": null,
         "effects": [
           {
-            "type": "ADD_RESOURCE",
-            "description": "[Add]  at the start of your next Main Phase."
+            "type": "READY_RUNE",
+            "target": {
+              "targetType": "FRIENDLY_RUNE",
+              "location": "RUNE_POOL",
+              "count": 1,
+              "upTo": false,
+              "scope": null,
+              "filters": []
+            },
+            "count": 1
           }
         ],
         "text": "[Add]  at the start of your next Main Phase."
@@ -5535,19 +5498,7 @@
           "type": "EQUIP"
         },
         "condition": null,
-        "effects": [
-          {
-            "type": "ATTACH_TO_UNIT",
-            "target": {
-              "targetType": "FRIENDLY_UNIT",
-              "location": "ANY",
-              "count": 1,
-              "upTo": false,
-              "scope": null,
-              "filters": []
-            }
-          }
-        ],
+        "effects": [],
         "text": "[Equip]"
       }
     ]
@@ -5585,19 +5536,7 @@
           "type": "EQUIP"
         },
         "condition": null,
-        "effects": [
-          {
-            "type": "ATTACH_TO_UNIT",
-            "target": {
-              "targetType": "FRIENDLY_UNIT",
-              "location": "ANY",
-              "count": 1,
-              "upTo": false,
-              "scope": null,
-              "filters": []
-            }
-          }
-        ],
+        "effects": [],
         "text": "[Equip]"
       }
     ]
@@ -5887,9 +5826,8 @@
         "condition": null,
         "effects": [
           {
-            "type": "OPTIONAL_ADDITIONAL_COST",
-            "costDescription": "discard 1",
-            "description": "As you play me, you may discard 1 as an additional cost"
+            "type": "MANUAL",
+            "description": "PLAYER: As you play me, you may discard 1 as an additional cost"
           }
         ],
         "text": "As you play me, you may discard 1 as an additional cost"
@@ -6100,19 +6038,7 @@
           "type": "EQUIP"
         },
         "condition": null,
-        "effects": [
-          {
-            "type": "ATTACH_TO_UNIT",
-            "target": {
-              "targetType": "FRIENDLY_UNIT",
-              "location": "ANY",
-              "count": 1,
-              "upTo": false,
-              "scope": null,
-              "filters": []
-            }
-          }
-        ],
+        "effects": [],
         "text": "[Equip]"
       }
     ]
@@ -7696,12 +7622,8 @@
         "condition": null,
         "effects": [
           {
-            "type": "ADDITIONAL_PLAY_COST",
-            "additionalCost": {
-              "kind": "CUSTOM",
-              "description": ""
-            },
-            "description": "as an additional cost to play me."
+            "type": "MANUAL",
+            "description": "PLAYER: as an additional cost to play me."
           }
         ],
         "text": "as an additional cost to play me."
@@ -7775,19 +7697,7 @@
           "type": "EQUIP"
         },
         "condition": null,
-        "effects": [
-          {
-            "type": "ATTACH_TO_UNIT",
-            "target": {
-              "targetType": "FRIENDLY_UNIT",
-              "location": "ANY",
-              "count": 1,
-              "upTo": false,
-              "scope": null,
-              "filters": []
-            }
-          }
-        ],
+        "effects": [],
         "text": "[Equip]"
       }
     ]
@@ -8026,9 +7936,8 @@
         "condition": null,
         "effects": [
           {
-            "type": "OPTIONAL_ADDITIONAL_COST",
-            "costDescription": "kill any number of friendly units",
-            "description": "As you play me, you may kill any number of friendly units as an additional cost"
+            "type": "MANUAL",
+            "description": "PLAYER: As you play me, you may kill any number of friendly units as an additional cost"
           }
         ],
         "text": "As you play me, you may kill any number of friendly units as an additional cost"
@@ -8598,12 +8507,8 @@
         "condition": null,
         "effects": [
           {
-            "type": "ADDITIONAL_PLAY_COST",
-            "additionalCost": {
-              "kind": "CUSTOM",
-              "description": ""
-            },
-            "description": "as an additional cost to play me."
+            "type": "MANUAL",
+            "description": "PLAYER: as an additional cost to play me."
           }
         ],
         "text": "as an additional cost to play me."
@@ -8828,11 +8733,8 @@
         "condition": null,
         "effects": [
           {
-            "type": "ADDITIONAL_PLAY_COST",
-            "additionalCost": {
-              "kind": "KILL_FRIENDLY_UNIT"
-            },
-            "description": "As an additional cost to play me, kill a friendly unit."
+            "type": "MANUAL",
+            "description": "PLAYER: As an additional cost to play me, kill a friendly unit."
           }
         ],
         "text": "As an additional cost to play me, kill a friendly unit."
@@ -8872,19 +8774,7 @@
           "type": "EQUIP"
         },
         "condition": null,
-        "effects": [
-          {
-            "type": "ATTACH_TO_UNIT",
-            "target": {
-              "targetType": "FRIENDLY_UNIT",
-              "location": "ANY",
-              "count": 1,
-              "upTo": false,
-              "scope": null,
-              "filters": []
-            }
-          }
-        ],
+        "effects": [],
         "text": "[Equip]"
       }
     ]
@@ -9969,8 +9859,16 @@
         "condition": null,
         "effects": [
           {
-            "type": "ADD_RESOURCE",
-            "description": "[Reaction] — [Add] . Use only to play spells. (Abilities that add resources can't be reacted to.)"
+            "type": "READY_RUNE",
+            "target": {
+              "targetType": "FRIENDLY_RUNE",
+              "location": "RUNE_POOL",
+              "count": 1,
+              "upTo": false,
+              "scope": null,
+              "filters": []
+            },
+            "count": 1
           }
         ],
         "text": "[Reaction] — [Add] . Use only to play spells. (Abilities that add resources can't be reacted to.)"
@@ -10043,8 +9941,16 @@
         "condition": null,
         "effects": [
           {
-            "type": "ADD_RESOURCE",
-            "description": "[Reaction] — [Add] . Use only to play spells. (Abilities that add resources can't be reacted to.)"
+            "type": "READY_RUNE",
+            "target": {
+              "targetType": "FRIENDLY_RUNE",
+              "location": "RUNE_POOL",
+              "count": 1,
+              "upTo": false,
+              "scope": null,
+              "filters": []
+            },
+            "count": 1
           }
         ],
         "text": "[Reaction] — [Add] . Use only to play spells. (Abilities that add resources can't be reacted to.)"
@@ -10117,8 +10023,16 @@
         "condition": null,
         "effects": [
           {
-            "type": "ADD_RESOURCE",
-            "description": "[Reaction] — [Add] . Use only to play spells. (Abilities that add resources can't be reacted to.)"
+            "type": "READY_RUNE",
+            "target": {
+              "targetType": "FRIENDLY_RUNE",
+              "location": "RUNE_POOL",
+              "count": 1,
+              "upTo": false,
+              "scope": null,
+              "filters": []
+            },
+            "count": 1
           }
         ],
         "text": "[Reaction] — [Add] . Use only to play spells. (Abilities that add resources can't be reacted to.)"
@@ -10158,9 +10072,8 @@
         "condition": null,
         "effects": [
           {
-            "type": "PLAY_RESTRICTION_OVERRIDE",
-            "restriction": "MAY_PLAY_TO_OCCUPIED_ENEMY_BF",
-            "description": "May be played to an occupied enemy battlefield."
+            "type": "MANUAL",
+            "description": "PLAYER: May be played to an occupied enemy battlefield."
           }
         ],
         "text": "May play to an occupied enemy battlefield."
@@ -10274,9 +10187,8 @@
         "condition": null,
         "effects": [
           {
-            "type": "PLAY_RESTRICTION_OVERRIDE",
-            "restriction": "MAY_PLAY_TO_OCCUPIED_ENEMY_BF",
-            "description": "May be played to an occupied enemy battlefield."
+            "type": "MANUAL",
+            "description": "PLAYER: May be played to an occupied enemy battlefield."
           }
         ],
         "text": "May play to an occupied enemy battlefield."
@@ -10367,8 +10279,16 @@
             "count": 1
           },
           {
-            "type": "ADD_RESOURCE",
-            "description": "Deal 3 to an enemy unit. When it dies this turn, play a Gold gear token exhausted. (It has &quot;[Reaction][>] Kill this, : [Add] .&quot;)"
+            "type": "READY_RUNE",
+            "target": {
+              "targetType": "FRIENDLY_RUNE",
+              "location": "RUNE_POOL",
+              "count": 1,
+              "upTo": false,
+              "scope": null,
+              "filters": []
+            },
+            "count": 1
           }
         ],
         "text": "Deal 3 to an enemy unit. When it dies this turn, play a Gold gear token exhausted. (It has &quot;[Reaction][>] Kill this, : [Add] .&quot;)"
@@ -11450,19 +11370,7 @@
           "type": "EQUIP"
         },
         "condition": null,
-        "effects": [
-          {
-            "type": "ATTACH_TO_UNIT",
-            "target": {
-              "targetType": "FRIENDLY_UNIT",
-              "location": "ANY",
-              "count": 1,
-              "upTo": false,
-              "scope": null,
-              "filters": []
-            }
-          }
-        ],
+        "effects": [],
         "text": "[Equip]"
       }
     ]
@@ -11500,19 +11408,7 @@
           "type": "EQUIP"
         },
         "condition": null,
-        "effects": [
-          {
-            "type": "ATTACH_TO_UNIT",
-            "target": {
-              "targetType": "FRIENDLY_UNIT",
-              "location": "ANY",
-              "count": 1,
-              "upTo": false,
-              "scope": null,
-              "filters": []
-            }
-          }
-        ],
+        "effects": [],
         "text": "[Equip]"
       }
     ]
@@ -11550,19 +11446,7 @@
           "type": "EQUIP"
         },
         "condition": null,
-        "effects": [
-          {
-            "type": "ATTACH_TO_UNIT",
-            "target": {
-              "targetType": "FRIENDLY_UNIT",
-              "location": "ANY",
-              "count": 1,
-              "upTo": false,
-              "scope": null,
-              "filters": []
-            }
-          }
-        ],
+        "effects": [],
         "text": "[Equip]"
       }
     ]
@@ -11804,9 +11688,8 @@
         },
         "effects": [
           {
-            "type": "COST_MODIFIER",
-            "modifier": "REDUCE",
-            "description": "Costs less to play from anywhere other than hand."
+            "type": "MANUAL",
+            "description": "PLAYER: Costs less to play from anywhere other than hand."
           }
         ],
         "text": "Cost reduction from non-hand zones."
@@ -12431,23 +12314,8 @@
         "condition": null,
         "effects": [
           {
-            "type": "OPTIONAL_SELF_SACRIFICE",
-            "target": {
-              "targetType": "FRIENDLY_UNIT",
-              "location": "HERE",
-              "count": 1,
-              "upTo": false,
-              "scope": null,
-              "filters": []
-            },
-            "thenEffects": [
-              {
-                "type": "DRAW",
-                "count": 1,
-                "player": "CONTROLLER"
-              }
-            ],
-            "description": "You may kill a unit you control here to draw 1."
+            "type": "MANUAL",
+            "description": "PLAYER: You may kill a unit you control here to draw 1."
           }
         ],
         "text": "You may kill a unit you control here to draw 1."
@@ -12691,19 +12559,7 @@
           "type": "EQUIP"
         },
         "condition": null,
-        "effects": [
-          {
-            "type": "ATTACH_TO_UNIT",
-            "target": {
-              "targetType": "FRIENDLY_UNIT",
-              "location": "ANY",
-              "count": 1,
-              "upTo": false,
-              "scope": null,
-              "filters": []
-            }
-          }
-        ],
+        "effects": [],
         "text": "[Equip]"
       }
     ]
@@ -13521,8 +13377,16 @@
         "condition": null,
         "effects": [
           {
-            "type": "ADD_RESOURCE",
-            "description": "[Reaction] — [Add] ."
+            "type": "READY_RUNE",
+            "target": {
+              "targetType": "FRIENDLY_RUNE",
+              "location": "RUNE_POOL",
+              "count": 1,
+              "upTo": false,
+              "scope": null,
+              "filters": []
+            },
+            "count": 1
           }
         ],
         "text": "[Reaction] — [Add] ."
@@ -13707,19 +13571,7 @@
           "type": "EQUIP"
         },
         "condition": null,
-        "effects": [
-          {
-            "type": "ATTACH_TO_UNIT",
-            "target": {
-              "targetType": "FRIENDLY_UNIT",
-              "location": "ANY",
-              "count": 1,
-              "upTo": false,
-              "scope": null,
-              "filters": []
-            }
-          }
-        ],
+        "effects": [],
         "text": "[Equip]"
       }
     ]
@@ -13757,19 +13609,7 @@
           "type": "EQUIP"
         },
         "condition": null,
-        "effects": [
-          {
-            "type": "ATTACH_TO_UNIT",
-            "target": {
-              "targetType": "FRIENDLY_UNIT",
-              "location": "ANY",
-              "count": 1,
-              "upTo": false,
-              "scope": null,
-              "filters": []
-            }
-          }
-        ],
+        "effects": [],
         "text": "[Equip]"
       }
     ]
@@ -15379,8 +15219,16 @@
         "condition": null,
         "effects": [
           {
-            "type": "ADD_RESOURCE",
-            "description": "[Reaction] — [Add] . Use only to play gear or use gear abilities. (Abilities that add resources can't be reacted to.)"
+            "type": "READY_RUNE",
+            "target": {
+              "targetType": "FRIENDLY_RUNE",
+              "location": "RUNE_POOL",
+              "count": 1,
+              "upTo": false,
+              "scope": null,
+              "filters": []
+            },
+            "count": 1
           }
         ],
         "text": "[Reaction] — [Add] . Use only to play gear or use gear abilities. (Abilities that add resources can't be reacted to.)"
@@ -15453,8 +15301,16 @@
         "condition": null,
         "effects": [
           {
-            "type": "ADD_RESOURCE",
-            "description": "[Reaction] — [Add] . Use only to play gear or use gear abilities. (Abilities that add resources can't be reacted to.)"
+            "type": "READY_RUNE",
+            "target": {
+              "targetType": "FRIENDLY_RUNE",
+              "location": "RUNE_POOL",
+              "count": 1,
+              "upTo": false,
+              "scope": null,
+              "filters": []
+            },
+            "count": 1
           }
         ],
         "text": "[Reaction] — [Add] . Use only to play gear or use gear abilities. (Abilities that add resources can't be reacted to.)"
@@ -15994,9 +15850,8 @@
         },
         "effects": [
           {
-            "type": "COST_MODIFIER",
-            "description": "friendly legends have &quot;: Attach an Equipment you control to a unit you control.&quot;",
-            "modifier": "REDUCE_FIRST_GEAR"
+            "type": "MANUAL",
+            "description": "PLAYER: friendly legends have &quot;: Attach an Equipment you control to a unit you control.&quot;"
           }
         ],
         "text": "friendly legends have &quot;: Attach an Equipment you control to a unit you control.&quot;"
@@ -16170,19 +16025,7 @@
           "type": "EQUIP"
         },
         "condition": null,
-        "effects": [
-          {
-            "type": "ATTACH_TO_UNIT",
-            "target": {
-              "targetType": "FRIENDLY_UNIT",
-              "location": "ANY",
-              "count": 1,
-              "upTo": false,
-              "scope": null,
-              "filters": []
-            }
-          }
-        ],
+        "effects": [],
         "text": "[Equip]"
       }
     ]
@@ -16249,9 +16092,8 @@
         },
         "effects": [
           {
-            "type": "COST_MODIFIER",
-            "description": "when you play a spell, if you spent  or more, [Predict]. (Look at the top card of your Main Deck. You may recycle it.)",
-            "modifier": "REDUCE_FIRST_GEAR"
+            "type": "MANUAL",
+            "description": "PLAYER: when you play a spell, if you spent  or more, [Predict]. (Look at the top card of your Main Deck. You may recycle it.)"
           }
         ],
         "text": "when you play a spell, if you spent  or more, [Predict]. (Look at the top card of your Main Deck. You may recycle it.)"
@@ -16768,12 +16610,8 @@
         "condition": null,
         "effects": [
           {
-            "type": "ADDITIONAL_PLAY_COST",
-            "additionalCost": {
-              "kind": "CUSTOM",
-              "description": ""
-            },
-            "description": "as an additional cost to play me."
+            "type": "MANUAL",
+            "description": "PLAYER: as an additional cost to play me."
           }
         ],
         "text": "as an additional cost to play me."
@@ -17879,8 +17717,16 @@
         "condition": null,
         "effects": [
           {
-            "type": "ADD_RESOURCE",
-            "description": "[Reaction] — [Add] ."
+            "type": "READY_RUNE",
+            "target": {
+              "targetType": "FRIENDLY_RUNE",
+              "location": "RUNE_POOL",
+              "count": 1,
+              "upTo": false,
+              "scope": null,
+              "filters": []
+            },
+            "count": 1
           }
         ],
         "text": "[Reaction] — [Add] ."
@@ -17952,8 +17798,16 @@
         "condition": null,
         "effects": [
           {
-            "type": "ADD_RESOURCE",
-            "description": "[Add] ."
+            "type": "READY_RUNE",
+            "target": {
+              "targetType": "FRIENDLY_RUNE",
+              "location": "RUNE_POOL",
+              "count": 1,
+              "upTo": false,
+              "scope": null,
+              "filters": []
+            },
+            "count": 1
           }
         ],
         "text": "[Add] ."
@@ -18186,9 +18040,8 @@
         "condition": null,
         "effects": [
           {
-            "type": "ATTACH_EQUIPMENT",
-            "source": "DETACHED",
-            "description": "Attach a detached Equipment you control to a unit you control."
+            "type": "MANUAL",
+            "description": "PLAYER: Attach a detached Equipment you control to a unit you control."
           }
         ],
         "text": "Attach a detached Equipment you control to a unit you control."
@@ -18231,9 +18084,8 @@
         "condition": null,
         "effects": [
           {
-            "type": "ATTACH_EQUIPMENT",
-            "source": "DETACHED",
-            "description": "Attach a detached Equipment you control to a unit you control."
+            "type": "MANUAL",
+            "description": "PLAYER: Attach a detached Equipment you control to a unit you control."
           }
         ],
         "text": "Attach a detached Equipment you control to a unit you control."
@@ -18466,19 +18318,7 @@
           "type": "EQUIP"
         },
         "condition": null,
-        "effects": [
-          {
-            "type": "ATTACH_TO_UNIT",
-            "target": {
-              "targetType": "FRIENDLY_UNIT",
-              "location": "ANY",
-              "count": 1,
-              "upTo": false,
-              "scope": null,
-              "filters": []
-            }
-          }
-        ],
+        "effects": [],
         "text": "[Equip]"
       }
     ]
@@ -19189,8 +19029,16 @@
         "condition": null,
         "effects": [
           {
-            "type": "ADD_RESOURCE",
-            "description": "[Reaction], [Legion] — [Add] . (Abilities that add resources can't be reacted to. Get the effect if you've played a card this turn.)"
+            "type": "READY_RUNE",
+            "target": {
+              "targetType": "FRIENDLY_RUNE",
+              "location": "RUNE_POOL",
+              "count": 1,
+              "upTo": false,
+              "scope": null,
+              "filters": []
+            },
+            "count": 1
           }
         ],
         "text": "[Reaction], [Legion] — [Add] . (Abilities that add resources can't be reacted to. Get the effect if you've played a card this turn.)"
@@ -19267,8 +19115,16 @@
         "condition": null,
         "effects": [
           {
-            "type": "ADD_RESOURCE",
-            "description": "[Reaction], [Legion] — [Add] . (Abilities that add resources can't be reacted to. Get the effect if you've played a card this turn.)"
+            "type": "READY_RUNE",
+            "target": {
+              "targetType": "FRIENDLY_RUNE",
+              "location": "RUNE_POOL",
+              "count": 1,
+              "upTo": false,
+              "scope": null,
+              "filters": []
+            },
+            "count": 1
           }
         ],
         "text": "[Reaction], [Legion] — [Add] . (Abilities that add resources can't be reacted to. Get the effect if you've played a card this turn.)"
@@ -19345,8 +19201,16 @@
         "condition": null,
         "effects": [
           {
-            "type": "ADD_RESOURCE",
-            "description": "[Reaction], [Legion] — [Add] . (Abilities that add resources can't be reacted to. Get the effect if you've played a card this turn.)"
+            "type": "READY_RUNE",
+            "target": {
+              "targetType": "FRIENDLY_RUNE",
+              "location": "RUNE_POOL",
+              "count": 1,
+              "upTo": false,
+              "scope": null,
+              "filters": []
+            },
+            "count": 1
           }
         ],
         "text": "[Reaction], [Legion] — [Add] . (Abilities that add resources can't be reacted to. Get the effect if you've played a card this turn.)"
@@ -20044,14 +19908,8 @@
         "condition": null,
         "effects": [
           {
-            "type": "PLAY_FROM_HAND",
-            "cardFilter": "UNIT",
-            "destination": "CONTROLLED_BATTLEFIELD",
-            "costReduction": {
-              "energy": 2
-            },
-            "optional": true,
-            "description": "You may play a unit from hand to a battlefield you control, reducing its cost by 2 energy."
+            "type": "MANUAL",
+            "description": "PLAYER: You may play a unit from hand to a battlefield you control, reducing its cost by 2 energy."
           }
         ],
         "text": "Play a unit from hand to a controlled battlefield, reducing its cost."
@@ -20091,19 +19949,7 @@
           "type": "EQUIP"
         },
         "condition": null,
-        "effects": [
-          {
-            "type": "ATTACH_TO_UNIT",
-            "target": {
-              "targetType": "FRIENDLY_UNIT",
-              "location": "ANY",
-              "count": 1,
-              "upTo": false,
-              "scope": null,
-              "filters": []
-            }
-          }
-        ],
+        "effects": [],
         "text": "[Equip]"
       }
     ]
@@ -20173,8 +20019,16 @@
         "condition": null,
         "effects": [
           {
-            "type": "ADD_RESOURCE",
-            "description": "[Reaction] — Pay any amount of energy to [Add] that much Energy."
+            "type": "READY_RUNE",
+            "target": {
+              "targetType": "FRIENDLY_RUNE",
+              "location": "RUNE_POOL",
+              "count": 1,
+              "upTo": false,
+              "scope": null,
+              "filters": []
+            },
+            "count": 1
           }
         ],
         "text": "[Reaction] — Pay any amount of energy to [Add] that much Energy."
@@ -20215,19 +20069,7 @@
           "type": "EQUIP"
         },
         "condition": null,
-        "effects": [
-          {
-            "type": "ATTACH_TO_UNIT",
-            "target": {
-              "targetType": "FRIENDLY_UNIT",
-              "location": "ANY",
-              "count": 1,
-              "upTo": false,
-              "scope": null,
-              "filters": []
-            }
-          }
-        ],
+        "effects": [],
         "text": "[Equip]"
       }
     ]
@@ -20611,19 +20453,7 @@
           "type": "EQUIP"
         },
         "condition": null,
-        "effects": [
-          {
-            "type": "ATTACH_TO_UNIT",
-            "target": {
-              "targetType": "FRIENDLY_UNIT",
-              "location": "ANY",
-              "count": 1,
-              "upTo": false,
-              "scope": null,
-              "filters": []
-            }
-          }
-        ],
+        "effects": [],
         "text": "[Equip]"
       }
     ]
@@ -21468,9 +21298,8 @@
         "condition": null,
         "effects": [
           {
-            "type": "COST_MODIFIER",
-            "modifier": "REDUCE_SPELLS_TARGETING_SELF",
-            "description": "Spells that choose me cost less."
+            "type": "MANUAL",
+            "description": "PLAYER: Spells that choose me cost less."
           }
         ],
         "text": "Spells targeting me cost less."
@@ -21510,9 +21339,8 @@
         "condition": null,
         "effects": [
           {
-            "type": "COST_MODIFIER",
-            "modifier": "REDUCE_SPELLS_TARGETING_SELF",
-            "description": "Spells that choose me cost less."
+            "type": "MANUAL",
+            "description": "PLAYER: Spells that choose me cost less."
           }
         ],
         "text": "Spells targeting me cost less."
@@ -22084,12 +21912,8 @@
         "condition": null,
         "effects": [
           {
-            "type": "COST_REDUCTION",
-            "reductionSource": {
-              "kind": "CUSTOM",
-              "description": "of your [Mighty] units"
-            },
-            "description": "I cost 1 less for each of your [Mighty] units."
+            "type": "MANUAL",
+            "description": "PLAYER: I cost 1 less for each of your [Mighty] units."
           }
         ],
         "text": "I cost 1 less for each of your [Mighty] units."
@@ -22801,8 +22625,16 @@
         "condition": null,
         "effects": [
           {
-            "type": "ADD_RESOURCE",
-            "description": "[Add] ."
+            "type": "READY_RUNE",
+            "target": {
+              "targetType": "FRIENDLY_RUNE",
+              "location": "RUNE_POOL",
+              "count": 1,
+              "upTo": false,
+              "scope": null,
+              "filters": []
+            },
+            "count": 1
           }
         ],
         "text": "[Add] ."
@@ -22890,8 +22722,16 @@
         "condition": null,
         "effects": [
           {
-            "type": "ADD_RESOURCE",
-            "description": "[Add] ."
+            "type": "READY_RUNE",
+            "target": {
+              "targetType": "FRIENDLY_RUNE",
+              "location": "RUNE_POOL",
+              "count": 1,
+              "upTo": false,
+              "scope": null,
+              "filters": []
+            },
+            "count": 1
           }
         ],
         "text": "[Add] ."
@@ -25006,9 +24846,8 @@
         "condition": null,
         "effects": [
           {
-            "type": "OPTIONAL_ADDITIONAL_COST",
-            "costDescription": "spend any number of buffs",
-            "description": "As you play me, you may spend any number of buffs as an additional cost"
+            "type": "MANUAL",
+            "description": "PLAYER: As you play me, you may spend any number of buffs as an additional cost"
           }
         ],
         "text": "As you play me, you may spend any number of buffs as an additional cost"
@@ -25142,19 +24981,7 @@
           "recycleCount": 2
         },
         "condition": null,
-        "effects": [
-          {
-            "type": "ATTACH_TO_UNIT",
-            "target": {
-              "targetType": "FRIENDLY_UNIT",
-              "location": "ANY",
-              "count": 1,
-              "upTo": false,
-              "scope": null,
-              "filters": []
-            }
-          }
-        ],
+        "effects": [],
         "text": "[Equip]"
       }
     ]
@@ -25912,11 +25739,8 @@
         "condition": null,
         "effects": [
           {
-            "type": "ADDITIONAL_PLAY_COST",
-            "additionalCost": {
-              "kind": "RETURN_FRIENDLY_GEAR_TO_HAND"
-            },
-            "description": "As an additional cost to play me, return a friendly gear to its owner's hand."
+            "type": "MANUAL",
+            "description": "PLAYER: As an additional cost to play me, return a friendly gear to its owner's hand."
           }
         ],
         "text": "As an additional cost to play me, return a friendly gear to its owner's hand."
@@ -26637,19 +26461,7 @@
           "type": "EQUIP"
         },
         "condition": null,
-        "effects": [
-          {
-            "type": "ATTACH_TO_UNIT",
-            "target": {
-              "targetType": "FRIENDLY_UNIT",
-              "location": "ANY",
-              "count": 1,
-              "upTo": false,
-              "scope": null,
-              "filters": []
-            }
-          }
-        ],
+        "effects": [],
         "text": "[Equip]"
       }
     ]
@@ -27291,8 +27103,16 @@
         "condition": null,
         "effects": [
           {
-            "type": "ADD_RESOURCE",
-            "description": "[Reaction] — [Add] . Use only to play spells."
+            "type": "READY_RUNE",
+            "target": {
+              "targetType": "FRIENDLY_RUNE",
+              "location": "RUNE_POOL",
+              "count": 1,
+              "upTo": false,
+              "scope": null,
+              "filters": []
+            },
+            "count": 1
           }
         ],
         "text": "[Reaction] — [Add] . Use only to play spells."
@@ -27692,8 +27512,16 @@
         "condition": null,
         "effects": [
           {
-            "type": "ADD_RESOURCE",
-            "description": "[Add] ."
+            "type": "READY_RUNE",
+            "target": {
+              "targetType": "FRIENDLY_RUNE",
+              "location": "RUNE_POOL",
+              "count": 1,
+              "upTo": false,
+              "scope": null,
+              "filters": []
+            },
+            "count": 1
           }
         ],
         "text": "[Add] ."
@@ -27735,9 +27563,8 @@
         },
         "effects": [
           {
-            "type": "COST_MODIFIER",
-            "description": "friendly [Repeat] costs cost 1 less.",
-            "modifier": "REDUCE_FIRST_GEAR"
+            "type": "MANUAL",
+            "description": "PLAYER: friendly [Repeat] costs cost 1 less."
           }
         ],
         "text": "friendly [Repeat] costs cost 1 less."
@@ -29101,9 +28928,8 @@
         "condition": null,
         "effects": [
           {
-            "type": "PLAY_RESTRICTION_OVERRIDE",
-            "restriction": "MAY_PLAY_TO_OPEN_BATTLEFIELD",
-            "description": "May be played to an open battlefield."
+            "type": "MANUAL",
+            "description": "PLAYER: May be played to an open battlefield."
           }
         ],
         "text": "May play to an open battlefield."
@@ -29172,9 +28998,8 @@
         "condition": null,
         "effects": [
           {
-            "type": "PLAY_RESTRICTION_OVERRIDE",
-            "restriction": "MAY_PLAY_TO_OPEN_BATTLEFIELD",
-            "description": "May be played to an open battlefield."
+            "type": "MANUAL",
+            "description": "PLAYER: May be played to an open battlefield."
           }
         ],
         "text": "May play to an open battlefield."
@@ -30316,12 +30141,8 @@
         "condition": null,
         "effects": [
           {
-            "type": "COST_REDUCTION",
-            "reductionSource": {
-              "kind": "CUSTOM",
-              "description": "point you scored from holding this turn"
-            },
-            "description": "I cost 1 less for each point you scored from holding this turn."
+            "type": "MANUAL",
+            "description": "PLAYER: I cost 1 less for each point you scored from holding this turn."
           }
         ],
         "text": "I cost 1 less for each point you scored from holding this turn."
@@ -30951,11 +30772,8 @@
         },
         "effects": [
           {
-            "type": "COST_REDUCTION",
-            "reductionSource": {
-              "kind": "LEGION"
-            },
-            "description": "Costs less when Legion is active."
+            "type": "MANUAL",
+            "description": "PLAYER: Costs less when Legion is active."
           }
         ],
         "text": "Legion cost reduction."
@@ -31274,9 +31092,8 @@
         },
         "effects": [
           {
-            "type": "COST_MODIFIER",
-            "description": "the first friendly non-token gear played each turn costs 1 less.",
-            "modifier": "REDUCE_FIRST_GEAR"
+            "type": "MANUAL",
+            "description": "PLAYER: the first friendly non-token gear played each turn costs 1 less."
           }
         ],
         "text": "the first friendly non-token gear played each turn costs 1 less."
@@ -31681,9 +31498,8 @@
         "condition": null,
         "effects": [
           {
-            "type": "OPTIONAL_SELF_SACRIFICE",
-            "reward": "move an attacking unit to its base.",
-            "description": "you may kill me to move an attacking unit to its base."
+            "type": "MANUAL",
+            "description": "PLAYER: you may kill me to move an attacking unit to its base."
           }
         ],
         "text": "you may kill me to move an attacking unit to its base."
@@ -32907,9 +32723,8 @@
             "condition": null
           },
           {
-            "type": "OPTIONAL_PAY_TO_SCORE",
-            "amount": 1,
-            "description": "you may pay 1 to score 1 point."
+            "type": "MANUAL",
+            "description": "PLAYER: you may pay 1 to score 1 point."
           }
         ],
         "text": "you may pay 1 to score 1 point."
@@ -32929,9 +32744,8 @@
             "condition": null
           },
           {
-            "type": "OPTIONAL_PAY_TO_SCORE",
-            "amount": 1,
-            "description": "you may pay 1 to score 1 point."
+            "type": "MANUAL",
+            "description": "PLAYER: you may pay 1 to score 1 point."
           }
         ],
         "text": "you may pay 1 to score 1 point."
@@ -33784,12 +33598,8 @@
         "condition": null,
         "effects": [
           {
-            "type": "ADDITIONAL_PLAY_COST",
-            "additionalCost": {
-              "kind": "CUSTOM",
-              "description": ""
-            },
-            "description": "as an additional cost to play me."
+            "type": "MANUAL",
+            "description": "PLAYER: as an additional cost to play me."
           }
         ],
         "text": "as an additional cost to play me."
@@ -33908,12 +33718,8 @@
         "condition": null,
         "effects": [
           {
-            "type": "ADDITIONAL_PLAY_COST",
-            "additionalCost": {
-              "kind": "CUSTOM",
-              "description": ""
-            },
-            "description": "as an additional cost to play me."
+            "type": "MANUAL",
+            "description": "PLAYER: as an additional cost to play me."
           }
         ],
         "text": "as an additional cost to play me."
@@ -34191,19 +33997,7 @@
           "type": "EQUIP"
         },
         "condition": null,
-        "effects": [
-          {
-            "type": "ATTACH_TO_UNIT",
-            "target": {
-              "targetType": "FRIENDLY_UNIT",
-              "location": "ANY",
-              "count": 1,
-              "upTo": false,
-              "scope": null,
-              "filters": []
-            }
-          }
-        ],
+        "effects": [],
         "text": "[Equip]"
       }
     ]
@@ -35053,19 +34847,7 @@
           "type": "EQUIP"
         },
         "condition": null,
-        "effects": [
-          {
-            "type": "ATTACH_TO_UNIT",
-            "target": {
-              "targetType": "FRIENDLY_UNIT",
-              "location": "ANY",
-              "count": 1,
-              "upTo": false,
-              "scope": null,
-              "filters": []
-            }
-          }
-        ],
+        "effects": [],
         "text": "[Equip]"
       }
     ]
@@ -35439,8 +35221,8 @@
             "description": "Move a friendly unit. You may attach an Equipment with the same controller to it. This turn, that unit has &quot;When I conquer, you may move me to my base.&quot;"
           },
           {
-            "type": "ATTACH_EQUIPMENT",
-            "description": "Move a friendly unit. You may attach an Equipment with the same controller to it. This turn, that unit has &quot;When I conquer, you may move me to my base.&quot;"
+            "type": "MANUAL",
+            "description": "PLAYER: Move a friendly unit. You may attach an Equipment with the same controller to it. This turn, that unit has &quot;When I conquer, you may move me to my base.&quot;"
           }
         ],
         "text": "[Action] (Play on your turn or in showdowns.)\nMove a friendly unit. You may attach an Equipment with the same controller to it. This turn, that unit has &quot;When I conquer, you may move me to my base.&quot;"
@@ -35744,16 +35526,8 @@
         "condition": null,
         "effects": [
           {
-            "type": "PLAY_FROM_HAND",
-            "cardFilter": "EQUIPMENT",
-            "ignoreCost": true,
-            "maxEnergyCost": "SELF_MIGHT",
-            "optional": true,
-            "thenEffect": {
-              "type": "ATTACH_EQUIPMENT",
-              "target": "SELF"
-            },
-            "description": "You may play an Equipment (cost ≤ my Might), ignoring its cost, and attach it to me."
+            "type": "MANUAL",
+            "description": "PLAYER: You may play an Equipment (cost ≤ my Might), ignoring its cost, and attach it to me."
           }
         ],
         "text": "Play an Equipment (cost ≤ my Might), ignoring its cost, and attach to me."
@@ -36535,11 +36309,8 @@
         "condition": null,
         "effects": [
           {
-            "type": "COST_REDUCTION",
-            "reductionSource": {
-              "kind": "CARDS_IN_TRASH"
-            },
-            "description": "I cost 1 less for each card in your trash."
+            "type": "MANUAL",
+            "description": "PLAYER: I cost 1 less for each card in your trash."
           }
         ],
         "text": "I cost 1 less for each card in your trash."
@@ -36718,11 +36489,8 @@
         "condition": null,
         "effects": [
           {
-            "type": "PLAY_FROM_HAND",
-            "cardFilter": "UNIT",
-            "destination": "BASE",
-            "ignoreCost": "ENERGY_ONLY",
-            "description": "Play a unit from your hand to your base, ignoring its Energy cost. You must still pay its Power cost."
+            "type": "MANUAL",
+            "description": "PLAYER: Play a unit from your hand to your base, ignoring its Energy cost. You must still pay its Power cost."
           }
         ],
         "text": "Play a unit from your hand to your base, ignoring its Energy cost."
@@ -36753,11 +36521,8 @@
         "condition": null,
         "effects": [
           {
-            "type": "PLAY_FROM_HAND",
-            "cardFilter": "UNIT",
-            "destination": "BASE",
-            "ignoreCost": "ENERGY_ONLY",
-            "description": "Play a unit from your hand to your base, ignoring its Energy cost. You must still pay its Power cost."
+            "type": "MANUAL",
+            "description": "PLAYER: Play a unit from your hand to your base, ignoring its Energy cost. You must still pay its Power cost."
           }
         ],
         "text": "Play a unit from your hand to your base, ignoring its Energy cost."
@@ -36819,11 +36584,8 @@
         "condition": null,
         "effects": [
           {
-            "type": "PLAY_FROM_HAND",
-            "cardFilter": "UNIT",
-            "destination": "BASE",
-            "ignoreCost": "ENERGY_ONLY",
-            "description": "Play a unit from your hand to your base, ignoring its Energy cost. You must still pay its Power cost."
+            "type": "MANUAL",
+            "description": "PLAYER: Play a unit from your hand to your base, ignoring its Energy cost. You must still pay its Power cost."
           }
         ],
         "text": "Play a unit from your hand to your base, ignoring its Energy cost."
@@ -36854,11 +36616,8 @@
         "condition": null,
         "effects": [
           {
-            "type": "PLAY_FROM_HAND",
-            "cardFilter": "UNIT",
-            "destination": "BASE",
-            "ignoreCost": "ENERGY_ONLY",
-            "description": "Play a unit from your hand to your base, ignoring its Energy cost. You must still pay its Power cost."
+            "type": "MANUAL",
+            "description": "PLAYER: Play a unit from your hand to your base, ignoring its Energy cost. You must still pay its Power cost."
           }
         ],
         "text": "Play a unit from your hand to your base, ignoring its Energy cost."
@@ -37656,19 +37415,7 @@
           "type": "EQUIP"
         },
         "condition": null,
-        "effects": [
-          {
-            "type": "ATTACH_TO_UNIT",
-            "target": {
-              "targetType": "FRIENDLY_UNIT",
-              "location": "ANY",
-              "count": 1,
-              "upTo": false,
-              "scope": null,
-              "filters": []
-            }
-          }
-        ],
+        "effects": [],
         "text": "[Equip]"
       }
     ]
@@ -37856,9 +37603,8 @@
         "condition": null,
         "effects": [
           {
-            "type": "PLAY_RESTRICTION_OVERRIDE",
-            "restriction": "MAY_PLAY_TO_OPEN_BATTLEFIELD",
-            "description": "May be played to an open battlefield."
+            "type": "MANUAL",
+            "description": "PLAYER: May be played to an open battlefield."
           }
         ],
         "text": "May play to an open battlefield."
@@ -38021,11 +37767,16 @@
         "condition": null,
         "effects": [
           {
-            "type": "ADD_RESOURCE",
-            "resource": "ENERGY",
-            "amount": 1,
-            "restriction": "SHOWDOWN_ONLY",
-            "description": "Add energy. Spend this Energy only during showdowns."
+            "type": "READY_RUNE",
+            "target": {
+              "targetType": "FRIENDLY_RUNE",
+              "location": "RUNE_POOL",
+              "count": 1,
+              "upTo": false,
+              "scope": null,
+              "filters": []
+            },
+            "count": 1
           }
         ],
         "text": "Add energy. Spend this Energy only during showdowns."
@@ -38098,11 +37849,16 @@
         "condition": null,
         "effects": [
           {
-            "type": "ADD_RESOURCE",
-            "resource": "ENERGY",
-            "amount": 1,
-            "restriction": "SHOWDOWN_ONLY",
-            "description": "Add energy. Spend this Energy only during showdowns."
+            "type": "READY_RUNE",
+            "target": {
+              "targetType": "FRIENDLY_RUNE",
+              "location": "RUNE_POOL",
+              "count": 1,
+              "upTo": false,
+              "scope": null,
+              "filters": []
+            },
+            "count": 1
           }
         ],
         "text": "Add energy. Spend this Energy only during showdowns."
@@ -38175,11 +37931,16 @@
         "condition": null,
         "effects": [
           {
-            "type": "ADD_RESOURCE",
-            "resource": "ENERGY",
-            "amount": 1,
-            "restriction": "SHOWDOWN_ONLY",
-            "description": "Add energy. Spend this Energy only during showdowns."
+            "type": "READY_RUNE",
+            "target": {
+              "targetType": "FRIENDLY_RUNE",
+              "location": "RUNE_POOL",
+              "count": 1,
+              "upTo": false,
+              "scope": null,
+              "filters": []
+            },
+            "count": 1
           }
         ],
         "text": "Add energy. Spend this Energy only during showdowns."
@@ -38426,12 +38187,8 @@
         "condition": null,
         "effects": [
           {
-            "type": "ADDITIONAL_PLAY_COST",
-            "additionalCost": {
-              "kind": "CUSTOM",
-              "description": ""
-            },
-            "description": "as an additional cost to play me."
+            "type": "MANUAL",
+            "description": "PLAYER: as an additional cost to play me."
           }
         ],
         "text": "as an additional cost to play me."
@@ -38503,8 +38260,16 @@
         "condition": null,
         "effects": [
           {
-            "type": "ADD_RESOURCE",
-            "description": "[Reaction] — [Add] ."
+            "type": "READY_RUNE",
+            "target": {
+              "targetType": "FRIENDLY_RUNE",
+              "location": "RUNE_POOL",
+              "count": 1,
+              "upTo": false,
+              "scope": null,
+              "filters": []
+            },
+            "count": 1
           }
         ],
         "text": "[Reaction] — [Add] ."
@@ -38576,8 +38341,16 @@
         "condition": null,
         "effects": [
           {
-            "type": "ADD_RESOURCE",
-            "description": "[Reaction] — [Add] ."
+            "type": "READY_RUNE",
+            "target": {
+              "targetType": "FRIENDLY_RUNE",
+              "location": "RUNE_POOL",
+              "count": 1,
+              "upTo": false,
+              "scope": null,
+              "filters": []
+            },
+            "count": 1
           }
         ],
         "text": "[Reaction] — [Add] ."
@@ -38649,8 +38422,16 @@
         "condition": null,
         "effects": [
           {
-            "type": "ADD_RESOURCE",
-            "description": "[Reaction] — [Add] ."
+            "type": "READY_RUNE",
+            "target": {
+              "targetType": "FRIENDLY_RUNE",
+              "location": "RUNE_POOL",
+              "count": 1,
+              "upTo": false,
+              "scope": null,
+              "filters": []
+            },
+            "count": 1
           }
         ],
         "text": "[Reaction] — [Add] ."
@@ -38722,8 +38503,16 @@
         "condition": null,
         "effects": [
           {
-            "type": "ADD_RESOURCE",
-            "description": "[Reaction] — [Add] ."
+            "type": "READY_RUNE",
+            "target": {
+              "targetType": "FRIENDLY_RUNE",
+              "location": "RUNE_POOL",
+              "count": 1,
+              "upTo": false,
+              "scope": null,
+              "filters": []
+            },
+            "count": 1
           }
         ],
         "text": "[Reaction] — [Add] ."
@@ -38795,8 +38584,16 @@
         "condition": null,
         "effects": [
           {
-            "type": "ADD_RESOURCE",
-            "description": "[Reaction] — [Add] ."
+            "type": "READY_RUNE",
+            "target": {
+              "targetType": "FRIENDLY_RUNE",
+              "location": "RUNE_POOL",
+              "count": 1,
+              "upTo": false,
+              "scope": null,
+              "filters": []
+            },
+            "count": 1
           }
         ],
         "text": "[Reaction] — [Add] ."
@@ -38868,8 +38665,16 @@
         "condition": null,
         "effects": [
           {
-            "type": "ADD_RESOURCE",
-            "description": "[Reaction] — [Add] ."
+            "type": "READY_RUNE",
+            "target": {
+              "targetType": "FRIENDLY_RUNE",
+              "location": "RUNE_POOL",
+              "count": 1,
+              "upTo": false,
+              "scope": null,
+              "filters": []
+            },
+            "count": 1
           }
         ],
         "text": "[Reaction] — [Add] ."
@@ -38941,8 +38746,16 @@
         "condition": null,
         "effects": [
           {
-            "type": "ADD_RESOURCE",
-            "description": "[Reaction] — [Add] ."
+            "type": "READY_RUNE",
+            "target": {
+              "targetType": "FRIENDLY_RUNE",
+              "location": "RUNE_POOL",
+              "count": 1,
+              "upTo": false,
+              "scope": null,
+              "filters": []
+            },
+            "count": 1
           }
         ],
         "text": "[Reaction] — [Add] ."
@@ -39014,8 +38827,16 @@
         "condition": null,
         "effects": [
           {
-            "type": "ADD_RESOURCE",
-            "description": "[Reaction] — [Add] ."
+            "type": "READY_RUNE",
+            "target": {
+              "targetType": "FRIENDLY_RUNE",
+              "location": "RUNE_POOL",
+              "count": 1,
+              "upTo": false,
+              "scope": null,
+              "filters": []
+            },
+            "count": 1
           }
         ],
         "text": "[Reaction] — [Add] ."
@@ -39087,8 +38908,16 @@
         "condition": null,
         "effects": [
           {
-            "type": "ADD_RESOURCE",
-            "description": "[Reaction] — [Add] ."
+            "type": "READY_RUNE",
+            "target": {
+              "targetType": "FRIENDLY_RUNE",
+              "location": "RUNE_POOL",
+              "count": 1,
+              "upTo": false,
+              "scope": null,
+              "filters": []
+            },
+            "count": 1
           }
         ],
         "text": "[Reaction] — [Add] ."
@@ -39160,8 +38989,16 @@
         "condition": null,
         "effects": [
           {
-            "type": "ADD_RESOURCE",
-            "description": "[Reaction] — [Add] ."
+            "type": "READY_RUNE",
+            "target": {
+              "targetType": "FRIENDLY_RUNE",
+              "location": "RUNE_POOL",
+              "count": 1,
+              "upTo": false,
+              "scope": null,
+              "filters": []
+            },
+            "count": 1
           }
         ],
         "text": "[Reaction] — [Add] ."
@@ -39233,8 +39070,16 @@
         "condition": null,
         "effects": [
           {
-            "type": "ADD_RESOURCE",
-            "description": "[Reaction] — [Add] ."
+            "type": "READY_RUNE",
+            "target": {
+              "targetType": "FRIENDLY_RUNE",
+              "location": "RUNE_POOL",
+              "count": 1,
+              "upTo": false,
+              "scope": null,
+              "filters": []
+            },
+            "count": 1
           }
         ],
         "text": "[Reaction] — [Add] ."
@@ -39306,8 +39151,16 @@
         "condition": null,
         "effects": [
           {
-            "type": "ADD_RESOURCE",
-            "description": "[Reaction] — [Add] ."
+            "type": "READY_RUNE",
+            "target": {
+              "targetType": "FRIENDLY_RUNE",
+              "location": "RUNE_POOL",
+              "count": 1,
+              "upTo": false,
+              "scope": null,
+              "filters": []
+            },
+            "count": 1
           }
         ],
         "text": "[Reaction] — [Add] ."
@@ -39494,19 +39347,7 @@
           "type": "EQUIP"
         },
         "condition": null,
-        "effects": [
-          {
-            "type": "ATTACH_TO_UNIT",
-            "target": {
-              "targetType": "FRIENDLY_UNIT",
-              "location": "ANY",
-              "count": 1,
-              "upTo": false,
-              "scope": null,
-              "filters": []
-            }
-          }
-        ],
+        "effects": [],
         "text": "[Equip]"
       }
     ]
@@ -40553,19 +40394,7 @@
           "type": "EQUIP"
         },
         "condition": null,
-        "effects": [
-          {
-            "type": "ATTACH_TO_UNIT",
-            "target": {
-              "targetType": "FRIENDLY_UNIT",
-              "location": "ANY",
-              "count": 1,
-              "upTo": false,
-              "scope": null,
-              "filters": []
-            }
-          }
-        ],
+        "effects": [],
         "text": "[Equip]"
       }
     ]
@@ -41383,19 +41212,7 @@
           "type": "EQUIP"
         },
         "condition": null,
-        "effects": [
-          {
-            "type": "ATTACH_TO_UNIT",
-            "target": {
-              "targetType": "FRIENDLY_UNIT",
-              "location": "ANY",
-              "count": 1,
-              "upTo": false,
-              "scope": null,
-              "filters": []
-            }
-          }
-        ],
+        "effects": [],
         "text": "[Equip]"
       }
     ]
@@ -41564,9 +41381,8 @@
         "condition": null,
         "effects": [
           {
-            "type": "PLAY_RESTRICTION_OVERRIDE",
-            "restriction": "MAY_PLAY_TO_OPEN_BATTLEFIELD",
-            "description": "May be played to an open battlefield."
+            "type": "MANUAL",
+            "description": "PLAYER: May be played to an open battlefield."
           }
         ],
         "text": "May play to an open battlefield."
@@ -42136,19 +41952,7 @@
           "type": "EQUIP"
         },
         "condition": null,
-        "effects": [
-          {
-            "type": "ATTACH_TO_UNIT",
-            "target": {
-              "targetType": "FRIENDLY_UNIT",
-              "location": "ANY",
-              "count": 1,
-              "upTo": false,
-              "scope": null,
-              "filters": []
-            }
-          }
-        ],
+        "effects": [],
         "text": "[Equip]"
       }
     ]
@@ -42330,19 +42134,7 @@
           "type": "EQUIP"
         },
         "condition": null,
-        "effects": [
-          {
-            "type": "ATTACH_TO_UNIT",
-            "target": {
-              "targetType": "FRIENDLY_UNIT",
-              "location": "ANY",
-              "count": 1,
-              "upTo": false,
-              "scope": null,
-              "filters": []
-            }
-          }
-        ],
+        "effects": [],
         "text": "[Equip]"
       }
     ]
@@ -42985,12 +42777,8 @@
         "condition": null,
         "effects": [
           {
-            "type": "ADDITIONAL_PLAY_COST",
-            "additionalCost": {
-              "kind": "CUSTOM",
-              "description": "kill a Bird, Cat, Dog, or Poro you control"
-            },
-            "description": "As an additional cost to play me, kill a Bird, Cat, Dog, or Poro you control."
+            "type": "MANUAL",
+            "description": "PLAYER: As an additional cost to play me, kill a Bird, Cat, Dog, or Poro you control."
           }
         ],
         "text": "As an additional cost to play me, kill a Bird, Cat, Dog, or Poro you control."
@@ -43426,19 +43214,7 @@
           "type": "EQUIP"
         },
         "condition": null,
-        "effects": [
-          {
-            "type": "ATTACH_TO_UNIT",
-            "target": {
-              "targetType": "FRIENDLY_UNIT",
-              "location": "ANY",
-              "count": 1,
-              "upTo": false,
-              "scope": null,
-              "filters": []
-            }
-          }
-        ],
+        "effects": [],
         "text": "[Equip]"
       }
     ]
@@ -43603,8 +43379,8 @@
         "condition": null,
         "effects": [
           {
-            "type": "DETACH_EQUIPMENT",
-            "description": "Choose an equipped friendly unit. It deals damage equal to its Might to an enemy unit. Then detach an Equipment from it."
+            "type": "MANUAL",
+            "description": "PLAYER: Choose an equipped friendly unit. It deals damage equal to its Might to an enemy unit. Then detach an Equipment from it."
           },
           {
             "type": "DAMAGE",
@@ -44122,19 +43898,7 @@
           "type": "EQUIP"
         },
         "condition": null,
-        "effects": [
-          {
-            "type": "ATTACH_TO_UNIT",
-            "target": {
-              "targetType": "FRIENDLY_UNIT",
-              "location": "ANY",
-              "count": 1,
-              "upTo": false,
-              "scope": null,
-              "filters": []
-            }
-          }
-        ],
+        "effects": [],
         "text": "[Equip]"
       }
     ]
@@ -44198,9 +43962,8 @@
         "condition": null,
         "effects": [
           {
-            "type": "COST_MODIFIER",
-            "modifier": "REDUCE_HIDE_COST",
-            "description": "You may pay 1 to hide a card with [Hidden] instead of ."
+            "type": "MANUAL",
+            "description": "PLAYER: You may pay 1 to hide a card with [Hidden] instead of ."
           }
         ],
         "text": "You may pay 1 to hide a card with [Hidden] instead of ."
@@ -44266,9 +44029,8 @@
         "condition": null,
         "effects": [
           {
-            "type": "COST_MODIFIER",
-            "modifier": "REDUCE_HIDE_COST",
-            "description": "You may pay 1 to hide a card with [Hidden] instead of ."
+            "type": "MANUAL",
+            "description": "PLAYER: You may pay 1 to hide a card with [Hidden] instead of ."
           }
         ],
         "text": "You may pay 1 to hide a card with [Hidden] instead of ."
@@ -44334,9 +44096,8 @@
         "condition": null,
         "effects": [
           {
-            "type": "COST_MODIFIER",
-            "modifier": "REDUCE_HIDE_COST",
-            "description": "You may pay 1 to hide a card with [Hidden] instead of ."
+            "type": "MANUAL",
+            "description": "PLAYER: You may pay 1 to hide a card with [Hidden] instead of ."
           }
         ],
         "text": "You may pay 1 to hide a card with [Hidden] instead of ."
@@ -46054,19 +45815,7 @@
           "type": "EQUIP"
         },
         "condition": null,
-        "effects": [
-          {
-            "type": "ATTACH_TO_UNIT",
-            "target": {
-              "targetType": "FRIENDLY_UNIT",
-              "location": "ANY",
-              "count": 1,
-              "upTo": false,
-              "scope": null,
-              "filters": []
-            }
-          }
-        ],
+        "effects": [],
         "text": "[Equip]"
       },
       {
@@ -47134,19 +46883,7 @@
           "type": "EQUIP"
         },
         "condition": null,
-        "effects": [
-          {
-            "type": "ATTACH_TO_UNIT",
-            "target": {
-              "targetType": "FRIENDLY_UNIT",
-              "location": "ANY",
-              "count": 1,
-              "upTo": false,
-              "scope": null,
-              "filters": []
-            }
-          }
-        ],
+        "effects": [],
         "text": "[Equip]"
       }
     ]
@@ -48560,10 +48297,8 @@
         "condition": null,
         "effects": [
           {
-            "type": "COST_MODIFIER",
-            "modifier": "INCREASE_NON_TOKEN_UNIT_COST",
-            "duration": "THIS_TURN",
-            "description": "your non-token units cost  more to play this turn."
+            "type": "MANUAL",
+            "description": "PLAYER: your non-token units cost  more to play this turn."
           }
         ],
         "text": "your non-token units cost  more to play this turn."
@@ -48577,10 +48312,8 @@
         "condition": null,
         "effects": [
           {
-            "type": "COST_MODIFIER",
-            "modifier": "INCREASE_NON_TOKEN_UNIT_COST",
-            "duration": "THIS_TURN",
-            "description": "your non-token units cost  more to play this turn."
+            "type": "MANUAL",
+            "description": "PLAYER: your non-token units cost  more to play this turn."
           }
         ],
         "text": "your non-token units cost  more to play this turn."
@@ -49958,9 +49691,8 @@
         },
         "effects": [
           {
-            "type": "COST_MODIFIER",
-            "modifier": "REDUCE",
-            "description": "Costs less to play from anywhere other than hand."
+            "type": "MANUAL",
+            "description": "PLAYER: Costs less to play from anywhere other than hand."
           }
         ],
         "text": "Cost reduction from non-hand zones."
@@ -50997,19 +50729,7 @@
           "type": "EQUIP"
         },
         "condition": null,
-        "effects": [
-          {
-            "type": "ATTACH_TO_UNIT",
-            "target": {
-              "targetType": "FRIENDLY_UNIT",
-              "location": "ANY",
-              "count": 1,
-              "upTo": false,
-              "scope": null,
-              "filters": []
-            }
-          }
-        ],
+        "effects": [],
         "text": "[Equip]"
       }
     ]
@@ -51716,19 +51436,7 @@
           "type": "EQUIP"
         },
         "condition": null,
-        "effects": [
-          {
-            "type": "ATTACH_TO_UNIT",
-            "target": {
-              "targetType": "FRIENDLY_UNIT",
-              "location": "ANY",
-              "count": 1,
-              "upTo": false,
-              "scope": null,
-              "filters": []
-            }
-          }
-        ],
+        "effects": [],
         "text": "[Equip]"
       }
     ]
@@ -53024,12 +52732,8 @@
         "condition": null,
         "effects": [
           {
-            "type": "ADDITIONAL_PLAY_COST",
-            "additionalCost": {
-              "kind": "CUSTOM",
-              "description": ""
-            },
-            "description": "as an additional cost to play me."
+            "type": "MANUAL",
+            "description": "PLAYER: as an additional cost to play me."
           }
         ],
         "text": "as an additional cost to play me."

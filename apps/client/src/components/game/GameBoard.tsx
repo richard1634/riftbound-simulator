@@ -126,8 +126,20 @@ export function GameBoard() {
     onComplete: (assignments: Record<string, number>) => void;
   } | null>(null);
 
+  // Hand disruption overlay — opponent reveals hand, player picks a card
+  const [handDisruption, setHandDisruption] = React.useState<{
+    sourcePlayerId: string;
+    targetPlayerId: string;
+    count: number;
+    selected: string[];
+    mode: 'DISCARD' | 'RECYCLE';
+  } | null>(null);
+
+  // Save-ally registrations — cards that can prevent friendly units from dying
+  const saveAllyRef = React.useRef<{ playerId: string; sourceCardId: string; mode: 'SACRIFICE' | 'KEEP'; description: string }[]>([]);
+
   // Board flags: temporary state flags set by card effects (e.g., "opponents can't play cards this turn")
-  const boardFlagsRef = React.useRef<Record<string, { playerId: string; duration: string; setOnTurn: number }>>({});
+  const boardFlagsRef = React.useRef<Record<string, { playerId: string; duration: string; setOnTurn: number; amount?: number }>>({});
   // Extra turn: if set, this player gets an extra turn after the current one
   const extraTurnRef = React.useRef<string | null>(null);
   // Turn counter for tracking board flag durations
@@ -250,6 +262,55 @@ export function GameBoard() {
     if (result.pendingExtraTurn) {
       extraTurnRef.current = result.pendingExtraTurn.playerId;
       gameLog(`${result.pendingExtraTurn.playerId} will take an extra turn!`);
+    }
+
+    // HAND_DISRUPTION: open opponent hand viewer overlay
+    if (result.pendingHandDisruption) {
+      const hd = result.pendingHandDisruption;
+      setHandDisruption({
+        sourcePlayerId: hd.sourcePlayerId,
+        targetPlayerId: hd.targetPlayerId,
+        count: hd.count,
+        selected: [],
+        mode: hd.mode,
+      });
+      gameLog(`Hand disruption: ${playerName(hd.targetPlayerId)} reveals hand`);
+    }
+
+    // SAVE_ALLY: register a save-ally effect
+    if (result.pendingSaveAlly) {
+      const sa = result.pendingSaveAlly;
+      saveAllyRef.current = [...saveAllyRef.current, sa];
+      gameLog(`Save ally registered: ${cardName(sa.sourceCardId)} — ${sa.description}`);
+    }
+
+    // BANISH_AND_REPLAY: fire ETB for replayed units
+    if (result.pendingBanishReplay) {
+      const br = result.pendingBanishReplay;
+      for (const replayedId of br.replayedCardIds) {
+        const replayedCard = useGameStore.getState().boardState?.cards[replayedId];
+        if (!replayedCard) continue;
+        const replayedDef = useGameStore.getState().cardDefs.get(replayedCard.definitionId);
+        if (!replayedDef) continue;
+        const cardDefs = useGameStore.getState().cardDefs;
+        // Fire innate keywords
+        if (hasStructuredAbilities(cardDefs, replayedDef.id, 'ALWAYS')) {
+          const kwResult = resolveCardEffects({
+            boardState: useGameStore.getState().boardState!, cardDefs,
+            sourceCardId: replayedId, sourceOwnerId: replayedCard.ownerId, triggerKind: 'ALWAYS',
+          });
+          for (const a of kwResult.actions) dispatchBoardAction(a);
+        }
+        // Fire ETB
+        if (hasStructuredAbilities(cardDefs, replayedDef.id, 'ETB')) {
+          const etbResult = resolveCardEffects({
+            boardState: useGameStore.getState().boardState!, cardDefs,
+            sourceCardId: replayedId, sourceOwnerId: replayedCard.ownerId, triggerKind: 'ETB',
+          });
+          handleEffectResult(etbResult, replayedCard.ownerId, replayedId, `ETB (Replay): ${replayedDef.name}`);
+        }
+        gameLog(`${replayedDef.name} re-enters play — ETB triggers fire`);
+      }
     }
 
     // Targeting (but NOT if discard is handling it)
@@ -535,18 +596,66 @@ export function GameBoard() {
         setTimeout(() => {
           const postState = useGameStore.getState().boardState;
           if (!postState) return;
-          const cleanupActions = postCombatCleanup(postState, sd.battlefieldId, sd.attackingPlayerId, cardDefs);
+          let cleanupActions = postCombatCleanup(postState, sd.battlefieldId, sd.attackingPlayerId, cardDefs);
+
+          // Board flag: ALL_DAMAGE_KILLS — any damaged unit on the battlefield dies
+          if (boardFlagsRef.current['ALL_DAMAGE_KILLS']) {
+            const sdBf = postState.battlefields.find(b => b.id === sd.battlefieldId);
+            if (sdBf) {
+              const alreadyDying = new Set(cleanupActions
+                .filter(a => (a as any).type === 'MOVE_CARD' && (a as any).toZone?.zone === Zone.GRAVEYARD)
+                .map(a => (a as any).cardInstanceId));
+              for (const uid of sdBf.units) {
+                if (alreadyDying.has(uid)) continue;
+                const uc = postState.cards[uid];
+                if (uc && uc.damage > 0) {
+                  cleanupActions.push({
+                    type: 'MOVE_CARD', playerId: uc.ownerId, cardInstanceId: uid,
+                    toZone: { playerId: uc.ownerId, zone: Zone.GRAVEYARD },
+                  } as any);
+                  gameLog(`  ALL_DAMAGE_KILLS: ${cardName(uid)} dies from any damage`);
+                }
+              }
+            }
+          }
 
           // Identify dying units before dispatching cleanup
           const dyingUnits: { id: string; ownerId: string }[] = [];
+          const savedUnits = new Set<string>();
           const dyingOwners = new Set<string>();
           for (const a of cleanupActions) {
             if ((a as any).type === 'MOVE_CARD' && (a as any).toZone?.zone === Zone.GRAVEYARD) {
               const uid = (a as any).cardInstanceId;
               const uc = postState.cards[uid];
               if (uc) {
-                dyingUnits.push({ id: uid, ownerId: uc.ownerId });
-                dyingOwners.add(uc.ownerId);
+                // Check SAVE_ALLY before counting as dying
+                const saveIdx = saveAllyRef.current.findIndex(sa => sa.playerId === uc.ownerId && sa.sourceCardId !== uid);
+                if (saveIdx >= 0) {
+                  const sa = saveAllyRef.current[saveIdx]!;
+                  // Save: heal + exhaust + recall to base
+                  dispatchBoardAction({ type: 'SET_DAMAGE', playerId: uc.ownerId, cardInstanceId: uid, damage: 0 });
+                  dispatchBoardAction({ type: 'TAP_CARD', playerId: uc.ownerId, cardInstanceId: uid });
+                  dispatchBoardAction({
+                    type: 'MOVE_CARD', playerId: uc.ownerId, cardInstanceId: uid,
+                    toZone: { playerId: uc.ownerId, zone: Zone.FIELD },
+                  });
+                  gameLog(`    Save ally: ${cardName(sa.sourceCardId)} saves ${cardName(uid)}!`);
+                  if (sa.mode === 'SACRIFICE') {
+                    const saveSource = postState.cards[sa.sourceCardId];
+                    if (saveSource) {
+                      dispatchBoardAction({
+                        type: 'MOVE_CARD', playerId: saveSource.ownerId, cardInstanceId: sa.sourceCardId,
+                        toZone: { playerId: saveSource.ownerId, zone: Zone.GRAVEYARD },
+                      });
+                      gameLog(`    ${cardName(sa.sourceCardId)} sacrificed`);
+                    }
+                  }
+                  saveAllyRef.current = saveAllyRef.current.filter((_, i) => i !== saveIdx);
+                  savedUnits.add(uid);
+                } else {
+                  dyingUnits.push({ id: uid, ownerId: uc.ownerId });
+                  dyingOwners.add(uc.ownerId);
+                }
               }
             }
           }
@@ -565,12 +674,18 @@ export function GameBoard() {
 
           for (const a of cleanupActions) {
             if ((a as any).type === 'MOVE_CARD' && (a as any).toZone?.zone === Zone.GRAVEYARD) {
-              gameLog(`    💀 ${cardName((a as any).cardInstanceId)} dies`);
+              const uid = (a as any).cardInstanceId;
+              if (savedUnits.has(uid)) continue; // Already saved — skip the graveyard move
+              gameLog(`    💀 ${cardName(uid)} dies`);
             } else if ((a as any).type === 'SET_BATTLEFIELD_CONTROL') {
               gameLog(`    🏴 ${playerName((a as any).controlledBy)} conquers ${(a as any).battlefieldId}!`);
               conquestHappened = true;
             } else if ((a as any).type === 'SET_SCORE') {
               gameLog(`    ⭐ ${playerName((a as any).targetPlayerId)} scores! (${(a as any).score} points)`);
+            }
+            // Skip dispatching graveyard moves for saved units
+            if ((a as any).type === 'MOVE_CARD' && (a as any).toZone?.zone === Zone.GRAVEYARD && savedUnits.has((a as any).cardInstanceId)) {
+              continue;
             }
             dispatchBoardAction(a as any);
           }
@@ -1011,7 +1126,13 @@ export function GameBoard() {
             if (costMatch) spellLegionDiscount = Math.max(1, costMatch[1]?.length ?? 1);
           }
         }
-        const spellEffectiveEnergy = Math.max(0, spellDef.energyCost - spellLegionDiscount);
+        // Board flag discount: NEXT_SPELL_COSTS_LESS
+        let boardFlagDiscount = 0;
+        const nextSpellCostFlag = boardFlagsRef.current['NEXT_SPELL_COSTS_LESS'];
+        if (nextSpellCostFlag && nextSpellCostFlag.playerId === card.ownerId) {
+          boardFlagDiscount = 1;
+        }
+        const spellEffectiveEnergy = Math.max(0, spellDef.energyCost - spellLegionDiscount - boardFlagDiscount);
 
         const totalRuneCost = Math.max(spellEffectiveEnergy, spellDef.powerCost ?? 0);
         if (readyRunes.length < totalRuneCost) {
@@ -1064,6 +1185,17 @@ export function GameBoard() {
           dispatchBoardAction({ type: 'TAP_CARD', playerId: card.ownerId, cardInstanceId: updatedRunes[i]! });
         }
       }
+
+      // Consume one-shot spell board flags
+      {
+        const costFlag = boardFlagsRef.current['NEXT_SPELL_COSTS_LESS'];
+        if (costFlag && costFlag.playerId === card.ownerId) {
+          delete boardFlagsRef.current['NEXT_SPELL_COSTS_LESS'];
+          gameLog(`Board flag consumed: next spell costs less`);
+        }
+      }
+      // NEXT_SPELL_BONUS_DAMAGE: will be consumed when the spell resolves
+      // NEXT_SPELL_REPEAT: will be consumed when the spell resolves
 
       // Move spell from hand to graveyard (it lives in chain visually until resolved)
       dispatchBoardAction({
@@ -1177,9 +1309,13 @@ export function GameBoard() {
     // Enforced mode rules
     if (gameMode === 'enforced') {
       // Units from hand must go to field first (not directly to battlefield)
+      // Exception: cards with "You may play me to an open/occupied battlefield"
       if (isFromHand && target.battlefieldId && def?.cardType === 'UNIT') {
-        alert('Units must be played to your base first, then moved to a battlefield on a later action.');
-        return;
+        const canPlayDirect = def.text && /you may play me to an? (open|occupied)/i.test(def.text);
+        if (!canPlayDirect) {
+          alert('Units must be played to your base first, then moved to a battlefield on a later action.');
+          return;
+        }
       }
     }
 
@@ -1385,8 +1521,19 @@ export function GameBoard() {
       && (card?.zone === Zone.FIELD || card?.zone === Zone.BASE)
       && (target.zone === Zone.FIELD || target.zone === Zone.BASE);
     if ((isToPlayArea || target.battlefieldId || target.zone === Zone.FIELD) && !stayingInBase) {
+      // Board flag: NEXT_UNIT_ENTERS_READY — skip exhaustion for the next unit played
+      let unitEntersReady = false;
+      if (isFromHand && def?.cardType === 'UNIT') {
+        const enterReadyFlag = boardFlagsRef.current['NEXT_UNIT_ENTERS_READY'];
+        if (enterReadyFlag && enterReadyFlag.playerId === cardOwnerId) {
+          unitEntersReady = true;
+          delete boardFlagsRef.current['NEXT_UNIT_ENTERS_READY'];
+          gameLog(`Board flag consumed: next unit enters ready — ${def.name} enters untapped!`);
+        }
+      }
+
       // Gear enters play untapped (ready) — skip exhaustion
-      if (def?.cardType !== 'GEAR') {
+      if (def?.cardType !== 'GEAR' && !unitEntersReady) {
         dispatchBoardAction({
           type: 'TAP_CARD', playerId: cardOwnerId, cardInstanceId: cardId,
         });
@@ -1644,10 +1791,33 @@ export function GameBoard() {
       });
       handleEffectResult(castResult, topEntry.ownerId, topEntry.cardId, `  CAST: ${spellDef?.name ?? '?'}`);
 
+      // Board flag: NEXT_SPELL_BONUS_DAMAGE — deal 1 extra damage from this spell
+      const bonusDmgFlag = boardFlagsRef.current['NEXT_SPELL_BONUS_DAMAGE'];
+      if (bonusDmgFlag && bonusDmgFlag.playerId === topEntry.ownerId) {
+        // If the spell dealt damage to targets, deal 1 bonus damage to each target
+        for (const tid of topEntry.targets) {
+          const tCard = useGameStore.getState().boardState?.cards[tid];
+          if (tCard && tCard.zone === Zone.FIELD) {
+            dispatchBoardAction({ type: 'SET_DAMAGE', playerId: topEntry.ownerId, cardInstanceId: tid, damage: tCard.damage + 1 });
+            gameLog(`  Bonus damage: +1 to ${cardName(tid)}`);
+          }
+        }
+        delete boardFlagsRef.current['NEXT_SPELL_BONUS_DAMAGE'];
+        gameLog(`Board flag consumed: next spell bonus damage`);
+      }
+
       // Track if we need repeat prompt (show repeat AFTER peek closes)
       let showRepeat = false;
       if (spellDef?.text && /\[Repeat\]/i.test(spellDef.text)) {
         showRepeat = true;
+      }
+
+      // Board flag: NEXT_SPELL_REPEAT — give this spell [Repeat] even if it doesn't have it
+      const repeatFlag = boardFlagsRef.current['NEXT_SPELL_REPEAT'];
+      if (repeatFlag && repeatFlag.playerId === topEntry.ownerId && !showRepeat) {
+        showRepeat = true;
+        delete boardFlagsRef.current['NEXT_SPELL_REPEAT'];
+        gameLog(`Board flag consumed: next spell has [Repeat]`);
       }
 
       if (showRepeat && spellDef) {
@@ -1716,6 +1886,9 @@ export function GameBoard() {
       const finalState = useGameStore.getState().boardState;
       if (!finalState) return;
 
+      // Board flag: ALL_DAMAGE_KILLS — any damaged unit dies
+      const allDamageKills = !!boardFlagsRef.current['ALL_DAMAGE_KILLS'];
+
       const dyingOwners = new Set<string>();
       for (const [id, card] of Object.entries(finalState.cards)) {
         const def = getCardDef(card.definitionId);
@@ -1723,16 +1896,49 @@ export function GameBoard() {
         if (def.might === null) continue;
 
         const effectiveMight = (def.might ?? 0) + card.mightModifier + card.gearMightBonus;
+        const shouldDie = effectiveMight <= 0 || card.damage >= effectiveMight
+          || (allDamageKills && card.damage > 0);
 
-        if (effectiveMight <= 0 || card.damage >= effectiveMight) {
+        if (shouldDie) {
           if (card.zone === Zone.FIELD || card.zone === Zone.BASE) {
-            fireTrigger('ON_DEATH', id, card.ownerId);
-            dyingOwners.add(card.ownerId);
-            gameLog(`💀 ${cardName(id)} dies (${card.damage} damage, ${effectiveMight} effective might)`);
-            dispatchBoardAction({
-              type: 'MOVE_CARD', playerId: card.ownerId, cardInstanceId: id,
-              toZone: { playerId: card.ownerId, zone: Zone.GRAVEYARD },
-            });
+            // Check SAVE_ALLY: can a friendly card prevent this death?
+            let saved = false;
+            const saveIdx = saveAllyRef.current.findIndex(sa => sa.playerId === card.ownerId && sa.sourceCardId !== id);
+            if (saveIdx >= 0) {
+              const sa = saveAllyRef.current[saveIdx]!;
+              // Save the unit: heal damage, recall to base
+              dispatchBoardAction({ type: 'SET_DAMAGE', playerId: card.ownerId, cardInstanceId: id, damage: 0 });
+              dispatchBoardAction({ type: 'TAP_CARD', playerId: card.ownerId, cardInstanceId: id });
+              dispatchBoardAction({
+                type: 'MOVE_CARD', playerId: card.ownerId, cardInstanceId: id,
+                toZone: { playerId: card.ownerId, zone: Zone.FIELD },
+              });
+              gameLog(`Save ally: ${cardName(sa.sourceCardId)} saves ${cardName(id)}!`);
+              // If SACRIFICE mode, kill the save source
+              if (sa.mode === 'SACRIFICE') {
+                const saveSource = finalState.cards[sa.sourceCardId];
+                if (saveSource) {
+                  dispatchBoardAction({
+                    type: 'MOVE_CARD', playerId: saveSource.ownerId, cardInstanceId: sa.sourceCardId,
+                    toZone: { playerId: saveSource.ownerId, zone: Zone.GRAVEYARD },
+                  });
+                  gameLog(`${cardName(sa.sourceCardId)} is sacrificed to save ${cardName(id)}`);
+                }
+              }
+              // Remove the save-ally registration (one-shot)
+              saveAllyRef.current = saveAllyRef.current.filter((_, i) => i !== saveIdx);
+              saved = true;
+            }
+
+            if (!saved) {
+              fireTrigger('ON_DEATH', id, card.ownerId);
+              dyingOwners.add(card.ownerId);
+              gameLog(`💀 ${cardName(id)} dies (${card.damage} damage, ${effectiveMight} effective might${allDamageKills ? ', ALL_DAMAGE_KILLS active' : ''})`);
+              dispatchBoardAction({
+                type: 'MOVE_CARD', playerId: card.ownerId, cardInstanceId: id,
+                toZone: { playerId: card.ownerId, zone: Zone.GRAVEYARD },
+              });
+            }
           }
         }
       }
@@ -1784,6 +1990,13 @@ export function GameBoard() {
     }
     boardFlagsRef.current = newFlags;
     turnCountRef.current = currentTurn + 1;
+
+    // Clear save-ally registrations at end of turn (they are per-card presence, not per-turn, but
+    // cards that left play would have stale entries)
+    saveAllyRef.current = saveAllyRef.current.filter(sa => {
+      const c = useGameStore.getState().boardState?.cards[sa.sourceCardId];
+      return c && (c.zone === Zone.FIELD || c.zone === Zone.BASE);
+    });
 
     // Pass turn — the useEffect watching activePlayerIndex will handle ABCD for next player
     dispatchBoardAction({ type: 'PASS_TURN', playerId: currentPlayer.id });
@@ -2516,6 +2729,59 @@ export function GameBoard() {
                     }}>Yes, Repeat ({rp.energyCost}E{rp.powerCost > 0 ? ` + ${rp.powerCost}P` : ''})</button>
                     <button style={{ ...s.targetCancelBtn, padding: '8px 20px', fontSize: 14 }} onClick={() => setRepeatPrompt(null)}>No</button>
                   </div>
+                </div>
+              </div>
+            );
+          })()}
+
+          {/* Hand disruption overlay — opponent reveals hand, player picks a card */}
+          {handDisruption && (() => {
+            const hd = handDisruption;
+            const targetPlayer = boardState.players.find(p => p.id === hd.targetPlayerId);
+            if (!targetPlayer) return null;
+            const handCards = targetPlayer.hand.map(id => boardState.cards[id]).filter(Boolean);
+            const remaining = hd.count - hd.selected.length;
+            return (
+              <div style={s.runeSelectOverlay}>
+                <div style={s.runeSelectPrompt}>
+                  <div style={s.runeSelectTitle}>
+                    Hand Disruption — {playerName(hd.targetPlayerId)}'s Hand (pick {remaining} to {hd.mode === 'RECYCLE' ? 'recycle' : 'discard'})
+                  </div>
+                  <div style={s.runeSelectCards}>
+                    {handCards.map(c => {
+                      if (!c) return null;
+                      const isSelected = hd.selected.includes(c.instanceId);
+                      return (
+                        <div key={c.instanceId} style={{
+                          ...s.runeSelectCard,
+                          borderColor: isSelected ? '#e94560' : 'transparent',
+                          opacity: isSelected ? 0.4 : 1,
+                        }} onClick={() => {
+                          if (isSelected) return;
+                          // Discard or recycle the selected card
+                          const destZone = hd.mode === 'RECYCLE' ? Zone.DECK : Zone.GRAVEYARD;
+                          dispatchBoardAction({
+                            type: 'MOVE_CARD', playerId: hd.targetPlayerId, cardInstanceId: c.instanceId,
+                            toZone: { playerId: hd.targetPlayerId, zone: destZone },
+                          });
+                          const action = hd.mode === 'RECYCLE' ? 'recycled' : 'discarded';
+                          gameLog(`Hand disruption: ${action} ${cardName(c.instanceId)} from ${playerName(hd.targetPlayerId)}'s hand`);
+                          const newSelected = [...hd.selected, c.instanceId];
+                          if (newSelected.length >= hd.count) {
+                            setHandDisruption(null);
+                          } else {
+                            setHandDisruption({ ...hd, selected: newSelected });
+                          }
+                        }}>
+                          <DraggableCard card={c} small />
+                        </div>
+                      );
+                    })}
+                    {handCards.length === 0 && (
+                      <div style={{ color: '#aaa', padding: 20 }}>Opponent's hand is empty.</div>
+                    )}
+                  </div>
+                  <button style={s.targetCancelBtn} onClick={() => setHandDisruption(null)}>Cancel</button>
                 </div>
               </div>
             );

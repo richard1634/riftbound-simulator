@@ -79,7 +79,11 @@ export interface ResolveEffectResult {
   /** If the effect grants an extra turn. */
   pendingExtraTurn: { playerId: string } | null;
   /** If the effect triggers hand disruption. */
-  pendingHandDisruption: { sourcePlayerId: string; targetPlayerId: string; count: number } | null;
+  pendingHandDisruption: { sourcePlayerId: string; targetPlayerId: string; count: number; mode: 'DISCARD' | 'RECYCLE' } | null;
+  /** If the effect triggers a SAVE_ALLY registration. */
+  pendingSaveAlly: { playerId: string; sourceCardId: string; mode: 'SACRIFICE' | 'KEEP'; description: string } | null;
+  /** If the effect triggers BANISH_AND_REPLAY (re-play ETB). */
+  pendingBanishReplay: { playerId: string; replayedCardIds: string[] } | null;
 }
 
 /**
@@ -114,6 +118,8 @@ export function resolveCardEffects(opts: ResolveEffectOptions): ResolveEffectRes
   let pendingBoardFlag: ResolveEffectResult['pendingBoardFlag'] = null;
   let pendingExtraTurn: ResolveEffectResult['pendingExtraTurn'] = null;
   let pendingHandDisruption: ResolveEffectResult['pendingHandDisruption'] = null;
+  let pendingSaveAlly: ResolveEffectResult['pendingSaveAlly'] = null;
+  let pendingBanishReplay: ResolveEffectResult['pendingBanishReplay'] = null;
 
   for (const ability of abilities) {
     const ctx = createEffectContext(
@@ -191,14 +197,36 @@ export function resolveCardEffects(opts: ResolveEffectOptions): ResolveEffectRes
         const parts = entry.split(':');
         pendingExtraTurn = { playerId: parts[1]! };
         allLog.push(`Extra turn for ${parts[1]}`);
+      } else if (entry.startsWith('REVEAL_TOP:')) {
+        const parts = entry.split(':');
+        pendingPredict = { playerId: parts[1]!, peekCount: parseInt(parts[2]!, 10) };
+        allLog.push(`Reveal top ${parts[2]} — pick 1, recycle rest`);
       } else if (entry.startsWith('HAND_DISRUPTION:')) {
         const parts = entry.split(':');
         pendingHandDisruption = {
           sourcePlayerId: parts[1]!,
           targetPlayerId: parts[2]!,
           count: parseInt(parts[3]!, 10),
+          mode: (parts[4] as 'DISCARD' | 'RECYCLE') ?? 'DISCARD',
         };
         allLog.push(`Hand disruption — opponent reveals hand`);
+      } else if (entry.startsWith('SAVE_ALLY:')) {
+        const parts = entry.split(':');
+        pendingSaveAlly = {
+          playerId: parts[1]!,
+          sourceCardId: parts[2]!,
+          mode: parts[3] as 'SACRIFICE' | 'KEEP',
+          description: parts[4] ?? '',
+        };
+        allLog.push(`Save ally registered — ${parts[4] ?? 'see card text'}`);
+      } else if (entry.startsWith('BANISH_AND_REPLAY:')) {
+        const parts = entry.split(':');
+        const replayedIds = parts[2] ? parts[2].split(',').filter(Boolean) : [];
+        pendingBanishReplay = {
+          playerId: parts[1]!,
+          replayedCardIds: replayedIds,
+        };
+        allLog.push(`Banish and replay ${replayedIds.length} unit(s)`);
       } else {
         allLog.push(entry);
       }
@@ -235,6 +263,8 @@ export function resolveCardEffects(opts: ResolveEffectOptions): ResolveEffectRes
     pendingBoardFlag,
     pendingExtraTurn,
     pendingHandDisruption,
+    pendingSaveAlly,
+    pendingBanishReplay,
   };
 }
 
@@ -279,5 +309,7 @@ function emptyResolveResult(): ResolveEffectResult {
     pendingBoardFlag: null,
     pendingExtraTurn: null,
     pendingHandDisruption: null,
+    pendingSaveAlly: null,
+    pendingBanishReplay: null,
   };
 }
