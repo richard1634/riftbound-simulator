@@ -19,6 +19,20 @@ export type {
   FightEffect, RevealTopEffect, ReadyOrExhaustEffect, ReturnChampionEffect,
   CombatDamageLastEffect, PlayFromZoneEffect, LogOnlyEffect,
   ManualEffect,
+  // Extended action types
+  MoveUnitEffect, EnterReadyEffect, ReturnFromTrashEffect, PlayFromTrashEffect,
+  BanishAndReplayEffect, SwapPositionsEffect, MillEffect,
+  RecycleFromTrashEffect, RecycleSelfEffect, MassDiscardAndDrawEffect,
+  TuckToDeckEffect, DetachEquipmentEffect, SwapMightEffect,
+  EachPlayerChannelEffect, EachPlayerKillsEffect, BanishSelfEffect,
+  ChangeOwnerEffect, ExtraTurnEffect, VariableDamageEffect, HandDisruptionEffect,
+  // Declarative / passive types
+  AttachToUnitEffect, AddResourceEffect, AdditionalPlayCostEffect,
+  CostReductionEffect, PlayRestrictionOverrideEffect, OptionalAdditionalCostEffect,
+  DynamicMightEffect, OptionalPayToScoreEffect, CopyAllAbilitiesEffect,
+  DeathknellExtraTriggerEffect, OptionalSelfSacrificeEffect, BonusDamageZoneEffect,
+  ReplaceBattlefieldEffect, PlayFromHandEffect, OpponentRevealAndBanishEffect,
+  RevealUntilEffect, PlayBanishedUnitsEffect,
 } from './types.js';
 
 export { RIFTBOUND_KEYWORDS, SELF_TARGET, NO_TARGET, singleTarget, aoeTarget, upToTarget } from './types.js';

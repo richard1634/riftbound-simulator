@@ -14,6 +14,12 @@ import type {
   SequenceEffect, ConditionalEffect, RepeatEffect, ChooseEffect,
   FightEffect, RevealTopEffect, ReadyOrExhaustEffect, ReturnChampionEffect,
   CombatDamageLastEffect, PlayFromZoneEffect,
+  MoveUnitEffect, EnterReadyEffect, ReturnFromTrashEffect, PlayFromTrashEffect,
+  BanishAndReplayEffect, SwapPositionsEffect, MillEffect,
+  RecycleFromTrashEffect, RecycleSelfEffect, MassDiscardAndDrawEffect,
+  TuckToDeckEffect, SwapMightEffect, EachPlayerChannelEffect,
+  EachPlayerKillsEffect, BanishSelfEffect, ChangeOwnerEffect, ExtraTurnEffect,
+  VariableDamageEffect, HandDisruptionEffect,
 } from './types.js';
 import type { EffectContext } from './context.js';
 import type { EffectResult } from './result.js';
@@ -91,35 +97,73 @@ export function resolveEffect(effect: StructuredEffect, ctx: EffectContext): Eff
     // Fallback
     case 'MANUAL': return actionsResult([], [`Manual: ${effect.description}`]);
 
-    // ── Extended effect types (log-only or simple resolution) ──
+    // ── Extended effect types (real resolution) ──
     case 'FIGHT': return resolveFight(effect, ctx);
     case 'REVEAL_TOP': return resolveRevealTop(effect, ctx);
     case 'READY_OR_EXHAUST': return resolveReadyOrExhaust(effect, ctx);
     case 'RETURN_CHAMPION': return resolveReturnChampion(effect, ctx);
     case 'COMBAT_DAMAGE_LAST': return resolveCombatDamageLast(effect, ctx);
     case 'PLAY_FROM_ZONE': return resolvePlayFromZone(effect, ctx);
+
+    // ── New action-producing handlers ──
+    case 'MOVE_UNIT': return resolveMoveUnit(effect, ctx);
+    case 'ENTER_READY': return resolveEnterReady(effect, ctx);
+    case 'RETURN_FROM_TRASH': return resolveReturnFromTrash(effect, ctx);
+    case 'PLAY_FROM_TRASH': return resolvePlayFromTrash(effect, ctx);
+    case 'BANISH_AND_REPLAY': return resolveBanishAndReplay(effect, ctx);
+    case 'SWAP_POSITIONS': return resolveSwapPositions(effect, ctx);
+    case 'MILL': return resolveMill(effect, ctx);
+    case 'RECYCLE_FROM_TRASH': return resolveRecycleFromTrash(effect, ctx);
+    case 'RECYCLE_SELF': return resolveRecycleSelf(effect, ctx);
+    case 'MASS_DISCARD_AND_DRAW': return resolveMassDiscardAndDraw(effect, ctx);
+    case 'TUCK_TO_DECK': return resolveTuckToDeck(effect, ctx);
+    case 'SWAP_MIGHT': return resolveSwapMight(effect, ctx);
+    case 'EACH_PLAYER_CHANNEL': return resolveEachPlayerChannel(effect, ctx);
+    case 'EACH_PLAYER_KILLS': return resolveEachPlayerKills(effect, ctx);
+    case 'BANISH_SELF': return resolveBanishSelf(effect, ctx);
+    case 'CHANGE_OWNER': return resolveChangeOwner(effect, ctx);
+    case 'EXTRA_TURN': return resolveExtraTurn(effect, ctx);
+    case 'VARIABLE_DAMAGE': return resolveVariableDamage(effect, ctx);
+    case 'HAND_DISRUPTION': return resolveHandDisruption(effect, ctx);
+    case 'DETACH_EQUIPMENT': return actionsResult([], ['Detach equipment from unit']);
+
+    // ── Log-only (declarative / passive — handled by UI or state) ──
     case 'RE_TRIGGER_CONQUER': return actionsResult([], ['Re-trigger conquer: resolve the conquer effect again']);
     case 'MOVE_UNITS_TO_BF': return actionsResult([], ['Move units to this battlefield']);
     case 'WIN_CONDITION': return actionsResult([], ['Win condition: check if victory condition is met']);
     case 'SAVE_ALLY': return actionsResult([], ['Save ally: prevent an ally from dying']);
-    case 'SET_BOARD_FLAG': return actionsResult([], ['Set board flag: modify board-wide state']);
-    case 'RESTRICTION': return actionsResult([], ['Restriction: limit what actions can be taken']);
-    case 'EXTRA_TURN': return actionsResult([], ['Extra turn: take an additional turn after this one']);
-    case 'BANISH_SELF': return actionsResult([], ['Banish self: remove this card from the game']);
-    case 'CHANGE_OWNER': return actionsResult([], ['Change owner: take control of target']);
+    case 'SET_BOARD_FLAG': return actionsResult([], [`SET_BOARD_FLAG:${ctx.sourceOwnerId}:${(effect as any).flag ?? 'UNKNOWN'}:${(effect as any).duration ?? 'THIS_TURN'}`]);
+    case 'RESTRICTION': return actionsResult([], [`Restriction: ${(effect as any).restriction ?? 'unknown'}`]);
     case 'EXTRA_HIDDEN_SLOT': return actionsResult([], ['Extra hidden slot: gain an additional hidden zone slot']);
-    case 'VARIABLE_DAMAGE': return actionsResult([], ['Variable damage: deal damage based on game state']);
     case 'MASS_CHOOSE_AND_RECYCLE': return actionsResult([], ['Mass choose and recycle: look at cards, keep some, recycle rest']);
-    case 'SCORING_RESTRICTION': return actionsResult([], ['Scoring restriction: modify how scoring works']);
+    case 'SCORING_RESTRICTION': return actionsResult([], [`Scoring restriction: ${(effect as any).description ?? ''}`]);
     case 'CONDITIONAL_SACRIFICE_GEAR': return actionsResult([], ['Conditional sacrifice gear: you may sacrifice a gear for an effect']);
     case 'OPPONENT_CHOOSE_KILL': return actionsResult([], ['Opponent chooses a unit to kill']);
     case 'MARK_FOR_DEATH': return actionsResult([], ['Mark for death: target is killed if condition met']);
-    case 'PLAY_RESTRICTION': return actionsResult([], ['Play restriction: limit what can be played']);
+    case 'PLAY_RESTRICTION': return actionsResult([], [`Play restriction: ${(effect as any).restriction ?? ''}`]);
     case 'MASS_REVEAL_BANISH_PLAY': return actionsResult([], ['Mass reveal, banish, and play: reveal cards and resolve']);
-    case 'HAND_DISRUPTION': return actionsResult([], ['Hand disruption: interfere with opponent hand']);
     case 'MOVE_SELF_WITH': return actionsResult([], ['Move self with: move together with another unit']);
-    case 'COST_MODIFIER_AURA': return actionsResult([], ['Cost modifier aura: reduce costs for certain cards']);
-    case 'VICTORY_SCORE_MODIFIER': return actionsResult([], ['Victory score modifier: change the victory score threshold']);
+    case 'COST_MODIFIER_AURA': return actionsResult([], [`COST_MODIFIER_AURA:${ctx.sourceOwnerId}`]);
+    case 'VICTORY_SCORE_MODIFIER': return actionsResult([], [`Victory score modifier: ${(effect as any).amount ?? 0}`]);
+
+    // ── Declarative / passive types (handled by UI, card text, or game state) ──
+    case 'ATTACH_TO_UNIT': return actionsResult([], ['Attach to unit (handled by UI drag-and-drop)']);
+    case 'ADD_RESOURCE': return actionsResult([], [`Add resource (${(effect as any).description ?? 'rune system'})`]);
+    case 'ADDITIONAL_PLAY_COST': return actionsResult([], [`Additional play cost: ${(effect as any).description ?? ''}`]);
+    case 'COST_REDUCTION': return actionsResult([], [`Cost reduction: ${(effect as any).description ?? ''}`]);
+    case 'PLAY_RESTRICTION_OVERRIDE': return actionsResult([], [`Play restriction override: ${(effect as any).restriction ?? ''}`]);
+    case 'OPTIONAL_ADDITIONAL_COST': return actionsResult([], [`Optional additional cost: ${(effect as any).costDescription ?? ''}`]);
+    case 'DYNAMIC_MIGHT': return actionsResult([], [`Dynamic might: ${(effect as any).description ?? ''}`]);
+    case 'OPTIONAL_PAY_TO_SCORE': return actionsResult([], [`OPTIONAL_PAY_TO_SCORE:${ctx.sourceOwnerId}:${(effect as any).amount ?? 1}`]);
+    case 'COPY_ALL_ABILITIES': return actionsResult([], [`Copy all abilities from ${(effect as any).source ?? 'friendly cards'}`]);
+    case 'DEATHKNELL_EXTRA_TRIGGER': return actionsResult([], [`Deathknell triggers ${(effect as any).count ?? 1} extra time(s)`]);
+    case 'OPTIONAL_SELF_SACRIFICE': return actionsResult([], [`Optional: you may kill ${ctx.sourceCardId} for an effect`]);
+    case 'BONUS_DAMAGE_ZONE': return actionsResult([], [`Bonus damage zone: +${(effect as any).amount ?? 1} here`]);
+    case 'REPLACE_BATTLEFIELD': return actionsResult([], [`Replace battlefield with ${(effect as any).tokenName ?? 'token'}`]);
+    case 'PLAY_FROM_HAND': return actionsResult([], [`PLAY_FROM_HAND:${ctx.sourceOwnerId}:${(effect as any).cardFilter ?? 'ANY'}`]);
+    case 'OPPONENT_REVEAL_AND_BANISH': return actionsResult([], ['Opponent reveals top card — choose one to banish and play']);
+    case 'REVEAL_UNTIL': return actionsResult([], [`Reveal cards until you find a ${(effect as any).cardFilter ?? 'card'}`]);
+    case 'PLAY_BANISHED_UNITS': return actionsResult([], ['Play all units banished with this card']);
 
     default:
       return emptyResult();
@@ -815,4 +859,339 @@ function resolveCombatDamageLast(effect: CombatDamageLastEffect, ctx: EffectCont
 function resolvePlayFromZone(effect: PlayFromZoneEffect, _ctx: EffectContext): EffectResult {
   // Play a card from a non-standard zone (e.g., graveyard) to the field
   return actionsResult([], [`Play from ${effect.fromZone}: ${effect.description}`]);
+}
+
+// ════════════════════════════════════════════════════════════════════
+// New action-producing handlers
+// ════════════════════════════════════════════════════════════════════
+
+function resolveMoveUnit(effect: MoveUnitEffect, ctx: EffectContext): EffectResult {
+  const targets = resolveTargets(effect.target, ctx);
+  const actions: ResolverAction[] = [];
+
+  for (const targetId of targets) {
+    const card = ctx.boardState.cards[targetId];
+    if (!card) continue;
+
+    // Determine destination: move to source's battlefield if available, otherwise base
+    const destBattlefieldId = ctx.battlefieldId ?? undefined;
+    actions.push({
+      type: 'MOVE_CARD', playerId: card.ownerId,
+      cardInstanceId: targetId,
+      toZone: {
+        playerId: card.ownerId,
+        zone: Zone.FIELD,
+        battlefieldId: destBattlefieldId,
+      },
+    });
+  }
+
+  return actionsResult(actions, [`Move ${targets.length} unit(s)`]);
+}
+
+function resolveEnterReady(effect: EnterReadyEffect, ctx: EffectContext): EffectResult {
+  const targets = resolveTargets(effect.target, ctx);
+  const actions: ResolverAction[] = targets.map(targetId => ({
+    type: 'UNTAP_CARD' as const, playerId: ctx.sourceOwnerId, cardInstanceId: targetId,
+  }));
+  return actionsResult(actions, [`Enter ready: ${targets.length} unit(s)`]);
+}
+
+function resolveReturnFromTrash(effect: ReturnFromTrashEffect, ctx: EffectContext): EffectResult {
+  const player = ctx.boardState.players.find(p => p.id === ctx.sourceOwnerId);
+  if (!player) return emptyResult();
+
+  // Find matching cards in graveyard
+  const matchingCards = player.graveyard.filter(id => {
+    const card = ctx.boardState.cards[id];
+    if (!card) return false;
+    const def = ctx.cardDefs.get(card.definitionId);
+    if (!def) return false;
+    if (effect.cardFilter === 'SPELL' && def.cardType !== 'SPELL') return false;
+    if (effect.cardFilter === 'UNIT' && def.cardType !== 'UNIT') return false;
+    if (effect.cardFilter === 'GEAR' && def.cardType !== 'GEAR') return false;
+    return true;
+  });
+
+  // Signal the UI to open graveyard picker
+  return actionsResult([], [`RETURN_FROM_TRASH:${ctx.sourceOwnerId}:${effect.cardFilter}:${effect.count}:${effect.to}:${matchingCards.length}`]);
+}
+
+function resolvePlayFromTrash(effect: PlayFromTrashEffect, ctx: EffectContext): EffectResult {
+  // Signal the UI to open graveyard picker for play-from-trash
+  const maxCost = effect.maxEnergyCost ?? (effect.ignoreEnergyCost ? 999 : 999);
+  return actionsResult([], [`PLAY_FROM_TRASH:${ctx.sourceOwnerId}:${effect.cardFilter}:${maxCost}`]);
+}
+
+function resolveBanishAndReplay(effect: BanishAndReplayEffect, ctx: EffectContext): EffectResult {
+  const targets = resolveTargets(effect.target, ctx);
+  const actions: ResolverAction[] = [];
+
+  for (const targetId of targets) {
+    const card = ctx.boardState.cards[targetId];
+    if (!card) continue;
+    // Remove the card (banish)
+    actions.push({ type: 'REMOVE_CARD', playerId: ctx.sourceOwnerId, cardInstanceId: targetId });
+  }
+
+  // The replay part would need to re-create the card — for now log it
+  return actionsResult(actions, [`Banish and replay ${targets.length} unit(s)`]);
+}
+
+function resolveSwapPositions(effect: SwapPositionsEffect, ctx: EffectContext): EffectResult {
+  const targets = resolveTargets(effect.target, ctx);
+  if (targets.length === 0) return emptyResult();
+
+  const sourceCard = ctx.boardState.cards[ctx.sourceCardId];
+  const targetCard = ctx.boardState.cards[targets[0]!];
+  if (!sourceCard || !targetCard) return emptyResult();
+
+  const actions: ResolverAction[] = [];
+
+  // Move source to target's location
+  actions.push({
+    type: 'MOVE_CARD', playerId: sourceCard.ownerId,
+    cardInstanceId: ctx.sourceCardId,
+    toZone: {
+      playerId: sourceCard.ownerId,
+      zone: targetCard.zone,
+      battlefieldId: targetCard.battlefieldId ?? undefined,
+    },
+  });
+
+  // Move target to source's location
+  actions.push({
+    type: 'MOVE_CARD', playerId: targetCard.ownerId,
+    cardInstanceId: targets[0]!,
+    toZone: {
+      playerId: targetCard.ownerId,
+      zone: sourceCard.zone,
+      battlefieldId: sourceCard.battlefieldId ?? undefined,
+    },
+  });
+
+  return actionsResult(actions, ['Swap positions']);
+}
+
+function resolveMill(effect: MillEffect, ctx: EffectContext): EffectResult {
+  const actions: ResolverAction[] = [];
+  const log: string[] = [];
+
+  const millPlayer = (playerId: string) => {
+    const player = ctx.boardState.players.find(p => p.id === playerId);
+    if (!player) return;
+    const count = Math.min(effect.count, player.deck.length);
+    for (let i = 0; i < count; i++) {
+      const cardId = player.deck[i];
+      if (!cardId) continue;
+      actions.push({
+        type: 'MOVE_CARD', playerId,
+        cardInstanceId: cardId,
+        toZone: { playerId, zone: Zone.GRAVEYARD },
+      });
+    }
+    log.push(`Mill ${count} from ${playerId}'s deck`);
+  };
+
+  if (effect.player === 'CONTROLLER' || effect.player === 'BOTH') {
+    millPlayer(ctx.sourceOwnerId);
+  }
+  if (effect.player === 'OPPONENT' || effect.player === 'BOTH') {
+    const oppId = ctx.boardState.players.find(p => p.id !== ctx.sourceOwnerId)?.id;
+    if (oppId) millPlayer(oppId);
+  }
+
+  return actionsResult(actions, log);
+}
+
+function resolveRecycleFromTrash(effect: RecycleFromTrashEffect, ctx: EffectContext): EffectResult {
+  const playerId = effect.player === 'CONTROLLER' ? ctx.sourceOwnerId
+    : ctx.boardState.players.find(p => p.id !== ctx.sourceOwnerId)?.id ?? ctx.sourceOwnerId;
+
+  const player = ctx.boardState.players.find(p => p.id === playerId);
+  if (!player) return emptyResult();
+
+  const count = Math.min(effect.count, player.graveyard.length);
+  const actions: ResolverAction[] = [];
+
+  for (let i = 0; i < count; i++) {
+    const cardId = player.graveyard[i];
+    if (!cardId) continue;
+    actions.push({
+      type: 'MOVE_CARD', playerId,
+      cardInstanceId: cardId,
+      toZone: { playerId, zone: Zone.DECK },
+    });
+  }
+
+  return actionsResult(actions, [`Recycle ${count} card(s) from trash to deck`]);
+}
+
+function resolveRecycleSelf(_effect: RecycleSelfEffect, ctx: EffectContext): EffectResult {
+  const card = ctx.boardState.cards[ctx.sourceCardId];
+  if (!card) return emptyResult();
+
+  return actionsResult([{
+    type: 'MOVE_CARD', playerId: card.ownerId,
+    cardInstanceId: ctx.sourceCardId,
+    toZone: { playerId: card.ownerId, zone: Zone.DECK },
+  }], ['Recycle self to deck']);
+}
+
+function resolveMassDiscardAndDraw(effect: MassDiscardAndDrawEffect, ctx: EffectContext): EffectResult {
+  const actions: ResolverAction[] = [];
+
+  for (const player of ctx.boardState.players) {
+    // Discard entire hand
+    for (const cardId of player.hand) {
+      actions.push({
+        type: 'MOVE_CARD', playerId: player.id,
+        cardInstanceId: cardId,
+        toZone: { playerId: player.id, zone: Zone.GRAVEYARD },
+      });
+    }
+    // Draw new cards
+    actions.push({ type: 'DRAW_CARD', playerId: player.id, count: effect.drawCount });
+  }
+
+  return actionsResult(actions, [`Each player discards hand, draws ${effect.drawCount}`]);
+}
+
+function resolveTuckToDeck(effect: TuckToDeckEffect, ctx: EffectContext): EffectResult {
+  const targets = resolveTargets(effect.target, ctx);
+  const actions: ResolverAction[] = [];
+
+  for (const targetId of targets) {
+    const card = ctx.boardState.cards[targetId];
+    if (!card) continue;
+    // Move to deck (top or bottom — the deck position is handled by the UI/reducer)
+    actions.push({
+      type: 'MOVE_CARD', playerId: card.ownerId,
+      cardInstanceId: targetId,
+      toZone: { playerId: card.ownerId, zone: Zone.DECK },
+    });
+  }
+
+  return actionsResult(actions, [`Tuck ${targets.length} unit(s) to deck`]);
+}
+
+function resolveSwapMight(effect: SwapMightEffect, ctx: EffectContext): EffectResult {
+  const targets1 = resolveTargets(effect.target1, ctx);
+  const targets2 = resolveTargets(effect.target2, ctx);
+  if (targets1.length === 0 || targets2.length === 0) return emptyResult();
+
+  const id1 = targets1[0]!;
+  const id2 = targets2[0]!;
+  const card1 = ctx.boardState.cards[id1];
+  const card2 = ctx.boardState.cards[id2];
+  if (!card1 || !card2) return emptyResult();
+
+  const def1 = ctx.cardDefs.get(card1.definitionId);
+  const def2 = ctx.cardDefs.get(card2.definitionId);
+  const baseMight1 = (def1?.might ?? 0);
+  const baseMight2 = (def2?.might ?? 0);
+  const effectiveMight1 = baseMight1 + card1.mightModifier + card1.gearMightBonus;
+  const effectiveMight2 = baseMight2 + card2.mightModifier + card2.gearMightBonus;
+
+  // To swap effective mights: set modifier so that base + newMod + gear = other's effective
+  const newMod1 = effectiveMight2 - baseMight1 - card1.gearMightBonus;
+  const newMod2 = effectiveMight1 - baseMight2 - card2.gearMightBonus;
+
+  return actionsResult([
+    { type: 'SET_MIGHT_MODIFIER', playerId: ctx.sourceOwnerId, cardInstanceId: id1, modifier: newMod1 },
+    { type: 'SET_MIGHT_MODIFIER', playerId: ctx.sourceOwnerId, cardInstanceId: id2, modifier: newMod2 },
+  ], ['Swap might between two units']);
+}
+
+function resolveEachPlayerChannel(effect: EachPlayerChannelEffect, ctx: EffectContext): EffectResult {
+  const actions: ResolverAction[] = [];
+  for (const player of ctx.boardState.players) {
+    actions.push({ type: 'DRAW_RUNE', playerId: player.id, count: effect.count });
+  }
+  return actionsResult(actions, [`Each player channels ${effect.count} rune(s)`]);
+}
+
+function resolveEachPlayerKills(effect: EachPlayerKillsEffect, ctx: EffectContext): EffectResult {
+  const actions: ResolverAction[] = [];
+  const targetType = effect.target?.toUpperCase() ?? 'UNIT';
+
+  for (const player of ctx.boardState.players) {
+    // Find a matching card on the player's field
+    const candidates = player.field.filter(id => {
+      const card = ctx.boardState.cards[id];
+      if (!card || card.ownerId !== player.id) return false;
+      const def = ctx.cardDefs.get(card.definitionId);
+      if (!def) return false;
+      if (targetType === 'GEAR' && def.cardType !== 'GEAR') return false;
+      if (targetType === 'UNIT' && def.cardType !== 'UNIT') return false;
+      return true;
+    });
+
+    // Auto-pick the first candidate (ideally UI would let player choose)
+    const count = Math.min(effect.count, candidates.length);
+    for (let i = 0; i < count; i++) {
+      const cardId = candidates[i]!;
+      const card = ctx.boardState.cards[cardId];
+      if (!card) continue;
+      actions.push({
+        type: 'MOVE_CARD', playerId: card.ownerId,
+        cardInstanceId: cardId,
+        toZone: { playerId: card.ownerId, zone: Zone.GRAVEYARD },
+      });
+    }
+  }
+
+  return actionsResult(actions, [`Each player kills ${effect.count} ${effect.target ?? 'unit'}(s)`]);
+}
+
+function resolveBanishSelf(_effect: BanishSelfEffect, ctx: EffectContext): EffectResult {
+  return actionsResult([{
+    type: 'REMOVE_CARD', playerId: ctx.sourceOwnerId, cardInstanceId: ctx.sourceCardId,
+  }], ['Banish self']);
+}
+
+function resolveChangeOwner(effect: ChangeOwnerEffect, ctx: EffectContext): EffectResult {
+  const targets = resolveTargets(effect.target, ctx);
+  const actions: ResolverAction[] = [];
+
+  const newOwnerId = effect.newOwner === 'CONTROLLER' ? ctx.sourceOwnerId
+    : ctx.boardState.players.find(p => p.id !== ctx.sourceOwnerId)?.id ?? ctx.sourceOwnerId;
+
+  for (const targetId of targets) {
+    const card = ctx.boardState.cards[targetId];
+    if (!card) continue;
+    // Move the card to the new owner's field
+    actions.push({
+      type: 'MOVE_CARD', playerId: card.ownerId,
+      cardInstanceId: targetId,
+      toZone: {
+        playerId: newOwnerId,
+        zone: Zone.FIELD,
+        battlefieldId: card.battlefieldId ?? undefined,
+      },
+    });
+  }
+
+  return actionsResult(actions, [`Change owner of ${targets.length} unit(s) to ${newOwnerId}`]);
+}
+
+function resolveExtraTurn(effect: ExtraTurnEffect, ctx: EffectContext): EffectResult {
+  const playerId = effect.player === 'CONTROLLER' ? ctx.sourceOwnerId
+    : ctx.boardState.players.find(p => p.id !== ctx.sourceOwnerId)?.id ?? ctx.sourceOwnerId;
+  return actionsResult([], [`EXTRA_TURN:${playerId}`]);
+}
+
+function resolveVariableDamage(effect: VariableDamageEffect, ctx: EffectContext): EffectResult {
+  // Variable damage based on paid energy or other game state
+  // For now, resolve against targets with 0 damage (UI should prompt for amount)
+  const targets = resolveTargets(effect.target, ctx);
+  return actionsResult([], [`VARIABLE_DAMAGE:${ctx.sourceOwnerId}:${targets.join(',')}:${effect.amountSource}`]);
+}
+
+function resolveHandDisruption(effect: HandDisruptionEffect, ctx: EffectContext): EffectResult {
+  const targetPlayerId = effect.targetPlayer === 'OPPONENT'
+    ? ctx.boardState.players.find(p => p.id !== ctx.sourceOwnerId)?.id ?? ctx.sourceOwnerId
+    : ctx.sourceOwnerId;
+
+  return actionsResult([], [`HAND_DISRUPTION:${ctx.sourceOwnerId}:${targetPlayerId}:${effect.chooseAndDiscard.count}`]);
 }

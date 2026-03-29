@@ -126,6 +126,13 @@ export function GameBoard() {
     onComplete: (assignments: Record<string, number>) => void;
   } | null>(null);
 
+  // Board flags: temporary state flags set by card effects (e.g., "opponents can't play cards this turn")
+  const boardFlagsRef = React.useRef<Record<string, { playerId: string; duration: string; setOnTurn: number }>>({});
+  // Extra turn: if set, this player gets an extra turn after the current one
+  const extraTurnRef = React.useRef<string | null>(null);
+  // Turn counter for tracking board flag durations
+  const turnCountRef = React.useRef(0);
+
   // Sync chain priority to store so DraggableCard can read it
   const setChainPriority = (idx: number) => {
     setChainPriorityRaw(idx);
@@ -203,6 +210,46 @@ export function GameBoard() {
       if (peekPlayer && peekPlayer.deck.length > 0) {
         setDeckPeek({ playerId: pv.playerId, revealed: [peekPlayer.deck[0]!], maxPeek: 1, mode: 'vision' });
       }
+    }
+
+    // PLAY_FROM_TRASH: open graveyard viewer with play mode
+    if (result.pendingPlayFromTrash) {
+      const pft = result.pendingPlayFromTrash;
+      const maxEnergyCost = pft.maxEnergyCost >= 999 ? undefined : pft.maxEnergyCost;
+      setGraveyardView({
+        playerId: pft.playerId,
+        filter: pft.cardFilter,
+        maxEnergyCost,
+        selectMode: 'play-from-trash',
+      });
+      gameLog(`Choose a ${pft.cardFilter.toLowerCase()} from graveyard to play`);
+    }
+
+    // RETURN_FROM_TRASH: open graveyard viewer with return mode
+    if (result.pendingReturnFromTrash) {
+      const rft = result.pendingReturnFromTrash;
+      setGraveyardView({
+        playerId: rft.playerId,
+        filter: rft.cardFilter,
+        selectMode: 'return-to-hand',
+      });
+      gameLog(`Choose a ${rft.cardFilter.toLowerCase()} from graveyard to return to ${rft.to.toLowerCase()}`);
+    }
+
+    // SET_BOARD_FLAG: store temporary board-wide flag
+    if (result.pendingBoardFlag) {
+      const bf = result.pendingBoardFlag;
+      boardFlagsRef.current = {
+        ...boardFlagsRef.current,
+        [bf.flag]: { playerId: bf.playerId, duration: bf.duration, setOnTurn: turnCountRef.current },
+      };
+      gameLog(`Board flag set: ${bf.flag.replace(/_/g, ' ').toLowerCase()}`);
+    }
+
+    // EXTRA_TURN: flag that this player gets another turn
+    if (result.pendingExtraTurn) {
+      extraTurnRef.current = result.pendingExtraTurn.playerId;
+      gameLog(`${result.pendingExtraTurn.playerId} will take an extra turn!`);
     }
 
     // Targeting (but NOT if discard is handling it)
@@ -1136,6 +1183,15 @@ export function GameBoard() {
       }
     }
 
+    // Board flag check: "opponents can't play cards this turn"
+    if (gameMode === 'enforced' && isFromHand && card) {
+      const cantPlayFlag = boardFlagsRef.current['OPPONENTS_CANT_PLAY_CARDS'];
+      if (cantPlayFlag && cantPlayFlag.playerId !== card.ownerId) {
+        gameLog(`Blocked: opponents can't play cards this turn!`);
+        return;
+      }
+    }
+
     // Cost check: energy (exhaust runes) + power (recycle matching domain rune) — enforced mode only
     if (gameMode === 'enforced' && isFromHand && isToPlayArea && def && (def.energyCost > 0 || def.powerCost > 0)) {
       const cardOwner = boardState.players.find(p => p.id === card!.ownerId)!;
@@ -1718,6 +1774,16 @@ export function GameBoard() {
         }
       }
     }
+
+    // Clear expired board flags (THIS_TURN duration)
+    const currentTurn = turnCountRef.current;
+    const newFlags: typeof boardFlagsRef.current = {};
+    for (const [flag, data] of Object.entries(boardFlagsRef.current)) {
+      if (data.duration === 'THIS_TURN' && data.setOnTurn <= currentTurn) continue; // expired
+      newFlags[flag] = data;
+    }
+    boardFlagsRef.current = newFlags;
+    turnCountRef.current = currentTurn + 1;
 
     // Pass turn — the useEffect watching activePlayerIndex will handle ABCD for next player
     dispatchBoardAction({ type: 'PASS_TURN', playerId: currentPlayer.id });

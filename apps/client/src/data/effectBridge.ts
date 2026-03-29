@@ -70,6 +70,16 @@ export interface ResolveEffectResult {
   pendingVision: { playerId: string; peekCount: number } | null;
   /** If the effect sets a cost modifier. */
   pendingCostModifier: { playerId: string; amount: number; appliesTo: string; temporary: boolean } | null;
+  /** If the effect triggers a PLAY_FROM_TRASH flow. */
+  pendingPlayFromTrash: { playerId: string; cardFilter: string; maxEnergyCost: number } | null;
+  /** If the effect triggers a RETURN_FROM_TRASH flow. */
+  pendingReturnFromTrash: { playerId: string; cardFilter: string; count: number; to: string } | null;
+  /** If the effect sets a board flag. */
+  pendingBoardFlag: { playerId: string; flag: string; duration: string } | null;
+  /** If the effect grants an extra turn. */
+  pendingExtraTurn: { playerId: string } | null;
+  /** If the effect triggers hand disruption. */
+  pendingHandDisruption: { sourcePlayerId: string; targetPlayerId: string; count: number } | null;
 }
 
 /**
@@ -99,6 +109,11 @@ export function resolveCardEffects(opts: ResolveEffectOptions): ResolveEffectRes
   let pendingPredict: ResolveEffectResult['pendingPredict'] = null;
   let pendingVision: ResolveEffectResult['pendingVision'] = null;
   let pendingCostModifier: ResolveEffectResult['pendingCostModifier'] = null;
+  let pendingPlayFromTrash: ResolveEffectResult['pendingPlayFromTrash'] = null;
+  let pendingReturnFromTrash: ResolveEffectResult['pendingReturnFromTrash'] = null;
+  let pendingBoardFlag: ResolveEffectResult['pendingBoardFlag'] = null;
+  let pendingExtraTurn: ResolveEffectResult['pendingExtraTurn'] = null;
+  let pendingHandDisruption: ResolveEffectResult['pendingHandDisruption'] = null;
 
   for (const ability of abilities) {
     const ctx = createEffectContext(
@@ -147,6 +162,43 @@ export function resolveCardEffects(opts: ResolveEffectOptions): ResolveEffectRes
         };
         const dir = parseInt(parts[2]!, 10) < 0 ? 'less' : 'more';
         allLog.push(`Cost modifier: ${Math.abs(parseInt(parts[2]!, 10))} ${dir} for ${parts[3]!.replace(/_/g, ' ').toLowerCase()}`);
+      } else if (entry.startsWith('PLAY_FROM_TRASH:')) {
+        const parts = entry.split(':');
+        pendingPlayFromTrash = {
+          playerId: parts[1]!,
+          cardFilter: parts[2]!,
+          maxEnergyCost: parseInt(parts[3]!, 10),
+        };
+        allLog.push(`Play a ${parts[2]!.toLowerCase()} from trash`);
+      } else if (entry.startsWith('RETURN_FROM_TRASH:')) {
+        const parts = entry.split(':');
+        pendingReturnFromTrash = {
+          playerId: parts[1]!,
+          cardFilter: parts[2]!,
+          count: parseInt(parts[3]!, 10),
+          to: parts[4]!,
+        };
+        allLog.push(`Return a ${parts[2]!.toLowerCase()} from trash to ${parts[4]!.toLowerCase()}`);
+      } else if (entry.startsWith('SET_BOARD_FLAG:')) {
+        const parts = entry.split(':');
+        pendingBoardFlag = {
+          playerId: parts[1]!,
+          flag: parts[2]!,
+          duration: parts[3]!,
+        };
+        allLog.push(`Board flag: ${parts[2]!.replace(/_/g, ' ').toLowerCase()}`);
+      } else if (entry.startsWith('EXTRA_TURN:')) {
+        const parts = entry.split(':');
+        pendingExtraTurn = { playerId: parts[1]! };
+        allLog.push(`Extra turn for ${parts[1]}`);
+      } else if (entry.startsWith('HAND_DISRUPTION:')) {
+        const parts = entry.split(':');
+        pendingHandDisruption = {
+          sourcePlayerId: parts[1]!,
+          targetPlayerId: parts[2]!,
+          count: parseInt(parts[3]!, 10),
+        };
+        allLog.push(`Hand disruption — opponent reveals hand`);
       } else {
         allLog.push(entry);
       }
@@ -178,6 +230,11 @@ export function resolveCardEffects(opts: ResolveEffectOptions): ResolveEffectRes
     pendingPredict,
     pendingVision,
     pendingCostModifier,
+    pendingPlayFromTrash,
+    pendingReturnFromTrash,
+    pendingBoardFlag,
+    pendingExtraTurn,
+    pendingHandDisruption,
   };
 }
 
@@ -217,5 +274,10 @@ function emptyResolveResult(): ResolveEffectResult {
     pendingPredict: null,
     pendingVision: null,
     pendingCostModifier: null,
+    pendingPlayFromTrash: null,
+    pendingReturnFromTrash: null,
+    pendingBoardFlag: null,
+    pendingExtraTurn: null,
+    pendingHandDisruption: null,
   };
 }

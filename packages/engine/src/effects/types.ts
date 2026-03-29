@@ -263,6 +263,45 @@ export type StructuredEffect =
   | CombatDamageLastEffect
   | PlayFromZoneEffect
   | LogOnlyEffect
+  // ── Extended action types (produce real board actions) ──
+  | MoveUnitEffect
+  | EnterReadyEffect
+  | ReturnFromTrashEffect
+  | PlayFromTrashEffect
+  | BanishAndReplayEffect
+  | SwapPositionsEffect
+  | MillEffect
+  | RecycleFromTrashEffect
+  | RecycleSelfEffect
+  | MassDiscardAndDrawEffect
+  | TuckToDeckEffect
+  | DetachEquipmentEffect
+  | SwapMightEffect
+  | EachPlayerChannelEffect
+  | EachPlayerKillsEffect
+  | BanishSelfEffect
+  | ChangeOwnerEffect
+  | ExtraTurnEffect
+  | VariableDamageEffect
+  // ── Declarative / passive (logged, handled by UI or state) ──
+  | AttachToUnitEffect
+  | AddResourceEffect
+  | AdditionalPlayCostEffect
+  | CostReductionEffect
+  | PlayRestrictionOverrideEffect
+  | OptionalAdditionalCostEffect
+  | DynamicMightEffect
+  | OptionalPayToScoreEffect
+  | CopyAllAbilitiesEffect
+  | DeathknellExtraTriggerEffect
+  | OptionalSelfSacrificeEffect
+  | BonusDamageZoneEffect
+  | ReplaceBattlefieldEffect
+  | PlayFromHandEffect
+  | OpponentRevealAndBanishEffect
+  | RevealUntilEffect
+  | PlayBanishedUnitsEffect
+  | HandDisruptionEffect
   // ── Fallback ──
   | ManualEffect;
 
@@ -616,27 +655,16 @@ export interface PlayFromZoneEffect {
 
 /**
  * Catch-all for card-specific effects that produce only a log message.
- * Covers: RE_TRIGGER_CONQUER, MOVE_UNITS_TO_BF, WIN_CONDITION, SAVE_ALLY,
- * SET_BOARD_FLAG, RESTRICTION, EXTRA_TURN, BANISH_SELF, CHANGE_OWNER,
- * EXTRA_HIDDEN_SLOT, VARIABLE_DAMAGE, MASS_CHOOSE_AND_RECYCLE,
- * SCORING_RESTRICTION, CONDITIONAL_SACRIFICE_GEAR, OPPONENT_CHOOSE_KILL,
- * MARK_FOR_DEATH, PLAY_RESTRICTION, MASS_REVEAL_BANISH_PLAY,
- * HAND_DISRUPTION, MOVE_SELF_WITH, COST_MODIFIER_AURA,
- * VICTORY_SCORE_MODIFIER
+ * Reduced set — many former log-only types now have proper interfaces.
  */
 export interface LogOnlyEffect {
   readonly type:
     | 'RE_TRIGGER_CONQUER'
-    | 'MOVE_UNITS_TO_BF'
     | 'WIN_CONDITION'
     | 'SAVE_ALLY'
     | 'SET_BOARD_FLAG'
     | 'RESTRICTION'
-    | 'EXTRA_TURN'
-    | 'BANISH_SELF'
-    | 'CHANGE_OWNER'
     | 'EXTRA_HIDDEN_SLOT'
-    | 'VARIABLE_DAMAGE'
     | 'MASS_CHOOSE_AND_RECYCLE'
     | 'SCORING_RESTRICTION'
     | 'CONDITIONAL_SACRIFICE_GEAR'
@@ -644,12 +672,239 @@ export interface LogOnlyEffect {
     | 'MARK_FOR_DEATH'
     | 'PLAY_RESTRICTION'
     | 'MASS_REVEAL_BANISH_PLAY'
-    | 'HAND_DISRUPTION'
     | 'MOVE_SELF_WITH'
     | 'COST_MODIFIER_AURA'
-    | 'VICTORY_SCORE_MODIFIER';
+    | 'VICTORY_SCORE_MODIFIER'
+    | 'MOVE_UNITS_TO_BF';
   readonly description?: string;
   readonly target?: TargetSpec;
+  readonly [key: string]: any;
+}
+
+// ── Extended action types ──
+
+export interface MoveUnitEffect {
+  readonly type: 'MOVE_UNIT';
+  readonly target: TargetSpec;
+  readonly description?: string;
+}
+
+export interface EnterReadyEffect {
+  readonly type: 'ENTER_READY';
+  readonly target: TargetSpec;
+}
+
+export interface ReturnFromTrashEffect {
+  readonly type: 'RETURN_FROM_TRASH';
+  readonly cardFilter: string;
+  readonly count: number;
+  readonly to: string;
+}
+
+export interface PlayFromTrashEffect {
+  readonly type: 'PLAY_FROM_TRASH';
+  readonly cardFilter: string;
+  readonly ignoreEnergyCost?: boolean;
+  readonly maxEnergyCost?: number;
+  readonly description?: string;
+}
+
+export interface BanishAndReplayEffect {
+  readonly type: 'BANISH_AND_REPLAY';
+  readonly target: TargetSpec;
+  readonly ignoreCost: boolean;
+  readonly description?: string;
+}
+
+export interface SwapPositionsEffect {
+  readonly type: 'SWAP_POSITIONS';
+  readonly target: TargetSpec;
+  readonly description?: string;
+}
+
+export interface MillEffect {
+  readonly type: 'MILL';
+  readonly count: number;
+  readonly player: 'CONTROLLER' | 'OPPONENT' | 'BOTH';
+}
+
+export interface RecycleFromTrashEffect {
+  readonly type: 'RECYCLE_FROM_TRASH';
+  readonly count: number;
+  readonly player: 'CONTROLLER' | 'OPPONENT';
+}
+
+export interface RecycleSelfEffect {
+  readonly type: 'RECYCLE_SELF';
+}
+
+export interface MassDiscardAndDrawEffect {
+  readonly type: 'MASS_DISCARD_AND_DRAW';
+  readonly drawCount: number;
+  readonly description?: string;
+}
+
+export interface TuckToDeckEffect {
+  readonly type: 'TUCK_TO_DECK';
+  readonly target: TargetSpec;
+  readonly position: string;
+  readonly description?: string;
+}
+
+export interface DetachEquipmentEffect {
+  readonly type: 'DETACH_EQUIPMENT';
+  readonly description?: string;
+}
+
+export interface SwapMightEffect {
+  readonly type: 'SWAP_MIGHT';
+  readonly target1: TargetSpec;
+  readonly target2: TargetSpec;
+}
+
+export interface EachPlayerChannelEffect {
+  readonly type: 'EACH_PLAYER_CHANNEL';
+  readonly count: number;
+}
+
+export interface EachPlayerKillsEffect {
+  readonly type: 'EACH_PLAYER_KILLS';
+  readonly target: string;
+  readonly count: number;
+  readonly description?: string;
+}
+
+export interface BanishSelfEffect {
+  readonly type: 'BANISH_SELF';
+}
+
+export interface ChangeOwnerEffect {
+  readonly type: 'CHANGE_OWNER';
+  readonly target: TargetSpec;
+  readonly newOwner: string;
+}
+
+export interface ExtraTurnEffect {
+  readonly type: 'EXTRA_TURN';
+  readonly player: string;
+}
+
+export interface VariableDamageEffect {
+  readonly type: 'VARIABLE_DAMAGE';
+  readonly target: TargetSpec;
+  readonly amountSource: string;
+  readonly description?: string;
+}
+
+export interface HandDisruptionEffect {
+  readonly type: 'HAND_DISRUPTION';
+  readonly targetPlayer: string;
+  readonly revealHand: boolean;
+  readonly chooseAndDiscard: { readonly filter: string; readonly count: number };
+  readonly description?: string;
+}
+
+// ── Declarative / passive types ──
+
+export interface AttachToUnitEffect {
+  readonly type: 'ATTACH_TO_UNIT';
+  readonly target: TargetSpec;
+}
+
+export interface AddResourceEffect {
+  readonly type: 'ADD_RESOURCE';
+  readonly description?: string;
+}
+
+export interface AdditionalPlayCostEffect {
+  readonly type: 'ADDITIONAL_PLAY_COST';
+  readonly additionalCost: { readonly kind: string; readonly description?: string };
+  readonly description?: string;
+}
+
+export interface CostReductionEffect {
+  readonly type: 'COST_REDUCTION';
+  readonly reductionSource: { readonly kind: string; readonly description?: string };
+  readonly description?: string;
+}
+
+export interface PlayRestrictionOverrideEffect {
+  readonly type: 'PLAY_RESTRICTION_OVERRIDE';
+  readonly restriction: string;
+  readonly description?: string;
+}
+
+export interface OptionalAdditionalCostEffect {
+  readonly type: 'OPTIONAL_ADDITIONAL_COST';
+  readonly costDescription: string;
+  readonly description?: string;
+}
+
+export interface DynamicMightEffect {
+  readonly type: 'DYNAMIC_MIGHT';
+  readonly source: { readonly kind: string };
+  readonly description?: string;
+}
+
+export interface OptionalPayToScoreEffect {
+  readonly type: 'OPTIONAL_PAY_TO_SCORE';
+  readonly amount: number;
+  readonly description?: string;
+}
+
+export interface CopyAllAbilitiesEffect {
+  readonly type: 'COPY_ALL_ABILITIES';
+  readonly source: string;
+  readonly description?: string;
+}
+
+export interface DeathknellExtraTriggerEffect {
+  readonly type: 'DEATHKNELL_EXTRA_TRIGGER';
+  readonly count: number;
+}
+
+export interface OptionalSelfSacrificeEffect {
+  readonly type: 'OPTIONAL_SELF_SACRIFICE';
+  readonly reward: string;
+  readonly description?: string;
+}
+
+export interface BonusDamageZoneEffect {
+  readonly type: 'BONUS_DAMAGE_ZONE';
+  readonly amount: number;
+  readonly scope: string;
+}
+
+export interface ReplaceBattlefieldEffect {
+  readonly type: 'REPLACE_BATTLEFIELD';
+  readonly tokenName: string;
+  readonly description?: string;
+}
+
+export interface PlayFromHandEffect {
+  readonly type: 'PLAY_FROM_HAND';
+  readonly cardFilter: string;
+  readonly costReduction?: boolean;
+  readonly description?: string;
+}
+
+export interface OpponentRevealAndBanishEffect {
+  readonly type: 'OPPONENT_REVEAL_AND_BANISH';
+  readonly description?: string;
+}
+
+export interface RevealUntilEffect {
+  readonly type: 'REVEAL_UNTIL';
+  readonly cardFilter: string;
+  readonly action: string;
+  readonly ignoreCost?: boolean;
+  readonly description?: string;
+}
+
+export interface PlayBanishedUnitsEffect {
+  readonly type: 'PLAY_BANISHED_UNITS';
+  readonly ignoreCost?: boolean;
+  readonly description?: string;
 }
 
 // ── Fallback ──
