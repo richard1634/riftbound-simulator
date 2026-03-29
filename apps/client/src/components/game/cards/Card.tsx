@@ -4,6 +4,7 @@ import { getEffectiveStats } from '@riftbound/shared';
 import { CardStatus, Zone } from '@riftbound/engine';
 import type { CardDefinition } from '@riftbound/engine';
 import { useGameStore } from '../../../state/gameStore.js';
+import { getCostReduction } from '../../../data/legalMoves.js';
 
 interface CardAbility {
   label: string;
@@ -15,41 +16,49 @@ interface CardAbility {
   xpCost?: number;
 }
 
-function parseCardAbilities(text: string): CardAbility[] {
+function parseCardAbilities(def: CardDefinition): CardAbility[] {
   const abilities: CardAbility[] = [];
+  const hasKw = (kw: string) => def.keywords?.some((k: any) => (typeof k === 'string' ? k === kw : k.keyword === kw));
 
   // Accelerate — already handled at play time, but show button if exhausted
-  if (/\[Accelerate\]/i.test(text)) {
+  if (hasKw('ACCELERATE')) {
     abilities.push({ label: '⚡ Ready', description: 'Accelerate: Pay extra to enter ready', type: 'ACCELERATE' });
   }
 
-  // Seal pattern: ": [Reaction] — [Add] ." (tap to add energy)
-  const sealMatch = text.match(/:\s*\[Reaction\]\s*[-—]\s*\[Add\]\s*([^.]*)\./i);
-  if (sealMatch) {
-    const domain = sealMatch[1]?.trim() ?? 'energy';
+  // Seal: gear with [Add] keyword and an activated ability
+  let isSeal = false;
+  if (hasKw('ADD')) {
+    isSeal = true;
+    const domain = def.domains?.[0] ?? 'energy';
     abilities.push({
       label: '💎 Tap',
       description: `Tap to add ${domain}`,
       type: 'SEAL_TAP',
-      sealDomain: domain,
+      sealDomain: String(domain),
     });
   }
 
-  // Spend XP pattern: "Spend N XP, :" or "Spend N XP:"
-  const xpMatch = text.match(/Spend\s*(\d+)\s*XP[,:]\s*(?::?\s*)?(?:\[Action\]\s*[-—]\s*)?(.{5,60})/i);
-  if (xpMatch) {
-    const xpCost = parseInt(xpMatch[1]!, 10);
-    const desc = xpMatch[2]?.trim() ?? 'Activate';
-    abilities.push({
-      label: `✨ ${xpCost}XP`,
-      description: `Spend ${xpCost} XP: ${desc}`,
-      type: 'SPEND_XP',
-      xpCost,
-    });
+  // Spend XP: look for ACTIVATED ability with SPEND_XP additional cost
+  let isXp = false;
+  const activatedAbilities = def.structuredAbilities?.filter(a => a.trigger.kind === 'ACTIVATED') ?? [];
+  for (const ab of activatedAbilities) {
+    const xpCostEntry = ab.cost?.additional?.find((c: any) => c.kind === 'SPEND_XP') as any;
+    if (xpCostEntry) {
+      isXp = true;
+      const xpCost = xpCostEntry.amount ?? 0;
+      const desc = ab.text?.slice(0, 60).trim() ?? 'Activate';
+      abilities.push({
+        label: `✨ ${xpCost}XP`,
+        description: `Spend ${xpCost} XP: ${desc}`,
+        type: 'SPEND_XP',
+        xpCost,
+      });
+      break;
+    }
   }
 
-  // Equip pattern: "[Equip]" on gear cards
-  if (/\[Equip\]/i.test(text)) {
+  // Equip keyword on gear cards
+  if (hasKw('EQUIP')) {
     abilities.push({
       label: '🔧 Equip',
       description: 'Attach this gear to a friendly unit',
@@ -57,15 +66,19 @@ function parseCardAbilities(text: string): CardAbility[] {
     });
   }
 
-  // Legend/unit activated ability: "X: [Action] — effect" or ", Exhaust: effect"
-  // Only if not already matched by seal or XP patterns above
-  if (!sealMatch && !xpMatch && (/:\s*\[Action\]|,\s*Exhaust\s*:/i.test(text))) {
-    const desc = text.match(/:\s*(?:\[Action\]\s*[-—]?\s*)?(.{10,60})/i);
-    abilities.push({
-      label: '⚡ Ability',
-      description: desc ? desc[1]!.trim() : 'Activate ability',
-      type: 'EXHAUST_ABILITY',
-    });
+  // Activated ability with exhaust cost (not seal or XP)
+  if (!isSeal && !isXp) {
+    for (const ab of activatedAbilities) {
+      if (ab.cost?.exhaust) {
+        const desc = ab.text?.slice(0, 60).trim() ?? 'Activate ability';
+        abilities.push({
+          label: '⚡ Ability',
+          description: desc,
+          type: 'EXHAUST_ABILITY',
+        });
+        break;
+      }
+    }
   }
 
   return abilities;
@@ -213,14 +226,18 @@ function handleAbilityClick(ability: CardAbility, card: any, def: CardDefinition
       }
       const gearMight = def.might ?? 0;
       const gearKeywords: string[] = [];
-      if (def.text) {
-        if (/\[Tank\]/i.test(def.text)) gearKeywords.push('TANK');
-        if (/\[Deflect\]/i.test(def.text)) gearKeywords.push('DEFLECT');
-        if (/\[Ganking\]/i.test(def.text)) gearKeywords.push('GANKING');
-        const shieldMatch = def.text.match(/\[Shield\s*(\d*)\]/i);
-        if (shieldMatch) gearKeywords.push(shieldMatch[1] ? `SHIELD ${shieldMatch[1]}` : 'SHIELD');
-        const assaultMatch = def.text.match(/\[Assault\s*(\d*)\]/i);
-        if (assaultMatch) gearKeywords.push(assaultMatch[1] ? `ASSAULT ${assaultMatch[1]}` : 'ASSAULT');
+      if (def.keywords) {
+        for (const kw of def.keywords as readonly any[]) {
+          const keyword = typeof kw === 'string' ? kw : kw.keyword;
+          const value = typeof kw === 'string' ? null : kw.value;
+          if (['TANK', 'DEFLECT', 'GANKING'].includes(keyword)) {
+            gearKeywords.push(keyword);
+          } else if (keyword === 'SHIELD') {
+            gearKeywords.push(value != null ? `SHIELD ${value}` : 'SHIELD');
+          } else if (keyword === 'ASSAULT') {
+            gearKeywords.push(value != null ? `ASSAULT ${value}` : 'ASSAULT');
+          }
+        }
       }
       useGameStore.setState({
         onTargetSelect: (targetCardId: string) => {
@@ -344,10 +361,24 @@ export function Card({ card, small, medium, tiny, hideImage, onClick, onDoubleCl
         draggable={false}
       />
 
-      {/* Energy cost - top left */}
-      {def.energyCost > 0 && (
-        <div style={cardStyles.energyBadge}>{def.energyCost}</div>
-      )}
+      {/* Energy cost - top left (shows reduced cost when applicable) */}
+      {def.energyCost > 0 && (() => {
+        const { boardState, cardDefs } = useGameStore.getState();
+        let effectiveCost = def.energyCost;
+        if (card.zone === Zone.HAND && boardState) {
+          const reduction = getCostReduction(def, boardState, card.ownerId, cardDefs);
+          effectiveCost = Math.max(0, def.energyCost - reduction);
+        }
+        const isReduced = effectiveCost < def.energyCost;
+        return (
+          <div style={{
+            ...cardStyles.energyBadge,
+            ...(isReduced ? { background: '#27ae60', boxShadow: '0 0 8px rgba(39,174,96,0.6), 0 2px 6px rgba(0,0,0,0.5)' } : {}),
+          }}>
+            {effectiveCost}
+          </div>
+        );
+      })()}
 
       {/* Might - top right (includes keyword combat bonuses like Assault/Shield) */}
       {stats.effectiveMight !== null && (
@@ -371,7 +402,7 @@ export function Card({ card, small, medium, tiny, hideImage, onClick, onDoubleCl
 
       {/* Ability buttons — only in free mode */}
       {useGameStore.getState().gameMode === 'free' && def.text && !small && card.zone !== Zone.HAND && card.zone !== Zone.DECK && (() => {
-        const abilities = parseCardAbilities(def.text);
+        const abilities = parseCardAbilities(def);
         if (abilities.length === 0) return null;
         return (
           <div style={cardStyles.abilityBar}>

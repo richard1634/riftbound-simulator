@@ -2,7 +2,7 @@ import type { BoardState, BoardAction } from '@riftbound/shared';
 import { Zone } from '@riftbound/engine';
 import type { CardDefinition } from '@riftbound/engine';
 import { getLegalMoves, getBattlefieldMight, type LegalMove } from '../../data/legalMoves.js';
-import { parseSpellEffects, isCounterSpell, parseInnateKeywords, parseUnitETBEffects } from '../../data/spellParser.js';
+import { parseSpellEffects, isCounterSpell, isCounterSpellDef, parseInnateKeywords, parseUnitETBEffects } from '../../data/spellParser.js';
 // combat resolution now handled by GameBoard showdown UI, not bot
 import { useGameStore } from '../../state/gameStore.js';
 
@@ -74,12 +74,10 @@ export class SmartBot {
       const def = this.cardDefs.get(card.definitionId);
       if (!def) return false;
       // Check structured abilities for COUNTER effect
-      if (def.structuredAbilities?.some(a =>
-        a.effects.some(e => e.type === 'COUNTER')
-      )) return true;
-      // Legacy fallback: regex-based detection
+      if (isCounterSpellDef(def)) return true;
+      // Legacy fallback for cards without structured abilities
       if (!def.text) return false;
-      return isCounterSpell(parseSpellEffects(def.text));
+      return isCounterSpell(parseSpellEffects(def));
     });
 
     if (counterMoves.length > 0) {
@@ -108,9 +106,9 @@ export class SmartBot {
         if (def.structuredAbilities?.some(a =>
           a.effects.some(e => e.type === 'BUFF_MIGHT' || e.type === 'GRANT_KEYWORD')
         )) return true;
-        // Legacy fallback
+        // Legacy fallback for cards without structured abilities
         if (!def.text) return false;
-        const effects = parseSpellEffects(def.text);
+        const effects = parseSpellEffects(def);
         return effects.some(e => e.type === 'BUFF_MIGHT' || e.type === 'SHIELD');
       });
 
@@ -219,9 +217,9 @@ export class SmartBot {
         }
       }
 
-      // Legacy fallback
-      if (!hasDamageTarget && def.text) {
-        const effects = parseSpellEffects(def.text);
+      // Legacy fallback for cards without structured abilities
+      if (!hasDamageTarget) {
+        const effects = parseSpellEffects(def);
         const damageEffect = effects.find(e => e.type === 'DAMAGE' && e.targets > 0);
         if (damageEffect) {
           hasDamageTarget = true;
@@ -300,8 +298,8 @@ export function executeBotAction(
       // Apply innate keywords
       const card = boardState.cards[action.cardId];
       const def = card ? cardDefs.get(card.definitionId) : null;
-      if (def?.text && def.cardType === 'UNIT') {
-        const keywords = parseInnateKeywords(def.text);
+      if (def && def.cardType === 'UNIT') {
+        const keywords = parseInnateKeywords(def);
         for (const kw of keywords) {
           dispatchBoardAction({ type: 'ADD_KEYWORD', playerId: botPlayerId, cardInstanceId: action.cardId, keyword: kw });
         }
@@ -334,7 +332,7 @@ export function executeBotAction(
         }
 
         // ETB triggers — route through chain so human can react
-        const etbEffects = parseUnitETBEffects(def.text);
+        const etbEffects = parseUnitETBEffects(def);
         const validEtb = etbEffects.filter(e => e.type !== 'OTHER');
         if (validEtb.length > 0) {
           // Pick targets for targeted ETBs

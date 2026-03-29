@@ -299,7 +299,8 @@ export function getLegalMoves(
 }
 
 /**
- * Calculate total energy cost reduction for a card based on board state.
+ * Calculate total energy cost reduction for a card based on structured ability data.
+ * Reads COST_REDUCTION effects from def.structuredAbilities instead of parsing card text.
  */
 export function getCostReduction(
   def: CardDefinition,
@@ -309,38 +310,46 @@ export function getCostReduction(
   ctx: LegalMoveContext = {},
 ): number {
   let reduction = 0;
-  const text = def.text ?? '';
   const player = boardState.players.find(p => p.id === playerId);
   if (!player) return 0;
 
   const cardsPlayedThisTurn = ctx.cardsPlayedThisTurn ?? {};
+  let minimumCost: number | undefined;
 
-  // "I cost {N} less for each card in your trash"
-  const trashMatch = text.match(/I cost(\s+)less for each card in your trash/i);
-  if (trashMatch) {
-    const perCard = Math.max(1, trashMatch[1]?.length ?? 1);
-    const graveyardSize = player.graveyard.length;
-    reduction += perCard * graveyardSize;
-  }
+  // Self cost reductions from structuredAbilities
+  for (const ability of (def as any).structuredAbilities ?? []) {
+    // Check conditions (e.g., LEGION requires cards played > 0)
+    if (ability.condition?.kind === 'LEGION') {
+      const cardsPlayed = cardsPlayedThisTurn[playerId] ?? 0;
+      if (cardsPlayed === 0) continue;
+    }
 
-  // "I cost {N} less for each card you've played this turn"
-  const playedMatch = text.match(/I cost(\s+)less for each card you.ve played this turn/i);
-  if (playedMatch) {
-    const perCard = Math.max(1, playedMatch[1]?.length ?? 1);
-    const cardsPlayed = cardsPlayedThisTurn[playerId] ?? 0;
-    reduction += perCard * cardsPlayed;
-  }
+    for (const effect of ability.effects ?? []) {
+      if (effect.type !== 'COST_REDUCTION') continue;
+      const amount = effect.amount ?? 1;
 
-  // "[Legion] — I cost {N} less"
-  const legionMatch = text.match(/\[Legion\].*I cost(\s+)less/i);
-  if (legionMatch) {
-    const cardsPlayed = cardsPlayedThisTurn[playerId] ?? 0;
-    if (cardsPlayed > 0) {
-      reduction += Math.max(1, legionMatch[1]?.length ?? 1);
+      switch (effect.reductionSource?.kind) {
+        case 'CARDS_PLAYED_THIS_TURN':
+          reduction += amount * (cardsPlayedThisTurn[playerId] ?? 0);
+          break;
+        case 'CARDS_IN_TRASH':
+          reduction += amount * player.graveyard.length;
+          break;
+        case 'LEGION':
+          reduction += amount;
+          break;
+        // MIGHTY_UNIT_COUNT, HOLDING_SCORE_THIS_TURN, SACRIFICED_UNIT_COST
+        // are CUSTOM kinds that remain unimplemented (rare, complex board state)
+      }
+
+      // Track the tightest minimum across all effects
+      if (effect.minimumCost != null) {
+        minimumCost = minimumCost != null ? Math.max(minimumCost, effect.minimumCost) : effect.minimumCost;
+      }
     }
   }
 
-  // Aura: "Energy costs for spells you play is reduced by {N}"
+  // Aura cost reductions: COST_MODIFIER_AURA from friendly units on battlefields
   if (def.cardType === 'SPELL') {
     for (const bf of boardState.battlefields) {
       for (const unitId of bf.units) {
@@ -348,20 +357,21 @@ export function getCostReduction(
         if (!unitCard || unitCard.ownerId !== playerId) continue;
         const unitDef = cardDefs.get(unitCard.definitionId);
         if (!unitDef) continue;
-        const unitText = unitDef.text ?? '';
-        const auraMatch = unitText.match(/Energy costs? for spells you play is reduced by(\s+)/i);
-        if (auraMatch) {
-          reduction += Math.max(1, auraMatch[1]?.length ?? 1);
+        for (const ability of (unitDef as any).structuredAbilities ?? []) {
+          if (ability.condition?.kind === 'SELF_AT_BATTLEFIELD' && unitCard.battlefieldId) {
+            for (const eff of ability.effects ?? []) {
+              if (eff.type === 'COST_MODIFIER_AURA' && eff.friendlySpellReduction) {
+                reduction += eff.amount ?? 1;
+              }
+            }
+          }
         }
       }
     }
   }
 
-  // Apply minimum: "to a minimum of {N}"
-  const minMatch = text.match(/to a minimum of\s+(\S*)/i);
-  if (minMatch) {
-    const minParsed = parseInt(minMatch[1] ?? '', 10);
-    const minimumCost = isNaN(minParsed) ? 0 : minParsed;
+  // Apply minimum cost cap
+  if (minimumCost != null) {
     const baseCost = def.energyCost ?? 0;
     const maxReduction = baseCost - minimumCost;
     reduction = Math.min(reduction, Math.max(0, maxReduction));

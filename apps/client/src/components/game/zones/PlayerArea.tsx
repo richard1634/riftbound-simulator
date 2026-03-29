@@ -4,7 +4,7 @@ import { Zone } from '@riftbound/engine';
 import { DropZone } from './DropZone.js';
 import { DraggableCard } from './DraggableCard.js';
 import { useGameStore } from '../../../state/gameStore.js';
-import { parseSpellEffects } from '../../../data/spellParser.js';
+import { parseSpellEffects, structuredToSpellEffects } from '../../../data/spellParser.js';
 
 interface PlayerAreaProps {
   player: FreePlayPlayerState;
@@ -90,27 +90,36 @@ export function PlayerArea({ player, boardState }: PlayerAreaProps) {
     });
   };
 
-  // Parse legend activated ability from text
+  // Parse legend activated ability from structured data
   const legendAbility = React.useMemo(() => {
-    if (!legendDef?.text) return null;
-    const text = legendDef.text;
+    if (!legendDef) return null;
 
-    // Pattern: ", : <effect>" — exhaust + activate
-    // Pattern: ": <effect>" at start — just exhaust
-    const colonMatch = text.match(/(?:,\s*)?:\s*(.+?)(?:\.|$)/is);
+    // Try structured abilities first (ACTIVATED trigger)
+    const activatedAbilities = legendDef.structuredAbilities?.filter(
+      (a: any) => a.trigger.kind === 'ACTIVATED'
+    ) ?? [];
+    if (activatedAbilities.length > 0) {
+      const effects = structuredToSpellEffects(activatedAbilities);
+      const isManual = effects.length === 1 && effects[0]!.type === 'OTHER';
+      const abilityText = activatedAbilities[0]!.text ?? '';
+      const label = abilityText.length > 40 ? abilityText.slice(0, 37) + '...' : abilityText;
+      return { label, fullText: abilityText, effects, isManual };
+    }
+
+    // Fallback: parse from text if no structured abilities
+    if (!legendDef.text) return null;
+    const colonMatch = legendDef.text.match(/(?:,\s*)?:\s*(.+?)(?:\.|$)/is);
     if (!colonMatch) return null;
-
     const effectText = colonMatch[1]!.trim();
     const effects = parseSpellEffects(effectText);
     const isManual = effects.length === 1 && effects[0]!.type === 'OTHER';
-
     return {
       label: effectText.length > 40 ? effectText.slice(0, 37) + '...' : effectText,
       fullText: effectText,
       effects,
       isManual,
     };
-  }, [legendDef?.text]);
+  }, [legendDef]);
 
   const handleLegendAbility = () => {
     if (!legendAbility || legendExhausted) return;

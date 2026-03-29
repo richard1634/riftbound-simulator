@@ -9,6 +9,7 @@ import { describe, it, expect, beforeAll } from 'vitest';
 import { Zone, CardStatus, Domain } from '@riftbound/engine';
 import type { CardDefinition } from '@riftbound/engine';
 import type { BoardState, FreePlayCardInstance, FreePlayBattlefieldState } from '@riftbound/shared';
+import { getCostReduction as getCostReductionCore } from '@riftbound/shared';
 import { resolveCardEffects, hasStructuredAbilities } from '../src/data/effectBridge.js';
 
 // ── Load real card data ──
@@ -1441,7 +1442,7 @@ describe('Section 4: Token & Resource Cards — real card effects', () => {
     });
   });
 
-  it('35. Battering Ram: STATIC trigger is MANUAL (cost reduction)', () => {
+  it('35. Battering Ram: COST_REDUCTION reduces by cards played this turn, min 1', () => {
     const def = findCard('Battering Ram');
     const cardDefs = new Map<string, CardDefinition>();
     cardDefs.set(def.id, def);
@@ -1451,27 +1452,120 @@ describe('Section 4: Token & Resource Cards — real card effects', () => {
       p1Hand: [{ instanceId: instId, defId: def.id }],
     });
 
-    // Verify structured ability exists with STATIC trigger
+    // Verify structured ability uses COST_REDUCTION (not MANUAL)
     expect(hasStructuredAbilities(cardDefs, def.id, 'STATIC')).toBe(true);
-    expect(def.structuredAbilities![0].effects[0]).toHaveProperty('type', 'MANUAL');
+    expect(def.structuredAbilities![0].effects[0]).toHaveProperty('type', 'COST_REDUCTION');
+    expect(def.structuredAbilities![0].effects[0]).toMatchObject({
+      type: 'COST_REDUCTION',
+      reductionSource: { kind: 'CARDS_PLAYED_THIS_TURN' },
+      amount: 1,
+      minimumCost: 1,
+    });
+
+    // No cards played → no reduction
+    expect(getCostReductionCore(def, state, 'p1', cardDefs, { cardsPlayedThisTurn: {} })).toBe(0);
+
+    // 1 card played → reduce by 1
+    expect(getCostReductionCore(def, state, 'p1', cardDefs, { cardsPlayedThisTurn: { p1: 1 } })).toBe(1);
+
+    // 2 cards played → reduce by 2
+    expect(getCostReductionCore(def, state, 'p1', cardDefs, { cardsPlayedThisTurn: { p1: 2 } })).toBe(2);
+
+    // 10 cards played → capped at 4 (energyCost 5 - minimumCost 1 = max reduction 4)
+    expect(getCostReductionCore(def, state, 'p1', cardDefs, { cardsPlayedThisTurn: { p1: 10 } })).toBe(4);
+    // Effective cost: 5 - 4 = 1 (the minimum)
+    const maxReduction = getCostReductionCore(def, state, 'p1', cardDefs, { cardsPlayedThisTurn: { p1: 10 } });
+    expect(def.energyCost - maxReduction).toBe(1);
   });
 
-  it('36. Rhasa the Sunderer: STATIC trigger is MANUAL (cost reduction from trash)', () => {
+  it('36. Rhasa the Sunderer: COST_REDUCTION from trash card count', () => {
     const def = findCard('Rhasa the Sunderer');
     const cardDefs = new Map<string, CardDefinition>();
     cardDefs.set(def.id, def);
 
+    // Verify structured ability
     expect(hasStructuredAbilities(cardDefs, def.id, 'STATIC')).toBe(true);
-    expect(def.structuredAbilities![0].effects[0]).toHaveProperty('type', 'MANUAL');
+    expect(def.structuredAbilities![0].effects[0]).toMatchObject({
+      type: 'COST_REDUCTION',
+      reductionSource: { kind: 'CARDS_IN_TRASH' },
+      amount: 1,
+    });
+
+    // Empty graveyard → no reduction
+    const stateEmpty = makeTestBoard(cardDefs);
+    expect(getCostReductionCore(def, stateEmpty, 'p1', cardDefs)).toBe(0);
+
+    // 3 cards in graveyard → reduce by 3
+    const placeholderDef2 = findCard('Battering Ram'); // any card
+    cardDefs.set(placeholderDef2.id, placeholderDef2);
+    const stateWithTrash = makeTestBoard(cardDefs, {
+      p1Graveyard: [
+        { instanceId: nextId('gy'), defId: placeholderDef2.id },
+        { instanceId: nextId('gy'), defId: placeholderDef2.id },
+        { instanceId: nextId('gy'), defId: placeholderDef2.id },
+      ],
+    });
+    expect(getCostReductionCore(def, stateWithTrash, 'p1', cardDefs)).toBe(3);
+    // Effective cost: 10 - 3 = 7 (no minimum on Rhasa)
+    expect(def.energyCost - 3).toBe(7);
   });
 
-  it('37. Noxus Hopeful: STATIC trigger is MANUAL (Legion cost reduction)', () => {
+  it('37. Noxus Hopeful: COST_REDUCTION with LEGION condition', () => {
     const def = findCard('Noxus Hopeful');
     const cardDefs = new Map<string, CardDefinition>();
     cardDefs.set(def.id, def);
 
+    const instId = nextId('noxus');
+    const state = makeTestBoard(cardDefs, {
+      p1Hand: [{ instanceId: instId, defId: def.id }],
+    });
+
+    // Verify structured ability has LEGION condition
     expect(hasStructuredAbilities(cardDefs, def.id, 'STATIC')).toBe(true);
-    expect(def.structuredAbilities![0].effects[0]).toHaveProperty('type', 'MANUAL');
+    expect(def.structuredAbilities![0].condition).toMatchObject({ kind: 'LEGION' });
+    expect(def.structuredAbilities![0].effects[0]).toMatchObject({
+      type: 'COST_REDUCTION',
+      reductionSource: { kind: 'LEGION' },
+      amount: 1,
+    });
+
+    // No cards played (Legion inactive) → no reduction
+    expect(getCostReductionCore(def, state, 'p1', cardDefs, { cardsPlayedThisTurn: {} })).toBe(0);
+    expect(getCostReductionCore(def, state, 'p1', cardDefs, { cardsPlayedThisTurn: { p1: 0 } })).toBe(0);
+
+    // 1 card played (Legion active) → reduce by 1
+    expect(getCostReductionCore(def, state, 'p1', cardDefs, { cardsPlayedThisTurn: { p1: 1 } })).toBe(1);
+    // Effective cost: 4 - 1 = 3
+    expect(def.energyCost - 1).toBe(3);
+
+    // 5 cards played → still only reduce by 1 (Legion is flat, not per-card)
+    expect(getCostReductionCore(def, state, 'p1', cardDefs, { cardsPlayedThisTurn: { p1: 5 } })).toBe(1);
+  });
+
+  it('37b. Eager Apprentice: COST_MODIFIER_AURA reduces spell costs at battlefield', () => {
+    const spellDef = findCard('Stacked Deck'); // 1-cost spell
+    const auraDef = findCard('Eager Apprentice');
+    const cardDefs = new Map<string, CardDefinition>();
+    cardDefs.set(spellDef.id, spellDef);
+    cardDefs.set(auraDef.id, auraDef);
+
+    const eaId = nextId('ea');
+
+    // Eager Apprentice NOT at battlefield → no reduction
+    const stateNoAura = makeTestBoard(cardDefs, {
+      p1Hand: [{ instanceId: nextId('spell'), defId: spellDef.id }],
+      p1Field: [{ instanceId: nextId('ea2'), defId: auraDef.id }], // at base (no battlefieldId)
+    });
+    expect(getCostReductionCore(spellDef, stateNoAura, 'p1', cardDefs)).toBe(0);
+
+    // Eager Apprentice AT battlefield → spell costs 1 less
+    // Must add unit to battlefield.units array for the aura scan to find it
+    const stateWithAura = makeTestBoard(cardDefs, {
+      p1Hand: [{ instanceId: nextId('spell'), defId: spellDef.id }],
+      p1Field: [{ instanceId: eaId, defId: auraDef.id, battlefieldId: 'bf-1' }],
+      battlefields: [{ id: 'bf-1', definitionId: 'bf-def-1', controlledBy: 'p1', units: [eaId] }],
+    });
+    expect(getCostReductionCore(spellDef, stateWithAura, 'p1', cardDefs)).toBe(1);
   });
 
   it('38. Stacked Deck: CAST ability has LOOK_TOP effect with count 3', () => {

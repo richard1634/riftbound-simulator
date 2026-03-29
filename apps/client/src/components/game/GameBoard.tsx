@@ -11,8 +11,55 @@ import { CardContextMenu } from './cards/CardContextMenu.js';
 import { useSoloTestMode } from './SoloTestMode.js';
 import { parseInnateKeywords } from '../../data/spellParser.js';
 import { postCombatCleanup } from '../../data/combat.js';
-import { getEffectiveMight, getBattlefieldMight } from '../../data/legalMoves.js';
+import { getEffectiveMight, getBattlefieldMight, getCostReduction } from '../../data/legalMoves.js';
 import { resolveCardEffects, hasStructuredAbilities } from '../../data/effectBridge.js';
+
+/** Check if a card definition has a given keyword. */
+function defHasKeyword(def: any, kw: string): boolean {
+  return def.keywords?.some((k: any) => (typeof k === 'string' ? k === kw : k.keyword === kw)) ?? false;
+}
+
+/** Get keyword value from card definition (e.g., Hunt 2 → 2). */
+function defKeywordValue(def: any, kw: string): number | null {
+  const found = def.keywords?.find((k: any) => (typeof k === 'string' ? k === kw : k.keyword === kw));
+  if (!found || typeof found === 'string') return null;
+  return found.value ?? null;
+}
+
+/** Extract gear-style keyword strings from def.keywords (e.g., 'TANK', 'SHIELD 2'). */
+function extractGearKeywords(def: any): string[] {
+  if (!def.keywords) return [];
+  const result: string[] = [];
+  for (const kw of def.keywords) {
+    const keyword = typeof kw === 'string' ? kw : kw.keyword;
+    const value = typeof kw === 'string' ? null : kw.value;
+    if (['TANK', 'DEFLECT', 'GANKING', 'ACCELERATE', 'BACKLINE'].includes(keyword)) {
+      result.push(keyword);
+    } else if (keyword === 'SHIELD') {
+      result.push(value != null ? `SHIELD ${value}` : 'SHIELD');
+    } else if (keyword === 'ASSAULT') {
+      result.push(value != null ? `ASSAULT ${value}` : 'ASSAULT');
+    }
+  }
+  return result;
+}
+
+/** Get spell speed from structured data (keywords or spellSpeed field). */
+function getDefSpellSpeed(def: any): 'REACTION' | 'ACTION' | 'REGULAR' {
+  if (def.spellSpeed === 'REACTION' || defHasKeyword(def, 'REACTION')) return 'REACTION';
+  if (def.spellSpeed === 'ACTION' || defHasKeyword(def, 'ACTION')) return 'ACTION';
+  return 'REGULAR';
+}
+
+/** Check if a card def has a "play from zone" ability (Nocturne-style reveal-and-play). */
+function isNocturneStyle(def: any): boolean {
+  // Check structuredAbilities for PLAY_FROM_ZONE or PlayFromHandEffect with deck source
+  if (def.structuredAbilities?.some((a: any) =>
+    a.effects.some((e: any) => e.type === 'PLAY_FROM_ZONE' && e.fromZone !== 'GRAVEYARD')
+  )) return true;
+  // Fallback: check card text for the known pattern
+  return /look at or reveal me.*you may.*play me/i.test(def.text ?? '');
+}
 
 function parseDropZoneId(id: string): { playerId: string; zone: Zone; battlefieldId?: string } | null {
   if (id.startsWith('bf-')) {
@@ -113,6 +160,14 @@ export function GameBoard() {
     maxEnergyCost?: number; // optional max energy cost filter
     selectMode?: 'return-to-hand' | 'play-from-trash'; // clicking returns to hand or plays from trash
     recycleAfterPlay?: boolean; // if true, recycle the card after playing it
+  } | null>(null);
+
+  // Rune payment picker — for Nocturne-style "play from deck for 1 power" effects
+  const [pendingRunePayment, setPendingRunePayment] = React.useState<{
+    cardId: string;        // the card to play after payment
+    cardName: string;
+    playerId: string;
+    readyRunes: { runeId: string; name: string; domain: string }[];
   } | null>(null);
 
   // Combat damage assignment state
@@ -357,6 +412,35 @@ export function GameBoard() {
         },
       });
     }
+  };
+
+  // Play a Nocturne-style card from the deck peek for 1 power (recycle chosen rune)
+  const playNocturneFromDeck = (cardId: string, cDef: any, playerId: string, runeId: string) => {
+    // Pay power cost: recycle chosen rune
+    dispatchBoardAction({ type: 'RECYCLE_RUNE', playerId, runeInstanceId: runeId });
+    // Move from deck to field (exhausted)
+    dispatchBoardAction({ type: 'MOVE_CARD', playerId, cardInstanceId: cardId,
+      toZone: { playerId, zone: Zone.FIELD } });
+    dispatchBoardAction({ type: 'TAP_CARD', playerId, cardInstanceId: cardId });
+    gameLog(`Played ${cDef.name} from deck for 1 power!`);
+    // Fire innate keywords + ETB
+    const cardDefs = useGameStore.getState().cardDefs;
+    if (hasStructuredAbilities(cardDefs, cDef.id, 'ALWAYS')) {
+      const kwResult = resolveCardEffects({ boardState: useGameStore.getState().boardState!, cardDefs, sourceCardId: cardId, sourceOwnerId: playerId, triggerKind: 'ALWAYS' });
+      for (const a of kwResult.actions) dispatchBoardAction(a);
+    }
+    if (hasStructuredAbilities(cardDefs, cDef.id, 'ETB')) {
+      const etbResult = resolveCardEffects({ boardState: useGameStore.getState().boardState!, cardDefs, sourceCardId: cardId, sourceOwnerId: playerId, triggerKind: 'ETB' });
+      handleEffectResult(etbResult, playerId, cardId, `ETB: ${cDef.name}`);
+    }
+    // Remove from peek revealed, keep open for remaining picks
+    setDeckPeek(prev => {
+      if (!prev) return null;
+      const remaining = prev.revealed.filter(id => id !== cardId);
+      if (remaining.length === 0) return null;
+      return { ...prev, revealed: remaining };
+    });
+    setPendingRunePayment(null);
   };
 
   // ── Trigger dispatch helpers ──
@@ -729,9 +813,9 @@ export function GameBoard() {
                 if (!huntCard) continue;
                 const huntDef = cardDefs.get(huntCard.definitionId);
                 if (!huntDef?.text) continue;
-                const huntMatch = huntDef.text.match(/\[Hunt(?:\s+(\d+))?\]/i);
-                if (huntMatch) {
-                  const huntN = huntMatch[1] ? parseInt(huntMatch[1], 10) : 1;
+                const hasHunt = defHasKeyword(huntDef, 'HUNT');
+                if (hasHunt) {
+                  const huntN = defKeywordValue(huntDef, 'HUNT') ?? 1;
                   const currentXP = huntCard.counters?.XP ?? 0;
                   dispatchBoardAction({
                     type: 'SET_COUNTER', playerId: huntCard.ownerId,
@@ -971,16 +1055,7 @@ export function GameBoard() {
           && draggedCard.zone !== Zone.HAND) {
         // Gear on field being attached to unit
         const gearMight = dragDef.might ?? 0;
-        const gearKeywords: string[] = [];
-        if (dragDef.text) {
-          if (/\[Tank\]/i.test(dragDef.text)) gearKeywords.push('TANK');
-          if (/\[Deflect\]/i.test(dragDef.text)) gearKeywords.push('DEFLECT');
-          if (/\[Ganking\]/i.test(dragDef.text)) gearKeywords.push('GANKING');
-          const shieldMatch = dragDef.text.match(/\[Shield\s*(\d*)\]/i);
-          if (shieldMatch) gearKeywords.push(shieldMatch[1] ? `SHIELD ${shieldMatch[1]}` : 'SHIELD');
-          const assaultMatch = dragDef.text.match(/\[Assault\s*(\d*)\]/i);
-          if (assaultMatch) gearKeywords.push(assaultMatch[1] ? `ASSAULT ${assaultMatch[1]}` : 'ASSAULT');
-        }
+        const gearKeywords = extractGearKeywords(dragDef);
         dispatchBoardAction({
           type: 'ATTACH_CARD', playerId: draggedCard.ownerId,
           gearInstanceId: cardId, targetInstanceId: targetCardId,
@@ -995,19 +1070,17 @@ export function GameBoard() {
     // Exception: Ambush units and Quick-Draw gear can be played
     if (gameMode === 'enforced' && (boardState.showdown || boardState.retreat) && overId !== 'chain-zone') {
       const enfDragDef = draggedCard ? getCardDef(draggedCard.definitionId) : null;
-      const isAmbush = enfDragDef?.cardType === 'UNIT' && /\[Ambush\]/i.test(enfDragDef.text ?? '');
-      const isQuickDraw = enfDragDef?.cardType === 'GEAR' && /\[Quick-Draw\]/i.test(enfDragDef.text ?? '');
+      const isAmbush = enfDragDef?.cardType === 'UNIT' && defHasKeyword(enfDragDef, 'AMBUSH');
+      const isQuickDraw = enfDragDef?.cardType === 'GEAR' && defHasKeyword(enfDragDef, 'QUICK_DRAW');
       if (!isAmbush && !isQuickDraw) {
         return; // Only spells to chain, Ambush units, or Quick-Draw gear allowed during showdown/retreat
       }
     }
 
-    // Helper: determine actual spell speed from card text (data spellSpeed field is unreliable)
+    // Determine spell speed from structured data (keywords/spellSpeed field)
     const getActualSpellSpeed = (def: any): 'REACTION' | 'ACTION' | 'REGULAR' => {
-      if (!def?.text) return 'REGULAR';
-      if (/\[Reaction\]/i.test(def.text)) return 'REACTION';
-      if (/\[Action\]/i.test(def.text)) return 'ACTION';
-      return 'REGULAR';
+      if (!def) return 'REGULAR';
+      return getDefSpellSpeed(def);
     };
 
     // During showdown, only Reaction and Action spells can be played (plus Ambush units and Quick-Draw gear)
@@ -1031,11 +1104,11 @@ export function GameBoard() {
       // Feature 4: Ambush — allow UNIT with [Ambush] to be played directly to contested battlefield during showdown
       const ambushDef = getCardDef(draggedCard.definitionId);
       const targetZone = parseDropZoneId(overId);
-      if (ambushDef && ambushDef.cardType === 'UNIT' && /\[Ambush\]/i.test(ambushDef.text ?? '') && draggedCard.zone === Zone.HAND && targetZone?.battlefieldId) {
+      if (ambushDef && ambushDef.cardType === 'UNIT' && defHasKeyword(ambushDef, 'AMBUSH') && draggedCard.zone === Zone.HAND && targetZone?.battlefieldId) {
         // Allow — will be handled in the normal play path below
       }
       // Feature 5: Quick-Draw — allow GEAR with [Quick-Draw] to be played during showdown
-      else if (ambushDef && ambushDef.cardType === 'GEAR' && /\[Quick-Draw\]/i.test(ambushDef.text ?? '') && draggedCard.zone === Zone.HAND && (targetZone?.zone === Zone.FIELD || targetZone?.zone === Zone.BASE)) {
+      else if (ambushDef && ambushDef.cardType === 'GEAR' && defHasKeyword(ambushDef, 'QUICK_DRAW') && draggedCard.zone === Zone.HAND && (targetZone?.zone === Zone.FIELD || targetZone?.zone === Zone.BASE)) {
         // Allow — will be handled below
       }
       else if (overId !== 'chain-zone') {
@@ -1063,7 +1136,7 @@ export function GameBoard() {
       // Feature 5: Quick-Draw gear during retreat
       const qdDef = getCardDef(draggedCard.definitionId);
       const qdTarget = parseDropZoneId(overId);
-      if (qdDef && qdDef.cardType === 'GEAR' && /\[Quick-Draw\]/i.test(qdDef.text ?? '') && draggedCard.zone === Zone.HAND && (qdTarget?.zone === Zone.FIELD || qdTarget?.zone === Zone.BASE)) {
+      if (qdDef && qdDef.cardType === 'GEAR' && defHasKeyword(qdDef, 'QUICK_DRAW') && draggedCard.zone === Zone.HAND && (qdTarget?.zone === Zone.FIELD || qdTarget?.zone === Zone.BASE)) {
         // Allow
       } else if (overId !== 'chain-zone') {
         return; // Block non-spell, non-Quick-Draw plays during retreat
@@ -1116,23 +1189,15 @@ export function GameBoard() {
           return r && r.status === 'READY';
         });
 
-        // Legion discount for spells
-        let spellLegionDiscount = 0;
-        const spellHasLegion = spellDef.keywords?.some((k: any) => k.keyword === 'LEGION' || k === 'LEGION');
-        if (spellHasLegion) {
-          const played = useGameStore.getState().cardsPlayedThisTurn[card.ownerId] ?? 0;
-          if (played > 0 && spellDef.text) {
-            const costMatch = spellDef.text.match(/cost(\s+)less/i);
-            if (costMatch) spellLegionDiscount = Math.max(1, costMatch[1]?.length ?? 1);
-          }
-        }
+        // Cost reduction from structured abilities (Legion, auras, etc.)
+        const spellCostReduction = getCostReduction(spellDef, boardState, card.ownerId, useGameStore.getState().cardDefs);
         // Board flag discount: NEXT_SPELL_COSTS_LESS
         let boardFlagDiscount = 0;
         const nextSpellCostFlag = boardFlagsRef.current['NEXT_SPELL_COSTS_LESS'];
         if (nextSpellCostFlag && nextSpellCostFlag.playerId === card.ownerId) {
           boardFlagDiscount = 1;
         }
-        const spellEffectiveEnergy = Math.max(0, spellDef.energyCost - spellLegionDiscount - boardFlagDiscount);
+        const spellEffectiveEnergy = Math.max(0, spellDef.energyCost - spellCostReduction - boardFlagDiscount);
 
         const totalRuneCost = Math.max(spellEffectiveEnergy, spellDef.powerCost ?? 0);
         if (readyRunes.length < totalRuneCost) {
@@ -1141,6 +1206,7 @@ export function GameBoard() {
         }
         // Power cost: tap seals first, then recycle domain-matching runes
         const spellPowerCost = spellDef.powerCost ?? 0;
+        let spellRunesRecycled = 0;
         if (spellPowerCost > 0) {
           const spellDomains = spellDef.domains ?? [];
           const matchingRunes = readyRunes.filter(id => {
@@ -1155,7 +1221,7 @@ export function GameBoard() {
             if (!g || g.status !== 'READY') return false;
             const gDef = getCardDef(g.definitionId);
             if (!gDef || gDef.cardType !== 'GEAR') return false;
-            if (!/\[Add\]/i.test(gDef.text ?? '')) return false;
+            if (!defHasKeyword(gDef, 'ADD')) return false;
             return gDef.domains?.some((d: string) => spellDomains.includes(d as any));
           });
 
@@ -1164,7 +1230,7 @@ export function GameBoard() {
             return;
           }
 
-          // Prefer seals over runes
+          // Prefer seals over runes for power
           let spellPowerRemaining = spellPowerCost;
           for (const sealId of spellMatchingSeals) {
             if (spellPowerRemaining <= 0) break;
@@ -1173,10 +1239,12 @@ export function GameBoard() {
           }
           for (let i = 0; i < spellPowerRemaining && i < matchingRunes.length; i++) {
             dispatchBoardAction({ type: 'RECYCLE_RUNE', playerId: card.ownerId, runeInstanceId: matchingRunes[i]! });
+            spellRunesRecycled++;
           }
         }
-        // Energy cost: exhaust remaining runes (total - powerCost already recycled)
-        const spellEnergyOnly = Math.max(0, spellEffectiveEnergy - spellPowerCost);
+        // Energy cost: exhaust remaining runes
+        // Only subtract runes actually RECYCLED (not seal-paid power)
+        const spellEnergyOnly = Math.max(0, spellEffectiveEnergy - spellRunesRecycled);
         const updatedRunes = useGameStore.getState().boardState?.players.find(p => p.id === card.ownerId)?.runePool.filter(id => {
           const r = useGameStore.getState().boardState?.cards[id];
           return r && r.status === 'READY';
@@ -1311,7 +1379,9 @@ export function GameBoard() {
       // Units from hand must go to field first (not directly to battlefield)
       // Exception: cards with "You may play me to an open/occupied battlefield"
       if (isFromHand && target.battlefieldId && def?.cardType === 'UNIT') {
-        const canPlayDirect = def.text && /you may play me to an? (open|occupied)/i.test(def.text);
+        const canPlayDirect = def.structuredAbilities?.some((a: any) =>
+          a.effects.some((e: any) => e.type === 'PLAY_RESTRICTION_OVERRIDE')
+        ) ?? false;
         if (!canPlayDirect) {
           alert('Units must be played to your base first, then moved to a battlefield on a later action.');
           return;
@@ -1336,31 +1406,21 @@ export function GameBoard() {
         return r && r.status === 'READY';
       });
 
-      // Legion discount: if this card has LEGION and player has played another card this turn
-      let legionDiscount = 0;
-      const hasLegion = def.keywords?.some((k: any) => k.keyword === 'LEGION' || k === 'LEGION');
-      if (hasLegion) {
-        const played = useGameStore.getState().cardsPlayedThisTurn[card!.ownerId] ?? 0;
-        if (played > 0 && def.text) {
-          // Parse discount from text: "I cost  less" — count spaces between "cost" and "less"
-          const costMatch = def.text.match(/cost\s+less/i);
-          if (costMatch) {
-            const spaces = def.text.match(/cost(\s+)less/i)?.[1]?.length ?? 0;
-            legionDiscount = Math.max(1, spaces); // at least 1 if pattern matches
-          }
-        }
-      }
-
-      const effectiveEnergyCost = Math.max(0, def.energyCost - legionDiscount);
+      // Cost reduction from structured abilities (Legion, cards played, trash, auras, etc.)
+      const costReduction = getCostReduction(def, boardState, card!.ownerId, useGameStore.getState().cardDefs);
+      const effectiveEnergyCost = Math.max(0, def.energyCost - costReduction);
       const effectivePowerCost = def.powerCost;
 
       // energyCost is the TOTAL rune cost. powerCost is how many must match the card's domain.
       const totalRunesNeeded = effectiveEnergyCost;
       if (readyRunes.length < totalRunesNeeded) {
-        const discountNote = legionDiscount > 0 ? ` (Legion -${legionDiscount})` : '';
+        const discountNote = costReduction > 0 ? ` (-${costReduction} reduction)` : '';
         alert(`Not enough runes! ${cardOwner.name} needs ${effectiveEnergyCost}${discountNote} total (${effectivePowerCost} power), has ${readyRunes.length} ready runes.`);
         return;
       }
+
+      // Track how many runes were recycled (not seal-paid) to calculate energy correctly
+      let runesRecycledForPower = 0;
 
       // Power cost: need to recycle runes OR tap seals matching the card's domain
       if (effectivePowerCost > 0) {
@@ -1377,7 +1437,7 @@ export function GameBoard() {
           if (!g || g.status !== 'READY' || g.instanceId === cardId) return false;
           const gDef = getCardDef(g.definitionId);
           if (!gDef || gDef.cardType !== 'GEAR') return false;
-          if (!/\[Add\]/i.test(gDef.text ?? '')) return false;
+          if (!defHasKeyword(gDef, 'ADD')) return false;
           return gDef.domains?.some((d: string) => cardDomains.includes(d as any));
         });
 
@@ -1407,6 +1467,7 @@ export function GameBoard() {
           if (matchingRunes.length <= powerRemaining || distinctDomains.size <= 1) {
             for (let i = 0; i < powerRemaining && i < matchingRunes.length; i++) {
               dispatchBoardAction({ type: 'RECYCLE_RUNE', playerId: card!.ownerId, runeInstanceId: matchingRunes[i]! });
+              runesRecycledForPower++;
             }
           } else {
             setPendingPowerPlay({
@@ -1418,13 +1479,14 @@ export function GameBoard() {
         }
       }
 
-      if (legionDiscount > 0) {
-        gameLog(`Legion active! ${def.name} costs ${effectiveEnergyCost} instead of ${def.energyCost}`);
+      if (costReduction > 0) {
+        gameLog(`Cost reduced! ${def.name} costs ${effectiveEnergyCost} instead of ${def.energyCost}`);
       }
 
-      // Energy cost: exhaust remaining ready runes (after recycling power runes)
-      // Only exhaust (effectiveEnergyCost - powerCost) runes since power runes were recycled
-      const energyOnly = Math.max(0, effectiveEnergyCost - def.powerCost);
+      // Energy cost: exhaust remaining ready runes
+      // Only subtract runes actually RECYCLED for power (not seal-paid power).
+      // When a seal pays power, no rune is recycled, so all energy runes still needed.
+      const energyOnly = Math.max(0, effectiveEnergyCost - runesRecycledForPower);
       const updatedState = useGameStore.getState().boardState;
       if (updatedState) {
         const updatedOwner = updatedState.players.find(p => p.id === card!.ownerId)!;
@@ -1545,7 +1607,7 @@ export function GameBoard() {
 
       // Feature 1: Hidden — offer to play unit face-down when it has [Hidden]
       let playedFaceDown = false;
-      if (isFromHand && def?.cardType === 'UNIT' && def.text && /\[Hidden\]/i.test(def.text)) {
+      if (isFromHand && def?.cardType === 'UNIT' && defHasKeyword(def, 'HIDDEN')) {
         if (confirm(`${def.name} has [Hidden]. Play it face-down?`)) {
           dispatchBoardAction({ type: 'FLIP_CARD', playerId: cardOwnerId, cardInstanceId: cardId, faceDown: true });
           playedFaceDown = true;
@@ -1554,16 +1616,16 @@ export function GameBoard() {
       }
 
       // Feature 2: Equip — gear with [Equip] plays to field and can be equipped later via ability button on the card
-      if (isFromHand && def?.cardType === 'GEAR' && def.text && /\[Equip\]/i.test(def.text)) {
+      if (isFromHand && def?.cardType === 'GEAR' && defHasKeyword(def, 'EQUIP')) {
         gameLog(`${def.name} enters play — use its Equip ability to attach to a unit`);
       }
 
       // Feature 5 (Quick-Draw): gear with [Quick-Draw] played during showdown/retreat enters targeting to attach
-      if (isFromHand && def?.cardType === 'GEAR' && def.text && /\[Quick-Draw\]/i.test(def.text) && (boardState.showdown || boardState.retreat)) {
+      if (isFromHand && def?.cardType === 'GEAR' && defHasKeyword(def, 'QUICK_DRAW') && (boardState.showdown || boardState.retreat)) {
         const qdGearId = cardId;
         const qdGearDef = def;
         const qdGearMight = qdGearDef.might ?? 0;
-        const qdGearKeywords = parseInnateKeywords(qdGearDef.text ?? '');
+        const qdGearKeywords = parseInnateKeywords(qdGearDef);
         gameLog(`${qdGearDef.name} Quick-Draw! Select a friendly unit to equip`);
         setTargetingSpell(qdGearId);
         useGameStore.setState({
@@ -1586,7 +1648,7 @@ export function GameBoard() {
       }
 
       // Seal energy: when gear with [Add] is played, untap a matching rune
-      if (def?.cardType === 'GEAR' && def.text && /\[Add\]/i.test(def.text)) {
+      if (def?.cardType === 'GEAR' && defHasKeyword(def, 'ADD')) {
         const gearDomains = def.domains ?? [];
         const gearOwner = boardState.players.find(p => p.id === cardOwnerId);
         if (gearOwner) {
@@ -1617,7 +1679,7 @@ export function GameBoard() {
           for (const action of kwResult.actions) dispatchBoardAction(action);
         } else {
           // Legacy: parse keywords from text
-          const innateKeywords = parseInnateKeywords(def.text);
+          const innateKeywords = parseInnateKeywords(def);
           for (const kw of innateKeywords) {
             dispatchBoardAction({ type: 'ADD_KEYWORD', playerId: cardOwnerId, cardInstanceId: cardId, keyword: kw });
           }
@@ -1643,8 +1705,7 @@ export function GameBoard() {
           }
 
           // Vision keyword: look at top card of deck, may recycle it
-          const hasVision = def.keywords?.some((k: any) => k.keyword === 'VISION' || k === 'VISION')
-            || def.text?.includes('[Vision]');
+          const hasVision = defHasKeyword(def, 'VISION');
           if (hasVision) {
             const visionPlayer = useGameStore.getState().boardState?.players.find(p => p.id === cardOwnerId);
             if (visionPlayer && visionPlayer.deck.length > 0) {
@@ -1654,53 +1715,58 @@ export function GameBoard() {
             }
           }
 
-          // "Return a [type] from your trash to hand" ETB (Annie, Aspiring Engineer, etc.)
-          if (def.text) {
-            const trashMatch = def.text.match(/return a (spell|gear|unit) from your trash to your hand/i);
-            if (trashMatch) {
-              const cardType = trashMatch[1]!.toUpperCase();
-              setGraveyardView({ playerId: cardOwnerId, filter: cardType, selectMode: 'return-to-hand' });
-              gameLog(`ETB: ${def.name} — choose a ${trashMatch[1]} from graveyard`);
+          // ETB: "Return a [type] from trash" and "Play from trash" — read from structuredAbilities
+          if (def.structuredAbilities) {
+            const etbTriggers = ['ETB', 'ON_ETB_OR_HOLD', 'ON_ETB_OR_CONQUER'];
+            const etbAbilities = def.structuredAbilities.filter((a: any) => etbTriggers.includes(a.trigger.kind));
+            let hasReturnFromTrash = false;
+            for (const ab of etbAbilities) {
+              for (const eff of ab.effects) {
+                if ((eff as any).type === 'RETURN_FROM_TRASH') {
+                  hasReturnFromTrash = true;
+                  const cardFilter = (eff as any).cardFilter ?? 'UNIT';
+                  setGraveyardView({ playerId: cardOwnerId, filter: cardFilter, selectMode: 'return-to-hand' });
+                  gameLog(`ETB: ${def.name} — choose a ${cardFilter.toLowerCase()} from graveyard`);
+                } else if ((eff as any).type === 'PLAY_FROM_TRASH' && !hasReturnFromTrash) {
+                  const cardFilter = (eff as any).cardFilter ?? 'UNIT';
+                  const maxEnergyCost = (eff as any).maxEnergyCost ?? undefined;
+                  const shouldRecycle = (eff as any).description?.toLowerCase().includes('recycle') ?? false;
+                  setGraveyardView({
+                    playerId: cardOwnerId, filter: cardFilter, maxEnergyCost,
+                    selectMode: 'play-from-trash', recycleAfterPlay: shouldRecycle,
+                  });
+                  gameLog(`ETB: ${def.name} — choose a ${cardFilter.toLowerCase()}${maxEnergyCost != null ? ` (cost ≤ ${maxEnergyCost})` : ''} from graveyard to play`);
+                }
+              }
             }
 
-            // "play a spell/unit from your trash" ETB (Fizz, Soulgorger, etc.)
-            const playFromTrashMatch = def.text.match(/play a (spell|gear|unit) from your trash/i);
-            if (playFromTrashMatch && !trashMatch) {
-              const cardType = playFromTrashMatch[1]!.toUpperCase();
-              const explicitCostMatch = def.text.match(/[Ee]nergy cost no more than (\d+)/);
-              const maxEnergyCost = explicitCostMatch ? parseInt(explicitCostMatch[1]!, 10) : undefined;
-              const shouldRecycle = /[Rr]ecycle that (spell|card|unit|gear) after/i.test(def.text);
-              setGraveyardView({
-                playerId: cardOwnerId, filter: cardType, maxEnergyCost,
-                selectMode: 'play-from-trash', recycleAfterPlay: shouldRecycle,
-              });
-              gameLog(`ETB: ${def.name} — choose a ${playFromTrashMatch[1]}${maxEnergyCost != null ? ` (cost ≤ ${maxEnergyCost})` : ''} from graveyard to play`);
-            }
-          }
-
-          // "Look at top N cards" ETB for units (e.g. Ivern, Ornn)
-          if (!hasVision && def.text) {
-            const etbLookMatch = def.text.match(/[Ww]hen you play me.*?look at the top (\d+|two|three|four|five) cards?/i);
-            if (etbLookMatch) {
-              const wordToNum: Record<string, number> = { two: 2, three: 3, four: 4, five: 5 };
-              const peekCount = wordToNum[etbLookMatch[1]!.toLowerCase()] ?? (parseInt(etbLookMatch[1]!, 10) || 3);
-              const peekPlayer = useGameStore.getState().boardState?.players.find(p => p.id === cardOwnerId);
-              if (peekPlayer && peekPlayer.deck.length > 0) {
-                const topCards = peekPlayer.deck.slice(0, Math.min(peekCount, peekPlayer.deck.length));
-                const isPick1 = /reveal a .+ from among them and draw it/i.test(def.text);
-                setDeckPeek({
-                  playerId: cardOwnerId,
-                  revealed: topCards,
-                  maxPeek: peekCount,
-                  mode: isPick1 ? 'pick1' : 'browse',
-                });
-                gameLog(`ETB: ${def.name} — look at top ${topCards.length} cards`);
+            // "Look at top N cards" ETB — from LOOK_TOP effect in structured abilities
+            if (!hasVision) {
+              for (const ab of etbAbilities) {
+                const lookEffect = ab.effects.find((e: any) => e.type === 'LOOK_TOP') as any;
+                if (lookEffect) {
+                  const peekCount = lookEffect.count ?? 3;
+                  const peekPlayer = useGameStore.getState().boardState?.players.find(p => p.id === cardOwnerId);
+                  if (peekPlayer && peekPlayer.deck.length > 0) {
+                    const topCards = peekPlayer.deck.slice(0, Math.min(peekCount, peekPlayer.deck.length));
+                    // Check if any sibling effect suggests "pick 1" (DRAW or REVEAL_TOP + draw)
+                    const hasPick = ab.effects.some((e: any) => e.type === 'DRAW' || e.type === 'REVEAL_TOP');
+                    setDeckPeek({
+                      playerId: cardOwnerId,
+                      revealed: topCards,
+                      maxPeek: peekCount,
+                      mode: hasPick ? 'pick1' : 'browse',
+                    });
+                    gameLog(`ETB: ${def.name} — look at top ${topCards.length} cards`);
+                  }
+                  break;
+                }
               }
             }
           }
 
           // Feature 3: Weaponmaster — after ETB, check if unit has [Weaponmaster] to auto-equip unattached gear
-          if (def.cardType === 'UNIT' && def.text && /\[Weaponmaster\]/i.test(def.text)) {
+          if (def.cardType === 'UNIT' && defHasKeyword(def, 'WEAPONMASTER')) {
             const wmState = useGameStore.getState().boardState;
             if (wmState) {
               const wmOwner = wmState.players.find(p => p.id === cardOwnerId);
@@ -1730,7 +1796,7 @@ export function GameBoard() {
                         return;
                       }
                       const wmMight = gDef.might ?? 0;
-                      const wmKw = parseInnateKeywords(gDef.text ?? '');
+                      const wmKw = parseInnateKeywords(gDef);
                       dispatchBoardAction({
                         type: 'ATTACH_CARD', playerId: cardOwnerId,
                         gearInstanceId: gearTargetId, targetInstanceId: unitIdForWm,
@@ -1812,7 +1878,7 @@ export function GameBoard() {
 
       // Track if we need repeat prompt (show repeat AFTER peek closes)
       let showRepeat = false;
-      if (spellDef?.text && /\[Repeat\]/i.test(spellDef.text)) {
+      if (spellDef && defHasKeyword(spellDef, 'REPEAT')) {
         showRepeat = true;
       }
 
@@ -2576,7 +2642,7 @@ export function GameBoard() {
                                   });
                                   for (const a of kwResult.actions) dispatchBoardAction(a);
                                 } else {
-                                  const innate = parseInnateKeywords(def.text);
+                                  const innate = parseInnateKeywords(def);
                                   for (const kw of innate) {
                                     dispatchBoardAction({ type: 'ADD_KEYWORD', playerId: finalPp.cardOwnerId, cardInstanceId: finalPp.cardId, keyword: kw });
                                   }
@@ -2924,48 +2990,35 @@ export function GameBoard() {
                       <div style={s.peekCardName}>{cDef?.name ?? '?'}</div>
                       <div style={s.peekCardMeta}>{cDef?.cardType} {cDef?.energyCost ? `(${cDef.energyCost}E)` : ''}</div>
                       {/* Nocturne-style: "As you look at or reveal me, you may play me for N power" */}
-                      {cDef?.text && /look at or reveal me.*you may.*play me/i.test(cDef.text) && (
+                      {cDef && isNocturneStyle(cDef) && (
                         <button style={{ ...s.peekDrawBtn, background: '#8e44ad', marginBottom: 4 }} onClick={() => {
-                          // Play from deck for reduced cost (just power, no energy)
+                          // Gather all ready runes for the player to choose which to pay with
                           const owner = boardState.players.find(p => p.id === deckPeek.playerId);
-                          if (owner) {
-                            // Pay power cost: find and recycle a matching domain rune
-                            const cardDomains = cDef.domains ?? [];
-                            const matchingRune = owner.runePool.find(rid => {
-                              const r = boardState.cards[rid];
-                              if (!r || r.status !== 'READY') return false;
-                              const rDef = getCardDef(r.definitionId);
-                              return rDef?.domains?.some((d: string) => cardDomains.includes(d as any));
-                            });
-                            if (!matchingRune) {
-                              alert(`Need a ${cardDomains.join('/')} rune to pay power cost!`);
-                              return;
-                            }
-                            dispatchBoardAction({ type: 'RECYCLE_RUNE', playerId: deckPeek.playerId, runeInstanceId: matchingRune });
+                          if (!owner) return;
+                          const readyRunes: { runeId: string; name: string; domain: string }[] = [];
+                          for (const rid of owner.runePool) {
+                            const r = boardState.cards[rid];
+                            if (!r || r.status !== 'READY') continue;
+                            const rDef = getCardDef(r.definitionId);
+                            readyRunes.push({ runeId: rid, name: rDef?.name ?? '?', domain: rDef?.domains?.[0] ?? '?' });
                           }
-                          // Move from deck to field
-                          dispatchBoardAction({ type: 'MOVE_CARD', playerId: deckPeek.playerId, cardInstanceId: cardId,
-                            toZone: { playerId: deckPeek.playerId, zone: Zone.FIELD } });
-                          dispatchBoardAction({ type: 'TAP_CARD', playerId: deckPeek.playerId, cardInstanceId: cardId });
-                          // Remove from revealed and close if empty
-                          const remaining = deckPeek.revealed.filter(id => id !== cardId);
-                          gameLog(`Played ${cDef.name} from deck for 1 power!`);
-                          // Fire innate keywords + ETB
-                          const cardDefs = useGameStore.getState().cardDefs;
-                          if (hasStructuredAbilities(cardDefs, cDef.id, 'ALWAYS')) {
-                            const kwResult = resolveCardEffects({ boardState: useGameStore.getState().boardState!, cardDefs, sourceCardId: cardId, sourceOwnerId: deckPeek.playerId, triggerKind: 'ALWAYS' });
-                            for (const a of kwResult.actions) dispatchBoardAction(a);
+                          if (readyRunes.length === 0) {
+                            alert('No ready runes to pay power cost!');
+                            return;
                           }
-                          if (hasStructuredAbilities(cardDefs, cDef.id, 'ETB')) {
-                            const etbResult = resolveCardEffects({ boardState: useGameStore.getState().boardState!, cardDefs, sourceCardId: cardId, sourceOwnerId: deckPeek.playerId, triggerKind: 'ETB' });
-                            handleEffectResult(etbResult, deckPeek.playerId, cardId, `ETB: ${cDef.name}`);
+                          // If only one rune, pay immediately
+                          if (readyRunes.length === 1) {
+                            playNocturneFromDeck(cardId, cDef, deckPeek.playerId, readyRunes[0]!.runeId);
+                          } else {
+                            // Show rune picker
+                            setPendingRunePayment({ cardId, cardName: cDef.name, playerId: deckPeek.playerId, readyRunes });
                           }
-                          if (remaining.length === 0) setDeckPeek(null);
-                          else setDeckPeek(prev => prev ? { ...prev, revealed: remaining } : null);
                         }}>Play for 1P</button>
                       )}
                       <div style={s.peekCardActions}>
                         {deckPeek.mode === 'pick1' ? (
+                          // Hide "Draw This" for Nocturne-style cards — they use "Play for 1P" above
+                          cDef && isNocturneStyle(cDef) ? null : (
                           <button style={s.peekDrawBtn} onClick={() => {
                             // Move selected card directly to hand
                             dispatchBoardAction({ type: 'MOVE_CARD', playerId: deckPeek.playerId, cardInstanceId: cardId,
@@ -2978,7 +3031,7 @@ export function GameBoard() {
                             }
                             gameLog(`Picked ${cDef?.name ?? '?'}, recycled ${remaining.length} card(s)`);
                             setDeckPeek(null);
-                          }}>Draw This</button>
+                          }}>Draw This</button>)
                         ) : (
                           <>
                             <button style={s.peekDrawBtn} onClick={() => {
@@ -3052,6 +3105,41 @@ export function GameBoard() {
           </div>
         );
       })()}
+
+      {/* ── Rune Payment Picker (for Nocturne-style play from deck) ── */}
+      {pendingRunePayment && (
+        <div style={s.peekOverlay} onClick={() => setPendingRunePayment(null)}>
+          <div style={{ ...s.peekPanel, maxWidth: 500 }} onClick={e => e.stopPropagation()}>
+            <div style={s.peekHeader}>
+              <span style={s.peekTitle}>Choose a rune to pay 1 power for {pendingRunePayment.cardName}</span>
+            </div>
+            <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', padding: 16, justifyContent: 'center' }}>
+              {pendingRunePayment.readyRunes.map(rune => (
+                <button key={rune.runeId} onClick={() => {
+                  const cDef = getCardDef(boardState.cards[pendingRunePayment.cardId]?.definitionId ?? '');
+                  if (cDef) {
+                    playNocturneFromDeck(pendingRunePayment.cardId, cDef, pendingRunePayment.playerId, rune.runeId);
+                  }
+                }} style={{
+                  padding: '10px 18px', borderRadius: 8, border: '2px solid #8e44ad',
+                  background: '#1a1a2e', color: 'white', cursor: 'pointer', fontSize: 14, fontWeight: 600,
+                  display: 'flex', flexDirection: 'column' as const, alignItems: 'center', gap: 4,
+                  minWidth: 100,
+                }}>
+                  <span style={{ fontSize: 12, color: '#aaa' }}>{rune.domain}</span>
+                  <span>{rune.name}</span>
+                </button>
+              ))}
+            </div>
+            <div style={{ textAlign: 'center', padding: '0 16px 16px' }}>
+              <button onClick={() => setPendingRunePayment(null)} style={{
+                padding: '6px 16px', borderRadius: 6, border: 'none',
+                background: '#555', color: 'white', cursor: 'pointer', fontSize: 13,
+              }}>Cancel</button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* ── Graveyard Viewer Overlay ── */}
       {graveyardView && (() => {

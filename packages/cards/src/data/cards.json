@@ -2067,11 +2067,13 @@
         "condition": null,
         "effects": [
           {
-            "type": "MANUAL",
-            "description": "PLAYER: I cost  less for each Energy it costs and  less for each Power it costs."
+            "type": "COST_REDUCTION",
+            "reductionSource": { "kind": "SACRIFICED_UNIT_COST", "description": "Reduced by sacrificed unit's Energy and Power costs" },
+            "amount": 1,
+            "description": "I cost less for each Energy and Power the sacrificed unit costs."
           }
         ],
-        "text": "I cost  less for each Energy it costs and  less for each Power it costs."
+        "text": "I cost less for each Energy and Power the sacrificed unit costs."
       },
       {
         "id": "additional-cost",
@@ -3483,7 +3485,7 @@
     "might": 5,
     "keywords": [],
     "abilities": [],
-    "text": "I cost 1 less for each card you've played this turn, to a minimum of 0.",
+    "text": "I cost 1 less for each card you've played this turn, to a minimum of 1.",
     "flavorText": "",
     "spellSpeed": null,
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/5661f07778201b236b014a6078003cde9af57cdd-744x1039.png?accountingTag=RB",
@@ -3501,8 +3503,11 @@
         "condition": null,
         "effects": [
           {
-            "type": "MANUAL",
-            "description": "PLAYER: I cost 1 less for each card you've played this turn,"
+            "type": "COST_REDUCTION",
+            "reductionSource": { "kind": "CARDS_PLAYED_THIS_TURN" },
+            "amount": 1,
+            "minimumCost": 1,
+            "description": "I cost 1 less for each card you've played this turn, to a minimum of 1."
           }
         ],
         "text": "I cost 1 less for each card you've played this turn,"
@@ -12365,7 +12370,9 @@
           {
             "type": "COST_MODIFIER_AURA",
             "friendlySpellReduction": true,
-            "description": "Energy costs for spells you play is reduced."
+            "amount": 1,
+            "minimumCost": 0,
+            "description": "Energy costs for spells you play is reduced by 1, to a minimum of 0."
           }
         ],
         "text": "While at battlefield, spell costs reduced."
@@ -21918,8 +21925,10 @@
         "condition": null,
         "effects": [
           {
-            "type": "MANUAL",
-            "description": "PLAYER: I cost 1 less for each of your [Mighty] units."
+            "type": "COST_REDUCTION",
+            "reductionSource": { "kind": "MIGHTY_UNIT_COUNT" },
+            "amount": 1,
+            "description": "I cost 1 less for each of your [Mighty] units."
           }
         ],
         "text": "I cost 1 less for each of your [Mighty] units."
@@ -30147,8 +30156,10 @@
         "condition": null,
         "effects": [
           {
-            "type": "MANUAL",
-            "description": "PLAYER: I cost 1 less for each point you scored from holding this turn."
+            "type": "COST_REDUCTION",
+            "reductionSource": { "kind": "HOLDING_SCORE_THIS_TURN" },
+            "amount": 1,
+            "description": "I cost 1 less for each point you scored from holding this turn."
           }
         ],
         "text": "I cost 1 less for each point you scored from holding this turn."
@@ -30778,8 +30789,10 @@
         },
         "effects": [
           {
-            "type": "MANUAL",
-            "description": "PLAYER: Costs less when Legion is active."
+            "type": "COST_REDUCTION",
+            "reductionSource": { "kind": "LEGION" },
+            "amount": 1,
+            "description": "I cost 1 less when Legion is active."
           }
         ],
         "text": "Legion cost reduction."
@@ -36315,8 +36328,10 @@
         "condition": null,
         "effects": [
           {
-            "type": "MANUAL",
-            "description": "PLAYER: I cost 1 less for each card in your trash."
+            "type": "COST_REDUCTION",
+            "reductionSource": { "kind": "CARDS_IN_TRASH" },
+            "amount": 1,
+            "description": "I cost 1 less for each card in your trash."
           }
         ],
         "text": "I cost 1 less for each card in your trash."

@@ -18,57 +18,65 @@ function findEffects(effects: SpellEffect[], type: string) {
   return effects.filter(e => e.type === type);
 }
 
+/** Create a minimal mock CardDefinition with given keywords. */
+function mockDef(keywords: { keyword: string; value: number | null }[]): any {
+  return { keywords, text: '', structuredAbilities: [] };
+}
+
 // ────────────────────────────────────────────
-// parseInnateKeywords
+// parseInnateKeywords (now accepts CardDefinition)
 // ────────────────────────────────────────────
 
 describe('parseInnateKeywords', () => {
-  it('parses [Tank]', () => {
-    expect(parseInnateKeywords('[Tank]')).toEqual(['TANK']);
+  it('parses TANK keyword', () => {
+    expect(parseInnateKeywords(mockDef([{ keyword: 'TANK', value: null }]))).toEqual(['TANK']);
   });
 
-  it('parses [Deflect]', () => {
-    expect(parseInnateKeywords('[Deflect]')).toEqual(['DEFLECT']);
+  it('parses DEFLECT keyword', () => {
+    expect(parseInnateKeywords(mockDef([{ keyword: 'DEFLECT', value: null }]))).toEqual(['DEFLECT']);
   });
 
-  it('parses [Ganking]', () => {
-    expect(parseInnateKeywords('[Ganking]')).toEqual(['GANKING']);
+  it('parses GANKING keyword', () => {
+    expect(parseInnateKeywords(mockDef([{ keyword: 'GANKING', value: null }]))).toEqual(['GANKING']);
   });
 
-  it('parses [Accelerate]', () => {
-    expect(parseInnateKeywords('[Accelerate]')).toEqual(['ACCELERATE']);
+  it('parses ACCELERATE keyword', () => {
+    expect(parseInnateKeywords(mockDef([{ keyword: 'ACCELERATE', value: null }]))).toEqual(['ACCELERATE']);
   });
 
-  it('parses [Shield] without value', () => {
-    expect(parseInnateKeywords('[Shield]')).toEqual(['SHIELD']);
+  it('parses SHIELD without value', () => {
+    expect(parseInnateKeywords(mockDef([{ keyword: 'SHIELD', value: null }]))).toEqual(['SHIELD']);
   });
 
-  it('parses [Shield 2] with value', () => {
-    expect(parseInnateKeywords('[Shield 2]')).toEqual(['SHIELD 2']);
+  it('parses SHIELD with value', () => {
+    expect(parseInnateKeywords(mockDef([{ keyword: 'SHIELD', value: 2 }]))).toEqual(['SHIELD 2']);
   });
 
-  it('parses [Assault] without value', () => {
-    expect(parseInnateKeywords('[Assault]')).toEqual(['ASSAULT']);
+  it('parses ASSAULT without value', () => {
+    expect(parseInnateKeywords(mockDef([{ keyword: 'ASSAULT', value: null }]))).toEqual(['ASSAULT']);
   });
 
-  it('parses [Assault 3] with value', () => {
-    expect(parseInnateKeywords('[Assault 3]')).toEqual(['ASSAULT 3']);
+  it('parses ASSAULT with value', () => {
+    expect(parseInnateKeywords(mockDef([{ keyword: 'ASSAULT', value: 3 }]))).toEqual(['ASSAULT 3']);
   });
 
   it('parses multiple keywords', () => {
-    const result = parseInnateKeywords('[Tank] [Shield 2] [Accelerate]');
+    const result = parseInnateKeywords(mockDef([
+      { keyword: 'TANK', value: null },
+      { keyword: 'SHIELD', value: 2 },
+      { keyword: 'ACCELERATE', value: null },
+    ]));
     expect(result).toContain('TANK');
     expect(result).toContain('SHIELD 2');
     expect(result).toContain('ACCELERATE');
   });
 
-  it('returns empty for text with no keywords', () => {
-    expect(parseInnateKeywords('When you play me, draw 2.')).toEqual([]);
+  it('returns empty for def with no combat keywords', () => {
+    expect(parseInnateKeywords(mockDef([{ keyword: 'LEGION', value: null }]))).toEqual([]);
   });
 
-  it('is case-insensitive', () => {
-    expect(parseInnateKeywords('[tank]')).toEqual(['TANK']);
-    expect(parseInnateKeywords('[SHIELD 1]')).toEqual(['SHIELD 1']);
+  it('returns empty for def with no keywords', () => {
+    expect(parseInnateKeywords(mockDef([]))).toEqual([]);
   });
 });
 

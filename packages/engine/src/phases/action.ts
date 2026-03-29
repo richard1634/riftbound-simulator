@@ -10,6 +10,50 @@ import {
   addLogEntry,
 } from '../state-helpers.js';
 import type { CardDefinition } from '../cards/types.js';
+import type { PlayerState } from '../types/player.js';
+
+/**
+ * Calculate effective energy cost using structured COST_REDUCTION abilities.
+ * Mirrors the logic in shared/freeplay/legalMoves.ts getCostReduction.
+ */
+function getEffectiveEnergyCost(def: CardDefinition, player: PlayerState): number {
+  let reduction = 0;
+  let minimumCost: number | undefined;
+
+  for (const ability of (def as any).structuredAbilities ?? []) {
+    // Check conditions (e.g., LEGION requires cards played > 0)
+    if (ability.condition?.kind === 'LEGION' && player.mainDeckCardsPlayedThisTurn === 0) continue;
+
+    for (const effect of ability.effects ?? []) {
+      if (effect.type !== 'COST_REDUCTION') continue;
+      const amount = effect.amount ?? 1;
+
+      switch (effect.reductionSource?.kind) {
+        case 'CARDS_PLAYED_THIS_TURN':
+          reduction += amount * player.mainDeckCardsPlayedThisTurn;
+          break;
+        case 'CARDS_IN_TRASH':
+          reduction += amount * player.graveyard.length;
+          break;
+        case 'LEGION':
+          reduction += amount;
+          break;
+      }
+
+      if (effect.minimumCost != null) {
+        minimumCost = minimumCost != null ? Math.max(minimumCost, effect.minimumCost) : effect.minimumCost;
+      }
+    }
+  }
+
+  if (minimumCost != null) {
+    const baseCost = def.energyCost ?? 0;
+    const maxReduction = baseCost - minimumCost;
+    reduction = Math.min(reduction, Math.max(0, maxReduction));
+  }
+
+  return Math.max(0, (def.energyCost ?? 0) - reduction);
+}
 
 /**
  * Process an action during the Action Phase.
@@ -117,8 +161,11 @@ function handlePlayCard(
   const def = cardDefs.get(card.definitionId);
   if (!def) return state;
 
+  // Calculate cost reduction from structured COST_REDUCTION abilities
+  const effectiveEnergyCost = getEffectiveEnergyCost(def, player);
+
   // Check energy cost
-  if (player.resources.energy < def.energyCost) return state;
+  if (player.resources.energy < effectiveEnergyCost) return state;
 
   // Check power cost
   let totalPower = 0;
@@ -127,11 +174,11 @@ function handlePlayCard(
   }
   if (totalPower < def.powerCost) return state;
 
-  // Deduct energy cost
+  // Deduct energy cost (using reduced cost)
   let newState = updatePlayer(state, playerIndex, {
     resources: {
       ...player.resources,
-      energy: player.resources.energy - def.energyCost,
+      energy: player.resources.energy - effectiveEnergyCost,
     },
     mainDeckCardsPlayedThisTurn: player.mainDeckCardsPlayedThisTurn + 1,
   });

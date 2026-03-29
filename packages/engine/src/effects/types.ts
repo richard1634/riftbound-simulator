@@ -825,6 +825,8 @@ export interface AdditionalPlayCostEffect {
 export interface CostReductionEffect {
   readonly type: 'COST_REDUCTION';
   readonly reductionSource: { readonly kind: string; readonly description?: string };
+  readonly amount: number;
+  readonly minimumCost?: number;
   readonly description?: string;
 }
 

@@ -146,14 +146,17 @@ export function postCombatCleanup(
         toZone: { playerId: card.ownerId, zone: Zone.GRAVEYARD },
       });
 
-      // Deathknell: trigger on-death effects
+      // Deathknell: trigger on-death effects via structured abilities
       const hasDeathknell = def.keywords?.some((k: any) =>
         (typeof k === 'string' ? k : k.keyword) === 'DEATHKNELL');
-      if (hasDeathknell && def.text) {
-        const drawMatch = def.text.match(/\[Deathknell\].*?[Dd]raw (\d+)/);
-        if (drawMatch) {
-          const count = parseInt(drawMatch[1]!, 10);
-          actions.push({ type: 'DRAW_CARD', playerId: card.ownerId, count });
+      if (hasDeathknell && def.structuredAbilities) {
+        for (const ability of def.structuredAbilities) {
+          if (ability.trigger.kind !== 'ON_DEATH') continue;
+          const drawEffect = ability.effects.find((e: any) => e.type === 'DRAW') as any;
+          if (drawEffect) {
+            const count = typeof drawEffect.count === 'number' ? drawEffect.count : 1;
+            actions.push({ type: 'DRAW_CARD', playerId: card.ownerId, count });
+          }
         }
       }
 
