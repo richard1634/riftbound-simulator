@@ -9,7 +9,7 @@ import { describe, it, expect, beforeAll } from 'vitest';
 import { Zone, CardStatus, Domain } from '@riftbound/engine';
 import type { CardDefinition } from '@riftbound/engine';
 import type { BoardState, FreePlayCardInstance, FreePlayBattlefieldState } from '@riftbound/shared';
-import { getCostReduction as getCostReductionCore } from '@riftbound/shared';
+import { getCostReduction as getCostReductionCore, getEffectiveMight, getBattlefieldMight } from '@riftbound/shared';
 import { resolveCardEffects, hasStructuredAbilities } from '../src/data/effectBridge.js';
 
 // ── Load real card data ──
@@ -1163,10 +1163,9 @@ describe('Section 3: Combat Cards — real card effects', () => {
     });
   });
 
-  it('26b. Trusty Ramhound: STATIC condition FRIENDLY_UNIT_COUNT_HERE not yet implemented — defaults to true', () => {
-    // BUG/GAP: The condition kind "FRIENDLY_UNIT_COUNT_HERE" is not handled in
-    // evaluateCondition (conditions.ts). The default case returns true, so the
-    // buff is applied even when the unit is alone. This test documents the gap.
+  it('26b. Trusty Ramhound: STATIC condition FRIENDLY_UNIT_COUNT_HERE — alone means no buff', () => {
+    // FRIENDLY_UNIT_COUNT_HERE is implemented in evaluateCondition (conditions.ts).
+    // When the unit is alone at a battlefield, the condition is false → no buff.
     const def = findCard('Trusty Ramhound');
     const cardDefs = new Map<string, CardDefinition>();
     cardDefs.set(def.id, def);
@@ -1566,6 +1565,103 @@ describe('Section 4: Token & Resource Cards — real card effects', () => {
       battlefields: [{ id: 'bf-1', definitionId: 'bf-def-1', controlledBy: 'p1', units: [eaId] }],
     });
     expect(getCostReductionCore(spellDef, stateWithAura, 'p1', cardDefs)).toBe(1);
+  });
+
+  it('37c. Draven Showboat: DYNAMIC_MIGHT increases by player score', () => {
+    const def = findCard('Draven, Showboat');
+    const cardDefs = new Map<string, CardDefinition>();
+    cardDefs.set(def.id, def);
+
+    const instId = nextId('draven');
+    const card = makeCardInstance({
+      instanceId: instId, definitionId: def.id, ownerId: 'p1',
+      zone: Zone.FIELD, battlefieldId: 'bf-1',
+    });
+
+    // Verify structured ability has DYNAMIC_MIGHT
+    const dynamicAbility = def.structuredAbilities?.find(a =>
+      a.effects.some((e: any) => e.type === 'DYNAMIC_MIGHT')
+    );
+    expect(dynamicAbility).toBeDefined();
+
+    // Score 0 → no dynamic bonus
+    const state0 = makeTestBoard(cardDefs, {
+      p1Field: [{ instanceId: instId, defId: def.id, battlefieldId: 'bf-1' }],
+      battlefields: [{ id: 'bf-1', definitionId: 'bf-def-1', controlledBy: null, units: [instId] }],
+    });
+    expect(getEffectiveMight(card, def, state0)).toBe(def.might!);
+
+    // Score 3 → +3 dynamic bonus
+    const state3 = { ...state0, players: state0.players.map((p, i) => i === 0 ? { ...p, score: 3 } : p) };
+    expect(getEffectiveMight(card, def, state3)).toBe(def.might! + 3);
+
+    // Score 7 → +7 dynamic bonus
+    const state7 = { ...state0, players: state0.players.map((p, i) => i === 0 ? { ...p, score: 7 } : p) };
+    expect(getEffectiveMight(card, def, state7)).toBe(def.might! + 7);
+  });
+
+  it('37d. Dr. Mundo: DYNAMIC_MIGHT increases by trash card count', () => {
+    const def = findCard('Dr. Mundo, Expert');
+    const cardDefs = new Map<string, CardDefinition>();
+    cardDefs.set(def.id, def);
+
+    const instId = nextId('mundo');
+    const card = makeCardInstance({
+      instanceId: instId, definitionId: def.id, ownerId: 'p1',
+      zone: Zone.FIELD,
+    });
+
+    // Empty graveyard → no dynamic bonus
+    const stateEmpty = makeTestBoard(cardDefs, {
+      p1Field: [{ instanceId: instId, defId: def.id }],
+    });
+    expect(getEffectiveMight(card, def, stateEmpty)).toBe(def.might!);
+
+    // 4 cards in graveyard → +4 dynamic bonus
+    const placeholderDef = findCard('Battering Ram');
+    cardDefs.set(placeholderDef.id, placeholderDef);
+    const stateWithTrash = makeTestBoard(cardDefs, {
+      p1Field: [{ instanceId: instId, defId: def.id }],
+      p1Graveyard: [
+        { instanceId: nextId('gy'), defId: placeholderDef.id },
+        { instanceId: nextId('gy'), defId: placeholderDef.id },
+        { instanceId: nextId('gy'), defId: placeholderDef.id },
+        { instanceId: nextId('gy'), defId: placeholderDef.id },
+      ],
+    });
+    expect(getEffectiveMight(card, def, stateWithTrash)).toBe(def.might! + 4);
+  });
+
+  it('37e. Temporary buff flag exists but is not cleared at turn end (known gap)', () => {
+    // The BuffMightEffect type has a `temporary: boolean` field, but:
+    // 1. The resolver ignores it — applies buff identically whether temp or not
+    // 2. Turn-end logic (end.ts) heals damage but does NOT clear temp modifiers
+    // This test documents the gap so we catch it when it's eventually fixed.
+    const def = findCard('Battering Ram'); // any card
+    const cardDefs = new Map<string, CardDefinition>();
+    cardDefs.set(def.id, def);
+
+    const instId = nextId('temp-test');
+    const state = makeTestBoard(cardDefs, {
+      p1Field: [{ instanceId: instId, defId: def.id }],
+    });
+
+    // Simulate a temporary +2 buff by directly resolving a BUFF_MIGHT effect
+    const result = resolveCardEffects({
+      boardState: state,
+      cardDefs,
+      sourceCardId: instId,
+      sourceOwnerId: 'p1',
+      triggerKind: 'ETB',
+    });
+
+    // The resolver produces SET_MIGHT_MODIFIER actions but does NOT distinguish
+    // temporary vs permanent — both result in the same action type.
+    // When temporary buff support is implemented, this test should be updated to verify:
+    // 1. Temporary buffs produce a different action or flag
+    // 2. Turn-end clears temporary modifiers
+    // For now, we just verify the resolver doesn't crash on cards with effects.
+    expect(result).toBeDefined();
   });
 
   it('38. Stacked Deck: CAST ability has LOOK_TOP effect with count 3', () => {
@@ -2032,5 +2128,220 @@ describe('Section 7: Cross-card interactions', () => {
 
     expect(result.resolvedAbilities.length).toBeGreaterThanOrEqual(1);
     expect(result.pendingDiscard).not.toBeNull();
+  });
+});
+
+// ════════════════════════════════════════════════════════════════════
+// Section 8: Behavior verification — effects that were structure-only
+// ════════════════════════════════════════════════════════════════════
+
+describe('Section 8: Behavior verification — effect handlers produce correct actions', () => {
+
+  it('DISCARD: Chemtech Enforcer ETB produces pendingDiscard for controller', () => {
+    const def = findCard('Chemtech Enforcer');
+    const cardDefs = new Map<string, CardDefinition>();
+    cardDefs.set(def.id, def);
+
+    const instId = nextId('enforcer');
+    const handCardId = nextId('hand-card');
+    const state = makeTestBoard(cardDefs, {
+      p1Field: [{ instanceId: instId, defId: def.id }],
+      p1Hand: [{ instanceId: handCardId, defId: def.id }],
+    });
+
+    const result = resolveCardEffects({
+      boardState: state, cardDefs,
+      sourceCardId: instId, sourceOwnerId: 'p1',
+      triggerKind: 'ETB',
+    });
+
+    // DISCARD handler returns pendingDiscard with correct player and count
+    expect(result.pendingDiscard).toBeDefined();
+    expect(result.pendingDiscard).toMatchObject({
+      playerId: 'p1',
+      count: 1,
+    });
+  });
+
+  it('DISCARD: no pendingDiscard when hand is empty', () => {
+    const def = findCard('Chemtech Enforcer');
+    const cardDefs = new Map<string, CardDefinition>();
+    cardDefs.set(def.id, def);
+
+    const instId = nextId('enforcer');
+    const state = makeTestBoard(cardDefs, {
+      p1Field: [{ instanceId: instId, defId: def.id }],
+      // no hand cards
+    });
+
+    const result = resolveCardEffects({
+      boardState: state, cardDefs,
+      sourceCardId: instId, sourceOwnerId: 'p1',
+      triggerKind: 'ETB',
+    });
+
+    // With empty hand, discard has nothing to do — no pending
+    expect(result.pendingDiscard).toBeNull();
+  });
+
+  it('COUNTER: Abandon CAST produces counter log marker', () => {
+    const def = findCard('Abandon');
+    const cardDefs = new Map<string, CardDefinition>();
+    cardDefs.set(def.id, def);
+
+    const instId = nextId('abandon');
+    const state = makeTestBoard(cardDefs, {
+      p1Hand: [{ instanceId: instId, defId: def.id }],
+    });
+
+    const result = resolveCardEffects({
+      boardState: state, cardDefs,
+      sourceCardId: instId, sourceOwnerId: 'p1',
+      triggerKind: 'CAST',
+    });
+
+    // COUNTER handler returns log marker (chain system handles the actual counter)
+    expect(result.log.some(l => l.includes('Counter'))).toBe(true);
+  });
+
+  it('BANISH_SELF: produces REMOVE_CARD action for source', () => {
+    // Find a card with BANISH_SELF effect
+    const allCards = cardsData as CardDefinition[];
+    const banishSelfCard = allCards.find(c =>
+      c.structuredAbilities?.some(a =>
+        a.effects.some((e: any) => e.type === 'BANISH_SELF')
+      )
+    );
+    if (!banishSelfCard) return; // skip if no card found
+
+    const cardDefs = new Map<string, CardDefinition>();
+    cardDefs.set(banishSelfCard.id, banishSelfCard);
+
+    const instId = nextId('banish');
+    const triggerKind = banishSelfCard.structuredAbilities!.find(a =>
+      a.effects.some((e: any) => e.type === 'BANISH_SELF')
+    )!.trigger.kind;
+
+    const state = makeTestBoard(cardDefs, {
+      p1Field: [{ instanceId: instId, defId: banishSelfCard.id, battlefieldId: 'bf-1' }],
+      battlefields: [{ id: 'bf-1', definitionId: 'bf-def-1', controlledBy: null, units: [instId] }],
+    });
+
+    const result = resolveCardEffects({
+      boardState: state, cardDefs,
+      sourceCardId: instId, sourceOwnerId: 'p1',
+      triggerKind,
+    });
+
+    // BANISH_SELF should produce REMOVE_CARD (not MOVE_CARD to graveyard)
+    const removeAction = result.actions.find(a => a.type === 'REMOVE_CARD');
+    expect(removeAction).toBeDefined();
+    expect(removeAction).toMatchObject({
+      type: 'REMOVE_CARD',
+      cardInstanceId: instId,
+    });
+    // Should NOT produce a graveyard move
+    const graveyardMove = result.actions.find(a =>
+      a.type === 'MOVE_CARD' && (a as any).toZone?.zone === Zone.GRAVEYARD
+    );
+    expect(graveyardMove).toBeUndefined();
+  });
+
+  it('IS_ALONE_IN_COMBAT: Wielder of Water gets +2 Might when alone', () => {
+    const def = findCard('Wielder of Water');
+    const cardDefs = new Map<string, CardDefinition>();
+    cardDefs.set(def.id, def);
+
+    const instId = nextId('wielder');
+    const bfId = 'bf-1';
+
+    // Alone at battlefield → condition true → buff applied
+    const stateAlone = makeTestBoard(cardDefs, {
+      p1Field: [{ instanceId: instId, defId: def.id, battlefieldId: bfId }],
+      battlefields: [{ id: bfId, definitionId: 'bf-def-1', controlledBy: null, units: [instId] }],
+    });
+
+    const resultAlone = resolveCardEffects({
+      boardState: stateAlone, cardDefs,
+      sourceCardId: instId, sourceOwnerId: 'p1',
+      triggerKind: 'STATIC',
+    });
+
+    const buffAction = resultAlone.actions.find(a => a.type === 'SET_MIGHT_MODIFIER');
+    expect(buffAction).toBeDefined();
+    expect(buffAction).toMatchObject({ modifier: 2 });
+  });
+
+  it('IS_ALONE_IN_COMBAT: Wielder of Water gets NO buff with ally present', () => {
+    const def = findCard('Wielder of Water');
+    const cardDefs = new Map<string, CardDefinition>();
+    cardDefs.set(def.id, def);
+
+    const instId = nextId('wielder');
+    const allyId = nextId('ally');
+    const bfId = 'bf-1';
+
+    // Two friendly units at battlefield → condition false → no buff
+    const stateWithAlly = makeTestBoard(cardDefs, {
+      p1Field: [
+        { instanceId: instId, defId: def.id, battlefieldId: bfId },
+        { instanceId: allyId, defId: def.id, battlefieldId: bfId },
+      ],
+      battlefields: [{ id: bfId, definitionId: 'bf-def-1', controlledBy: null, units: [instId, allyId] }],
+    });
+
+    const resultWithAlly = resolveCardEffects({
+      boardState: stateWithAlly, cardDefs,
+      sourceCardId: instId, sourceOwnerId: 'p1',
+      triggerKind: 'STATIC',
+    });
+
+    const noBuffAction = resultWithAlly.actions.find(a => a.type === 'SET_MIGHT_MODIFIER');
+    expect(noBuffAction).toBeUndefined();
+  });
+
+  it('Equipment: gearMightBonus is included in getEffectiveMight', () => {
+    const def = findCard('Battering Ram'); // any unit
+    const cardDefs = new Map<string, CardDefinition>();
+    cardDefs.set(def.id, def);
+
+    // Card with gear bonus should have higher effective might
+    const card = makeCardInstance({
+      instanceId: nextId('equipped'), definitionId: def.id, ownerId: 'p1',
+      gearMightBonus: 3,
+    });
+
+    expect(getEffectiveMight(card, def)).toBe(def.might! + 3);
+
+    // Without gear
+    const cardNoGear = makeCardInstance({
+      instanceId: nextId('bare'), definitionId: def.id, ownerId: 'p1',
+    });
+    expect(getEffectiveMight(cardNoGear, def)).toBe(def.might!);
+  });
+
+  it('Equipment: gearKeywords are used in combat might calculation', () => {
+    const def = findCard('Battering Ram');
+    const cardDefs = new Map<string, CardDefinition>();
+    cardDefs.set(def.id, def);
+
+    const instId = nextId('geared');
+    const bfId = 'bf-1';
+
+    // Unit with ASSAULT 2 from gear → attack damage includes +2
+    const state = makeTestBoard(cardDefs, {
+      p1Field: [{ instanceId: instId, defId: def.id, battlefieldId: bfId }],
+      battlefields: [{ id: bfId, definitionId: 'bf-def-1', controlledBy: 'p1', units: [instId] }],
+    });
+    // Manually set gearKeywords on the card instance
+    state.cards[instId] = { ...state.cards[instId]!, gearKeywords: ['ASSAULT 2'] };
+
+    const attackMight = getBattlefieldMight(state, bfId, 'p1', cardDefs, true);
+    const defendMight = getBattlefieldMight(state, bfId, 'p1', cardDefs, false);
+
+    // Attack: base might + ASSAULT 2 = might + 2
+    expect(attackMight).toBe(def.might! + 2);
+    // Defend: no ASSAULT bonus
+    expect(defendMight).toBe(def.might!);
   });
 });

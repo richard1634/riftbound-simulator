@@ -317,9 +317,8 @@ describe('Keyword edge cases', () => {
     const total = getBattlefieldMight(
       setup.state, setup.battlefieldId, setup.attackerId, setup.cardDefs, true,
     );
-    // Only the first matching ASSAULT is found via .find(), so 3 + 2 = 5 (not 6)
-    // This tests the current behavior
-    expect(total).toBe(5);
+    // Rule 733.2: Multiple ASSAULT sources sum their values: 3 might + 2 + 1 = 6
+    expect(total).toBe(6);
   });
 
   it('zero might unit with TANK still absorbs damage slot', () => {

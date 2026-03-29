@@ -382,6 +382,7 @@ export function getCostReduction(
 
 /**
  * Get effective might of a unit (base + modifiers + gear + dynamic might).
+ * Reads DYNAMIC_MIGHT effects from structuredAbilities instead of parsing card text.
  */
 export function getEffectiveMight(
   card: FreePlayCardInstance,
@@ -391,14 +392,23 @@ export function getEffectiveMight(
   const baseMight = def.might ?? 0;
   let dynamicBonus = 0;
 
-  if (boardState && /My Might is increased by your points/i.test(def.text ?? '')) {
+  if (boardState) {
     const player = boardState.players.find(p => p.id === card.ownerId);
-    if (player) dynamicBonus += player.score;
-  }
-
-  if (boardState && /My Might is increased by the number of cards in your trash/i.test(def.text ?? '')) {
-    const player = boardState.players.find(p => p.id === card.ownerId);
-    if (player) dynamicBonus += player.graveyard.length;
+    if (player) {
+      for (const ability of (def as any).structuredAbilities ?? []) {
+        for (const effect of ability.effects ?? []) {
+          if (effect.type !== 'DYNAMIC_MIGHT') continue;
+          switch (effect.source?.kind) {
+            case 'PLAYER_SCORE':
+              dynamicBonus += player.score;
+              break;
+            case 'CARDS_IN_TRASH':
+              dynamicBonus += player.graveyard.length;
+              break;
+          }
+        }
+      }
+    }
   }
 
   return baseMight + card.mightModifier + card.gearMightBonus + dynamicBonus;
