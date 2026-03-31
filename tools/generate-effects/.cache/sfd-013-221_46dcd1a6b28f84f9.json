@@ -1,0 +1,28 @@
+[
+  {
+    "id": "etb-conditional-damage",
+    "trigger": {
+      "kind": "ETB"
+    },
+    "cost": null,
+    "condition": {
+      "kind": "PAID_ADDITIONAL_COST"
+    },
+    "effects": [
+      {
+        "type": "DAMAGE",
+        "target": {
+          "targetType": "UNIT",
+          "location": "BATTLEFIELD",
+          "count": 1,
+          "upTo": false,
+          "scope": null,
+          "filters": []
+        },
+        "amount": 2,
+        "splitAmong": false
+      }
+    ],
+    "text": "When you play me, if you paid the additional cost, deal 2 to a unit at a battlefield."
+  }
+]

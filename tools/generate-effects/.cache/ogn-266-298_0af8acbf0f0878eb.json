@@ -1,0 +1,65 @@
+[
+  {
+    "id": "keywords",
+    "trigger": {
+      "kind": "ALWAYS"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "GRANT_KEYWORD",
+        "target": {
+          "targetType": "SELF",
+          "location": "ANY",
+          "count": 0,
+          "upTo": false,
+          "scope": "SELF",
+          "filters": []
+        },
+        "keyword": "REACTION",
+        "value": null,
+        "temporary": false
+      }
+    ],
+    "text": "[REACTION]"
+  },
+  {
+    "id": "cast",
+    "trigger": {
+      "kind": "CAST"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "BUFF_MIGHT",
+        "target": {
+          "targetType": "FRIENDLY_UNIT",
+          "location": "BATTLEFIELD",
+          "count": 0,
+          "upTo": false,
+          "scope": "ALL_FRIENDLY_AT_BF",
+          "filters": []
+        },
+        "amount": 1,
+        "temporary": true
+      },
+      {
+        "type": "DEBUFF_MIGHT",
+        "target": {
+          "targetType": "ENEMY_UNIT",
+          "location": "BATTLEFIELD",
+          "count": 0,
+          "upTo": false,
+          "scope": "ALL_ENEMY_AT_BF",
+          "filters": []
+        },
+        "amount": 1,
+        "temporary": true,
+        "minimumMight": 1
+      }
+    ],
+    "text": "Choose a battlefield. Give friendly units there +1 Might this turn and enemy units there -1 Might this turn, to a minimum of 1 Might."
+  }
+]

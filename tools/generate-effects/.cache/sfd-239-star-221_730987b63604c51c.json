@@ -1,0 +1,92 @@
+[
+  {
+    "id": "tank",
+    "trigger": {
+      "kind": "ALWAYS"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "GRANT_KEYWORD",
+        "target": {
+          "targetType": "SELF",
+          "location": "ANY",
+          "count": 0,
+          "upTo": false,
+          "scope": "SELF",
+          "filters": []
+        },
+        "keyword": "TANK",
+        "value": null,
+        "temporary": false
+      }
+    ],
+    "text": "I must be assigned combat damage last."
+  },
+  {
+    "id": "replacement-death",
+    "trigger": {
+      "kind": "STATIC"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "REPLACEMENT",
+        "replaces": "DEATH",
+        "condition": {
+          "kind": "COMPARE",
+          "left": {
+            "kind": "STAT",
+            "stat": "MIGHT",
+            "source": "TARGET"
+          },
+          "op": "LT",
+          "right": {
+            "kind": "STAT",
+            "stat": "MIGHT",
+            "source": "SELF"
+          }
+        },
+        "instead": [
+          {
+            "type": "HEAL",
+            "target": {
+              "targetType": "FRIENDLY_UNIT",
+              "location": "HERE",
+              "count": 1,
+              "upTo": false,
+              "scope": null,
+              "filters": []
+            },
+            "amount": 0
+          },
+          {
+            "type": "EXHAUST",
+            "target": {
+              "targetType": "FRIENDLY_UNIT",
+              "location": "HERE",
+              "count": 1,
+              "upTo": false,
+              "scope": null,
+              "filters": []
+            }
+          },
+          {
+            "type": "RECALL_BASE",
+            "target": {
+              "targetType": "FRIENDLY_UNIT",
+              "location": "HERE",
+              "count": 1,
+              "upTo": false,
+              "scope": null,
+              "filters": []
+            }
+          }
+        ]
+      }
+    ],
+    "text": "If another unit you control here would die, if it has less Might than me, instead heal it, exhaust it, and recall it."
+  }
+]

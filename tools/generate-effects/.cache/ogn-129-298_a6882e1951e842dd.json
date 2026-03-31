@@ -1,0 +1,54 @@
+[
+  {
+    "id": "keywords",
+    "trigger": {
+      "kind": "ALWAYS"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "GRANT_KEYWORD",
+        "target": {
+          "targetType": "SELF",
+          "location": "ANY",
+          "count": 0,
+          "upTo": false,
+          "scope": "SELF",
+          "filters": []
+        },
+        "keyword": "ACTION",
+        "value": null,
+        "temporary": false
+      }
+    ],
+    "text": "[ACTION]"
+  },
+  {
+    "id": "cast",
+    "trigger": {
+      "kind": "CAST"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "ENTER_READY",
+        "target": {
+          "targetType": "FRIENDLY_UNIT",
+          "location": "ANY",
+          "count": 0,
+          "upTo": false,
+          "scope": "ALL_FRIENDLY",
+          "filters": []
+        }
+      },
+      {
+        "type": "DRAW",
+        "count": 1,
+        "player": "CONTROLLER"
+      }
+    ],
+    "text": "Units you play this turn enter ready. Draw 1."
+  }
+]

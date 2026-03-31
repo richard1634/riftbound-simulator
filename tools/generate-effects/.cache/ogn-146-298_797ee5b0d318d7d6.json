@@ -1,0 +1,64 @@
+[
+  {
+    "id": "keywords",
+    "trigger": {
+      "kind": "ALWAYS"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "GRANT_KEYWORD",
+        "target": {
+          "targetType": "SELF",
+          "location": "ANY",
+          "count": 0,
+          "upTo": false,
+          "scope": "SELF",
+          "filters": []
+        },
+        "keyword": "ACTION",
+        "value": null,
+        "temporary": false
+      }
+    ],
+    "text": "[ACTION]"
+  },
+  {
+    "id": "cast",
+    "trigger": {
+      "kind": "CAST"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "CONDITIONAL",
+        "condition": {
+          "kind": "PAID_ADDITIONAL_COST"
+        },
+        "then": [
+          {
+            "type": "COST_MODIFIER",
+            "amount": -99,
+            "appliesTo": "ALL_CARDS",
+            "temporary": true
+          }
+        ],
+        "else": null
+      },
+      {
+        "type": "READY",
+        "target": {
+          "targetType": "UNIT",
+          "location": "ANY",
+          "count": 1,
+          "upTo": false,
+          "scope": null,
+          "filters": []
+        }
+      }
+    ],
+    "text": "As you play this, you may spend a buff as an additional cost. If you do, ignore this spell's cost. Ready a unit."
+  }
+]

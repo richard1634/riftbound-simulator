@@ -1,0 +1,51 @@
+[
+  {
+    "id": "keywords",
+    "trigger": {
+      "kind": "ALWAYS"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "GRANT_KEYWORD",
+        "target": {
+          "targetType": "SELF",
+          "location": "ANY",
+          "count": 0,
+          "upTo": false,
+          "scope": "SELF",
+          "filters": []
+        },
+        "keyword": "GANKING",
+        "value": null,
+        "temporary": false
+      }
+    ],
+    "text": "[GANKING]"
+  },
+  {
+    "id": "banish-and-play",
+    "trigger": {
+      "kind": "STATIC"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "BANISH_AND_REPLAY",
+        "target": {
+          "targetType": "SELF",
+          "location": "ANY",
+          "count": 0,
+          "upTo": false,
+          "scope": "SELF",
+          "filters": []
+        },
+        "ignoreCost": true,
+        "description": "As you look at or reveal me from the top of your deck, you may banish me. If you do, you may play me for ."
+      }
+    ],
+    "text": "As you look at or reveal me from the top of your deck, you may banish me. If you do, you may play me for ."
+  }
+]

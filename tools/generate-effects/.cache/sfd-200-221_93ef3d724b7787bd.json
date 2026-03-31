@@ -1,0 +1,41 @@
+[
+  {
+    "id": "cast",
+    "trigger": {
+      "kind": "CAST"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "BANISH_AND_REPLAY",
+        "target": {
+          "targetType": "FRIENDLY_UNIT",
+          "location": "ANY",
+          "count": 1,
+          "upTo": false,
+          "scope": null,
+          "filters": []
+        },
+        "ignoreCost": true
+      },
+      {
+        "type": "DAMAGE",
+        "target": {
+          "targetType": "ENEMY_UNIT",
+          "location": "BATTLEFIELD",
+          "count": 1,
+          "upTo": false,
+          "scope": null,
+          "filters": []
+        },
+        "amount": 3,
+        "splitAmong": false
+      },
+      {
+        "type": "BANISH_SELF"
+      }
+    ],
+    "text": "Banish a friendly unit, then its owner plays it, ignoring its cost. Deal 3 to an enemy unit at a battlefield. Banish this."
+  }
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "id": "move-trigger",
+    "trigger": {
+      "kind": "ON_MOVE_TO_BATTLEFIELD"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "MANUAL",
+        "description": "When I move to a battlefield, you may pay 1 to move a unit you control to the same battlefield."
+      }
+    ],
+    "text": "When I move to a battlefield, you may pay 1 to move a unit you control to the same battlefield."
+  }
+]

@@ -1,0 +1,23 @@
+[
+  {
+    "id": "cost-reduction",
+    "trigger": {
+      "kind": "STATIC"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "COST_REDUCTION",
+        "reductionSource": {
+          "kind": "PLAY_FROM_NON_HAND",
+          "description": "from anywhere other than your hand"
+        },
+        "amount": 1,
+        "minimumCost": 0,
+        "description": "I cost 1 less to play from anywhere other than your hand."
+      }
+    ],
+    "text": "I cost 1 less to play from anywhere other than your hand."
+  }
+]

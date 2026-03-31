@@ -1,0 +1,18 @@
+[
+  {
+    "id": "conquer",
+    "trigger": {
+      "kind": "ON_CONQUER_HERE"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "MILL",
+        "count": 2,
+        "player": "CONTROLLER"
+      }
+    ],
+    "text": "When you conquer here, put the top 2 cards of your Main Deck into your trash."
+  }
+]

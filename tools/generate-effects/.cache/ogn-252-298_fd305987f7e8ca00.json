@@ -1,0 +1,49 @@
+[
+  {
+    "id": "cast",
+    "trigger": {
+      "kind": "CAST"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "DAMAGE",
+        "target": {
+          "targetType": "UNIT",
+          "location": "ANY",
+          "count": 1,
+          "upTo": false,
+          "scope": null,
+          "filters": []
+        },
+        "amount": 5,
+        "splitAmong": false
+      }
+    ],
+    "text": "Deal 5 to a unit."
+  },
+  {
+    "id": "conquer-trigger",
+    "trigger": {
+      "kind": "ON_CONQUER"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "DISCARD",
+        "count": 1,
+        "player": "CONTROLLER",
+        "chooser": "CONTROLLER"
+      },
+      {
+        "type": "RETURN_FROM_TRASH",
+        "cardFilter": "SELF",
+        "count": 1,
+        "to": "HAND"
+      }
+    ],
+    "text": "When you conquer, you may discard 1 to return this from your trash to your hand."
+  }
+]

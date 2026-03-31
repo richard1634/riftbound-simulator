@@ -1,0 +1,52 @@
+[
+  {
+    "id": "keywords",
+    "trigger": {
+      "kind": "ALWAYS"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "GRANT_KEYWORD",
+        "target": {
+          "targetType": "SELF",
+          "location": "ANY",
+          "count": 0,
+          "upTo": false,
+          "scope": "SELF",
+          "filters": []
+        },
+        "keyword": "WEAPONMASTER",
+        "value": null,
+        "temporary": false
+      }
+    ],
+    "text": "[WEAPONMASTER]"
+  },
+  {
+    "id": "first-conquer",
+    "trigger": {
+      "kind": "FIRST_TIME_EACH_TURN",
+      "innerTrigger": {
+        "kind": "ON_CONQUER"
+      }
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "READY",
+        "target": {
+          "targetType": "SELF",
+          "location": "ANY",
+          "count": 0,
+          "upTo": false,
+          "scope": "SELF",
+          "filters": []
+        }
+      }
+    ],
+    "text": "The first time I conquer each turn, ready me."
+  }
+]

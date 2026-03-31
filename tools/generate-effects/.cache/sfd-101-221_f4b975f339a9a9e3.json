@@ -1,0 +1,39 @@
+[
+  {
+    "id": "etb",
+    "trigger": {
+      "kind": "ETB"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "ADD_BUFF",
+        "target": {
+          "targetType": "FRIENDLY_UNIT",
+          "location": "ANY",
+          "count": 4,
+          "upTo": true,
+          "scope": null,
+          "filters": []
+        }
+      }
+    ],
+    "text": "When you play me, buff up to four friendly units."
+  },
+  {
+    "id": "spend-buff-trigger",
+    "trigger": {
+      "kind": "STATIC"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "MANUAL",
+        "description": "When you spend a buff, play a Gold gear token exhausted."
+      }
+    ],
+    "text": "When you spend a buff, play a Gold gear token exhausted."
+  }
+]

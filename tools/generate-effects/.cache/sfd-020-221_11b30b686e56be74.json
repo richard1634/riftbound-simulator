@@ -1,0 +1,50 @@
+[
+  {
+    "id": "win-combat-token",
+    "trigger": {
+      "kind": "ON_WIN_COMBAT"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "CREATE_GEAR_TOKEN",
+        "tokenName": "Gold",
+        "mightBonus": 1,
+        "keywords": [],
+        "destination": "BASE",
+        "count": 1
+      }
+    ],
+    "text": "When I win a combat, play a Gold gear token exhausted."
+  },
+  {
+    "id": "attack-defend-buff",
+    "trigger": {
+      "kind": "ON_ATTACK_OR_DEFEND"
+    },
+    "cost": {
+      "energy": 1,
+      "power": 0,
+      "exhaust": false,
+      "additional": []
+    },
+    "condition": null,
+    "effects": [
+      {
+        "type": "BUFF_MIGHT",
+        "target": {
+          "targetType": "SELF",
+          "location": "ANY",
+          "count": 0,
+          "upTo": false,
+          "scope": "SELF",
+          "filters": []
+        },
+        "amount": 2,
+        "temporary": true
+      }
+    ],
+    "text": "When I attack or defend, you may pay 1 energy. If you do, give me +2 Might this turn."
+  }
+]

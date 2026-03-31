@@ -1,0 +1,24 @@
+[
+  {
+    "id": "etb",
+    "trigger": {
+      "kind": "ETB"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "CREATE_UNIT_TOKEN",
+        "tokenName": "Sprite",
+        "might": 3,
+        "keywords": [
+          "TEMPORARY"
+        ],
+        "destination": "HERE",
+        "count": 1,
+        "enterReady": true
+      }
+    ],
+    "text": "When you play me, play a ready 3 Might Sprite unit token with [Temporary] here."
+  }
+]

@@ -1,0 +1,30 @@
+[
+  {
+    "id": "attack-buff",
+    "trigger": {
+      "kind": "ON_ATTACK"
+    },
+    "cost": null,
+    "condition": {
+      "kind": "COUNT_GTE",
+      "scope": "ALL_ENEMY_HERE",
+      "count": 1
+    },
+    "effects": [
+      {
+        "type": "BUFF_MIGHT",
+        "target": {
+          "targetType": "SELF",
+          "location": "ANY",
+          "count": 0,
+          "upTo": false,
+          "scope": "SELF",
+          "filters": []
+        },
+        "amount": 2,
+        "temporary": true
+      }
+    ],
+    "text": "When I attack, give me +2 Might this turn if there is a ready enemy unit here."
+  }
+]

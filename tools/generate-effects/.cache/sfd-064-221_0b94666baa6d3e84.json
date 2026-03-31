@@ -1,0 +1,77 @@
+[
+  {
+    "id": "keywords",
+    "trigger": {
+      "kind": "ALWAYS"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "GRANT_KEYWORD",
+        "target": {
+          "targetType": "SELF",
+          "location": "ANY",
+          "count": 0,
+          "upTo": false,
+          "scope": "SELF",
+          "filters": []
+        },
+        "keyword": "QUICK_DRAW",
+        "value": null,
+        "temporary": false
+      },
+      {
+        "type": "GRANT_KEYWORD",
+        "target": {
+          "targetType": "SELF",
+          "location": "ANY",
+          "count": 0,
+          "upTo": false,
+          "scope": "SELF",
+          "filters": []
+        },
+        "keyword": "REACTION",
+        "value": null,
+        "temporary": false
+      }
+    ],
+    "text": "[QUICK_DRAW] [REACTION]"
+  },
+  {
+    "id": "equip",
+    "trigger": {
+      "kind": "ACTIVATED"
+    },
+    "cost": {
+      "energy": 1,
+      "power": 0,
+      "exhaust": true,
+      "additional": []
+    },
+    "condition": null,
+    "effects": [
+      {
+        "type": "ATTACH_EQUIPMENT",
+        "equipmentTarget": {
+          "targetType": "SELF",
+          "location": "ANY",
+          "count": 0,
+          "upTo": false,
+          "scope": "SELF",
+          "filters": []
+        },
+        "unitTarget": {
+          "targetType": "FRIENDLY_UNIT",
+          "location": "ANY",
+          "count": 1,
+          "upTo": false,
+          "scope": null,
+          "filters": []
+        },
+        "costReduction": 0
+      }
+    ],
+    "text": "Attach this to a unit you control."
+  }
+]

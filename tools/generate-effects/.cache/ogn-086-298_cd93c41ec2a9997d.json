@@ -1,0 +1,41 @@
+[
+  {
+    "id": "vision",
+    "trigger": {
+      "kind": "ETB"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "VISION"
+      }
+    ],
+    "text": "[Vision] - When you play me, look at the top card of your Main Deck. You may recycle it."
+  },
+  {
+    "id": "keywords",
+    "trigger": {
+      "kind": "ALWAYS"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "GRANT_KEYWORD",
+        "target": {
+          "targetType": "SELF",
+          "location": "ANY",
+          "count": 0,
+          "upTo": false,
+          "scope": "SELF",
+          "filters": []
+        },
+        "keyword": "SHIELD",
+        "value": 1,
+        "temporary": false
+      }
+    ],
+    "text": "[SHIELD]"
+  }
+]

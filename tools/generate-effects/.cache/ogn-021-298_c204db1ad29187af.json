@@ -1,0 +1,56 @@
+[
+  {
+    "id": "keywords",
+    "trigger": {
+      "kind": "ALWAYS"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "GRANT_KEYWORD",
+        "target": {
+          "targetType": "SELF",
+          "location": "ANY",
+          "count": 0,
+          "upTo": false,
+          "scope": "SELF",
+          "filters": []
+        },
+        "keyword": "LEGION",
+        "value": null,
+        "temporary": false
+      }
+    ],
+    "text": "[LEGION]"
+  },
+  {
+    "id": "activated",
+    "trigger": {
+      "kind": "ACTIVATED"
+    },
+    "cost": {
+      "energy": 0,
+      "power": 0,
+      "exhaust": true,
+      "additional": []
+    },
+    "condition": {
+      "kind": "PLAYED_CARD_THIS_TURN"
+    },
+    "effects": [
+      {
+        "type": "ENTER_READY",
+        "target": {
+          "targetType": "UNIT",
+          "location": "ANY",
+          "count": 1,
+          "upTo": false,
+          "scope": null,
+          "filters": []
+        }
+      }
+    ],
+    "text": "The next unit you play this turn enters ready."
+  }
+]

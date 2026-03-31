@@ -1,0 +1,23 @@
+[
+  {
+    "id": "activated",
+    "trigger": {
+      "kind": "ACTIVATED"
+    },
+    "cost": {
+      "energy": 0,
+      "power": 0,
+      "exhaust": true,
+      "additional": []
+    },
+    "condition": null,
+    "effects": [
+      {
+        "type": "BONUS_DAMAGE",
+        "amount": 1,
+        "scope": "SPELLS"
+      }
+    ],
+    "text": "The next spell you play this turn deals 1 Bonus Damage."
+  }
+]

@@ -1,0 +1,23 @@
+[
+  {
+    "id": "activated",
+    "trigger": {
+      "kind": "ACTIVATED"
+    },
+    "cost": {
+      "energy": 1,
+      "power": 0,
+      "exhaust": true,
+      "additional": []
+    },
+    "condition": null,
+    "effects": [
+      {
+        "type": "DRAW",
+        "count": 1,
+        "player": "CONTROLLER"
+      }
+    ],
+    "text": "When you choose a friendly unit, you may pay 1 and exhaust this to draw 1."
+  }
+]

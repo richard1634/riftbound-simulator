@@ -1,0 +1,18 @@
+[
+  {
+    "id": "hold",
+    "trigger": {
+      "kind": "ON_HOLD_HERE"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "OPTIONAL_PAY_TO_SCORE",
+        "amount": 1,
+        "description": "You may pay 1 to score 1 point."
+      }
+    ],
+    "text": "When you hold here, you may pay 1 to score 1 point."
+  }
+]

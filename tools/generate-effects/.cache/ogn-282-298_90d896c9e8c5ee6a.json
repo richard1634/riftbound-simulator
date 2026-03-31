@@ -1,0 +1,30 @@
+[
+  {
+    "id": "conquer",
+    "trigger": {
+      "kind": "ON_CONQUER_HERE"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "SPEND_BUFF",
+        "target": {
+          "targetType": "FRIENDLY_UNIT",
+          "location": "HERE",
+          "count": 1,
+          "upTo": false,
+          "scope": null,
+          "filters": []
+        },
+        "count": 1
+      },
+      {
+        "type": "DRAW",
+        "count": 1,
+        "player": "CONTROLLER"
+      }
+    ],
+    "text": "When you conquer here, you may spend a buff to draw 1."
+  }
+]

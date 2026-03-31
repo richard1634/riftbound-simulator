@@ -1,0 +1,33 @@
+[
+  {
+    "id": "weaponmaster",
+    "trigger": {
+      "kind": "ETB"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "ATTACH_EQUIPMENT",
+        "equipmentTarget": {
+          "targetType": "FRIENDLY_GEAR",
+          "location": "ANY",
+          "count": 1,
+          "upTo": true,
+          "scope": null,
+          "filters": []
+        },
+        "unitTarget": {
+          "targetType": "SELF",
+          "location": "ANY",
+          "count": 0,
+          "upTo": false,
+          "scope": "SELF",
+          "filters": []
+        },
+        "costReduction": 1
+      }
+    ],
+    "text": "[Weaponmaster] - When you play me, you may [Equip] one of your Equipment to me for 1 less."
+  }
+]

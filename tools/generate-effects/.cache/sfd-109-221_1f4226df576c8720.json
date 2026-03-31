@@ -1,0 +1,111 @@
+[
+  {
+    "id": "keywords",
+    "trigger": {
+      "kind": "ALWAYS"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "GRANT_KEYWORD",
+        "target": {
+          "targetType": "SELF",
+          "location": "ANY",
+          "count": 0,
+          "upTo": false,
+          "scope": "SELF",
+          "filters": []
+        },
+        "keyword": "WEAPONMASTER",
+        "value": null,
+        "temporary": false
+      }
+    ],
+    "text": "[WEAPONMASTER]"
+  },
+  {
+    "id": "additional-cost",
+    "trigger": {
+      "kind": "STATIC"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "OPTIONAL_ADDITIONAL_COST",
+        "costDescription": "pay 0",
+        "description": "You may pay 0 as an additional cost to play me."
+      }
+    ],
+    "text": "You may pay 0 as an additional cost to play me."
+  },
+  {
+    "id": "etb",
+    "trigger": {
+      "kind": "ETB"
+    },
+    "cost": null,
+    "condition": {
+      "kind": "PAID_ADDITIONAL_COST"
+    },
+    "effects": [
+      {
+        "type": "MOVE",
+        "target": {
+          "targetType": "ENEMY_GEAR",
+          "location": "ANY",
+          "count": 1,
+          "upTo": false,
+          "scope": null,
+          "filters": []
+        },
+        "destination": "BASE",
+        "destinationBattlefieldId": null
+      },
+      {
+        "type": "CHANGE_OWNER",
+        "target": {
+          "targetType": "ENEMY_GEAR",
+          "location": "BASE",
+          "count": 1,
+          "upTo": false,
+          "scope": null,
+          "filters": []
+        },
+        "newOwner": "CONTROLLER"
+      },
+      {
+        "type": "CONDITIONAL",
+        "condition": {
+          "kind": "UNIT_HAS_TAG",
+          "tag": "Equipment"
+        },
+        "then": [
+          {
+            "type": "ATTACH_EQUIPMENT",
+            "equipmentTarget": {
+              "targetType": "GEAR",
+              "location": "BASE",
+              "count": 1,
+              "upTo": false,
+              "scope": null,
+              "filters": []
+            },
+            "unitTarget": {
+              "targetType": "SELF",
+              "location": "ANY",
+              "count": 0,
+              "upTo": false,
+              "scope": "SELF",
+              "filters": []
+            },
+            "costReduction": 0
+          }
+        ],
+        "else": null
+      }
+    ],
+    "text": "When you play me, if you paid the additional cost, move an enemy gear to your base. You control it until I leave the board. If it's an Equipment, attach it to me."
+  }
+]

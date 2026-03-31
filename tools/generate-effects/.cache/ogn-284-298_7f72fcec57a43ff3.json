@@ -1,0 +1,17 @@
+[
+  {
+    "id": "channel-rune",
+    "trigger": {
+      "kind": "AT_START_OF_BEGINNING_PHASE"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "EACH_PLAYER_CHANNEL",
+        "count": 1
+      }
+    ],
+    "text": "At the start of each player's first Beginning Phase, that player channels 1 rune."
+  }
+]

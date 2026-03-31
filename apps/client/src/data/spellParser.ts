@@ -233,13 +233,12 @@ export function parseSpellEffects(defOrText: CardDefinition | string, triggerKin
       const effects = structuredToSpellEffects(def.structuredAbilities, trigger);
       if (effects.length > 0) return effects;
     }
-    // Fallback: parse text if present
-    if (def.text) return parseSpellEffectsFromText(def.text);
+    // No structured data — return manual placeholder
     return [{ type: 'OTHER', amount: 0, targets: 0, targetType: 'ANY', temporary: false, description: 'Manual resolution needed', minimumMight: null, aoeScope: null, targetLocation: 'ANY' }];
   }
 
-  // Legacy: text string passed directly
-  return parseSpellEffectsFromText(defOrText);
+  // Legacy: text string passed directly — return manual placeholder
+  return [{ type: 'OTHER', amount: 0, targets: 0, targetType: 'ANY', temporary: false, description: 'Manual resolution needed', minimumMight: null, aoeScope: null, targetLocation: 'ANY' }];
 }
 
 /**
@@ -257,10 +256,9 @@ export function parseUnitETBEffects(defOrText: CardDefinition | string): SpellEf
         return structuredToSpellEffects(etbAbilities);
       }
     }
-    if (def.text) return parseUnitETBEffectsFromText(def.text);
     return [];
   }
-  return parseUnitETBEffectsFromText(defOrText);
+  return [];
 }
 
 export function totalTargetsNeeded(effects: SpellEffect[]): number {
@@ -279,203 +277,3 @@ export function isCounterSpellDef(def: CardDefinition): boolean {
   return false;
 }
 
-// ════════════════════════════════════════════════════════════════════
-// Legacy text-based parsing — used as fallback when structured data is absent
-// ════════════════════════════════════════════════════════════════════
-
-function parseMinimumMight(text: string): number | null {
-  const m = text.match(/to a minimum of (\d+) Might/i);
-  return m ? parseInt(m[1]!, 10) : null;
-}
-
-function detectTargetLocation(text: string): 'BATTLEFIELD' | 'BASE' | 'ANY' {
-  if (/(?:unit|units)\s+(?:at|in)\s+(?:a\s+)?base/i.test(text)) return 'BASE';
-  if (/(?:unit|units)\s+(?:at|in)\s+(?:a\s+)?(?:battlefield|combat)/i.test(text)) return 'BATTLEFIELD';
-  if (/(?:unit|units)\s+(?:here)/i.test(text)) return 'BATTLEFIELD';
-  return 'ANY';
-}
-
-function detectAoeScope(text: string): AoeScope | null {
-  const t = text;
-  if (/all\s+units\s+at\s+battlefield/i.test(t)) return 'ALL_UNITS';
-  if (/to\s+ALL\s+units/i.test(t)) return 'ALL_UNITS';
-  if (/all\s+enemy\s+units\s+(?:at|in|here)/i.test(t)) return 'ALL_ENEMY_AT_BF';
-  if (/all\s+units\s+at\s+a\s+battlefield/i.test(t)) return 'ALL_UNITS_AT_BF';
-  if (/all\s+enemy\s+units/i.test(t)) return 'ALL_ENEMY';
-  if (/deal\s+\d+\s+to\s+all\s+units/i.test(t)) return 'ALL_UNITS';
-  if (/give\s+friendly\s+units\s/i.test(t) && !/give\s+two\s+friendly/i.test(t)) return 'ALL_FRIENDLY';
-  if (/give\s+enemy\s+units\s/i.test(t)) return 'ALL_ENEMY';
-  if (/give\s+(?:your\s+)?(?:other\s+)?units\s/i.test(t) && !/give\s+enemy/i.test(t)) return 'ALL_FRIENDLY';
-  if (/enemy\s+units\s+there\s/i.test(t)) return 'ALL_ENEMY_AT_BF';
-  return null;
-}
-
-function parseSpellEffectsFromText(text: string): SpellEffect[] {
-  const effects: SpellEffect[] = [];
-  const t = text;
-  const isTemp = /this turn/i.test(t);
-  const isEnemy = /enemy/i.test(t);
-  const isFriendly = /friendly/i.test(t);
-  const defaultTarget = isEnemy ? 'ENEMY_UNIT' as const : isFriendly ? 'FRIENDLY_UNIT' as const : 'UNIT' as const;
-  const minimumMight = parseMinimumMight(t);
-  const aoeScope = detectAoeScope(t);
-  const targetLocation = detectTargetLocation(t);
-
-  if (/counter a spell/i.test(t)) {
-    effects.push({ type: 'COUNTER', amount: 0, targets: 1, targetType: 'SPELL', temporary: false, description: 'Counter a spell', minimumMight: null, aoeScope: null, targetLocation: 'ANY' });
-  }
-
-  if (/stun\s*(a|an)?\s*(unit|enemy|friendly)/i.test(t) || /\[Stun\]/i.test(t)) {
-    const stunTarget = /enemy/i.test(t) ? 'ENEMY_UNIT' as const : 'UNIT' as const;
-    effects.push({ type: 'STUN', amount: 0, targets: 1, targetType: stunTarget, temporary: true, description: 'Stun (no combat damage this turn)', minimumMight: null, aoeScope: null, targetLocation });
-  }
-
-  const damageLines = t.split('\n').filter(line => /deal\s*\d+/i.test(line));
-  if (damageLines.length > 0) {
-    for (const line of damageLines) {
-      const match = line.match(/deal\s*(\d+)/i);
-      if (match) {
-        const lineAoe = detectAoeScope(line);
-        const lineLoc = detectTargetLocation(line);
-        effects.push({
-          type: 'DAMAGE', amount: parseInt(match[1]!, 10),
-          targets: lineAoe ? 0 : 1,
-          targetType: defaultTarget, temporary: false,
-          description: `Deal ${match[1]} damage${lineAoe ? ' (AoE)' : ''}`,
-          minimumMight: null, aoeScope: lineAoe, targetLocation: lineLoc,
-        });
-      }
-    }
-  } else {
-    const singleDamage = t.match(/deal\s*(\d+)\s*(?:damage\s*)?(?:to)?/i);
-    if (singleDamage) {
-      effects.push({
-        type: 'DAMAGE', amount: parseInt(singleDamage[1]!, 10),
-        targets: aoeScope ? 0 : 1,
-        targetType: defaultTarget, temporary: false,
-        description: `Deal ${singleDamage[1]} damage${aoeScope ? ' (AoE)' : ''}`,
-        minimumMight: null, aoeScope: aoeScope && (aoeScope.includes('ENEMY') || aoeScope.includes('UNITS')) ? aoeScope : null,
-        targetLocation,
-      });
-    }
-  }
-
-  const grantAssault = t.match(/(?:give|have)\s+.*?\[Assault\s*(\d*)\]/i);
-  if (grantAssault) {
-    const amount = grantAssault[1] ? parseInt(grantAssault[1], 10) : 1;
-    effects.push({ type: 'ASSAULT', amount, targets: 1, targetType: defaultTarget, temporary: isTemp, description: `Assault ${amount}${isTemp ? ' (this turn)' : ''}`, minimumMight: null, aoeScope: null, targetLocation });
-  }
-
-  const grantShield = t.match(/(?:give|have)\s+.*?\[Shield\s*(\d*)\]/i);
-  if (grantShield) {
-    const amount = grantShield[1] ? parseInt(grantShield[1], 10) : 1;
-    effects.push({ type: 'SHIELD', amount, targets: 1, targetType: defaultTarget, temporary: isTemp, description: `Shield ${amount}${isTemp ? ' (this turn)' : ''}`, minimumMight: null, aoeScope: null, targetLocation });
-  }
-
-  if (/(?:give|have)\s+.*?\[Tank\]/i.test(t)) {
-    effects.push({ type: 'TANK', amount: 0, targets: 1, targetType: defaultTarget, temporary: isTemp, description: `Tank${isTemp ? ' (this turn)' : ''}`, minimumMight: null, aoeScope: null, targetLocation });
-  }
-
-  if (/(?:give|have)\s+.*?\[Deflect\]/i.test(t)) {
-    effects.push({ type: 'DEFLECT', amount: 0, targets: 1, targetType: defaultTarget, temporary: isTemp, description: `Deflect${isTemp ? ' (this turn)' : ''}`, minimumMight: null, aoeScope: null, targetLocation });
-  }
-
-  if (/(?:give|have)\s+.*?\[Ganking\]/i.test(t) || /give.*ganking/i.test(t)) {
-    effects.push({ type: 'GANKING', amount: 0, targets: 1, targetType: defaultTarget, temporary: isTemp, description: `Ganking${isTemp ? ' (this turn)' : ''}`, minimumMight: null, aoeScope: null, targetLocation });
-  }
-
-  if (/give\s+.*?\[Temporary\]/i.test(t)) {
-    effects.push({ type: 'TEMPORARY', amount: 0, targets: 1, targetType: 'UNIT', temporary: false, description: 'Temporary (dies at start of next turn)', minimumMight: null, aoeScope: null, targetLocation });
-  }
-
-  const buffMatches = [...t.matchAll(/\+(\d+)\s*Might/gi)];
-  for (const match of buffMatches) {
-    if (effects.some(e => e.type === 'DAMAGE' || e.type === 'ASSAULT')) continue;
-    const buffAoe = aoeScope && (aoeScope === 'ALL_FRIENDLY' || aoeScope === 'ALL_FRIENDLY_AT_BF') ? aoeScope : null;
-    effects.push({
-      type: 'BUFF_MIGHT', amount: parseInt(match[1]!, 10),
-      targets: buffAoe ? 0 : 1,
-      targetType: defaultTarget, temporary: isTemp,
-      description: `+${match[1]} Might${isTemp ? ' (this turn)' : ''}${buffAoe ? ' (AoE)' : ''}`,
-      minimumMight: null, aoeScope: buffAoe, targetLocation,
-    });
-  }
-
-  if (/give two.*\+(\d+)/i.test(t)) {
-    const lastBuff = effects[effects.length - 1];
-    if (lastBuff && lastBuff.type === 'BUFF_MIGHT') {
-      lastBuff.targets = 2;
-      lastBuff.description = `+${lastBuff.amount} Might to 2 units${isTemp ? ' (this turn)' : ''}`;
-    }
-  }
-
-  const debuffMatches = [...t.matchAll(/-(\d+)\s*Might/gi)];
-  for (const match of debuffMatches) {
-    const debuffAoe = aoeScope && (aoeScope === 'ALL_ENEMY' || aoeScope === 'ALL_ENEMY_AT_BF') ? aoeScope : null;
-    effects.push({
-      type: 'DEBUFF_MIGHT', amount: parseInt(match[1]!, 10),
-      targets: debuffAoe ? 0 : 1,
-      targetType: defaultTarget, temporary: isTemp,
-      description: `-${match[1]} Might${isTemp ? ' (this turn)' : ''}${minimumMight !== null ? ` (min ${minimumMight})` : ''}${debuffAoe ? ' (AoE)' : ''}`,
-      minimumMight,
-      aoeScope: debuffAoe, targetLocation,
-    });
-  }
-
-  if (/double.*might/i.test(t)) {
-    effects.push({ type: 'DOUBLE_MIGHT', amount: 0, targets: 1, targetType: 'FRIENDLY_UNIT', temporary: isTemp, description: 'Double Might', minimumMight: null, aoeScope: null, targetLocation: 'ANY' });
-  }
-
-  if (/kill a unit|kill a.*unit at|kill an enemy unit/i.test(t) && !effects.some(e => e.type === 'COUNTER')) {
-    const killTarget = /enemy/i.test(t) ? 'ENEMY_UNIT' as const : 'UNIT' as const;
-    effects.push({ type: 'KILL', amount: 0, targets: 1, targetType: killTarget, temporary: false, description: 'Kill a unit', minimumMight: null, aoeScope: null, targetLocation });
-  }
-
-  if (/return\s+.*unit.*(?:to|owner).+hand/i.test(t) && !effects.some(e => e.type === 'COUNTER')) {
-    const isTwoTargets = /a friendly unit and an enemy unit/i.test(t);
-    const bounceTarget = /friendly unit/i.test(t) && !/enemy unit/i.test(t) ? 'FRIENDLY_UNIT' as const
-      : /enemy unit/i.test(t) && !/friendly unit/i.test(t) ? 'ENEMY_UNIT' as const
-      : 'UNIT' as const;
-    effects.push({
-      type: 'BOUNCE_HAND', amount: 0, targets: isTwoTargets ? 2 : 1,
-      targetType: bounceTarget, temporary: false,
-      description: isTwoTargets ? 'Return 2 units to hand' : 'Return unit to hand',
-      minimumMight: null, aoeScope: null, targetLocation,
-    });
-  }
-
-  if (/move\s+.*(?:unit|units).*(?:to\s+(?:its\s+)?base|to\s+base)/i.test(t) && !effects.some(e => e.type === 'BOUNCE_HAND')) {
-    const recallCount = t.match(/up to (\d+)/i);
-    const count = recallCount ? parseInt(recallCount[1]!, 10) : 1;
-    const recallTarget = /friendly/i.test(t) ? 'FRIENDLY_UNIT' as const : 'UNIT' as const;
-    effects.push({
-      type: 'RECALL_BASE', amount: 0, targets: count,
-      targetType: recallTarget, temporary: false,
-      description: count > 1 ? `Recall ${count} units to base` : 'Recall unit to base',
-      minimumMight: null, aoeScope: null, targetLocation: 'BATTLEFIELD',
-    });
-  }
-
-  const drawMatch = t.match(/draw\s*(\d+)/i);
-  if (drawMatch) {
-    effects.push({ type: 'DRAW', amount: parseInt(drawMatch[1]!, 10), targets: 0, targetType: 'ANY', temporary: false, description: `Draw ${drawMatch[1]}`, minimumMight: null, aoeScope: null, targetLocation: 'ANY' });
-  }
-
-  if (/deal damage equal to their Mights? to each other/i.test(t)) {
-    effects.push({ type: 'DAMAGE', amount: -1, targets: 2, targetType: 'UNIT', temporary: false, description: 'Units fight', minimumMight: null, aoeScope: null, targetLocation: 'ANY' });
-  }
-
-  if (effects.length === 0) {
-    effects.push({ type: 'OTHER', amount: 0, targets: 0, targetType: 'ANY', temporary: false, description: 'Manual resolution needed', minimumMight: null, aoeScope: null, targetLocation: 'ANY' });
-  }
-
-  return effects;
-}
-
-function parseUnitETBEffectsFromText(text: string): SpellEffect[] {
-  const etbMatch = text.match(/when you play me,?\s*(.*)/is);
-  if (!etbMatch) return [];
-  const etbText = etbMatch[1]!.trim();
-  if (!etbText) return [];
-  return parseSpellEffectsFromText(etbText);
-}

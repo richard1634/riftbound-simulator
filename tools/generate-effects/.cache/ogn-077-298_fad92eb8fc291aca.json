@@ -1,0 +1,90 @@
+[
+  {
+    "id": "keywords",
+    "trigger": {
+      "kind": "ALWAYS"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "GRANT_KEYWORD",
+        "target": {
+          "targetType": "SELF",
+          "location": "ANY",
+          "count": 0,
+          "upTo": false,
+          "scope": "SELF",
+          "filters": []
+        },
+        "keyword": "HIDDEN",
+        "value": null,
+        "temporary": false
+      }
+    ],
+    "text": "[HIDDEN]"
+  },
+  {
+    "id": "replacement",
+    "trigger": {
+      "kind": "STATIC"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "REPLACEMENT",
+        "replaces": "DEATH",
+        "condition": null,
+        "instead": [
+          {
+            "type": "KILL",
+            "target": {
+              "targetType": "SELF",
+              "location": "ANY",
+              "count": 0,
+              "upTo": false,
+              "scope": "SELF",
+              "filters": []
+            }
+          },
+          {
+            "type": "HEAL",
+            "target": {
+              "targetType": "FRIENDLY_UNIT",
+              "location": "ANY",
+              "count": 1,
+              "upTo": false,
+              "scope": null,
+              "filters": []
+            },
+            "amount": 0
+          },
+          {
+            "type": "EXHAUST",
+            "target": {
+              "targetType": "FRIENDLY_UNIT",
+              "location": "ANY",
+              "count": 1,
+              "upTo": false,
+              "scope": null,
+              "filters": []
+            }
+          },
+          {
+            "type": "RECALL_BASE",
+            "target": {
+              "targetType": "FRIENDLY_UNIT",
+              "location": "ANY",
+              "count": 1,
+              "upTo": false,
+              "scope": null,
+              "filters": []
+            }
+          }
+        ]
+      }
+    ],
+    "text": "If a friendly unit would die, kill this instead. Heal that unit, exhaust it, and recall it."
+  }
+]

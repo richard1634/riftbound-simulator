@@ -191,6 +191,7 @@ function makeCard(
     status: CardStatus.READY,
     battlefieldId: null,
     mightModifier: 0,
+    permanentMightModifier: 0,
     gearMightBonus: 0,
     damage: 0,
     keywords: [],
@@ -551,6 +552,48 @@ function testCard(
     }
     errors.push('No structuredAbilities defined');
     return { errors, warnings, isManualOnly: false };
+  }
+
+  // ── Check 1b: semantic checks — card text vs structured data ──
+  const text = (card.text ?? '').toLowerCase();
+
+  // No duplicate abilities (same trigger kind + same effect types)
+  const abilitySignatures = abilities.map((a: any) => {
+    const trigKind = a.trigger?.kind ?? '';
+    const effectTypes = (a.effects ?? []).map((e: any) => e.type).sort().join(',');
+    return `${trigKind}:${effectTypes}`;
+  });
+  const dupes = abilitySignatures.filter((s: string, i: number) => abilitySignatures.indexOf(s) !== i);
+  if (dupes.length > 0) {
+    warnings.push(`Duplicate abilities detected: ${dupes.join('; ')}`);
+  }
+
+  // Check trigger kind matches text patterns
+  if (/when you play me|when this is played/i.test(card.text ?? '')) {
+    const hasETB = abilities.some((a: any) => ['ETB', 'ON_ETB_OR_HOLD', 'ON_ETB_OR_CONQUER'].includes(a.trigger?.kind));
+    if (!hasETB) warnings.push('Card text mentions "when you play me" but no ETB trigger found');
+  }
+  if (/when I attack or defend/i.test(card.text ?? '')) {
+    const hasAtkDef = abilities.some((a: any) => a.trigger?.kind === 'ON_ATTACK_OR_DEFEND');
+    if (!hasAtkDef) warnings.push('Card text says "when I attack or defend" but no ON_ATTACK_OR_DEFEND trigger');
+  }
+  if (/\[deathknell\]/i.test(card.text ?? '')) {
+    const hasDeath = abilities.some((a: any) => a.trigger?.kind === 'ON_DEATH');
+    if (!hasDeath) warnings.push('Card text has [Deathknell] but no ON_DEATH trigger');
+  }
+
+  // Check COST_MODIFIER vs COST_REDUCTION
+  for (const ability of abilities) {
+    for (const effect of ability.effects ?? []) {
+      if (effect.type === 'COST_MODIFIER' && typeof effect.amount === 'number' && effect.amount < 0) {
+        if (ability.trigger?.kind === 'STATIC' || ability.trigger?.kind === 'ALWAYS') {
+          errors.push(`Self-cost-reduction uses COST_MODIFIER (should be COST_REDUCTION): amount ${effect.amount}`);
+        }
+      }
+      if (effect.type === 'ADD_RESOURCE' && ability.trigger?.kind === 'ACTIVATED' && /\[add\]/i.test(card.text ?? '')) {
+        errors.push('Seal [Add] uses ADD_RESOURCE (should be READY_RUNE)');
+      }
+    }
   }
 
   // ── Check 2: classify effects ──────────────────────────────────

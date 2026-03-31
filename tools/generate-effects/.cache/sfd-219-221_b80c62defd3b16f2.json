@@ -1,0 +1,17 @@
+[
+  {
+    "id": "hold-channel",
+    "trigger": {
+      "kind": "ON_HOLD_HERE"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "EACH_PLAYER_CHANNEL",
+        "count": 1
+      }
+    ],
+    "text": "When you hold here, each player channels 1 rune exhausted."
+  }
+]

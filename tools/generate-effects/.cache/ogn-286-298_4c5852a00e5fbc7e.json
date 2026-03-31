@@ -1,0 +1,17 @@
+[
+  {
+    "id": "hold-here",
+    "trigger": {
+      "kind": "ON_HOLD_HERE"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "RE_TRIGGER_CONQUER",
+        "description": "Activate the conquer effects of units here."
+      }
+    ],
+    "text": "When you hold here, activate the conquer effects of units here."
+  }
+]

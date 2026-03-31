@@ -1,0 +1,65 @@
+[
+  {
+    "id": "keywords",
+    "trigger": {
+      "kind": "ALWAYS"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "GRANT_KEYWORD",
+        "target": {
+          "targetType": "SELF",
+          "location": "ANY",
+          "count": 0,
+          "upTo": false,
+          "scope": "SELF",
+          "filters": []
+        },
+        "keyword": "DEFLECT",
+        "value": null,
+        "temporary": false
+      }
+    ],
+    "text": "[DEFLECT]"
+  },
+  {
+    "id": "win-combat-score",
+    "trigger": {
+      "kind": "FIRST_TIME_EACH_TURN",
+      "innerTrigger": {
+        "kind": "ON_WIN_COMBAT"
+      }
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "SCORE",
+        "amount": 1,
+        "player": "CONTROLLER"
+      }
+    ],
+    "text": "The first time I win a combat each turn, you score 1 point."
+  },
+  {
+    "id": "death-in-combat",
+    "trigger": {
+      "kind": "ON_DEATH"
+    },
+    "cost": null,
+    "condition": {
+      "kind": "CUSTOM",
+      "description": "died in combat"
+    },
+    "effects": [
+      {
+        "type": "SCORE",
+        "amount": 1,
+        "player": "OPPONENT"
+      }
+    ],
+    "text": "When I die in combat, choose an opponent. They score 1 point."
+  }
+]

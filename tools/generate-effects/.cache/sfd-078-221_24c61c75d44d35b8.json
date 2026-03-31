@@ -1,0 +1,32 @@
+[
+  {
+    "id": "activated",
+    "trigger": {
+      "kind": "ACTIVATED"
+    },
+    "cost": {
+      "energy": 0,
+      "power": 0,
+      "exhaust": true,
+      "additional": []
+    },
+    "condition": null,
+    "effects": [
+      {
+        "type": "GRANT_KEYWORD",
+        "target": {
+          "targetType": "SPELL",
+          "location": "ANY",
+          "count": 1,
+          "upTo": false,
+          "scope": null,
+          "filters": []
+        },
+        "keyword": "REPEAT",
+        "value": null,
+        "temporary": true
+      }
+    ],
+    "text": "Give the next spell you play this turn [Repeat] equal to its cost."
+  }
+]

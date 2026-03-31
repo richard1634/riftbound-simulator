@@ -1,0 +1,21 @@
+[
+  {
+    "id": "additional-cost",
+    "trigger": {
+      "kind": "STATIC"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "ADDITIONAL_PLAY_COST",
+        "additionalCost": {
+          "kind": "RETURN_FRIENDLY_GEAR",
+          "description": "return a friendly gear to its owner's hand"
+        },
+        "description": "As an additional cost to play me, return a friendly gear to its owner's hand."
+      }
+    ],
+    "text": "As an additional cost to play me, return a friendly gear to its owner's hand."
+  }
+]

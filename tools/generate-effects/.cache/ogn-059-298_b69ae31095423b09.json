@@ -1,0 +1,37 @@
+[
+  {
+    "id": "stun-trigger",
+    "trigger": {
+      "kind": "ON_STUN_ENEMY"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "READY",
+        "target": {
+          "targetType": "SELF",
+          "location": "ANY",
+          "count": 0,
+          "upTo": false,
+          "scope": "SELF",
+          "filters": []
+        }
+      },
+      {
+        "type": "BUFF_MIGHT",
+        "target": {
+          "targetType": "SELF",
+          "location": "ANY",
+          "count": 0,
+          "upTo": false,
+          "scope": "SELF",
+          "filters": []
+        },
+        "amount": 1,
+        "temporary": true
+      }
+    ],
+    "text": "When you stun an enemy unit, ready me and give me +1 Might this turn."
+  }
+]

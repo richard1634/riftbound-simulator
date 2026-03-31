@@ -1,0 +1,47 @@
+[
+  {
+    "id": "keywords",
+    "trigger": {
+      "kind": "ALWAYS"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "GRANT_KEYWORD",
+        "target": {
+          "targetType": "SELF",
+          "location": "ANY",
+          "count": 0,
+          "upTo": false,
+          "scope": "SELF",
+          "filters": []
+        },
+        "keyword": "REACTION",
+        "value": null,
+        "temporary": false
+      }
+    ],
+    "text": "[REACTION]"
+  },
+  {
+    "id": "activated-add-resource",
+    "trigger": {
+      "kind": "ACTIVATED"
+    },
+    "cost": {
+      "energy": 0,
+      "power": 0,
+      "exhaust": true,
+      "additional": []
+    },
+    "condition": null,
+    "effects": [
+      {
+        "type": "ADD_RESOURCE",
+        "description": "[Add] . Use only to play spells."
+      }
+    ],
+    "text": ": [Reaction] — [Add] . Use only to play spells."
+  }
+]

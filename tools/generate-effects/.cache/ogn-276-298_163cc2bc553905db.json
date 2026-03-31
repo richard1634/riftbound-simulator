@@ -1,0 +1,17 @@
+[
+  {
+    "id": "static",
+    "trigger": {
+      "kind": "STATIC"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "VICTORY_SCORE_MODIFIER",
+        "description": "Increase the points needed to win the game by 1."
+      }
+    ],
+    "text": "Increase the points needed to win the game by 1."
+  }
+]

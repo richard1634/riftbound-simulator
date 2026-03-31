@@ -1,0 +1,40 @@
+[
+  {
+    "id": "activated",
+    "trigger": {
+      "kind": "ACTIVATED"
+    },
+    "cost": {
+      "energy": 0,
+      "power": 0,
+      "exhaust": true,
+      "additional": []
+    },
+    "condition": null,
+    "effects": [
+      {
+        "type": "BOUNCE_HAND",
+        "target": {
+          "targetType": "CARD",
+          "location": "FIELD",
+          "count": 1,
+          "upTo": false,
+          "scope": null,
+          "filters": [
+            {
+              "field": "cardType",
+              "op": "EQ",
+              "value": "GEAR"
+            },
+            {
+              "field": "cardType",
+              "op": "EQ",
+              "value": "UNIT"
+            }
+          ]
+        }
+      }
+    ],
+    "text": "Return another friendly gear, unit, or facedown card to its owner's hand."
+  }
+]

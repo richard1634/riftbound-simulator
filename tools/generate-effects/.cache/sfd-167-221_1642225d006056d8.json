@@ -1,0 +1,20 @@
+[
+  {
+    "id": "deathknell",
+    "trigger": {
+      "kind": "ON_DEATH"
+    },
+    "cost": null,
+    "condition": {
+      "kind": "IS_MIGHTY"
+    },
+    "effects": [
+      {
+        "type": "DRAW",
+        "count": 2,
+        "player": "CONTROLLER"
+      }
+    ],
+    "text": "If I was [Mighty], draw 2."
+  }
+]

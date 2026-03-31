@@ -1,0 +1,26 @@
+[
+  {
+    "id": "move-trigger",
+    "trigger": {
+      "kind": "ON_MOVE_TO_BATTLEFIELD"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "BUFF_MIGHT",
+        "target": {
+          "targetType": "FRIENDLY_UNIT",
+          "location": "ANY",
+          "count": 1,
+          "upTo": false,
+          "scope": null,
+          "filters": []
+        },
+        "amount": 1,
+        "temporary": true
+      }
+    ],
+    "text": "When I move to a battlefield, give another friendly unit +1 Might this turn."
+  }
+]

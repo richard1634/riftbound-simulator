@@ -1,0 +1,65 @@
+[
+  {
+    "id": "keywords",
+    "trigger": {
+      "kind": "ALWAYS"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "GRANT_KEYWORD",
+        "target": {
+          "targetType": "SELF",
+          "location": "ANY",
+          "count": 0,
+          "upTo": false,
+          "scope": "SELF",
+          "filters": []
+        },
+        "keyword": "HIDDEN",
+        "value": null,
+        "temporary": false
+      }
+    ],
+    "text": "[HIDDEN]"
+  },
+  {
+    "id": "cast",
+    "trigger": {
+      "kind": "CAST"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "CHANGE_OWNER",
+        "target": {
+          "targetType": "ENEMY_UNIT",
+          "location": "BATTLEFIELD",
+          "count": 1,
+          "upTo": false,
+          "scope": null,
+          "filters": []
+        },
+        "newOwner": "CONTROLLER"
+      },
+      {
+        "type": "READY",
+        "target": {
+          "targetType": "ENEMY_UNIT",
+          "location": "BATTLEFIELD",
+          "count": 1,
+          "upTo": false,
+          "scope": null,
+          "filters": []
+        }
+      },
+      {
+        "type": "MANUAL",
+        "description": "Lose control of that unit and recall it at end of turn."
+      }
+    ],
+    "text": "Take control of an enemy unit at a battlefield. Ready it. Lose control of that unit and recall it at end of turn."
+  }
+]

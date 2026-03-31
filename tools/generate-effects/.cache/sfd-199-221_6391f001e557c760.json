@@ -1,0 +1,26 @@
+[
+  {
+    "id": "activated",
+    "trigger": {
+      "kind": "ACTIVATED"
+    },
+    "cost": {
+      "energy": 0,
+      "power": 0,
+      "exhaust": true,
+      "additional": []
+    },
+    "condition": {
+      "kind": "CUSTOM",
+      "description": "You've chosen enemy units and/or gear twice this turn with spells or unit abilities"
+    },
+    "effects": [
+      {
+        "type": "DRAW",
+        "count": 1,
+        "player": "CONTROLLER"
+      }
+    ],
+    "text": "Draw 1. Use only if you've chosen enemy units and/or gear twice this turn with spells or unit abilities."
+  }
+]

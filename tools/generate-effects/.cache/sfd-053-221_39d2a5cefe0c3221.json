@@ -1,0 +1,61 @@
+[
+  {
+    "id": "keywords",
+    "trigger": {
+      "kind": "ALWAYS"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "GRANT_KEYWORD",
+        "target": {
+          "targetType": "SELF",
+          "location": "ANY",
+          "count": 0,
+          "upTo": false,
+          "scope": "SELF",
+          "filters": []
+        },
+        "keyword": "REACTION",
+        "value": null,
+        "temporary": false
+      }
+    ],
+    "text": "[REACTION]"
+  },
+  {
+    "id": "etb",
+    "trigger": {
+      "kind": "ETB"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "HEAL",
+        "target": {
+          "targetType": "FRIENDLY_UNIT",
+          "location": "HERE",
+          "count": 0,
+          "upTo": false,
+          "scope": "ALL_FRIENDLY_HERE",
+          "filters": []
+        },
+        "amount": 0
+      },
+      {
+        "type": "RECALL_BASE",
+        "target": {
+          "targetType": "ENEMY_UNIT",
+          "location": "HERE",
+          "count": 1,
+          "upTo": true,
+          "scope": null,
+          "filters": []
+        }
+      }
+    ],
+    "text": "When you play me, heal your units here, then move up to one enemy unit from here to its base."
+  }
+]

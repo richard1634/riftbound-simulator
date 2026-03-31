@@ -1,0 +1,19 @@
+[
+  {
+    "id": "attack-trigger",
+    "trigger": {
+      "kind": "ON_ATTACK"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "PLAY_FROM_HAND",
+        "cardFilter": "HIDDEN",
+        "costReduction": true,
+        "description": "You may pay 1 to play a card with [Hidden] from your hand, ignoring its cost. If it's a unit, play it here."
+      }
+    ],
+    "text": "When I attack, you may pay 1 to play a card with [Hidden] from your hand, ignoring its cost. If it's a unit, play it here."
+  }
+]

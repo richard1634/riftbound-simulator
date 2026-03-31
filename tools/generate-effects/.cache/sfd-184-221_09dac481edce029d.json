@@ -1,0 +1,84 @@
+[
+  {
+    "id": "keywords",
+    "trigger": {
+      "kind": "ALWAYS"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "GRANT_KEYWORD",
+        "target": {
+          "targetType": "SELF",
+          "location": "ANY",
+          "count": 0,
+          "upTo": false,
+          "scope": "SELF",
+          "filters": []
+        },
+        "keyword": "ACTION",
+        "value": null,
+        "temporary": false
+      }
+    ],
+    "text": "[ACTION]"
+  },
+  {
+    "id": "cast",
+    "trigger": {
+      "kind": "CAST"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "MOVE_UNIT",
+        "target": {
+          "targetType": "FRIENDLY_UNIT",
+          "location": "ANY",
+          "count": 1,
+          "upTo": false,
+          "scope": null,
+          "filters": []
+        },
+        "description": "Move a friendly unit"
+      },
+      {
+        "type": "ATTACH_EQUIPMENT",
+        "equipmentTarget": {
+          "targetType": "FRIENDLY_GEAR",
+          "location": "ANY",
+          "count": 1,
+          "upTo": true,
+          "scope": null,
+          "filters": []
+        },
+        "unitTarget": {
+          "targetType": "FRIENDLY_UNIT",
+          "location": "ANY",
+          "count": 1,
+          "upTo": false,
+          "scope": null,
+          "filters": []
+        },
+        "costReduction": 0
+      },
+      {
+        "type": "GRANT_KEYWORD",
+        "target": {
+          "targetType": "FRIENDLY_UNIT",
+          "location": "ANY",
+          "count": 1,
+          "upTo": false,
+          "scope": null,
+          "filters": []
+        },
+        "keyword": "CUSTOM_CONQUER_MOVE",
+        "value": null,
+        "temporary": true
+      }
+    ],
+    "text": "Move a friendly unit. You may attach an Equipment with the same controller to it. This turn, that unit has \"When I conquer, you may move me to my base.\""
+  }
+]

@@ -1,0 +1,23 @@
+[
+  {
+    "id": "cast",
+    "trigger": {
+      "kind": "CAST"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "HAND_DISRUPTION",
+        "targetPlayer": "OPPONENT",
+        "revealHand": true,
+        "chooseAndDiscard": {
+          "filter": "non-unit",
+          "count": 1
+        },
+        "description": "Choose an opponent. They reveal their hand. Choose a non-unit card from it, and recycle that card."
+      }
+    ],
+    "text": "Choose an opponent. They reveal their hand. Choose a non-unit card from it, and recycle that card."
+  }
+]

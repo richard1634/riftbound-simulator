@@ -1,0 +1,27 @@
+[
+  {
+    "id": "activated",
+    "trigger": {
+      "kind": "ACTIVATED"
+    },
+    "cost": {
+      "energy": 0,
+      "power": 0,
+      "exhaust": true,
+      "additional": []
+    },
+    "condition": null,
+    "effects": [
+      {
+        "type": "CREATE_UNIT_TOKEN",
+        "tokenName": "Recruit",
+        "might": 1,
+        "keywords": [],
+        "destination": "BATTLEFIELD",
+        "count": 3,
+        "enterReady": false
+      }
+    ],
+    "text": "Play three 1 Might Recruit unit tokens."
+  }
+]

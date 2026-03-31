@@ -1,0 +1,67 @@
+[
+  {
+    "id": "keywords",
+    "trigger": {
+      "kind": "ALWAYS"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "GRANT_KEYWORD",
+        "target": {
+          "targetType": "SELF",
+          "location": "ANY",
+          "count": 0,
+          "upTo": false,
+          "scope": "SELF",
+          "filters": []
+        },
+        "keyword": "REACTION",
+        "value": null,
+        "temporary": false
+      }
+    ],
+    "text": "[REACTION]"
+  },
+  {
+    "id": "cast",
+    "trigger": {
+      "kind": "CAST"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "REPEAT",
+        "count": {
+          "kind": "FIXED",
+          "value": 1
+        },
+        "effects": [
+          {
+            "type": "BUFF_MIGHT",
+            "target": {
+              "targetType": "FRIENDLY_UNIT",
+              "location": "ANY",
+              "count": 2,
+              "upTo": false,
+              "scope": null,
+              "filters": []
+            },
+            "amount": 1,
+            "temporary": true
+          }
+        ],
+        "payToRepeat": true,
+        "repeatCost": {
+          "energy": 0,
+          "power": 0,
+          "exhaust": false,
+          "additional": []
+        }
+      }
+    ],
+    "text": "Give two friendly units each +1 Might this turn."
+  }
+]

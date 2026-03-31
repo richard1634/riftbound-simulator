@@ -26,6 +26,10 @@ export interface LegalMove {
 export interface LegalMoveContext {
   /** Cards played this turn per player (playerId → count). */
   cardsPlayedThisTurn?: Record<string, number>;
+  /** Points scored from holding battlefields this turn per player (playerId → count). */
+  holdingScoreThisTurn?: Record<string, number>;
+  /** Whether an enemy unit has died this turn. */
+  enemyDiedThisTurn?: boolean;
 }
 
 /**
@@ -180,6 +184,17 @@ export function getLegalMoves(
       energyCost: reducedEnergyCost, powerCost: def.powerCost,
       runeIdsForEnergy: energyRunes, runeIdForPower: powerRune ?? undefined,
     });
+
+    // Check for play location overrides (play directly to battlefield)
+    const playOverrides = getPlayLocationOverrides(def, boardState, playerId, cardDefs);
+    for (const bf of playOverrides) {
+      moves.push({
+        type: 'PLAY_UNIT', cardId, targetBattlefieldId: bf.id,
+        description: `Play ${def.name} to ${bf.id} (${costLabel})`,
+        energyCost: reducedEnergyCost, powerCost: def.powerCost,
+        runeIdsForEnergy: energyRunes, runeIdForPower: powerRune ?? undefined,
+      });
+    }
   }
 
   // Play spells from hand (Action spells only during your turn)
@@ -319,13 +334,22 @@ export function getCostReduction(
   // Self cost reductions from structuredAbilities
   for (const ability of (def as any).structuredAbilities ?? []) {
     // Check conditions (e.g., LEGION requires cards played > 0)
-    if (ability.condition?.kind === 'LEGION') {
+    if (ability.condition?.kind === 'LEGION' || ability.condition?.kind === 'PLAYED_CARD_THIS_TURN') {
       const cardsPlayed = cardsPlayedThisTurn[playerId] ?? 0;
       if (cardsPlayed === 0) continue;
     }
 
     for (const effect of ability.effects ?? []) {
-      if (effect.type !== 'COST_REDUCTION') continue;
+      // Accept COST_REDUCTION directly, or COST_MODIFIER with negative amount as fallback
+      if (effect.type === 'COST_REDUCTION') {
+        // handled below
+      } else if (effect.type === 'COST_MODIFIER' && typeof effect.amount === 'number' && effect.amount < 0) {
+        // Treat negative COST_MODIFIER as cost reduction (LLM compatibility)
+        reduction += Math.abs(effect.amount);
+        continue;
+      } else {
+        continue;
+      }
       const amount = effect.amount ?? 1;
 
       switch (effect.reductionSource?.kind) {
@@ -338,8 +362,52 @@ export function getCostReduction(
         case 'LEGION':
           reduction += amount;
           break;
-        // MIGHTY_UNIT_COUNT, HOLDING_SCORE_THIS_TURN, SACRIFICED_UNIT_COST
-        // are CUSTOM kinds that remain unimplemented (rare, complex board state)
+        case 'MIGHTY_UNIT_COUNT':
+        case 'MIGHTY_UNITS': {
+          let mightyCount = 0;
+          for (const cardId of [...player.field, ...player.base]) {
+            const card = boardState.cards[cardId];
+            if (!card) continue;
+            const unitDef = cardDefs.get(card.definitionId);
+            if (!unitDef || unitDef.cardType !== 'UNIT') continue;
+            const effectiveMight = (unitDef.might ?? 0) + card.mightModifier
+              + (card.permanentMightModifier ?? 0) + card.gearMightBonus;
+            if (effectiveMight >= 5) mightyCount++;
+          }
+          reduction += amount * mightyCount;
+          break;
+        }
+        case 'HOLDING_SCORE_THIS_TURN':
+        case 'SCORE_FROM_HOLDING':
+          reduction += amount * (ctx.holdingScoreThisTurn?.[playerId] ?? 0);
+          break;
+        case 'OPPONENT_SCORE_WITHIN': {
+          const opponent = boardState.players.find(p => p.id !== playerId);
+          const threshold = effect.reductionSource.points ?? 3;
+          const victoryScore = 8;
+          if (opponent && opponent.score >= victoryScore - threshold) {
+            reduction += amount;
+          }
+          break;
+        }
+        case 'CONTROLS_UNIT_TYPE': {
+          const unitType = (effect.reductionSource.unitType ?? '').toLowerCase();
+          const controlsType = [...player.field, ...player.base].some(cardId => {
+            const card = boardState.cards[cardId];
+            if (!card) return false;
+            const unitDef = cardDefs.get(card.definitionId);
+            return unitDef?.text?.toLowerCase().includes(unitType) || unitDef?.name?.toLowerCase().includes(unitType);
+          });
+          if (controlsType) reduction += amount;
+          break;
+        }
+        case 'ENEMY_DIED_THIS_TURN':
+          if (ctx.enemyDiedThisTurn) reduction += amount;
+          break;
+        case 'CONDITIONAL':
+          // Generic conditional — apply the reduction (condition is descriptive only)
+          reduction += amount;
+          break;
       }
 
       // Track the tightest minimum across all effects
@@ -354,15 +422,23 @@ export function getCostReduction(
     for (const bf of boardState.battlefields) {
       for (const unitId of bf.units) {
         const unitCard = boardState.cards[unitId];
-        if (!unitCard || unitCard.ownerId !== playerId) continue;
+        if (!unitCard) continue;
         const unitDef = cardDefs.get(unitCard.definitionId);
         if (!unitDef) continue;
         for (const ability of (unitDef as any).structuredAbilities ?? []) {
-          if (ability.condition?.kind === 'SELF_AT_BATTLEFIELD' && unitCard.battlefieldId) {
-            for (const eff of ability.effects ?? []) {
-              if (eff.type === 'COST_MODIFIER_AURA' && eff.friendlySpellReduction) {
-                reduction += eff.amount ?? 1;
-              }
+          const atBattlefield = ability.condition?.kind === 'SELF_AT_BATTLEFIELD' && unitCard.battlefieldId;
+          const inCombat = ability.condition?.kind === 'IN_COMBAT';
+          if (!atBattlefield && !inCombat) continue;
+
+          for (const eff of ability.effects ?? []) {
+            if (eff.type !== 'COST_MODIFIER_AURA') continue;
+            // Friendly spell cost reduction
+            if (eff.friendlySpellReduction && unitCard.ownerId === playerId) {
+              reduction += eff.amount ?? 1;
+            }
+            // Enemy spell cost increase (Vex: opponent's spells cost more)
+            if (eff.enemySpellIncrease && unitCard.ownerId !== playerId) {
+              reduction -= eff.amount ?? 1;
             }
           }
         }
@@ -388,9 +464,11 @@ export function getEffectiveMight(
   card: FreePlayCardInstance,
   def: CardDefinition,
   boardState?: BoardState,
+  cardDefs?: Map<string, CardDefinition>,
 ): number {
   const baseMight = def.might ?? 0;
   let dynamicBonus = 0;
+  let auraBonus = 0;
 
   if (boardState) {
     const player = boardState.players.find(p => p.id === card.ownerId);
@@ -400,18 +478,26 @@ export function getEffectiveMight(
           if (effect.type !== 'DYNAMIC_MIGHT') continue;
           switch (effect.source?.kind) {
             case 'PLAYER_SCORE':
+            case 'SCORE':
+            case 'YOUR_SCORE':
               dynamicBonus += player.score;
               break;
             case 'CARDS_IN_TRASH':
+            case 'TRASH_COUNT':
               dynamicBonus += player.graveyard.length;
               break;
           }
         }
       }
     }
+
+    // Compute aura might bonuses from friendly units on the board
+    if (cardDefs) {
+      auraBonus = getAuraMightBonus(card, boardState, cardDefs);
+    }
   }
 
-  return baseMight + card.mightModifier + card.gearMightBonus + dynamicBonus;
+  return baseMight + card.mightModifier + (card.permanentMightModifier ?? 0) + card.gearMightBonus + dynamicBonus + auraBonus;
 }
 
 /**
@@ -450,4 +536,139 @@ export function getBattlefieldMight(
   }
 
   return total;
+}
+
+/**
+ * Get the victory score threshold, accounting for VICTORY_SCORE_MODIFIER effects on battlefields.
+ * Default is 8. Aspirant's Climb adds +1.
+ */
+export function getVictoryScore(
+  boardState: BoardState,
+  cardDefs: Map<string, CardDefinition>,
+): number {
+  let modifier = 0;
+  for (const bf of boardState.battlefields) {
+    const bfDef = cardDefs.get(bf.definitionId);
+    if (!bfDef) continue;
+    for (const ability of (bfDef as any).structuredAbilities ?? []) {
+      for (const effect of ability.effects ?? []) {
+        if (effect.type === 'VICTORY_SCORE_MODIFIER') {
+          modifier += effect.amount ?? 1;
+        }
+      }
+    }
+  }
+  return 8 + modifier;
+}
+
+/**
+ * Get battlefields a unit can be played directly to via PLAY_LOCATION_OVERRIDE effects.
+ * Returns matching battlefields (excludes normal base play which is always available).
+ */
+function getPlayLocationOverrides(
+  def: CardDefinition,
+  boardState: BoardState,
+  playerId: string,
+  cardDefs: Map<string, CardDefinition>,
+): { id: string }[] {
+  const results: { id: string }[] = [];
+
+  // Check self overrides
+  let canPlayToOpen = false;
+  let canPlayToOccupiedEnemy = false;
+  for (const ability of (def as any).structuredAbilities ?? []) {
+    for (const effect of ability.effects ?? []) {
+      if (effect.type === 'PLAY_LOCATION_OVERRIDE') {
+        if (effect.locationType === 'OPEN_BATTLEFIELD') canPlayToOpen = true;
+        if (effect.locationType === 'OCCUPIED_ENEMY_BATTLEFIELD') canPlayToOccupiedEnemy = true;
+      }
+    }
+  }
+
+  // Check aura overrides from friendly units on the field
+  const player = boardState.players.find(p => p.id === playerId);
+  if (player) {
+    for (const unitId of [...player.field, ...player.base]) {
+      const unitCard = boardState.cards[unitId];
+      if (!unitCard) continue;
+      const unitDef = cardDefs.get(unitCard.definitionId);
+      if (!unitDef) continue;
+      for (const ability of (unitDef as any).structuredAbilities ?? []) {
+        for (const effect of ability.effects ?? []) {
+          if (effect.type === 'AURA' && effect.grantedEffects) {
+            for (const granted of effect.grantedEffects) {
+              if (granted.type === 'PLAY_LOCATION_OVERRIDE' && granted.locationType === 'OPEN_BATTLEFIELD') {
+                canPlayToOpen = true;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  for (const bf of boardState.battlefields) {
+    const hasUnits = bf.units.length > 0;
+    const isEnemyControlled = bf.controlledBy !== null && bf.controlledBy !== playerId;
+
+    if (canPlayToOpen && !hasUnits) {
+      results.push({ id: bf.id });
+    }
+    if (canPlayToOccupiedEnemy && hasUnits && isEnemyControlled) {
+      results.push({ id: bf.id });
+    }
+  }
+
+  return results;
+}
+
+/**
+ * Calculate might bonus from AURA effects of nearby friendly units.
+ * Scans all friendly units on the board for AURA effects that grant BUFF_MIGHT or DEBUFF_MIGHT.
+ */
+function getAuraMightBonus(
+  card: FreePlayCardInstance,
+  boardState: BoardState,
+  cardDefs: Map<string, CardDefinition>,
+): number {
+  let bonus = 0;
+
+  for (const player of boardState.players) {
+    for (const unitId of [...player.field, ...player.base]) {
+      if (unitId === card.instanceId) continue; // Don't apply own aura to self
+      const auraCard = boardState.cards[unitId];
+      if (!auraCard) continue;
+      const auraDef = cardDefs.get(auraCard.definitionId);
+      if (!auraDef) continue;
+
+      for (const ability of (auraDef as any).structuredAbilities ?? []) {
+        for (const effect of ability.effects ?? []) {
+          if (effect.type !== 'AURA' || !effect.grantedEffects) continue;
+
+          for (const granted of effect.grantedEffects) {
+            if (granted.type !== 'BUFF_MIGHT' && granted.type !== 'DEBUFF_MIGHT') continue;
+            const amount = granted.amount ?? 1;
+
+            const scope = effect.target?.scope;
+            const isFriendly = auraCard.ownerId === card.ownerId;
+            const isEnemy = auraCard.ownerId !== card.ownerId;
+            const sameLocation = auraCard.battlefieldId && auraCard.battlefieldId === card.battlefieldId;
+
+            let applies = false;
+            if (scope === 'ALL_FRIENDLY' && isFriendly) applies = true;
+            if (scope === 'ALL_ENEMY' && isEnemy) applies = true;
+            if (scope === 'ALL_FRIENDLY_AT_BF' && isFriendly && sameLocation) applies = true;
+            if (scope === 'ALL_ENEMY_HERE' && isEnemy && sameLocation) applies = true;
+            if (scope === 'ALL_UNITS_AT_BF' && sameLocation) applies = true;
+
+            if (applies) {
+              bonus += granted.type === 'DEBUFF_MIGHT' ? -amount : amount;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  return bonus;
 }

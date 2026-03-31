@@ -1,0 +1,20 @@
+[
+  {
+    "id": "beginning-phase",
+    "trigger": {
+      "kind": "AT_START_OF_BEGINNING_PHASE"
+    },
+    "cost": null,
+    "condition": {
+      "kind": "FIRST_TIME_THIS_TURN"
+    },
+    "effects": [
+      {
+        "type": "SCORE",
+        "amount": 1,
+        "player": "CONTROLLER"
+      }
+    ],
+    "text": "At the start of each player's first Beginning Phase, that player gains 1 point."
+  }
+]

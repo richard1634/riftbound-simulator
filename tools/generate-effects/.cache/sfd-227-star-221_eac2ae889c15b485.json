@@ -1,0 +1,27 @@
+[
+  {
+    "id": "attack-or-defend",
+    "trigger": {
+      "kind": "ON_ATTACK_OR_DEFEND"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "DEBUFF_MIGHT",
+        "target": {
+          "targetType": "ENEMY_UNIT",
+          "location": "HERE",
+          "count": 1,
+          "upTo": false,
+          "scope": null,
+          "filters": []
+        },
+        "amount": 2,
+        "temporary": true,
+        "minimumMight": 1
+      }
+    ],
+    "text": "When I attack or defend, give an enemy unit here -2 Might this turn, to a minimum of 1 Might."
+  }
+]

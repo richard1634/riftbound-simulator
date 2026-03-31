@@ -1,0 +1,51 @@
+[
+  {
+    "id": "keywords",
+    "trigger": {
+      "kind": "ALWAYS"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "GRANT_KEYWORD",
+        "target": {
+          "targetType": "SELF",
+          "location": "ANY",
+          "count": 0,
+          "upTo": false,
+          "scope": "SELF",
+          "filters": []
+        },
+        "keyword": "REACTION",
+        "value": null,
+        "temporary": false
+      }
+    ],
+    "text": "[REACTION]"
+  },
+  {
+    "id": "cast",
+    "trigger": {
+      "kind": "CAST"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "DAMAGE",
+        "target": {
+          "targetType": "UNIT",
+          "location": "BATTLEFIELD",
+          "count": 0,
+          "upTo": false,
+          "scope": "ALL_UNITS_AT_BF",
+          "filters": []
+        },
+        "amount": 1,
+        "splitAmong": false
+      }
+    ],
+    "text": "Deal 1 to all units at battlefields."
+  }
+]

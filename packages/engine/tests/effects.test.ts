@@ -27,6 +27,7 @@ function makeResolverCard(overrides: Partial<ResolverCardInstance> & { instanceI
     status: CardStatus.READY,
     battlefieldId: null,
     mightModifier: 0,
+    permanentMightModifier: 0,
     gearMightBonus: 0,
     damage: 0,
     keywords: [],
@@ -332,9 +333,9 @@ describe('DAMAGE', () => {
 // ════════════════════════════════════════════════════════════════════
 
 describe('BUFF_MIGHT', () => {
-  it('buffs a single target', () => {
+  it('buffs a single target (permanent)', () => {
     const setup = makeTestSetup({
-      targetCards: [{ card: { mightModifier: 0 } }],
+      targetCards: [{ card: { permanentMightModifier: 0 } }],
     });
     const targetId = Object.keys(setup.boardState.cards).find(k => k.startsWith('tgt-'))!;
     const ctx = makeCtx(setup, { selectedTargets: [targetId] });
@@ -349,15 +350,38 @@ describe('BUFF_MIGHT', () => {
     const result = resolveEffect(effect, ctx);
     expect(result.actions).toHaveLength(1);
     expect(result.actions[0]).toMatchObject({
+      type: 'SET_PERMANENT_MIGHT_MODIFIER',
+      cardInstanceId: targetId,
+      modifier: 3,
+    });
+  });
+
+  it('buffs a single target (temporary)', () => {
+    const setup = makeTestSetup({
+      targetCards: [{ card: { mightModifier: 0 } }],
+    });
+    const targetId = Object.keys(setup.boardState.cards).find(k => k.startsWith('tgt-'))!;
+    const ctx = makeCtx(setup, { selectedTargets: [targetId] });
+
+    const effect: BuffMightEffect = {
+      type: 'BUFF_MIGHT',
+      target: singleTargetSpec(),
+      amount: 3,
+      temporary: true,
+    };
+
+    const result = resolveEffect(effect, ctx);
+    expect(result.actions).toHaveLength(1);
+    expect(result.actions[0]).toMatchObject({
       type: 'SET_MIGHT_MODIFIER',
       cardInstanceId: targetId,
       modifier: 3,
     });
   });
 
-  it('stacks with existing modifier', () => {
+  it('stacks with existing permanent modifier', () => {
     const setup = makeTestSetup({
-      targetCards: [{ card: { mightModifier: 2 } }],
+      targetCards: [{ card: { permanentMightModifier: 2 } }],
     });
     const targetId = Object.keys(setup.boardState.cards).find(k => k.startsWith('tgt-'))!;
     const ctx = makeCtx(setup, { selectedTargets: [targetId] });
@@ -444,9 +468,9 @@ describe('DEBUFF_MIGHT', () => {
     expect(result.actions[0]).toMatchObject({ modifier: -2 });
   });
 
-  it('stacks negative modifiers', () => {
+  it('stacks negative permanent modifiers', () => {
     const setup = makeTestSetup({
-      targetCards: [{ card: { mightModifier: -1 } }],
+      targetCards: [{ card: { permanentMightModifier: -1 } }],
     });
     const targetId = Object.keys(setup.boardState.cards).find(k => k.startsWith('tgt-'))!;
     const ctx = makeCtx(setup, { selectedTargets: [targetId] });

@@ -1,0 +1,74 @@
+[
+  {
+    "id": "activated-1",
+    "trigger": {
+      "kind": "ACTIVATED"
+    },
+    "cost": {
+      "energy": 0,
+      "power": 0,
+      "exhaust": true,
+      "additional": []
+    },
+    "condition": null,
+    "effects": [
+      {
+        "type": "ATTACH_EQUIPMENT",
+        "equipmentTarget": {
+          "targetType": "FRIENDLY_GEAR",
+          "location": "BASE",
+          "count": 1,
+          "upTo": false,
+          "scope": null,
+          "filters": []
+        },
+        "unitTarget": {
+          "targetType": "FRIENDLY_UNIT",
+          "location": "ANY",
+          "count": 1,
+          "upTo": false,
+          "scope": null,
+          "filters": []
+        },
+        "costReduction": 0
+      }
+    ],
+    "text": "Attach a detached Equipment you control to a unit you control."
+  },
+  {
+    "id": "activated-2",
+    "trigger": {
+      "kind": "ACTIVATED"
+    },
+    "cost": {
+      "energy": 1,
+      "power": 0,
+      "exhaust": false,
+      "additional": []
+    },
+    "condition": null,
+    "effects": [
+      {
+        "type": "ATTACH_EQUIPMENT",
+        "equipmentTarget": {
+          "targetType": "FRIENDLY_GEAR",
+          "location": "ANY",
+          "count": 1,
+          "upTo": false,
+          "scope": null,
+          "filters": []
+        },
+        "unitTarget": {
+          "targetType": "FRIENDLY_UNIT",
+          "location": "ANY",
+          "count": 1,
+          "upTo": false,
+          "scope": null,
+          "filters": []
+        },
+        "costReduction": 0
+      }
+    ],
+    "text": "Attach an attached Equipment you control to a unit you control."
+  }
+]

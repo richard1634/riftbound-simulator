@@ -1,0 +1,29 @@
+[
+  {
+    "id": "enemy-attack-debuff",
+    "trigger": {
+      "kind": "ON_ATTACK"
+    },
+    "cost": null,
+    "condition": {
+      "kind": "CONTROLS_BATTLEFIELD"
+    },
+    "effects": [
+      {
+        "type": "DEBUFF_MIGHT",
+        "target": {
+          "targetType": "ENEMY_UNIT",
+          "location": "BATTLEFIELD",
+          "count": 1,
+          "upTo": false,
+          "scope": null,
+          "filters": []
+        },
+        "amount": 1,
+        "temporary": true,
+        "minimumMight": 1
+      }
+    ],
+    "text": "When an enemy unit attacks a battlefield you control, give it -1 Might this turn, to a minimum of 1 Might."
+  }
+]

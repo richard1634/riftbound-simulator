@@ -1,0 +1,26 @@
+[
+  {
+    "id": "hidden-trigger",
+    "trigger": {
+      "kind": "ON_PLAYED_FROM_HIDDEN"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "BUFF_MIGHT",
+        "target": {
+          "targetType": "SELF",
+          "location": "ANY",
+          "count": 0,
+          "upTo": false,
+          "scope": "SELF",
+          "filters": []
+        },
+        "amount": 2,
+        "temporary": true
+      }
+    ],
+    "text": "When you play a card from [Hidden], give me +2 Might this turn."
+  }
+]

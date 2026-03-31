@@ -1,0 +1,93 @@
+[
+  {
+    "id": "keywords",
+    "trigger": {
+      "kind": "ALWAYS"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "GRANT_KEYWORD",
+        "target": {
+          "targetType": "SELF",
+          "location": "ANY",
+          "count": 0,
+          "upTo": false,
+          "scope": "SELF",
+          "filters": []
+        },
+        "keyword": "ASSAULT",
+        "value": null,
+        "temporary": false
+      }
+    ],
+    "text": "[ASSAULT]"
+  },
+  {
+    "id": "mech-aura",
+    "trigger": {
+      "kind": "STATIC"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "AURA",
+        "target": {
+          "targetType": "FRIENDLY_UNIT",
+          "location": "ANY",
+          "count": 0,
+          "upTo": false,
+          "scope": "ALL_FRIENDLY",
+          "filters": [
+            {
+              "field": "tag",
+              "op": "EQ",
+              "value": "Mech"
+            }
+          ]
+        },
+        "grantedEffects": [
+          {
+            "type": "GRANT_KEYWORD",
+            "target": {
+              "targetType": "FRIENDLY_UNIT",
+              "location": "ANY",
+              "count": 0,
+              "upTo": false,
+              "scope": "ALL_FRIENDLY",
+              "filters": [
+                {
+                  "field": "tag",
+                  "op": "EQ",
+                  "value": "Mech"
+                }
+              ]
+            },
+            "keyword": "ASSAULT",
+            "value": null,
+            "temporary": false
+          }
+        ],
+        "excludeSelf": false
+      }
+    ],
+    "text": "Your Mechs each have [Assault]."
+  },
+  {
+    "id": "conquer-trigger",
+    "trigger": {
+      "kind": "ON_CONQUER"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "MANUAL",
+        "description": "You may recycle another friendly unit to play a Mech from your trash. Reduce its Energy cost by the Might of the unit you recycled."
+      }
+    ],
+    "text": "When I conquer, you may recycle another friendly unit to play a Mech from your trash. Reduce its Energy cost by the Might of the unit you recycled."
+  }
+]

@@ -1,0 +1,34 @@
+[
+  {
+    "id": "play-to-battlefield",
+    "trigger": {
+      "kind": "STATIC"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "PLAY_RESTRICTION_OVERRIDE",
+        "restriction": "open_battlefield",
+        "description": "You may play me to an open battlefield."
+      }
+    ],
+    "text": "You may play me to an open battlefield."
+  },
+  {
+    "id": "friendly-units-battlefield",
+    "trigger": {
+      "kind": "STATIC"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "PLAY_RESTRICTION_OVERRIDE",
+        "restriction": "friendly_units_open_battlefield",
+        "description": "Friendly units may be played to open battlefields."
+      }
+    ],
+    "text": "Friendly units may be played to open battlefields."
+  }
+]

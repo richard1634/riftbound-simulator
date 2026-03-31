@@ -1,0 +1,36 @@
+[
+  {
+    "id": "dynamic-might",
+    "trigger": {
+      "kind": "STATIC"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "DYNAMIC_MIGHT",
+        "source": {
+          "kind": "TRASH_COUNT"
+        },
+        "description": "My Might is increased by the number of cards in your trash."
+      }
+    ],
+    "text": "My Might is increased by the number of cards in your trash."
+  },
+  {
+    "id": "beginning-phase-recycle",
+    "trigger": {
+      "kind": "AT_START_OF_BEGINNING_PHASE"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "RECYCLE_FROM_TRASH",
+        "count": 3,
+        "player": "CONTROLLER"
+      }
+    ],
+    "text": "At the start of your Beginning Phase, recycle 3 from your trash."
+  }
+]

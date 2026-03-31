@@ -1,0 +1,26 @@
+[
+  {
+    "id": "conquer-reveal-play",
+    "trigger": {
+      "kind": "ON_CONQUER"
+    },
+    "cost": {
+      "energy": 0,
+      "power": 0,
+      "exhaust": true,
+      "additional": []
+    },
+    "condition": null,
+    "effects": [
+      {
+        "type": "REVEAL_TOP",
+        "count": 2
+      },
+      {
+        "type": "MANUAL",
+        "description": "You may play one. Then recycle the rest."
+      }
+    ],
+    "text": "When you conquer, you may exhaust me to reveal the top 2 cards of your Main Deck. You may play one. Then recycle the rest."
+  }
+]

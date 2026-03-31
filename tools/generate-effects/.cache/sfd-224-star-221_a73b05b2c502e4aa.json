@@ -1,0 +1,55 @@
+[
+  {
+    "id": "attach-equipment-trigger",
+    "trigger": {
+      "kind": "ON_ATTACH_EQUIPMENT"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "CHOOSE",
+        "options": [
+          {
+            "label": "Ready 2 runes",
+            "effects": [
+              {
+                "type": "READY_RUNE",
+                "count": 2,
+                "upTo": false
+              }
+            ]
+          },
+          {
+            "label": "Channel 1 rune exhausted",
+            "effects": [
+              {
+                "type": "CHANNEL_RUNE",
+                "count": 1,
+                "exhausted": true
+              }
+            ]
+          },
+          {
+            "label": "Buff a friendly unit",
+            "effects": [
+              {
+                "type": "ADD_BUFF",
+                "target": {
+                  "targetType": "FRIENDLY_UNIT",
+                  "location": "ANY",
+                  "count": 1,
+                  "upTo": false,
+                  "scope": null,
+                  "filters": []
+                }
+              }
+            ]
+          }
+        ],
+        "uniquePerTurn": true
+      }
+    ],
+    "text": "When you attach an Equipment to me, choose one that hasn't been chosen this turn — Ready 2 runes. Channel 1 rune exhausted. Buff a friendly unit."
+  }
+]

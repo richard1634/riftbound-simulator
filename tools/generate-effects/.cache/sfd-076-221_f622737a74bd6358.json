@@ -1,0 +1,47 @@
+[
+  {
+    "id": "cost-reduction",
+    "trigger": {
+      "kind": "STATIC"
+    },
+    "cost": null,
+    "condition": {
+      "kind": "UNIT_HAS_TAG",
+      "tag": "Mech"
+    },
+    "effects": [
+      {
+        "type": "COST_MODIFIER",
+        "amount": -1,
+        "appliesTo": "ALL_CARDS",
+        "temporary": false
+      }
+    ],
+    "text": "This costs 1 less if you control a Mech."
+  },
+  {
+    "id": "cast",
+    "trigger": {
+      "kind": "CAST"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "CREATE_UNIT_TOKEN",
+        "tokenName": "Mech",
+        "might": 3,
+        "keywords": [],
+        "destination": "BASE",
+        "count": 1,
+        "enterReady": false
+      },
+      {
+        "type": "DRAW",
+        "count": 1,
+        "player": "CONTROLLER"
+      }
+    ],
+    "text": "Play a 3 Might Mech unit token to your base. Draw 1."
+  }
+]

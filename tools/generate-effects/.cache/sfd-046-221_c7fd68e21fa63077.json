@@ -1,0 +1,43 @@
+[
+  {
+    "id": "etb",
+    "trigger": {
+      "kind": "ETB"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "DRAW",
+        "count": 1,
+        "player": "CONTROLLER"
+      }
+    ],
+    "text": "When you play this, draw 1."
+  },
+  {
+    "id": "activated",
+    "trigger": {
+      "kind": "ACTIVATED"
+    },
+    "cost": {
+      "energy": 0,
+      "power": 0,
+      "exhaust": true,
+      "additional": [
+        {
+          "kind": "KILL_FRIENDLY_UNIT"
+        }
+      ]
+    },
+    "condition": null,
+    "effects": [
+      {
+        "type": "DRAW",
+        "count": 1,
+        "player": "CONTROLLER"
+      }
+    ],
+    "text": "Kill this: Draw 1."
+  }
+]

@@ -1,0 +1,22 @@
+[
+  {
+    "id": "cost-reduction",
+    "trigger": {
+      "kind": "STATIC"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "COST_REDUCTION",
+        "reductionSource": {
+          "kind": "CARDS_IN_TRASH"
+        },
+        "amount": 1,
+        "minimumCost": 0,
+        "description": "I cost 1 less for each card in your trash."
+      }
+    ],
+    "text": "I cost 1 less for each card in your trash."
+  }
+]

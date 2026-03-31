@@ -1,0 +1,42 @@
+[
+  {
+    "id": "equip",
+    "trigger": {
+      "kind": "ACTIVATED"
+    },
+    "cost": {
+      "energy": 0,
+      "power": 0,
+      "exhaust": true,
+      "additional": [
+        {
+          "kind": "KILL_FRIENDLY_UNIT"
+        }
+      ]
+    },
+    "condition": null,
+    "effects": [
+      {
+        "type": "ATTACH_EQUIPMENT",
+        "equipmentTarget": {
+          "targetType": "SELF",
+          "location": "ANY",
+          "count": 0,
+          "upTo": false,
+          "scope": "SELF",
+          "filters": []
+        },
+        "unitTarget": {
+          "targetType": "FRIENDLY_UNIT",
+          "location": "ANY",
+          "count": 1,
+          "upTo": false,
+          "scope": null,
+          "filters": []
+        },
+        "costReduction": 0
+      }
+    ],
+    "text": "[Equip] — , Kill a friendly unit"
+  }
+]

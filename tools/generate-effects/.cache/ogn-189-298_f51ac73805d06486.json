@@ -1,0 +1,45 @@
+[
+  {
+    "id": "keywords",
+    "trigger": {
+      "kind": "ALWAYS"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "GRANT_KEYWORD",
+        "target": {
+          "targetType": "SELF",
+          "location": "ANY",
+          "count": 0,
+          "upTo": false,
+          "scope": "SELF",
+          "filters": []
+        },
+        "keyword": "GANKING",
+        "value": null,
+        "temporary": false
+      }
+    ],
+    "text": "[GANKING]"
+  },
+  {
+    "id": "damage-immunity",
+    "trigger": {
+      "kind": "STATIC"
+    },
+    "cost": null,
+    "condition": {
+      "kind": "CUSTOM",
+      "description": "I have moved twice this turn"
+    },
+    "effects": [
+      {
+        "type": "MANUAL",
+        "description": "I don't take damage."
+      }
+    ],
+    "text": "If I have moved twice this turn, I don't take damage."
+  }
+]

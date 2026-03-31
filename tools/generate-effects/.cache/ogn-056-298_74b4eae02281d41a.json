@@ -1,0 +1,45 @@
+[
+  {
+    "id": "conquer",
+    "trigger": {
+      "kind": "ON_CONQUER"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "CONDITIONAL",
+        "condition": {
+          "kind": "CUSTOM",
+          "description": "you may kill a gear"
+        },
+        "then": [
+          {
+            "type": "KILL",
+            "target": {
+              "targetType": "FRIENDLY_GEAR",
+              "location": "ANY",
+              "count": 1,
+              "upTo": false,
+              "scope": null,
+              "filters": []
+            }
+          },
+          {
+            "type": "ADD_BUFF",
+            "target": {
+              "targetType": "SELF",
+              "location": "ANY",
+              "count": 0,
+              "upTo": false,
+              "scope": "SELF",
+              "filters": []
+            }
+          }
+        ],
+        "else": null
+      }
+    ],
+    "text": "When I conquer, you may kill a gear. If you do, buff me."
+  }
+]

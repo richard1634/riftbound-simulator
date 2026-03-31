@@ -1,0 +1,62 @@
+[
+  {
+    "id": "keywords",
+    "trigger": {
+      "kind": "ALWAYS"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "GRANT_KEYWORD",
+        "target": {
+          "targetType": "SELF",
+          "location": "ANY",
+          "count": 0,
+          "upTo": false,
+          "scope": "SELF",
+          "filters": []
+        },
+        "keyword": "ACTION",
+        "value": null,
+        "temporary": false
+      }
+    ],
+    "text": "[ACTION]"
+  },
+  {
+    "id": "cast",
+    "trigger": {
+      "kind": "CAST"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "STUN",
+        "target": {
+          "targetType": "ENEMY_UNIT",
+          "location": "BATTLEFIELD",
+          "count": 1,
+          "upTo": false,
+          "scope": null,
+          "filters": []
+        }
+      },
+      {
+        "type": "MOVE",
+        "target": {
+          "targetType": "FRIENDLY_UNIT",
+          "location": "ANY",
+          "count": 1,
+          "upTo": true,
+          "scope": null,
+          "filters": []
+        },
+        "destination": "BATTLEFIELD",
+        "destinationBattlefieldId": null
+      }
+    ],
+    "text": "Stun an enemy unit at a battlefield. You may move a friendly unit to that enemy unit's battlefield."
+  }
+]

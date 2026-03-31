@@ -1,0 +1,43 @@
+[
+  {
+    "id": "conquer-trigger",
+    "trigger": {
+      "kind": "ON_CONQUER_HERE"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "CONDITIONAL",
+        "condition": {
+          "kind": "CUSTOM",
+          "description": "pay 1"
+        },
+        "then": [
+          {
+            "type": "BOUNCE_HAND",
+            "target": {
+              "targetType": "FRIENDLY_UNIT",
+              "location": "HERE",
+              "count": 1,
+              "upTo": false,
+              "scope": null,
+              "filters": []
+            }
+          },
+          {
+            "type": "CREATE_UNIT_TOKEN",
+            "tokenName": "Sand Soldier",
+            "might": 2,
+            "keywords": [],
+            "destination": "HERE",
+            "count": 1,
+            "enterReady": false
+          }
+        ],
+        "else": null
+      }
+    ],
+    "text": "When you conquer here, you may pay 1 and return a unit you control here to its owner's hand. If you do, play a 2 Might Sand Soldier unit token here."
+  }
+]

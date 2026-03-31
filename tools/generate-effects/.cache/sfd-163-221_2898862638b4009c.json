@@ -1,0 +1,86 @@
+[
+  {
+    "id": "keywords",
+    "trigger": {
+      "kind": "ALWAYS"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "GRANT_KEYWORD",
+        "target": {
+          "targetType": "SELF",
+          "location": "ANY",
+          "count": 0,
+          "upTo": false,
+          "scope": "SELF",
+          "filters": []
+        },
+        "keyword": "REACTION",
+        "value": null,
+        "temporary": false
+      }
+    ],
+    "text": "[REACTION]"
+  },
+  {
+    "id": "cast",
+    "trigger": {
+      "kind": "CAST"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "SEQUENCE",
+        "steps": [
+          {
+            "type": "KILL",
+            "target": {
+              "targetType": "FRIENDLY_UNIT",
+              "location": "ANY",
+              "count": 1,
+              "upTo": false,
+              "scope": null,
+              "filters": []
+            }
+          },
+          {
+            "type": "CONDITIONAL",
+            "condition": {
+              "kind": "CUSTOM",
+              "description": "if you killed a friendly unit"
+            },
+            "then": [
+              {
+                "type": "BUFF_MIGHT",
+                "target": {
+                  "targetType": "FRIENDLY_UNIT",
+                  "location": "ANY",
+                  "count": 1,
+                  "upTo": false,
+                  "scope": null,
+                  "filters": []
+                },
+                "amount": {
+                  "kind": "STAT",
+                  "stat": "MIGHT",
+                  "source": "TARGET"
+                },
+                "temporary": true
+              }
+            ],
+            "else": null
+          },
+          {
+            "type": "DRAW",
+            "count": 1,
+            "player": "CONTROLLER"
+          }
+        ]
+      }
+    ],
+    "text": "Kill a friendly unit. If you do, give +Might equal to its Might to another friendly unit this turn. Draw 1."
+  }
+]

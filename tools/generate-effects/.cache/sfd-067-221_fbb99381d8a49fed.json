@@ -1,0 +1,29 @@
+[
+  {
+    "id": "etb",
+    "trigger": {
+      "kind": "ETB"
+    },
+    "cost": null,
+    "condition": {
+      "kind": "PAID_ADDITIONAL_COST"
+    },
+    "effects": [
+      {
+        "type": "DEBUFF_MIGHT",
+        "target": {
+          "targetType": "UNIT",
+          "location": "ANY",
+          "count": 1,
+          "upTo": false,
+          "scope": null,
+          "filters": []
+        },
+        "amount": 2,
+        "temporary": true,
+        "minimumMight": null
+      }
+    ],
+    "text": "When you play me, if you paid the additional cost, give a unit -2 Might this turn."
+  }
+]

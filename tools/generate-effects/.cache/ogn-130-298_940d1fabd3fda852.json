@@ -1,0 +1,26 @@
+[
+  {
+    "id": "attack-trigger",
+    "trigger": {
+      "kind": "ON_ATTACK"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "DAMAGE",
+        "target": {
+          "targetType": "ENEMY_UNIT",
+          "location": "HERE",
+          "count": 1,
+          "upTo": false,
+          "scope": null,
+          "filters": []
+        },
+        "amount": 1,
+        "splitAmong": false
+      }
+    ],
+    "text": "When I attack, deal 1 to an enemy unit here."
+  }
+]

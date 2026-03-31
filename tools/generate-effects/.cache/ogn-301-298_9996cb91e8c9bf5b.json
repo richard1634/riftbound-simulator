@@ -1,0 +1,22 @@
+[
+  {
+    "id": "beginning-phase-draw",
+    "trigger": {
+      "kind": "AT_START_OF_BEGINNING_PHASE"
+    },
+    "cost": null,
+    "condition": {
+      "kind": "CARD_IN_ZONE",
+      "zone": "HAND",
+      "count": 1
+    },
+    "effects": [
+      {
+        "type": "DRAW",
+        "count": 1,
+        "player": "CONTROLLER"
+      }
+    ],
+    "text": "At start of your Beginning Phase, draw 1 if you have one or fewer cards in your hand."
+  }
+]

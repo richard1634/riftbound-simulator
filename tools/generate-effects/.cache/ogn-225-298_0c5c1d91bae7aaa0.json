@@ -1,0 +1,45 @@
+[
+  {
+    "id": "etb",
+    "trigger": {
+      "kind": "ETB"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "CONDITIONAL",
+        "condition": {
+          "kind": "IS_STUNNED"
+        },
+        "then": [
+          {
+            "type": "KILL",
+            "target": {
+              "targetType": "ENEMY_UNIT",
+              "location": "ANY",
+              "count": 1,
+              "upTo": false,
+              "scope": null,
+              "filters": []
+            }
+          }
+        ],
+        "else": [
+          {
+            "type": "STUN",
+            "target": {
+              "targetType": "ENEMY_UNIT",
+              "location": "ANY",
+              "count": 1,
+              "upTo": false,
+              "scope": null,
+              "filters": []
+            }
+          }
+        ]
+      }
+    ],
+    "text": "When you play me, choose an enemy unit. If it is stunned, kill it. Otherwise, stun it."
+  }
+]

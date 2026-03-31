@@ -1,0 +1,26 @@
+[
+  {
+    "id": "conquer",
+    "trigger": {
+      "kind": "ON_CONQUER_HERE"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "DRAW",
+        "count": {
+          "kind": "COUNT",
+          "scope": "ALL_FRIENDLY_AT_BF",
+          "filter": {
+            "field": "cardType",
+            "op": "EQ",
+            "value": "BATTLEFIELD"
+          }
+        },
+        "player": "CONTROLLER"
+      }
+    ],
+    "text": "When you conquer here, draw 1 for each other battlefield you or allies control."
+  }
+]

@@ -1,0 +1,68 @@
+[
+  {
+    "id": "keywords",
+    "trigger": {
+      "kind": "ALWAYS"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "GRANT_KEYWORD",
+        "target": {
+          "targetType": "SELF",
+          "location": "ANY",
+          "count": 0,
+          "upTo": false,
+          "scope": "SELF",
+          "filters": []
+        },
+        "keyword": "ACCELERATE",
+        "value": null,
+        "temporary": false
+      }
+    ],
+    "text": "[ACCELERATE]"
+  },
+  {
+    "id": "conditional-buff",
+    "trigger": {
+      "kind": "STATIC"
+    },
+    "cost": null,
+    "condition": {
+      "kind": "CUSTOM",
+      "description": "if you've spent at least 6 this turn"
+    },
+    "effects": [
+      {
+        "type": "BUFF_MIGHT",
+        "target": {
+          "targetType": "SELF",
+          "location": "ANY",
+          "count": 0,
+          "upTo": false,
+          "scope": "SELF",
+          "filters": []
+        },
+        "amount": 2,
+        "temporary": false
+      },
+      {
+        "type": "GRANT_KEYWORD",
+        "target": {
+          "targetType": "SELF",
+          "location": "ANY",
+          "count": 0,
+          "upTo": false,
+          "scope": "SELF",
+          "filters": []
+        },
+        "keyword": "GANKING",
+        "value": null,
+        "temporary": false
+      }
+    ],
+    "text": "If you've spent at least 6 this turn, I have +2 Might and [Ganking]."
+  }
+]

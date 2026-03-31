@@ -1,0 +1,25 @@
+[
+  {
+    "id": "move-with",
+    "trigger": {
+      "kind": "ON_FRIENDLY_DEATH"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "MOVE_UNIT",
+        "target": {
+          "targetType": "SELF",
+          "location": "ANY",
+          "count": 0,
+          "upTo": false,
+          "scope": "SELF",
+          "filters": []
+        },
+        "description": "When a friendly unit moves from my location, I may be moved with it."
+      }
+    ],
+    "text": "When a friendly unit moves from my location, I may be moved with it."
+  }
+]

@@ -1,0 +1,51 @@
+[
+  {
+    "id": "keywords",
+    "trigger": {
+      "kind": "ALWAYS"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "GRANT_KEYWORD",
+        "target": {
+          "targetType": "SELF",
+          "location": "ANY",
+          "count": 0,
+          "upTo": false,
+          "scope": "SELF",
+          "filters": []
+        },
+        "keyword": "REACTION",
+        "value": null,
+        "temporary": false
+      }
+    ],
+    "text": "[REACTION]"
+  },
+  {
+    "id": "cast",
+    "trigger": {
+      "kind": "CAST"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "DRAW",
+        "count": {
+          "kind": "COUNT",
+          "scope": "ALL_FRIENDLY",
+          "filter": {
+            "field": "keyword",
+            "op": "HAS",
+            "value": "MIGHTY"
+          }
+        },
+        "player": "CONTROLLER"
+      }
+    ],
+    "text": "Draw 1 for each of your [Mighty] units."
+  }
+]

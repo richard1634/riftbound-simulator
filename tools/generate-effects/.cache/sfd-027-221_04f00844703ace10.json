@@ -1,0 +1,44 @@
+[
+  {
+    "id": "enter-ready",
+    "trigger": {
+      "kind": "ETB"
+    },
+    "cost": null,
+    "condition": {
+      "kind": "CARD_IN_ZONE",
+      "zone": "HAND",
+      "count": 2
+    },
+    "effects": [
+      {
+        "type": "ENTER_READY",
+        "target": {
+          "targetType": "SELF",
+          "location": "ANY",
+          "count": 0,
+          "upTo": false,
+          "scope": "SELF",
+          "filters": []
+        }
+      }
+    ],
+    "text": "If you have two or fewer cards in your hand, I enter ready."
+  },
+  {
+    "id": "hold-draw",
+    "trigger": {
+      "kind": "ON_HOLD"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "DRAW",
+        "count": 2,
+        "player": "CONTROLLER"
+      }
+    ],
+    "text": "When I hold, draw 2."
+  }
+]

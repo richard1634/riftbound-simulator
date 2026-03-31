@@ -52,7 +52,13 @@
       "Bash(node --loader ts-node/esm -e \":*)",
       "Bash(npm run:*)",
       "Bash(find /c/Users/leric/Projects/riftbound-simulator -type f \\\\\\(-name *.md -o -name *.txt \\\\\\) ! -path */node_modules/* ! -path */.git/*)",
-      "Bash(find /c/Users/leric/Projects/riftbound-simulator/apps /c/Users/leric/Projects/riftbound-simulator/packages -type f \\\\\\(-name *.ts -o -name *.tsx -o -name *.json -o -name *.md \\\\\\))"
+      "Bash(find /c/Users/leric/Projects/riftbound-simulator/apps /c/Users/leric/Projects/riftbound-simulator/packages -type f \\\\\\(-name *.ts -o -name *.tsx -o -name *.json -o -name *.md \\\\\\))",
+      "WebFetch(domain:wiki.leagueoflegends.com)",
+      "WebFetch(domain:www.printingproxies.com)",
+      "mcp__ide__executeCode",
+      "WebFetch(domain:cmsassets.rgpub.io)",
+      "WebFetch(domain:drive.google.com)",
+      "WebFetch(domain:gist.githubusercontent.com)"
     ]
   }
 }

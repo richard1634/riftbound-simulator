@@ -1,0 +1,26 @@
+[
+  {
+    "id": "mighty-trigger",
+    "trigger": {
+      "kind": "ON_PLAY_UNIT"
+    },
+    "cost": {
+      "energy": 0,
+      "power": 0,
+      "exhaust": true,
+      "additional": []
+    },
+    "condition": {
+      "kind": "UNIT_HAS_TAG",
+      "tag": "MIGHTY"
+    },
+    "effects": [
+      {
+        "type": "CHANNEL_RUNE",
+        "count": 1,
+        "exhausted": true
+      }
+    ],
+    "text": "When you play a [Mighty] unit, you may exhaust me to channel 1 rune exhausted."
+  }
+]

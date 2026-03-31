@@ -1,0 +1,18 @@
+{
+  "name": "@riftbound/generate-effects",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "generate": "tsx llm-generate.ts",
+    "generate:diff": "tsx llm-generate.ts --diff",
+    "generate:apply": "tsx llm-generate.ts --apply"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.39.0",
+    "dotenv": "^16.4.0"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.0"
+  }
+}

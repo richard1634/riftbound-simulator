@@ -1,0 +1,98 @@
+[
+  {
+    "id": "spend-buff-choose",
+    "trigger": {
+      "kind": "ACTIVATED"
+    },
+    "cost": {
+      "energy": 0,
+      "power": 0,
+      "exhaust": false,
+      "additional": [
+        {
+          "kind": "SPEND_BUFF",
+          "count": 1
+        }
+      ]
+    },
+    "condition": null,
+    "effects": [
+      {
+        "type": "CHOOSE",
+        "options": [
+          {
+            "label": "Deal 2 to a unit at a battlefield",
+            "effects": [
+              {
+                "type": "DAMAGE",
+                "target": {
+                  "targetType": "UNIT",
+                  "location": "BATTLEFIELD",
+                  "count": 1,
+                  "upTo": false,
+                  "scope": null,
+                  "filters": []
+                },
+                "amount": 2,
+                "splitAmong": false
+              }
+            ]
+          },
+          {
+            "label": "Stun a unit at a battlefield",
+            "effects": [
+              {
+                "type": "STUN",
+                "target": {
+                  "targetType": "UNIT",
+                  "location": "BATTLEFIELD",
+                  "count": 1,
+                  "upTo": false,
+                  "scope": null,
+                  "filters": []
+                }
+              }
+            ]
+          },
+          {
+            "label": "Ready me",
+            "effects": [
+              {
+                "type": "READY",
+                "target": {
+                  "targetType": "SELF",
+                  "location": "ANY",
+                  "count": 0,
+                  "upTo": false,
+                  "scope": "SELF",
+                  "filters": []
+                }
+              }
+            ]
+          },
+          {
+            "label": "Give me [Ganking] this turn",
+            "effects": [
+              {
+                "type": "GRANT_KEYWORD",
+                "target": {
+                  "targetType": "SELF",
+                  "location": "ANY",
+                  "count": 0,
+                  "upTo": false,
+                  "scope": "SELF",
+                  "filters": []
+                },
+                "keyword": "GANKING",
+                "value": null,
+                "temporary": true
+              }
+            ]
+          }
+        ],
+        "uniquePerTurn": true
+      }
+    ],
+    "text": "Spend my buff: Choose one you've not chosen this turn."
+  }
+]

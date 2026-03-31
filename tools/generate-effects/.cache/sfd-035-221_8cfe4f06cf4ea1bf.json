@@ -1,0 +1,19 @@
+[
+  {
+    "id": "hold",
+    "trigger": {
+      "kind": "ON_HOLD"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "RETURN_FROM_TRASH",
+        "cardFilter": "unit or gear",
+        "count": 1,
+        "to": "HAND"
+      }
+    ],
+    "text": "When I hold, you may return a unit or gear from your trash to your hand."
+  }
+]

@@ -1,0 +1,32 @@
+[
+  {
+    "id": "etb",
+    "trigger": {
+      "kind": "ETB"
+    },
+    "cost": null,
+    "condition": {
+      "kind": "UNIT_HAS_TAG",
+      "tag": "Poro"
+    },
+    "effects": [
+      {
+        "type": "ADD_BUFF",
+        "target": {
+          "targetType": "SELF",
+          "location": "ANY",
+          "count": 0,
+          "upTo": false,
+          "scope": "SELF",
+          "filters": []
+        }
+      },
+      {
+        "type": "DRAW",
+        "count": 1,
+        "player": "CONTROLLER"
+      }
+    ],
+    "text": "When you play me, if you control a Poro, buff me and draw 1."
+  }
+]

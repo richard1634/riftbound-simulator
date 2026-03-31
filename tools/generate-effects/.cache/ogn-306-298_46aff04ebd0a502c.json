@@ -1,0 +1,24 @@
+[
+  {
+    "id": "stun-trigger",
+    "trigger": {
+      "kind": "ON_STUN_ENEMY"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "ADD_BUFF",
+        "target": {
+          "targetType": "FRIENDLY_UNIT",
+          "location": "ANY",
+          "count": 1,
+          "upTo": false,
+          "scope": null,
+          "filters": []
+        }
+      }
+    ],
+    "text": "When you stun one or more enemy units, buff a friendly unit."
+  }
+]

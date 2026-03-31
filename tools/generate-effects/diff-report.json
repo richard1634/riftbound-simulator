@@ -1,0 +1,4889 @@
+[
+  {
+    "cardId": "ogn-179-298",
+    "cardName": "Acceptable Losses",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 2,
+    "details": "ability count: 1 → 2; triggers: [CAST] → [ALWAYS, CAST]; effects: [EACH_PLAYER_KILLS] → [GRANT_KEYWORD, EACH_PLAYER_KILLS]"
+  },
+  {
+    "cardId": "ogn-056-298",
+    "cardName": "Adaptatron",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "effects: [BUFF_MIGHT, KILL] → [CONDITIONAL]"
+  },
+  {
+    "cardId": "sfd-001-221",
+    "cardName": "Against the Odds",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "ogn-066a-298",
+    "cardName": "Ahri, Alluring",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "sfd-227-star-221",
+    "cardName": "Ahri, Inquisitive",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 1,
+    "details": "ability count: 2 → 1; triggers: [ON_ATTACK_OR_DEFEND, ON_ATTACK] → [ON_ATTACK_OR_DEFEND]; effects: [DEBUFF_MIGHT, DEBUFF_MIGHT] → [DEBUFF_MIGHT]"
+  },
+  {
+    "cardId": "ogn-119-298",
+    "cardName": "Ahri, Inquisitive",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 1,
+    "details": "ability count: 2 → 1; triggers: [ON_ATTACK_OR_DEFEND, ON_ATTACK] → [ON_ATTACK_OR_DEFEND]; effects: [DEBUFF_MIGHT, DEBUFF_MIGHT] → [DEBUFF_MIGHT]"
+  },
+  {
+    "cardId": "sfd-109-221",
+    "cardName": "Akshan, Mischievous",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 3,
+    "newAbilityCount": 3,
+    "details": "triggers: [ALWAYS, ETB, STATIC] → [ALWAYS, STATIC, ETB]; effects: [GRANT_KEYWORD, CHANGE_OWNER, ADDITIONAL_PLAY_COST] → [GRANT_KEYWORD, OPTIONAL_ADDITIONAL_COST, MOVE, CHANGE_OWNER, CONDITIONAL]"
+  },
+  {
+    "cardId": "ogn-230-298",
+    "cardName": "Albus Ferros",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "effects: [CHANNEL_RUNE] → [SPEND_BUFF, CHANNEL_RUNE]"
+  },
+  {
+    "cardId": "sfd-169-221",
+    "cardName": "Altar of Memories",
+    "cardType": "GEAR",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "ogn-275-298",
+    "cardName": "Altar to Unity",
+    "cardType": "BATTLEFIELD",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 1,
+    "details": "ability count: 2 → 1; triggers: [ON_HOLD_HERE, ON_HOLD_HERE] → [ON_HOLD_HERE]; effects: [CREATE_UNIT_TOKEN, CREATE_UNIT_TOKEN] → [CREATE_UNIT_TOKEN]"
+  },
+  {
+    "cardId": "sfd-117-221",
+    "cardName": "Ancient Henge",
+    "cardType": "GEAR",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "effects: [GRANT_KEYWORD, READY_RUNE] → [GRANT_KEYWORD, MANUAL]"
+  },
+  {
+    "cardId": "sfd-131-221",
+    "cardName": "Ancient Warmonger",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 2,
+    "details": "ability count: 1 → 2; triggers: [ALWAYS] → [ALWAYS, STATIC]"
+  },
+  {
+    "cardId": "sfd-011-221",
+    "cardName": "Angle Shot",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "effects: [GRANT_KEYWORD, DRAW] → [GRANT_KEYWORD, MANUAL, DRAW]"
+  },
+  {
+    "cardId": "ogn-148-298",
+    "cardName": "Anivia, Primal",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "ogs-001-024",
+    "cardName": "Annie, Fiery",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "effects: [AURA] → [BONUS_DAMAGE]"
+  },
+  {
+    "cardId": "ogs-010-024",
+    "cardName": "Annie, Stubborn",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "sfd-224-star-221",
+    "cardName": "Aphelios, Exalted",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "effects: [READY_RUNE, CHANNEL_RUNE, ADD_BUFF] → [CHOOSE]"
+  },
+  {
+    "cardId": "sfd-041-221",
+    "cardName": "Apprentice Smith",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "effects: [REVEAL_TOP] → [REVEAL_TOP, CONDITIONAL]"
+  },
+  {
+    "cardId": "sfd-200-221",
+    "cardName": "Arcane Shift",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "effects: [DAMAGE, BANISH_AND_REPLAY] → [BANISH_AND_REPLAY, DAMAGE, BANISH_SELF]"
+  },
+  {
+    "cardId": "ogn-124-298",
+    "cardName": "Arena Bar",
+    "cardType": "GEAR",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "sfd-198-221",
+    "cardName": "Arise!",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "effects: [READY, CREATE_UNIT_TOKEN] → [CREATE_UNIT_TOKEN, READY]"
+  },
+  {
+    "cardId": "sfd-002-221",
+    "cardName": "Armed Assailant",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "effects: [GRANT_KEYWORD, GRANT_KEYWORD, READY] → [GRANT_KEYWORD, ATTACH_EQUIPMENT]"
+  },
+  {
+    "cardId": "ogn-276-298",
+    "cardName": "Aspirant's Climb",
+    "cardType": "BATTLEFIELD",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "sfd-061-221",
+    "cardName": "Aspiring Engineer",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "sfd-019-221",
+    "cardName": "Assembly Rig",
+    "cardType": "GEAR",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "ogn-107-298",
+    "cardName": "Ava Achiever",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 1,
+    "details": "ability count: 2 → 1; triggers: [ALWAYS, ON_ATTACK] → [ON_ATTACK]; effects: [GRANT_KEYWORD, PLAY_FROM_HAND] → [PLAY_FROM_HAND]"
+  },
+  {
+    "cardId": "sfd-050a-221",
+    "cardName": "Azir, Ascendant",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "sfd-177a-221",
+    "cardName": "Azir, Sovereign",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "sfd-161-221",
+    "cardName": "B.F. Sword",
+    "cardType": "GEAR",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "effects: [] → [ATTACH_TO_UNIT]"
+  },
+  {
+    "cardId": "ogn-206-298",
+    "cardName": "Back to Back",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "ogn-277-298",
+    "cardName": "Back-Alley Bar",
+    "cardType": "BATTLEFIELD",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 1,
+    "details": "ability count: 2 → 1; triggers: [ON_UNIT_MOVE_FROM_HERE, ON_UNIT_MOVE_FROM_HERE] → [ON_MOVE]; effects: [BUFF_MIGHT, BUFF_MIGHT] → [BUFF_MIGHT]"
+  },
+  {
+    "cardId": "ogn-242-298",
+    "cardName": "Baited Hook",
+    "cardType": "GEAR",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "effects: [LOOK_TOP, PLAY_FROM_DECK_TOP] → [KILL, LOOK_TOP, MANUAL]"
+  },
+  {
+    "cardId": "ogn-278-298",
+    "cardName": "Bandle Tree",
+    "cardType": "BATTLEFIELD",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "sfd-228-star-221",
+    "cardName": "Bard, Mercurial",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "effects: [MOVE_UNITS_TO_BF, ADDITIONAL_PLAY_COST] → [MANUAL, ADDITIONAL_PLAY_COST]"
+  },
+  {
+    "cardId": "sfd-012-221",
+    "cardName": "Battering Ram",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "sfd-250-221",
+    "cardName": "Battle Mistress",
+    "cardType": "LEGEND",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "triggers: [ON_RECYCLE_RUNE, ON_ENEMY_DEATH] → [ON_RECYCLE, ON_ENEMY_DEATH]"
+  },
+  {
+    "cardId": "sfd-132-221",
+    "cardName": "Beast Below",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "effects: [BOUNCE_HAND] → [BOUNCE_HAND, BOUNCE_HAND]"
+  },
+  {
+    "cardId": "sfd-080-221",
+    "cardName": "Bellows Breath",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 2,
+    "details": "ability count: 1 → 2; triggers: [CAST] → [ALWAYS, CAST]; effects: [DAMAGE] → [GRANT_KEYWORD, GRANT_KEYWORD, DAMAGE]"
+  },
+  {
+    "cardId": "ogn-125-298",
+    "cardName": "Bilgewater Bully",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "triggers: [ALWAYS] → [STATIC]"
+  },
+  {
+    "cardId": "sfd-121-221",
+    "cardName": "Black Market Broker",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "triggers: [ON_PLAY_FROM_HIDDEN] → [ON_PLAYED_FROM_HIDDEN]"
+  },
+  {
+    "cardId": "sfd-246-221",
+    "cardName": "Blade Dancer",
+    "cardType": "LEGEND",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 2,
+    "details": "ability count: 1 → 2; triggers: [ON_CONQUER] → [ACTIVATED, ON_CONQUER]; effects: [READY] → [READY, READY]"
+  },
+  {
+    "cardId": "sfd-178-221",
+    "cardName": "Blade of the Ruined King",
+    "cardType": "GEAR",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "effects: [] → [ATTACH_EQUIPMENT]"
+  },
+  {
+    "cardId": "sfd-013-221",
+    "cardName": "Blast Corps Cadet",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 1,
+    "details": "ability count: 2 → 1; triggers: [ETB, STATIC] → [ETB]; effects: [DAMAGE, ADDITIONAL_PLAY_COST] → [DAMAGE]"
+  },
+  {
+    "cardId": "ogs-012-024",
+    "cardName": "Blast of Power",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 2,
+    "details": "ability count: 1 → 2; triggers: [CAST] → [ALWAYS, CAST]; effects: [KILL] → [GRANT_KEYWORD, KILL]"
+  },
+  {
+    "cardId": "ogn-097-298",
+    "cardName": "Blastcone Fae",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "ogn-025-298",
+    "cardName": "Blind Fury",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 2,
+    "details": "ability count: 1 → 2; triggers: [CAST] → [ALWAYS, CAST]; effects: [OPPONENT_REVEAL_AND_BANISH] → [GRANT_KEYWORD, OPPONENT_REVEAL_AND_BANISH]"
+  },
+  {
+    "cardId": "ogn-257-298",
+    "cardName": "Blind Monk",
+    "cardType": "LEGEND",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "effects: [BUFF_MIGHT] → [ADD_BUFF]"
+  },
+  {
+    "cardId": "ogn-067-298",
+    "cardName": "Blitzcrank, Impassive",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 3,
+    "newAbilityCount": 3,
+    "details": "effects: [GRANT_KEYWORD, MOVE_UNIT, BOUNCE_HAND] → [GRANT_KEYWORD, MOVE, BOUNCE_HAND]"
+  },
+  {
+    "cardId": "ogn-057-298",
+    "cardName": "Block",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "effects: [GRANT_KEYWORD, GRANT_KEYWORD, GRANT_KEYWORD, BUFF_MIGHT, GRANT_KEYWORD, GRANT_KEYWORD] → [GRANT_KEYWORD, GRANT_KEYWORD, GRANT_KEYWORD, GRANT_KEYWORD]"
+  },
+  {
+    "cardId": "sfd-162-221",
+    "cardName": "Blood Money",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 2,
+    "details": "ability count: 1 → 2; triggers: [CAST] → [ALWAYS, CAST]; effects: [KILL, CREATE_GEAR_TOKEN] → [GRANT_KEYWORD, CONDITIONAL]"
+  },
+  {
+    "cardId": "sfd-003-221",
+    "cardName": "Blood Rush",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "effects: [GRANT_KEYWORD, BUFF_MIGHT, GRANT_KEYWORD] → [GRANT_KEYWORD, REPEAT]"
+  },
+  {
+    "cardId": "sfd-151-221",
+    "cardName": "Bonds of Strength",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "effects: [GRANT_KEYWORD, BUFF_MIGHT] → [GRANT_KEYWORD, REPEAT]"
+  },
+  {
+    "cardId": "sfd-118-221",
+    "cardName": "Boneshiver",
+    "cardType": "GEAR",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "effects: [] → [ATTACH_EQUIPMENT]"
+  },
+  {
+    "cardId": "sfd-133-221",
+    "cardName": "Boots of Swiftness",
+    "cardType": "GEAR",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "effects: [] → [ATTACH_EQUIPMENT]"
+  },
+  {
+    "cardId": "ogn-267-298",
+    "cardName": "Bounty Hunter",
+    "cardType": "LEGEND",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 1,
+    "details": "ability count: 2 → 1; triggers: [ALWAYS, ACTIVATED] → [ACTIVATED]; effects: [GRANT_KEYWORD, GRANT_KEYWORD] → [GRANT_KEYWORD]"
+  },
+  {
+    "cardId": "ogn-002-298",
+    "cardName": "Brazen Buccaneer",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "effects: [OPTIONAL_ADDITIONAL_COST, COST_REDUCTION] → [OPTIONAL_ADDITIONAL_COST]"
+  },
+  {
+    "cardId": "sfd-071-221",
+    "cardName": "Breakneck Mech",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 3,
+    "newAbilityCount": 2,
+    "details": "ability count: 3 → 2; triggers: [ALWAYS, STATIC, STATIC] → [STATIC, ETB]; effects: [GRANT_KEYWORD, GRANT_KEYWORD, ENTER_READY, ENTER_READY] → [AURA, ENTER_READY]"
+  },
+  {
+    "cardId": "sfd-042-221",
+    "cardName": "Brutalizer",
+    "cardType": "GEAR",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "effects: [] → [ATTACH_EQUIPMENT]"
+  },
+  {
+    "cardId": "ogn-026-298",
+    "cardName": "Brynhir Thundersong",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "effects: [SET_BOARD_FLAG] → [PLAY_RESTRICTION]"
+  },
+  {
+    "cardId": "sfd-062-221",
+    "cardName": "Bubble Bot",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "sfd-091-221",
+    "cardName": "Buhru Captain",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "effects: [READY, BUFF_MIGHT, DRAW] → [CHOOSE]"
+  },
+  {
+    "cardId": "ogn-268-298",
+    "cardName": "Bullet Time",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 2,
+    "details": "ability count: 1 → 2; triggers: [CAST] → [ALWAYS, CAST]; effects: [VARIABLE_DAMAGE] → [GRANT_KEYWORD, VARIABLE_DAMAGE]"
+  },
+  {
+    "cardId": "sfd-004-221",
+    "cardName": "Bushwhack",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "effects: [GRANT_KEYWORD, SET_BOARD_FLAG, CREATE_GEAR_TOKEN] → [GRANT_KEYWORD, SEQUENCE]"
+  },
+  {
+    "cardId": "ogn-068-298",
+    "cardName": "Caitlyn, Patrolling",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "effects: [COMBAT_DAMAGE_LAST, DAMAGE] → [COMBAT_DAMAGE_LAST, VARIABLE_DAMAGE]"
+  },
+  {
+    "cardId": "ogn-207-298",
+    "cardName": "Call to Glory",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "effects: [GRANT_KEYWORD, BUFF_MIGHT] → [GRANT_KEYWORD, CONDITIONAL, BUFF_MIGHT]"
+  },
+  {
+    "cardId": "sfd-122-221",
+    "cardName": "Called Shot",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 2,
+    "details": "ability count: 1 → 2; triggers: [CAST] → [ALWAYS, CAST]; effects: [LOOK_TOP] → [GRANT_KEYWORD, GRANT_KEYWORD, LOOK_TOP]"
+  },
+  {
+    "cardId": "ogn-127-298",
+    "cardName": "Cannon Barrage",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "ogn-015-298",
+    "cardName": "Captain Farron",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 2,
+    "details": "ability count: 1 → 2; triggers: [ALWAYS] → [ALWAYS, STATIC]; effects: [GRANT_KEYWORD] → [GRANT_KEYWORD, AURA]"
+  },
+  {
+    "cardId": "sfd-081-221",
+    "cardName": "Card Sharp",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "effects: [CREATE_GEAR_TOKEN] → [MANUAL]"
+  },
+  {
+    "cardId": "ogn-149-298",
+    "cardName": "Carnivorous Snapvine",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "ogn-138-298",
+    "cardName": "Catalyst of Aeons",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "effects: [DRAW, CHANNEL_RUNE] → [CHANNEL_RUNE, CONDITIONAL]"
+  },
+  {
+    "cardId": "ogn-165-298",
+    "cardName": "Cemetery Attendant",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "effects: [BOUNCE_HAND] → [RETURN_FROM_TRASH]"
+  },
+  {
+    "cardId": "ogn-128-298",
+    "cardName": "Challenge",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 2,
+    "details": "ability count: 1 → 2; triggers: [CAST] → [ALWAYS, CAST]; effects: [FIGHT] → [GRANT_KEYWORD, FIGHT]"
+  },
+  {
+    "cardId": "ogn-043-298",
+    "cardName": "Charm",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "sfd-249-221",
+    "cardName": "Chem-Baroness",
+    "cardType": "LEGEND",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "triggers: [ON_HOLD_OR_CONQUER, STATIC] → [ON_HOLD, STATIC]; effects: [CREATE_GEAR_TOKEN, AURA] → [CREATE_GEAR_TOKEN, MANUAL]"
+  },
+  {
+    "cardId": "sfd-063-221",
+    "cardName": "Chemtech Cask",
+    "cardType": "GEAR",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "ogn-003-298",
+    "cardName": "Chemtech Enforcer",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "ogn-139-298",
+    "cardName": "Cithria of Cloudfield",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "effects: [BUFF_MIGHT] → [ADD_BUFF]"
+  },
+  {
+    "cardId": "ogn-004-298",
+    "cardName": "Cleave",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "effects: [GRANT_KEYWORD, BUFF_MIGHT, GRANT_KEYWORD] → [GRANT_KEYWORD, GRANT_KEYWORD]"
+  },
+  {
+    "cardId": "ogn-044-298",
+    "cardName": "Clockwork Keeper",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 1,
+    "details": "ability count: 2 → 1; triggers: [ETB, STATIC] → [ETB]; effects: [DRAW, ADDITIONAL_PLAY_COST] → [DRAW]"
+  },
+  {
+    "cardId": "sfd-064-221",
+    "cardName": "Cloth Armor",
+    "cardType": "GEAR",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "effects: [GRANT_KEYWORD] → [GRANT_KEYWORD, GRANT_KEYWORD, ATTACH_EQUIPMENT]"
+  },
+  {
+    "cardId": "sfd-092-221",
+    "cardName": "Combat Chef",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 1,
+    "details": "ability count: 2 → 1; triggers: [ALWAYS, ETB] → [ALWAYS]; effects: [GRANT_KEYWORD, READY] → [GRANT_KEYWORD]"
+  },
+  {
+    "cardId": "ogn-231-298",
+    "cardName": "Commander Ledros",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 1,
+    "details": "ability count: 2 → 1; triggers: [ALWAYS, STATIC] → [ALWAYS]; effects: [GRANT_KEYWORD, GRANT_KEYWORD, OPTIONAL_ADDITIONAL_COST, COST_REDUCTION] → [GRANT_KEYWORD, GRANT_KEYWORD]"
+  },
+  {
+    "cardId": "ogn-129-298",
+    "cardName": "Confront",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 2,
+    "details": "ability count: 1 → 2; triggers: [CAST] → [ALWAYS, CAST]; effects: [DRAW] → [GRANT_KEYWORD, ENTER_READY, DRAW]"
+  },
+  {
+    "cardId": "ogn-083-298",
+    "cardName": "Consult the Past",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "ogn-108-298",
+    "cardName": "Convergent Mutation",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "effects: [GRANT_KEYWORD, BUFF_MIGHT] → [GRANT_KEYWORD, SWAP_MIGHT]"
+  },
+  {
+    "cardId": "sfd-179-221",
+    "cardName": "Corina Veraza",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 3,
+    "newAbilityCount": 2,
+    "details": "ability count: 3 → 2; triggers: [ALWAYS, ON_MOVE, ON_MOVE_TO_BF] → [ALWAYS, ON_MOVE_TO_BATTLEFIELD]; effects: [GRANT_KEYWORD, CREATE_UNIT_TOKEN, CREATE_UNIT_TOKEN] → [GRANT_KEYWORD, CREATE_UNIT_TOKEN]"
+  },
+  {
+    "cardId": "sfd-123-221",
+    "cardName": "Corrupt Enforcer",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "triggers: [ON_MOVE, ON_MOVE_TO_BF] → [ON_MOVE_TO_BATTLEFIELD, ON_WIN_COMBAT]; effects: [DISCARD, DISCARD] → [DISCARD, DRAW]"
+  },
+  {
+    "cardId": "sfd-194-221",
+    "cardName": "Counter Strike",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "effects: [GRANT_KEYWORD, DRAW] → [GRANT_KEYWORD, REPLACEMENT, DRAW]"
+  },
+  {
+    "cardId": "ogn-130-298",
+    "cardName": "Crackshot Corsair",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "sfd-134-221",
+    "cardName": "Cull",
+    "cardType": "GEAR",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "effects: [] → [ATTACH_EQUIPMENT]"
+  },
+  {
+    "cardId": "ogn-209-298",
+    "cardName": "Cull the Weak",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "sfd-182-221",
+    "cardName": "Danger Zone",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "effects: [GRANT_KEYWORD, BUFF_MIGHT] → [GRANT_KEYWORD, REPEAT]"
+  },
+  {
+    "cardId": "ogn-016-298",
+    "cardName": "Dangerous Duo",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 2,
+    "details": "ability count: 1 → 2; triggers: [ETB] → [ALWAYS, ETB]; effects: [BUFF_MIGHT] → [GRANT_KEYWORD, BUFF_MIGHT]"
+  },
+  {
+    "cardId": "ogn-210-298",
+    "cardName": "Daring Poro",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "sfd-236-221",
+    "cardName": "Darius, Executioner",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 3,
+    "details": "ability count: 2 → 3; triggers: [ETB, STATIC] → [ALWAYS, ETB, STATIC]; effects: [READY, AURA] → [GRANT_KEYWORD, READY, AURA]"
+  },
+  {
+    "cardId": "ogn-243a-298",
+    "cardName": "Darius, Executioner",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 3,
+    "details": "ability count: 2 → 3; triggers: [ETB, STATIC] → [ALWAYS, ETB, STATIC]; effects: [READY, AURA] → [GRANT_KEYWORD, READY, AURA]"
+  },
+  {
+    "cardId": "ogn-027-298",
+    "cardName": "Darius, Trifarian",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "triggers: [ON_PLAY_SECOND_CARD] → [ON_PLAY_UNIT]; effects: [READY, BUFF_MIGHT] → [BUFF_MIGHT, READY]"
+  },
+  {
+    "cardId": "ogs-017-024",
+    "cardName": "Dark Child - Starter",
+    "cardType": "LEGEND",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "triggers: [AT_END_OF_TURN] → [AT_START_OF_BEGINNING_PHASE]"
+  },
+  {
+    "cardId": "ogn-299-298",
+    "cardName": "Daughter of the Void",
+    "cardType": "LEGEND",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "effects: [GRANT_KEYWORD, READY_RUNE] → [GRANT_KEYWORD, ADD_RESOURCE]"
+  },
+  {
+    "cardId": "sfd-093-221",
+    "cardName": "Dauntless Vanguard",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 1,
+    "details": "ability count: 2 → 1; triggers: [STATIC, STATIC] → [STATIC]; effects: [PLAY_LOCATION_OVERRIDE, PLAY_RESTRICTION_OVERRIDE] → [PLAY_RESTRICTION_OVERRIDE]"
+  },
+  {
+    "cardId": "ogn-160-298",
+    "cardName": "Dazzling Aurora",
+    "cardType": "GEAR",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "triggers: [AT_END_OF_TURN] → [AT_START_OF_BEGINNING_PHASE]"
+  },
+  {
+    "cardId": "ogn-161-298",
+    "cardName": "Deadbloom Predator",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 3,
+    "newAbilityCount": 2,
+    "details": "ability count: 3 → 2; triggers: [ALWAYS, STATIC, STATIC] → [ALWAYS, STATIC]; effects: [GRANT_KEYWORD, PLAY_LOCATION_OVERRIDE, PLAY_RESTRICTION_OVERRIDE] → [GRANT_KEYWORD, PLAY_RESTRICTION_OVERRIDE]"
+  },
+  {
+    "cardId": "sfd-163-221",
+    "cardName": "Deathgrip",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "effects: [GRANT_KEYWORD, DRAW] → [GRANT_KEYWORD, SEQUENCE]"
+  },
+  {
+    "cardId": "ogs-024-024",
+    "cardName": "Decisive Strike",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 2,
+    "details": "ability count: 1 → 2; triggers: [CAST] → [ALWAYS, CAST]; effects: [BUFF_MIGHT] → [GRANT_KEYWORD, BUFF_MIGHT]"
+  },
+  {
+    "cardId": "sfd-196-221",
+    "cardName": "Defiant Dance",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "effects: [GRANT_KEYWORD, BUFF_MIGHT, DEBUFF_MIGHT] → [GRANT_KEYWORD, SEQUENCE]"
+  },
+  {
+    "cardId": "ogn-045-298",
+    "cardName": "Defy",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "sfd-031-221",
+    "cardName": "Desert's Call",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "effects: [CREATE_UNIT_TOKEN] → [REPEAT]"
+  },
+  {
+    "cardId": "sfd-005-221",
+    "cardName": "Detonate",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "effects: [KILL] → [KILL, DRAW]"
+  },
+  {
+    "cardId": "sfd-094-221",
+    "cardName": "Direwing",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 1,
+    "details": "ability count: 2 → 1; triggers: [STATIC, STATIC] → [ETB]; effects: [ENTER_READY, ENTER_READY] → [ENTER_READY]"
+  },
+  {
+    "cardId": "sfd-032-221",
+    "cardName": "Disarming Rake",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "ogn-058-298",
+    "cardName": "Discipline",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "ogn-005-298",
+    "cardName": "Disintegrate",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "effects: [DAMAGE, DRAW] → [DAMAGE, CONDITIONAL]"
+  },
+  {
+    "cardId": "ogn-244-298",
+    "cardName": "Divine Judgment",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "effects: [MASS_CHOOSE_AND_RECYCLE] → [MANUAL]"
+  },
+  {
+    "cardId": "sfd-095-221",
+    "cardName": "Doran's Blade",
+    "cardType": "GEAR",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "effects: [] → [ATTACH_EQUIPMENT]"
+  },
+  {
+    "cardId": "sfd-124-221",
+    "cardName": "Doran's Ring",
+    "cardType": "GEAR",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "effects: [] → [ATTACH_EQUIPMENT]"
+  },
+  {
+    "cardId": "sfd-033-221",
+    "cardName": "Doran's Shield",
+    "cardType": "GEAR",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "effects: [] → [ATTACH_EQUIPMENT]"
+  },
+  {
+    "cardId": "sfd-147-221",
+    "cardName": "Downwell",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "effects: [BOUNCE_HAND] → [BOUNCE_HAND, BOUNCE_HAND]"
+  },
+  {
+    "cardId": "ogn-109-298",
+    "cardName": "Dr. Mundo, Expert",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "sfd-164-221",
+    "cardName": "Drag Under",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 3,
+    "details": "ability count: 2 → 3; triggers: [CAST, STATIC] → [ALWAYS, STATIC, CAST]; effects: [KILL, COST_MODIFIER] → [GRANT_KEYWORD, COST_REDUCTION, KILL]"
+  },
+  {
+    "cardId": "ogn-258-298",
+    "cardName": "Dragon's Rage",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "effects: [FIGHT, MOVE_UNIT] → [SEQUENCE]"
+  },
+  {
+    "cardId": "sfd-148-221",
+    "cardName": "Draven, Audacious",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 3,
+    "details": "ability count: 2 → 3; triggers: [ALWAYS, ON_DEATH] → [ALWAYS, FIRST_TIME_EACH_TURN, ON_DEATH]; effects: [GRANT_KEYWORD, SCORE] → [GRANT_KEYWORD, SCORE, SCORE]"
+  },
+  {
+    "cardId": "ogn-028-298",
+    "cardName": "Draven, Showboat",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "sfd-020-221",
+    "cardName": "Draven, Vanquisher",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "triggers: [ON_ATTACK_OR_DEFEND, ON_ATTACK] → [ON_WIN_COMBAT, ON_ATTACK_OR_DEFEND]; effects: [BUFF_MIGHT, BUFF_MIGHT] → [CREATE_GEAR_TOKEN, BUFF_MIGHT]"
+  },
+  {
+    "cardId": "sfd-072-221",
+    "cardName": "Dropboarder",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "ogn-131-298",
+    "cardName": "Dune Drake",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "effects: [READY, BUFF_MIGHT] → [BUFF_MIGHT]"
+  },
+  {
+    "cardId": "sfd-027-221",
+    "cardName": "Dunebreaker",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 2,
+    "details": "ability count: 1 → 2; triggers: [ON_HOLD] → [ETB, ON_HOLD]; effects: [DRAW] → [ENTER_READY, DRAW]"
+  },
+  {
+    "cardId": "ogn-084-298",
+    "cardName": "Eager Apprentice",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "effects: [COST_MODIFIER_AURA] → [COST_MODIFIER]"
+  },
+  {
+    "cardId": "sfd-006-221",
+    "cardName": "Eager Drakehound",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "triggers: [STATIC] → [ETB]"
+  },
+  {
+    "cardId": "ogn-059-298",
+    "cardName": "Eclipse Herald",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "sfd-139-221",
+    "cardName": "Edge of Night",
+    "cardType": "GEAR",
+    "status": "fixed",
+    "oldAbilityCount": 3,
+    "newAbilityCount": 3,
+    "details": "triggers: [ALWAYS, ETB, ACTIVATED] → [ALWAYS, ON_PLAYED_FROM_HIDDEN, ACTIVATED]; effects: [GRANT_KEYWORD, ATTACH_TO_UNIT] → [GRANT_KEYWORD, ATTACH_TO_UNIT, ATTACH_TO_UNIT]"
+  },
+  {
+    "cardId": "ogn-110-298",
+    "cardName": "Ekko, Recurrent",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 3,
+    "newAbilityCount": 2,
+    "details": "ability count: 3 → 2; triggers: [ALWAYS, ON_DEATH, ON_DEATH] → [ALWAYS, ON_DEATH]; effects: [GRANT_KEYWORD, READY, RECYCLE_SELF, READY_RUNE, RECYCLE_SELF, READY_RUNE] → [GRANT_KEYWORD, RECYCLE_SELF, READY_RUNE]"
+  },
+  {
+    "cardId": "ogn-167-298",
+    "cardName": "Ember Monk",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 1,
+    "details": "ability count: 2 → 1; triggers: [ALWAYS, ON_PLAY_FROM_HIDDEN] → [ON_PLAYED_FROM_HIDDEN]; effects: [GRANT_KEYWORD, BUFF_MIGHT] → [BUFF_MIGHT]"
+  },
+  {
+    "cardId": "sfd-152-221",
+    "cardName": "Eminent Benefactor",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "sfd-197-221",
+    "cardName": "Emperor of the Sands",
+    "cardType": "LEGEND",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "triggers: [ALWAYS, ACTIVATED] → [STATIC, ACTIVATED]; effects: [GRANT_KEYWORD, CREATE_UNIT_TOKEN] → [AURA, CREATE_UNIT_TOKEN]"
+  },
+  {
+    "cardId": "sfd-207-221",
+    "cardName": "Emperor's Dais",
+    "cardType": "BATTLEFIELD",
+    "status": "fixed",
+    "oldAbilityCount": 3,
+    "newAbilityCount": 1,
+    "details": "ability count: 3 → 1; triggers: [ON_CONQUER_HERE, ON_CONQUER, ON_CONQUER_HERE] → [ON_CONQUER_HERE]; effects: [BOUNCE_HAND, CREATE_UNIT_TOKEN, BOUNCE_HAND, CREATE_UNIT_TOKEN, BOUNCE_HAND, CREATE_UNIT_TOKEN] → [CONDITIONAL]"
+  },
+  {
+    "cardId": "sfd-043-221",
+    "cardName": "Emperor's Divide",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "effects: [GRANT_KEYWORD, MOVE_UNITS_TO_BF] → [GRANT_KEYWORD, GRANT_KEYWORD, RECALL_BASE]"
+  },
+  {
+    "cardId": "ogn-046-298",
+    "cardName": "En Garde",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "effects: [GRANT_KEYWORD, BUFF_MIGHT] → [GRANT_KEYWORD, BUFF_MIGHT, CONDITIONAL]"
+  },
+  {
+    "cardId": "ogn-098-298",
+    "cardName": "Energy Conduit",
+    "cardType": "GEAR",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "effects: [GRANT_KEYWORD, READY_RUNE] → [GRANT_KEYWORD, ADD_RESOURCE]"
+  },
+  {
+    "cardId": "sfd-073-221",
+    "cardName": "Experimental Hexplate",
+    "cardType": "GEAR",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "effects: [] → [ATTACH_EQUIPMENT]"
+  },
+  {
+    "cardId": "sfd-153-221",
+    "cardName": "Eye of the Herald",
+    "cardType": "GEAR",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "effects: [] → [ATTACH_EQUIPMENT]"
+  },
+  {
+    "cardId": "sfd-082a-221",
+    "cardName": "Ezreal, Dashing",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 3,
+    "details": "ability count: 2 → 3; triggers: [ON_ATTACK_OR_DEFEND, ON_ATTACK] → [ON_ATTACK_OR_DEFEND, STATIC, ACTIVATED]; effects: [DAMAGE, DAMAGE] → [DAMAGE, MANUAL, RECALL_BASE]"
+  },
+  {
+    "cardId": "sfd-149-221",
+    "cardName": "Ezreal, Prodigy",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "effects: [DRAW, DISCARD, COST_MODIFIER_AURA] → [DISCARD, DRAW, COST_REDUCTION]"
+  },
+  {
+    "cardId": "ogn-220-298",
+    "cardName": "Facebreaker",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "effects: [GRANT_KEYWORD, STUN] → [GRANT_KEYWORD, GRANT_KEYWORD, STUN, STUN]"
+  },
+  {
+    "cardId": "sfd-135-221",
+    "cardName": "Factory Recall",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 2,
+    "details": "ability count: 1 → 2; triggers: [CAST] → [ALWAYS, CAST]; effects: [BOUNCE_HAND] → [GRANT_KEYWORD, BOUNCE_HAND]"
+  },
+  {
+    "cardId": "ogn-180-298",
+    "cardName": "Fading Memories",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 1,
+    "details": "ability count: 2 → 1; triggers: [ALWAYS, CAST] → [CAST]; effects: [GRANT_KEYWORD, GRANT_KEYWORD] → [GRANT_KEYWORD]"
+  },
+  {
+    "cardId": "sfd-101-221",
+    "cardName": "Fae Dragon",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 2,
+    "details": "ability count: 1 → 2; triggers: [ETB] → [ETB, STATIC]; effects: [BUFF_MIGHT] → [ADD_BUFF, MANUAL]"
+  },
+  {
+    "cardId": "sfd-125-221",
+    "cardName": "Fae Porter",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 1,
+    "details": "ability count: 2 → 1; triggers: [ON_MOVE, ON_MOVE_TO_BF] → [ON_MOVE_TO_BATTLEFIELD]; effects: [MOVE_UNIT, MOVE_UNIT] → [MANUAL]"
+  },
+  {
+    "cardId": "ogn-211-298",
+    "cardName": "Faithful Manufactor",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "ogn-085-298",
+    "cardName": "Falling Comet",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 2,
+    "details": "ability count: 1 → 2; triggers: [CAST] → [ALWAYS, CAST]; effects: [DAMAGE] → [GRANT_KEYWORD, DAMAGE]"
+  },
+  {
+    "cardId": "ogn-029-298",
+    "cardName": "Falling Star",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "effects: [DAMAGE] → [DAMAGE, DAMAGE]"
+  },
+  {
+    "cardId": "sfd-034-221",
+    "cardName": "Feral Strength",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "effects: [GRANT_KEYWORD, BUFF_MIGHT] → [GRANT_KEYWORD, REPEAT]"
+  },
+  {
+    "cardId": "sfd-021-221",
+    "cardName": "Ferrous Forerunner",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 1,
+    "details": "ability count: 2 → 1; triggers: [ON_DEATH, ON_DEATH] → [ON_DEATH]; effects: [CREATE_UNIT_TOKEN, CREATE_UNIT_TOKEN] → [CREATE_UNIT_TOKEN]"
+  },
+  {
+    "cardId": "ogn-168-298",
+    "cardName": "Fight or Flight",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "effects: [GRANT_KEYWORD, RECALL_BASE] → [GRANT_KEYWORD, GRANT_KEYWORD, RECALL_BASE]"
+  },
+  {
+    "cardId": "ogs-022-024",
+    "cardName": "Final Spark",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 2,
+    "details": "ability count: 1 → 2; triggers: [CAST] → [ALWAYS, CAST]; effects: [DAMAGE] → [GRANT_KEYWORD, DAMAGE]"
+  },
+  {
+    "cardId": "ogn-047-298",
+    "cardName": "Find Your Center",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 2,
+    "details": "ability count: 1 → 2; triggers: [CAST] → [ALWAYS, CAST]; effects: [DRAW, CHANNEL_RUNE] → [GRANT_KEYWORD, COST_MODIFIER, DRAW, CHANNEL_RUNE]"
+  },
+  {
+    "cardId": "sfd-110-221",
+    "cardName": "Fiora, Peerless",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 3,
+    "newAbilityCount": 1,
+    "details": "ability count: 3 → 1; triggers: [ON_ATTACK_OR_DEFEND_ALONE, ON_ATTACK_OR_DEFEND, ON_ATTACK] → [ON_ATTACK_OR_DEFEND]; effects: [DOUBLE_MIGHT, DOUBLE_MIGHT, DOUBLE_MIGHT] → [DOUBLE_MIGHT]"
+  },
+  {
+    "cardId": "ogn-232-298",
+    "cardName": "Fiora, Victorious",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 1,
+    "details": "ability count: 2 → 1; triggers: [ALWAYS, STATIC] → [STATIC]; effects: [GRANT_KEYWORD, GRANT_KEYWORD, GRANT_KEYWORD, GRANT_KEYWORD, GRANT_KEYWORD, GRANT_KEYWORD, GRANT_KEYWORD] → [GRANT_KEYWORD, GRANT_KEYWORD, GRANT_KEYWORD]"
+  },
+  {
+    "cardId": "sfd-180a-221",
+    "cardName": "Fiora, Worthy",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "triggers: [ALWAYS] → [ON_BECOME_MIGHTY]; effects: [GRANT_KEYWORD] → [READY]"
+  },
+  {
+    "cardId": "sfd-189-221",
+    "cardName": "Fire Below the Mountain",
+    "cardType": "LEGEND",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "effects: [GRANT_KEYWORD, READY_RUNE] → [GRANT_KEYWORD, ADD_RESOURCE]"
+  },
+  {
+    "cardId": "ogs-002-024",
+    "cardName": "Firestorm",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "ogn-132-298",
+    "cardName": "First Mate",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "sfd-140-221",
+    "cardName": "Fizz, Trickster",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "ogn-006-298",
+    "cardName": "Flame Chompers",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "triggers: [ON_DISCARD_SELF] → [ON_DISCARD]"
+  },
+  {
+    "cardId": "ogs-011-024",
+    "cardName": "Flash",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "ogn-133-298",
+    "cardName": "Flurry of Blades",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "sfd-065-221",
+    "cardName": "Forecaster",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 3,
+    "newAbilityCount": 1,
+    "details": "ability count: 3 → 1; triggers: [ALWAYS, ETB, STATIC] → [STATIC]; effects: [GRANT_KEYWORD, LOOK_TOP, AURA] → [AURA]"
+  },
+  {
+    "cardId": "sfd-208-221",
+    "cardName": "Forge of the Fluft",
+    "cardType": "BATTLEFIELD",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "effects: [COST_MODIFIER] → [AURA]"
+  },
+  {
+    "cardId": "ogn-212-298",
+    "cardName": "Forge of the Future",
+    "cardType": "GEAR",
+    "status": "fixed",
+    "oldAbilityCount": 3,
+    "newAbilityCount": 2,
+    "details": "ability count: 3 → 2; triggers: [ETB, ACTIVATED, ACTIVATED] → [ETB, ACTIVATED]; effects: [CREATE_UNIT_TOKEN, KILL, RECYCLE_FROM_TRASH, KILL, RECYCLE_FROM_TRASH] → [CREATE_UNIT_TOKEN, RECYCLE_FROM_TRASH]"
+  },
+  {
+    "cardId": "sfd-190-221",
+    "cardName": "Forgefire Cape",
+    "cardType": "GEAR",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "effects: [GRANT_KEYWORD] → [GRANT_KEYWORD, ATTACH_EQUIPMENT]"
+  },
+  {
+    "cardId": "sfd-209-221",
+    "cardName": "Forgotten Monument",
+    "cardType": "BATTLEFIELD",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "ogn-279-298",
+    "cardName": "Fortified Position",
+    "cardType": "BATTLEFIELD",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 1,
+    "details": "ability count: 2 → 1; triggers: [ALWAYS, ON_DEFEND_HERE] → [ON_DEFEND_HERE]; effects: [GRANT_KEYWORD, GRANT_KEYWORD] → [GRANT_KEYWORD]"
+  },
+  {
+    "cardId": "ogn-256-298",
+    "cardName": "Fox-Fire",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "effects: [GRANT_KEYWORD, KILL] → [GRANT_KEYWORD, GRANT_KEYWORD, MANUAL]"
+  },
+  {
+    "cardId": "sfd-066-221",
+    "cardName": "Frigid Touch",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 3,
+    "details": "ability count: 2 → 3; triggers: [ALWAYS, CAST] → [ALWAYS, CAST, ACTIVATED]; effects: [GRANT_KEYWORD, DEBUFF_MIGHT] → [GRANT_KEYWORD, DEBUFF_MIGHT, REPEAT]"
+  },
+  {
+    "cardId": "sfd-067-221",
+    "cardName": "Frostcoat Cub",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 1,
+    "details": "ability count: 2 → 1; triggers: [ETB, STATIC] → [ETB]; effects: [DEBUFF_MIGHT, ADDITIONAL_PLAY_COST] → [DEBUFF_MIGHT]"
+  },
+  {
+    "cardId": "ogn-099-298",
+    "cardName": "Garbage Grabber",
+    "cardType": "GEAR",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "ogs-013-024",
+    "cardName": "Garen, Commander",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "ogs-007-024",
+    "cardName": "Garen, Rugged",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "sfd-068-221",
+    "cardName": "Gearhead",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 2,
+    "details": "ability count: 1 → 2; triggers: [ALWAYS] → [ALWAYS, STATIC]; effects: [GRANT_KEYWORD] → [GRANT_KEYWORD, MANUAL]"
+  },
+  {
+    "cardId": "sfd-007-221",
+    "cardName": "Gem Jammer",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "ogn-100-298",
+    "cardName": "Gemcraft Seer",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 4,
+    "newAbilityCount": 2,
+    "details": "ability count: 4 → 2; triggers: [ALWAYS, ETB, ETB, STATIC] → [ETB, STATIC]; effects: [GRANT_KEYWORD, LOOK_TOP, LOOK_TOP, AURA] → [VISION, AURA]"
+  },
+  {
+    "cardId": "ogs-008-024",
+    "cardName": "Gentlemen's Duel",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 2,
+    "details": "ability count: 1 → 2; triggers: [CAST] → [ALWAYS, CAST]; effects: [FIGHT] → [GRANT_KEYWORD, BUFF_MIGHT, FIGHT]"
+  },
+  {
+    "cardId": "ogn-008-298",
+    "cardName": "Get Excited!",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 2,
+    "details": "ability count: 1 → 2; triggers: [CAST] → [ALWAYS, CAST]; effects: [DISCARD] → [GRANT_KEYWORD, DISCARD, VARIABLE_DAMAGE]"
+  },
+  {
+    "cardId": "sfd-165-221",
+    "cardName": "Glasc Mixologist",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 1,
+    "details": "ability count: 2 → 1; triggers: [ON_DEATH, ON_DEATH] → [ON_DEATH]; effects: [PLAY_FROM_TRASH, PLAY_FROM_TRASH] → [PLAY_FROM_TRASH]"
+  },
+  {
+    "cardId": "sfd-242-221",
+    "cardName": "Glorious Executioner",
+    "cardType": "LEGEND",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "sfd-t03",
+    "cardName": "Gold",
+    "cardType": "GEAR",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "effects: [GRANT_KEYWORD, READY_RUNE] → [GRANT_KEYWORD, ADD_RESOURCE]"
+  },
+  {
+    "cardId": "sfd-205-221",
+    "cardName": "Grand Duelist",
+    "cardType": "LEGEND",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 1,
+    "details": "ability count: 2 → 1; triggers: [ALWAYS, ON_FRIENDLY_BECOMES_MIGHTY] → [ON_BECOME_MIGHTY]; effects: [GRANT_KEYWORD, CHANNEL_RUNE] → [CHANNEL_RUNE]"
+  },
+  {
+    "cardId": "ogn-233-298",
+    "cardName": "Grand Strategem",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 2,
+    "details": "ability count: 1 → 2; triggers: [CAST] → [ALWAYS, CAST]; effects: [BUFF_MIGHT] → [GRANT_KEYWORD, BUFF_MIGHT]"
+  },
+  {
+    "cardId": "sfd-245-221",
+    "cardName": "Grandmaster at Arms",
+    "cardType": "LEGEND",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 2,
+    "details": "ability count: 1 → 2; triggers: [ACTIVATED] → [ACTIVATED, ACTIVATED]; effects: [ATTACH_EQUIPMENT] → [ATTACH_EQUIPMENT, ATTACH_EQUIPMENT]"
+  },
+  {
+    "cardId": "ogn-280-298",
+    "cardName": "Grove of the God-Willow",
+    "cardType": "BATTLEFIELD",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 1,
+    "details": "ability count: 2 → 1; triggers: [ON_HOLD_HERE, ON_HOLD_HERE] → [ON_HOLD_HERE]; effects: [DRAW, DRAW] → [DRAW]"
+  },
+  {
+    "cardId": "sfd-051-221",
+    "cardName": "Guardian Angel",
+    "cardType": "GEAR",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "effects: [] → [ATTACH_EQUIPMENT]"
+  },
+  {
+    "cardId": "sfd-035-221",
+    "cardName": "Guardian of the Passage",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "effects: [BOUNCE_HAND] → [RETURN_FROM_TRASH]"
+  },
+  {
+    "cardId": "sfd-154-221",
+    "cardName": "Guards!",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "effects: [GRANT_KEYWORD, READY, CREATE_UNIT_TOKEN] → [GRANT_KEYWORD, CREATE_UNIT_TOKEN, CONDITIONAL]"
+  },
+  {
+    "cardId": "ogn-264-298",
+    "cardName": "Guerilla Warfare",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 1,
+    "details": "ability count: 2 → 1; triggers: [ALWAYS, CAST] → [CAST]; effects: [GRANT_KEYWORD, RETURN_FROM_TRASH, SET_BOARD_FLAG] → [RETURN_FROM_TRASH, COST_MODIFIER]"
+  },
+  {
+    "cardId": "ogn-169-298",
+    "cardName": "Gust",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "sfd-210-221",
+    "cardName": "Hall of Legends",
+    "cardType": "BATTLEFIELD",
+    "status": "fixed",
+    "oldAbilityCount": 3,
+    "newAbilityCount": 1,
+    "details": "ability count: 3 → 1; triggers: [ON_CONQUER_HERE, ON_CONQUER, ON_CONQUER_HERE] → [ON_CONQUER_HERE]; effects: [READY, READY, READY] → [CONDITIONAL]"
+  },
+  {
+    "cardId": "ogn-281-298",
+    "cardName": "Hallowed Tomb",
+    "cardType": "BATTLEFIELD",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 1,
+    "details": "ability count: 2 → 1; triggers: [ON_HOLD_HERE, ON_HOLD_HERE] → [ON_HOLD_HERE]; effects: [RETURN_CHAMPION, RETURN_CHAMPION] → [RETURN_CHAMPION]"
+  },
+  {
+    "cardId": "ogn-302-star-298",
+    "cardName": "Hand of Noxus",
+    "cardType": "LEGEND",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "effects: [GRANT_KEYWORD, READY_RUNE] → [GRANT_KEYWORD, GRANT_KEYWORD, ADD_RESOURCE]"
+  },
+  {
+    "cardId": "sfd-136-221",
+    "cardName": "Hard Bargain",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "effects: [GRANT_KEYWORD, COUNTER] → [GRANT_KEYWORD, REPEAT]"
+  },
+  {
+    "cardId": "ogn-234-298",
+    "cardName": "Harnessed Dragon",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "sfd-137-221",
+    "cardName": "Harpoon Squad",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "sfd-052-221",
+    "cardName": "Heart of Dark Ice",
+    "cardType": "GEAR",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "ogn-111-298",
+    "cardName": "Heimerdinger, Inventor",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "ogn-140-298",
+    "cardName": "Herald of Scales",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "effects: [COST_MODIFIER_AURA] → [COST_REDUCTION]"
+  },
+  {
+    "cardId": "ogn-265-298",
+    "cardName": "Herald of the Arcane",
+    "cardType": "LEGEND",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "sfd-111-221",
+    "cardName": "Here to Help",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "effects: [GRANT_KEYWORD, PLAY_UNIT_TO_BATTLEFIELD] → [GRANT_KEYWORD, GRANT_KEYWORD, PLAY_FROM_HAND]"
+  },
+  {
+    "cardId": "sfd-102-221",
+    "cardName": "Hexdrinker",
+    "cardType": "GEAR",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "effects: [] → [ATTACH_EQUIPMENT]"
+  },
+  {
+    "cardId": "sfd-083-221",
+    "cardName": "Hextech Anomaly",
+    "cardType": "GEAR",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "effects: [GRANT_KEYWORD, READY_RUNE] → [GRANT_KEYWORD, ADD_RESOURCE]"
+  },
+  {
+    "cardId": "ogn-009-298",
+    "cardName": "Hextech Ray",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 2,
+    "details": "ability count: 1 → 2; triggers: [CAST] → [ALWAYS, CAST]; effects: [DAMAGE] → [GRANT_KEYWORD, DAMAGE]"
+  },
+  {
+    "cardId": "ogn-213-298",
+    "cardName": "Hidden Blade",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "effects: [GRANT_KEYWORD, KILL] → [GRANT_KEYWORD, GRANT_KEYWORD, KILL, DRAW]"
+  },
+  {
+    "cardId": "ogs-020-024",
+    "cardName": "Highlander",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "effects: [GRANT_KEYWORD, HEAL] → [GRANT_KEYWORD, REPLACEMENT]"
+  },
+  {
+    "cardId": "sfd-155-221",
+    "cardName": "Honest Broker",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 1,
+    "details": "ability count: 2 → 1; triggers: [ON_DEATH, ON_DEATH] → [ON_DEATH]; effects: [CREATE_GEAR_TOKEN, CREATE_GEAR_TOKEN] → [CREATE_GEAR_TOKEN]"
+  },
+  {
+    "cardId": "sfd-202-221",
+    "cardName": "Hostile Takeover",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "effects: [GRANT_KEYWORD, READY] → [GRANT_KEYWORD, CHANGE_OWNER, READY, MANUAL]"
+  },
+  {
+    "cardId": "ogn-248-298",
+    "cardName": "Icathian Rain",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "effects: [DAMAGE] → [DAMAGE, DAMAGE, DAMAGE, DAMAGE, DAMAGE, DAMAGE]"
+  },
+  {
+    "cardId": "ogn-037-298",
+    "cardName": "Immortal Phoenix",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 2,
+    "details": "ability count: 1 → 2; triggers: [ALWAYS] → [ALWAYS, ON_PLAY_SPELL]; effects: [GRANT_KEYWORD] → [GRANT_KEYWORD, PLAY_FROM_TRASH]"
+  },
+  {
+    "cardId": "ogn-221-298",
+    "cardName": "Imperial Decree",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 2,
+    "details": "ability count: 1 → 2; triggers: [CAST] → [ALWAYS, CAST]; effects: [SET_BOARD_FLAG] → [GRANT_KEYWORD, REPLACEMENT]"
+  },
+  {
+    "cardId": "ogs-003-024",
+    "cardName": "Incinerate",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 2,
+    "details": "ability count: 1 → 2; triggers: [CAST] → [ALWAYS, CAST]; effects: [DAMAGE] → [GRANT_KEYWORD, DAMAGE]"
+  },
+  {
+    "cardId": "sfd-141-221",
+    "cardName": "Irelia, Graceful",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "effects: [COST_MODIFIER] → [COST_REDUCTION]"
+  },
+  {
+    "cardId": "ogn-017-298",
+    "cardName": "Iron Ballista",
+    "cardType": "GEAR",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 2,
+    "details": "ability count: 1 → 2; triggers: [ACTIVATED] → [ETB, ACTIVATED]; effects: [DAMAGE] → [EXHAUST, DAMAGE]"
+  },
+  {
+    "cardId": "sfd-053-221",
+    "cardName": "Janna, Savior",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "sfd-103-221",
+    "cardName": "Jaull-Fish",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "effects: [GRANT_KEYWORD, GRANT_KEYWORD, COST_REDUCTION] → [GRANT_KEYWORD, COST_REDUCTION]"
+  },
+  {
+    "cardId": "sfd-054-221",
+    "cardName": "Jax, Unmatched",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 2,
+    "details": "ability count: 1 → 2; triggers: [ALWAYS] → [ALWAYS, STATIC]; effects: [GRANT_KEYWORD, GRANT_KEYWORD] → [GRANT_KEYWORD, AURA]"
+  },
+  {
+    "cardId": "sfd-119-221",
+    "cardName": "Jax, Unrelenting",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 3,
+    "newAbilityCount": 2,
+    "details": "ability count: 3 → 2; triggers: [ALWAYS, ETB, ON_ATTACH_EQUIPMENT] → [ETB, ON_ATTACH_EQUIPMENT]; effects: [GRANT_KEYWORD, READY, DRAW] → [MANUAL, OPTIONAL_PAY_TO_SCORE]"
+  },
+  {
+    "cardId": "sfd-084-221",
+    "cardName": "Jayce, Man of Progress",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "effects: [CONDITIONAL_SACRIFICE_GEAR] → [MANUAL]"
+  },
+  {
+    "cardId": "ogn-086-298",
+    "cardName": "Jeweled Colossus",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 3,
+    "newAbilityCount": 2,
+    "details": "ability count: 3 → 2; triggers: [ALWAYS, ETB, ETB] → [ETB, ALWAYS]; effects: [GRANT_KEYWORD, GRANT_KEYWORD, LOOK_TOP, LOOK_TOP] → [VISION, GRANT_KEYWORD]"
+  },
+  {
+    "cardId": "ogn-030a-298",
+    "cardName": "Jinx, Demolitionist",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "ogn-202-298",
+    "cardName": "Jinx, Rebel",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "ogn-038-298",
+    "cardName": "Kadregrin the Infernal",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 1,
+    "details": "ability count: 2 → 1; triggers: [ALWAYS, ETB] → [ETB]; effects: [GRANT_KEYWORD, DRAW] → [DRAW]"
+  },
+  {
+    "cardId": "ogn-112-298",
+    "cardName": "Kai'Sa, Evolutionary",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "ogn-039a-298",
+    "cardName": "Kai'Sa, Survivor",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "sfd-237-221",
+    "cardName": "Karma, Channeler",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 4,
+    "newAbilityCount": 2,
+    "details": "ability count: 4 → 2; triggers: [ALWAYS, ETB, ETB, ON_RECYCLE] → [ETB, ON_RECYCLE]; effects: [GRANT_KEYWORD, LOOK_TOP, LOOK_TOP, BUFF_MIGHT] → [VISION, ADD_BUFF]"
+  },
+  {
+    "cardId": "ogn-235-298",
+    "cardName": "Karma, Channeler",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 4,
+    "newAbilityCount": 2,
+    "details": "ability count: 4 → 2; triggers: [ALWAYS, ETB, ETB, ON_RECYCLE] → [ETB, ON_RECYCLE]; effects: [GRANT_KEYWORD, LOOK_TOP, LOOK_TOP, BUFF_MIGHT] → [VISION, ADD_BUFF]"
+  },
+  {
+    "cardId": "ogn-236-298",
+    "cardName": "Karthus, Eternal",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "sfd-112-221",
+    "cardName": "Kato the Arm",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "triggers: [ALWAYS, ON_MOVE_TO_BF] → [ALWAYS, ON_MOVE_TO_BATTLEFIELD]; effects: [GRANT_KEYWORD, BUFF_MIGHT] → [GRANT_KEYWORD, COPY_ALL_ABILITIES]"
+  },
+  {
+    "cardId": "ogn-189-298",
+    "cardName": "Kayn, Unleashed",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 2,
+    "details": "ability count: 1 → 2; triggers: [ALWAYS] → [ALWAYS, STATIC]; effects: [GRANT_KEYWORD] → [GRANT_KEYWORD, MANUAL]"
+  },
+  {
+    "cardId": "ogn-237-298",
+    "cardName": "King's Edict",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "effects: [OPPONENT_CHOOSE_KILL] → [EACH_PLAYER_KILLS]"
+  },
+  {
+    "cardId": "ogn-141-298",
+    "cardName": "Kinkou Monk",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "effects: [BUFF_MIGHT] → [ADD_BUFF]"
+  },
+  {
+    "cardId": "ogn-190-298",
+    "cardName": "Kog'Maw, Caustic",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 1,
+    "details": "ability count: 2 → 1; triggers: [ON_DEATH, ON_DEATH] → [ON_DEATH]; effects: [DAMAGE, DAMAGE] → [DAMAGE]"
+  },
+  {
+    "cardId": "ogn-150-298",
+    "cardName": "Kraken Hunter",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "effects: [GRANT_KEYWORD, GRANT_KEYWORD, OPTIONAL_ADDITIONAL_COST, COST_REDUCTION] → [GRANT_KEYWORD, GRANT_KEYWORD, COST_REDUCTION]"
+  },
+  {
+    "cardId": "ogs-021-024",
+    "cardName": "Lady of Luminosity - Starter",
+    "cardType": "LEGEND",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "ogn-260-298",
+    "cardName": "Last Breath",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 2,
+    "details": "ability count: 1 → 2; triggers: [CAST] → [ALWAYS, CAST]; effects: [READY] → [GRANT_KEYWORD, READY, VARIABLE_DAMAGE]"
+  },
+  {
+    "cardId": "sfd-150-221",
+    "cardName": "Last Rites",
+    "cardType": "GEAR",
+    "status": "fixed",
+    "oldAbilityCount": 4,
+    "newAbilityCount": 2,
+    "details": "ability count: 4 → 2; triggers: [ACTIVATED, ON_CONQUER_OR_HOLD, ON_CONQUER, ON_HOLD] → [ACTIVATED, ON_CONQUER_OR_HOLD]; effects: [RETURN_FROM_TRASH, PLAY_FROM_TRASH, PLAY_FROM_TRASH] → [ATTACH_TO_UNIT, RETURN_FROM_TRASH]"
+  },
+  {
+    "cardId": "ogn-069-298",
+    "cardName": "Last Stand",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "ogn-087-298",
+    "cardName": "Lecturing Yordle",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "ogn-078a-298",
+    "cardName": "Lee Sin, Ascetic",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 3,
+    "details": "ability count: 2 → 3; triggers: [ALWAYS, ACTIVATED] → [ALWAYS, ACTIVATED, STATIC]; effects: [GRANT_KEYWORD, ADD_BUFF] → [GRANT_KEYWORD, ADD_BUFF, MANUAL]"
+  },
+  {
+    "cardId": "ogn-151a-298",
+    "cardName": "Lee Sin, Centered",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 2,
+    "details": "ability count: 1 → 2; triggers: [ALWAYS] → [ALWAYS, STATIC]; effects: [GRANT_KEYWORD] → [GRANT_KEYWORD, AURA]"
+  },
+  {
+    "cardId": "sfd-044-221",
+    "cardName": "Legion Quartermaster",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "ogn-238-298",
+    "cardName": "Leona, Determined",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "ogn-079-298",
+    "cardName": "Leona, Zealot",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 2,
+    "details": "ability count: 1 → 2; triggers: [STATIC] → [STATIC, STATIC]; effects: [AURA] → [ENTER_READY, AURA]"
+  },
+  {
+    "cardId": "sfd-036-221",
+    "cardName": "Lonely Poro",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 1,
+    "details": "ability count: 2 → 1; triggers: [ON_DEATH, ON_DEATH] → [ON_DEATH]; effects: [DRAW, CONDITIONAL] → [DRAW]"
+  },
+  {
+    "cardId": "sfd-022-221",
+    "cardName": "Long Sword",
+    "cardType": "GEAR",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "effects: [GRANT_KEYWORD] → [GRANT_KEYWORD, GRANT_KEYWORD, ATTACH_EQUIPMENT]"
+  },
+  {
+    "cardId": "ogn-301-298",
+    "cardName": "Loose Cannon",
+    "cardType": "LEGEND",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "sfd-126-221",
+    "cardName": "Loyal Pup",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "triggers: [ON_DEFEND_HERE] → [ON_DEFEND]; effects: [MOVE_UNIT] → [MOVE]"
+  },
+  {
+    "cardId": "sfd-028-221",
+    "cardName": "Lucian, Gunslinger",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "effects: [GRANT_KEYWORD, DAMAGE] → [GRANT_KEYWORD, VARIABLE_DAMAGE]"
+  },
+  {
+    "cardId": "sfd-113a-221",
+    "cardName": "Lucian, Merciless",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "triggers: [ALWAYS, ETB] → [ALWAYS, FIRST_TIME_EACH_TURN]"
+  },
+  {
+    "cardId": "ogs-014-024",
+    "cardName": "Lux, Crownguard",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "effects: [GRANT_KEYWORD, READY_RUNE] → [GRANT_KEYWORD, ADD_RESOURCE]"
+  },
+  {
+    "cardId": "ogs-006-024",
+    "cardName": "Lux, Illuminated",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "ogn-239-298",
+    "cardName": "Machine Evangel",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 1,
+    "details": "ability count: 2 → 1; triggers: [ON_DEATH, ON_DEATH] → [ON_DEATH]; effects: [CREATE_UNIT_TOKEN, CREATE_UNIT_TOKEN] → [CREATE_UNIT_TOKEN]"
+  },
+  {
+    "cardId": "ogn-191-298",
+    "cardName": "Maddened Marauder",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "ogn-070-298",
+    "cardName": "Mageseeker Warden",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "effects: [RESTRICTION, RESTRICTION] → [PLAY_RESTRICTION, RESTRICTION]"
+  },
+  {
+    "cardId": "ogn-011-298",
+    "cardName": "Magma Wurm",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "ogn-113-298",
+    "cardName": "Malzahar, Fanatic",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "effects: [READY_RUNE] → [ADD_RESOURCE]"
+  },
+  {
+    "cardId": "sfd-211-221",
+    "cardName": "Marai Spire",
+    "cardType": "BATTLEFIELD",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "sfd-114-221",
+    "cardName": "Marching Orders",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 2,
+    "details": "ability count: 1 → 2; triggers: [CAST] → [ALWAYS, CAST]; effects: [FIGHT] → [GRANT_KEYWORD, GRANT_KEYWORD, FIGHT]"
+  },
+  {
+    "cardId": "ogn-060-298",
+    "cardName": "Mask of Foresight",
+    "cardType": "GEAR",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "triggers: [ON_FRIENDLY_ATTACK_OR_DEFEND_ALONE] → [ON_ATTACK_OR_DEFEND]"
+  },
+  {
+    "cardId": "sfd-127-221",
+    "cardName": "Master Bingwen",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 1,
+    "details": "ability count: 2 → 1; triggers: [ALWAYS, ETB] → [ALWAYS]; effects: [GRANT_KEYWORD, READY] → [GRANT_KEYWORD]"
+  },
+  {
+    "cardId": "sfd-240-221",
+    "cardName": "Mechanized Menace",
+    "cardType": "LEGEND",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 1,
+    "details": "ability count: 2 → 1; triggers: [ALWAYS, STATIC] → [STATIC]; effects: [GRANT_KEYWORD, AURA] → [AURA]"
+  },
+  {
+    "cardId": "ogn-048-298",
+    "cardName": "Meditation",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "effects: [GRANT_KEYWORD, DRAW] → [GRANT_KEYWORD, CONDITIONAL]"
+  },
+  {
+    "cardId": "ogs-023-024",
+    "cardName": "Might of Demacia - Starter",
+    "cardType": "LEGEND",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "ogn-192-298",
+    "cardName": "Mindsplitter",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "sfd-212-221",
+    "cardName": "Minefield",
+    "cardType": "BATTLEFIELD",
+    "status": "fixed",
+    "oldAbilityCount": 3,
+    "newAbilityCount": 1,
+    "details": "ability count: 3 → 1; triggers: [ON_CONQUER_HERE, ON_CONQUER, ON_CONQUER_HERE] → [ON_CONQUER_HERE]; effects: [MILL, MILL, MILL] → [MILL]"
+  },
+  {
+    "cardId": "sfd-014-221",
+    "cardName": "Minotaur Reckoner",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "effects: [RESTRICTION] → [PLAY_RESTRICTION]"
+  },
+  {
+    "cardId": "ogn-193-298",
+    "cardName": "Miss Fortune, Buccaneer",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 4,
+    "newAbilityCount": 2,
+    "details": "ability count: 4 → 2; triggers: [STATIC, STATIC, STATIC, STATIC] → [STATIC, STATIC]; effects: [PLAY_LOCATION_OVERRIDE, AURA, PLAY_RESTRICTION_OVERRIDE, AURA] → [PLAY_RESTRICTION_OVERRIDE, PLAY_RESTRICTION_OVERRIDE]"
+  },
+  {
+    "cardId": "ogn-162a-298",
+    "cardName": "Miss Fortune, Captain",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 2,
+    "details": "ability count: 1 → 2; triggers: [ALWAYS] → [ALWAYS, FIRST_TIME_EACH_TURN]; effects: [GRANT_KEYWORD, GRANT_KEYWORD] → [GRANT_KEYWORD, GRANT_KEYWORD, READY]"
+  },
+  {
+    "cardId": "ogn-152-298",
+    "cardName": "Mistfall",
+    "cardType": "GEAR",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "triggers: [ON_BUFF] → [ON_FRIENDLY_DEATH]"
+  },
+  {
+    "cardId": "ogn-134-298",
+    "cardName": "Mobilize",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "effects: [DRAW, CHANNEL_RUNE] → [CONDITIONAL]"
+  },
+  {
+    "cardId": "ogn-282-298",
+    "cardName": "Monastery of Hirana",
+    "cardType": "BATTLEFIELD",
+    "status": "fixed",
+    "oldAbilityCount": 3,
+    "newAbilityCount": 1,
+    "details": "ability count: 3 → 1; triggers: [ON_CONQUER_HERE, ON_CONQUER, ON_CONQUER_HERE] → [ON_CONQUER_HERE]; effects: [DRAW, DRAW, DRAW] → [SPEND_BUFF, DRAW]"
+  },
+  {
+    "cardId": "ogn-170-298",
+    "cardName": "Morbid Return",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 2,
+    "details": "ability count: 1 → 2; triggers: [CAST] → [ALWAYS, CAST]; effects: [BOUNCE_HAND] → [GRANT_KEYWORD, RETURN_FROM_TRASH]"
+  },
+  {
+    "cardId": "ogn-101-298",
+    "cardName": "Mushroom Pouch",
+    "cardType": "GEAR",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "ogn-171-298",
+    "cardName": "Mystic Poro",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 3,
+    "newAbilityCount": 1,
+    "details": "ability count: 3 → 1; triggers: [ALWAYS, ETB, ETB] → [ETB]; effects: [GRANT_KEYWORD, LOOK_TOP, LOOK_TOP] → [VISION]"
+  },
+  {
+    "cardId": "ogn-080-298",
+    "cardName": "Mystic Reversal",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "ogn-283-298",
+    "cardName": "Navori Fighting Pit",
+    "cardType": "BATTLEFIELD",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 1,
+    "details": "ability count: 2 → 1; triggers: [ON_HOLD_HERE, ON_HOLD_HERE] → [ON_HOLD_HERE]; effects: [BUFF_MIGHT, BUFF_MIGHT] → [ADD_BUFF]"
+  },
+  {
+    "cardId": "sfd-055-221",
+    "cardName": "Needlessly Large Yordle",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "ogn-303-298",
+    "cardName": "Nine-Tailed Fox",
+    "cardType": "LEGEND",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "triggers: [ON_ENEMY_ATTACK_CONTROLLED_BF] → [ON_ATTACK]"
+  },
+  {
+    "cardId": "ogn-194-298",
+    "cardName": "Nocturne, Horrifying",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 2,
+    "details": "ability count: 1 → 2; triggers: [ALWAYS] → [ALWAYS, STATIC]; effects: [GRANT_KEYWORD] → [GRANT_KEYWORD, BANISH_AND_REPLAY]"
+  },
+  {
+    "cardId": "sfd-045-221",
+    "cardName": "Not So Fast",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "ogn-222-298",
+    "cardName": "Noxian Drummer",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 1,
+    "details": "ability count: 2 → 1; triggers: [ON_MOVE, ON_MOVE_TO_BF] → [ON_MOVE_TO_BATTLEFIELD]; effects: [CREATE_UNIT_TOKEN, CREATE_UNIT_TOKEN] → [CREATE_UNIT_TOKEN]"
+  },
+  {
+    "cardId": "ogn-254-298",
+    "cardName": "Noxian Guillotine",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 2,
+    "details": "ability count: 1 → 2; triggers: [CAST] → [ALWAYS, CAST]; effects: [MARK_FOR_DEATH] → [GRANT_KEYWORD, CONDITIONAL]"
+  },
+  {
+    "cardId": "ogn-012-298",
+    "cardName": "Noxus Hopeful",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 2,
+    "details": "ability count: 1 → 2; triggers: [STATIC] → [ALWAYS, STATIC]; effects: [COST_REDUCTION] → [GRANT_KEYWORD, COST_MODIFIER]"
+  },
+  {
+    "cardId": "ogn-018-298",
+    "cardName": "Noxus Saboteur",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 1,
+    "details": "ability count: 2 → 1; triggers: [ALWAYS, STATIC] → [STATIC]; effects: [GRANT_KEYWORD, RESTRICTION] → [PLAY_RESTRICTION]"
+  },
+  {
+    "cardId": "ogn-284-298",
+    "cardName": "Obelisk of Power",
+    "cardType": "BATTLEFIELD",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 1,
+    "details": "ability count: 2 → 1; triggers: [AT_START_OF_FIRST_BEGINNING_PHASE, AT_START_OF_FIRST_BEGINNING_PHASE] → [AT_START_OF_BEGINNING_PHASE]; effects: [CHANNEL_RUNE, CHANNEL_RUNE] → [EACH_PLAYER_CHANNEL]"
+  },
+  {
+    "cardId": "sfd-204-221",
+    "cardName": "On the Hunt",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "ogn-090-298",
+    "cardName": "Orb of Regret",
+    "cardType": "GEAR",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "sfd-213-221",
+    "cardName": "Ornn's Forge",
+    "cardType": "BATTLEFIELD",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "sfd-058a-221",
+    "cardName": "Ornn, Blacksmith",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 1,
+    "details": "ability count: 2 → 1; triggers: [ETB, ON_HOLD] → [ON_ETB_OR_HOLD]; effects: [LOOK_TOP, LOOK_TOP] → [LOOK_TOP, REVEAL, DRAW]"
+  },
+  {
+    "cardId": "sfd-085a-221",
+    "cardName": "Ornn, Forge God",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "triggers: [ALWAYS, ETB] → [ALWAYS, STATIC]; effects: [GRANT_KEYWORD, GRANT_KEYWORD, READY] → [GRANT_KEYWORD, GRANT_KEYWORD, BUFF_MIGHT]"
+  },
+  {
+    "cardId": "ogn-153-298",
+    "cardName": "Overt Operation",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 2,
+    "details": "ability count: 1 → 2; triggers: [CAST] → [ALWAYS, CAST]; effects: [READY, BUFF_MIGHT] → [GRANT_KEYWORD, SPEND_BUFF, READY, ADD_BUFF]"
+  },
+  {
+    "cardId": "sfd-128-221",
+    "cardName": "Overzealous Fan",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "effects: [OPTIONAL_SELF_SACRIFICE] → [KILL, RECALL_BASE]"
+  },
+  {
+    "cardId": "ogn-181-298",
+    "cardName": "Pack of Wonders",
+    "cardType": "GEAR",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "ogn-071-298",
+    "cardName": "Party Favors",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "effects: [DRAW, CHANNEL_RUNE] → [CHOOSE]"
+  },
+  {
+    "cardId": "ogn-223-298",
+    "cardName": "Peak Guardian",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "effects: [READY, BUFF_MIGHT] → [ADD_BUFF, CONDITIONAL]"
+  },
+  {
+    "cardId": "sfd-015-221",
+    "cardName": "Perched Grimwyrm",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "sfd-104-221",
+    "cardName": "Petricite Monument",
+    "cardType": "GEAR",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 2,
+    "details": "ability count: 1 → 2; triggers: [ALWAYS] → [ALWAYS, STATIC]; effects: [GRANT_KEYWORD, GRANT_KEYWORD] → [GRANT_KEYWORD, AURA]"
+  },
+  {
+    "cardId": "ogn-215-298",
+    "cardName": "Petty Officer",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "sfd-074-221",
+    "cardName": "Pickpocket",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "effects: [KILL, CREATE_GEAR_TOKEN] → [KILL, CONDITIONAL]"
+  },
+  {
+    "cardId": "sfd-023-221",
+    "cardName": "Piercing Light",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 2,
+    "details": "ability count: 1 → 2; triggers: [CAST] → [ALWAYS, CAST]; effects: [DAMAGE] → [GRANT_KEYWORD, DAMAGE, DAMAGE]"
+  },
+  {
+    "cardId": "ogn-136-298",
+    "cardName": "Pit Rookie",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "effects: [BUFF_MIGHT, ADD_BUFF] → [ADD_BUFF]"
+  },
+  {
+    "cardId": "sfd-069-221",
+    "cardName": "Plundering Poro",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "ogn-061-298",
+    "cardName": "Poro Herder",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "effects: [BUFF_MIGHT, DRAW] → [ADD_BUFF, DRAW]"
+  },
+  {
+    "cardId": "sfd-046-221",
+    "cardName": "Poro Snax",
+    "cardType": "GEAR",
+    "status": "fixed",
+    "oldAbilityCount": 3,
+    "newAbilityCount": 2,
+    "details": "ability count: 3 → 2; triggers: [ETB, ACTIVATED, ACTIVATED] → [ETB, ACTIVATED]; effects: [DRAW, DRAW, DRAW] → [DRAW, DRAW]"
+  },
+  {
+    "cardId": "ogn-102-298",
+    "cardName": "Portal Rescue",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 2,
+    "details": "ability count: 1 → 2; triggers: [CAST] → [ALWAYS, CAST]; effects: [BANISH_AND_REPLAY] → [GRANT_KEYWORD, BANISH_AND_REPLAY]"
+  },
+  {
+    "cardId": "ogn-203-298",
+    "cardName": "Possession",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 2,
+    "details": "ability count: 1 → 2; triggers: [CAST] → [ALWAYS, CAST]; effects: [CHANGE_OWNER, RECALL_BASE] → [GRANT_KEYWORD, CHANGE_OWNER, RECALL_BASE]"
+  },
+  {
+    "cardId": "sfd-214-221",
+    "cardName": "Power Nexus",
+    "cardType": "BATTLEFIELD",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 1,
+    "details": "ability count: 2 → 1; triggers: [ON_HOLD_HERE, ON_HOLD_HERE] → [ON_HOLD_HERE]; effects: [SCORE, OPTIONAL_PAY_TO_SCORE, SCORE, OPTIONAL_PAY_TO_SCORE] → [OPTIONAL_PAY_TO_SCORE]"
+  },
+  {
+    "cardId": "sfd-087-221",
+    "cardName": "Premonition",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "ogn-154-298",
+    "cardName": "Primal Strength",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 2,
+    "details": "ability count: 1 → 2; triggers: [CAST] → [ALWAYS, CAST]; effects: [BUFF_MIGHT] → [GRANT_KEYWORD, BUFF_MIGHT]"
+  },
+  {
+    "cardId": "sfd-199-221",
+    "cardName": "Prodigal Explorer",
+    "cardType": "LEGEND",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 1,
+    "details": "ability count: 2 → 1; triggers: [ALWAYS, ACTIVATED] → [ACTIVATED]; effects: [GRANT_KEYWORD, DRAW] → [DRAW]"
+  },
+  {
+    "cardId": "sfd-076-221",
+    "cardName": "Production Surge",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 2,
+    "details": "ability count: 1 → 2; triggers: [CAST] → [STATIC, CAST]; effects: [DRAW, CREATE_UNIT_TOKEN] → [COST_MODIFIER, CREATE_UNIT_TOKEN, DRAW]"
+  },
+  {
+    "cardId": "ogn-115-298",
+    "cardName": "Promising Future",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "effects: [MASS_REVEAL_BANISH_PLAY] → [MANUAL]"
+  },
+  {
+    "cardId": "sfd-097-221",
+    "cardName": "Punch First",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 2,
+    "details": "ability count: 1 → 2; triggers: [CAST] → [ALWAYS, CAST]; effects: [BUFF_MIGHT] → [GRANT_KEYWORD, BUFF_MIGHT]"
+  },
+  {
+    "cardId": "sfd-183-221",
+    "cardName": "Purifier",
+    "cardType": "LEGEND",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 1,
+    "details": "ability count: 2 → 1; triggers: [ALWAYS, STATIC] → [STATIC]; effects: [GRANT_KEYWORD, AURA] → [MANUAL]"
+  },
+  {
+    "cardId": "ogn-155-298",
+    "cardName": "Qiyana, Victorious",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "effects: [GRANT_KEYWORD, DRAW, CHANNEL_RUNE] → [GRANT_KEYWORD, CHOOSE]"
+  },
+  {
+    "cardId": "sfd-191-221",
+    "cardName": "Rabadon's Deathcrown",
+    "cardType": "GEAR",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "effects: [GRANT_KEYWORD] → [GRANT_KEYWORD, GRANT_KEYWORD, ATTACH_EQUIPMENT]"
+  },
+  {
+    "cardId": "ogn-306-298",
+    "cardName": "Radiant Dawn",
+    "cardType": "LEGEND",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "effects: [BUFF_MIGHT] → [ADD_BUFF]"
+  },
+  {
+    "cardId": "ogn-031-298",
+    "cardName": "Raging Firebrand",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "effects: [SET_BOARD_FLAG] → [COST_MODIFIER]"
+  },
+  {
+    "cardId": "ogn-019-298",
+    "cardName": "Raging Soul",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "triggers: [ALWAYS] → [STATIC]"
+  },
+  {
+    "cardId": "sfd-166-221",
+    "cardName": "Rally the Troops",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 2,
+    "details": "ability count: 1 → 2; triggers: [CAST] → [ALWAYS, CAST]; effects: [BUFF_MIGHT, DRAW] → [GRANT_KEYWORD, MANUAL, DRAW]"
+  },
+  {
+    "cardId": "sfd-215-221",
+    "cardName": "Ravenbloom Conservatory",
+    "cardType": "BATTLEFIELD",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 1,
+    "details": "ability count: 2 → 1; triggers: [ON_DEFEND_HERE, ON_DEFEND_HERE] → [ON_DEFEND_HERE]; effects: [REVEAL_TOP, REVEAL_TOP] → [REVEAL_TOP, MANUAL]"
+  },
+  {
+    "cardId": "ogn-103-298",
+    "cardName": "Ravenbloom Student",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "ogn-032-298",
+    "cardName": "Ravenborn Tome",
+    "cardType": "GEAR",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "effects: [SET_BOARD_FLAG] → [BONUS_DAMAGE]"
+  },
+  {
+    "cardId": "ogn-285-298",
+    "cardName": "Reaver's Row",
+    "cardType": "BATTLEFIELD",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 1,
+    "details": "ability count: 2 → 1; triggers: [ON_DEFEND_HERE, ON_DEFEND_HERE] → [ON_DEFEND_HERE]; effects: [MOVE_UNIT, MOVE_UNIT] → [RECALL_BASE]"
+  },
+  {
+    "cardId": "ogn-172-298",
+    "cardName": "Rebuke",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 2,
+    "details": "ability count: 1 → 2; triggers: [CAST] → [ALWAYS, CAST]; effects: [BOUNCE_HAND] → [GRANT_KEYWORD, BOUNCE_HAND]"
+  },
+  {
+    "cardId": "ogn-286-298",
+    "cardName": "Reckoner's Arena",
+    "cardType": "BATTLEFIELD",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 1,
+    "details": "ability count: 2 → 1; triggers: [ON_HOLD_HERE, ON_HOLD_HERE] → [ON_HOLD_HERE]; effects: [RE_TRIGGER_CONQUER, RE_TRIGGER_CONQUER] → [RE_TRIGGER_CONQUER]"
+  },
+  {
+    "cardId": "ogs-015-024",
+    "cardName": "Recruit the Vanguard",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 2,
+    "details": "ability count: 1 → 2; triggers: [CAST] → [ALWAYS, CAST]; effects: [CREATE_UNIT_TOKEN] → [GRANT_KEYWORD, CREATE_UNIT_TOKEN]"
+  },
+  {
+    "cardId": "sfd-016-221",
+    "cardName": "Recurve Bow",
+    "cardType": "GEAR",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "effects: [] → [ATTACH_EQUIPMENT]"
+  },
+  {
+    "cardId": "ogn-062-298",
+    "cardName": "Reinforce",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "effects: [LOOK_TOP] → [LOOK_TOP, MANUAL]"
+  },
+  {
+    "cardId": "sfd-029a-221",
+    "cardName": "Rek'Sai, Breacher",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 2,
+    "details": "ability count: 1 → 2; triggers: [ALWAYS] → [ALWAYS, STATIC]; effects: [GRANT_KEYWORD, GRANT_KEYWORD] → [GRANT_KEYWORD, GRANT_KEYWORD, AURA]"
+  },
+  {
+    "cardId": "sfd-170a-221",
+    "cardName": "Rek'Sai, Swarm Queen",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "effects: [REVEAL_TOP] → [REVEAL_TOP, BANISH, PLAY_FROM_ZONE, RECYCLE_RUNE]"
+  },
+  {
+    "cardId": "sfd-184-221",
+    "cardName": "Relentless Pursuit",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "triggers: [CAST, ON_CONQUER] → [ALWAYS, CAST]; effects: [MOVE_UNIT, ATTACH_EQUIPMENT, MOVE_UNIT] → [GRANT_KEYWORD, MOVE_UNIT, ATTACH_EQUIPMENT, GRANT_KEYWORD]"
+  },
+  {
+    "cardId": "ogn-300-298",
+    "cardName": "Relentless Storm",
+    "cardType": "LEGEND",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 1,
+    "details": "ability count: 2 → 1; triggers: [ALWAYS, ON_PLAY_MIGHTY_UNIT] → [ON_PLAY_UNIT]; effects: [GRANT_KEYWORD, CHANNEL_RUNE] → [CHANNEL_RUNE]"
+  },
+  {
+    "cardId": "sfd-024-221",
+    "cardName": "Rell, Magnetic",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "effects: [GRANT_KEYWORD, PLAY_AND_ATTACH_EQUIPMENT] → [GRANT_KEYWORD, PLAY_FROM_HAND, ATTACH_EQUIPMENT]"
+  },
+  {
+    "cardId": "sfd-171a-221",
+    "cardName": "Renata Glasc, Industrialist",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "effects: [AURA] → [ENTER_READY]"
+  },
+  {
+    "cardId": "sfd-088-221",
+    "cardName": "Renata Glasc, Mastermind",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "sfd-025-221",
+    "cardName": "Rengar, Pouncing",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 2,
+    "details": "ability count: 1 → 2; triggers: [ALWAYS] → [ALWAYS, STATIC]; effects: [GRANT_KEYWORD, GRANT_KEYWORD] → [GRANT_KEYWORD, GRANT_KEYWORD, PLAY_RESTRICTION_OVERRIDE]"
+  },
+  {
+    "cardId": "ogn-104-298",
+    "cardName": "Retreat",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "ogn-195-298",
+    "cardName": "Rhasa the Sunderer",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "sfd-038-221",
+    "cardName": "Ribbon Dancer",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 1,
+    "details": "ability count: 2 → 1; triggers: [ON_MOVE, ON_MOVE_TO_BF] → [ON_MOVE_TO_BATTLEFIELD]; effects: [BUFF_MIGHT, BUFF_MIGHT] → [BUFF_MIGHT]"
+  },
+  {
+    "cardId": "ogn-173-298",
+    "cardName": "Ride the Wind",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 2,
+    "details": "ability count: 1 → 2; triggers: [CAST] → [ALWAYS, CAST]; effects: [READY, MOVE_UNIT] → [GRANT_KEYWORD, MOVE_UNIT, READY]"
+  },
+  {
+    "cardId": "sfd-206-221",
+    "cardName": "Riposte",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "ogn-092-298",
+    "cardName": "Riptide Rex",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "sfd-077-221",
+    "cardName": "Rocket Barrage",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 2,
+    "details": "ability count: 1 → 2; triggers: [CAST] → [ALWAYS, CAST]; effects: [DAMAGE] → [GRANT_KEYWORD, CHOOSE]"
+  },
+  {
+    "cardId": "sfd-216-221",
+    "cardName": "Rockfall Path",
+    "cardType": "BATTLEFIELD",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "effects: [RESTRICTION] → [PLAY_RESTRICTION]"
+  },
+  {
+    "cardId": "sfd-039-221",
+    "cardName": "Royal Entourage",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "effects: [READY, READY_OR_EXHAUST] → [READY_OR_EXHAUST]"
+  },
+  {
+    "cardId": "sfd-157-221",
+    "cardName": "Royal Guard",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "sfd-105-221",
+    "cardName": "Ruin Runner",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "effects: [GRANT_KEYWORD] → [RESTRICTION]"
+  },
+  {
+    "cardId": "sfd-026-221",
+    "cardName": "Rumble, Hotheaded",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 3,
+    "details": "ability count: 2 → 3; triggers: [ALWAYS, ON_CONQUER] → [ALWAYS, STATIC, ON_CONQUER]; effects: [GRANT_KEYWORD, RECYCLE_UNIT_TO_PLAY_FROM_TRASH] → [GRANT_KEYWORD, AURA, MANUAL]"
+  },
+  {
+    "cardId": "sfd-089-221",
+    "cardName": "Rumble, Scrapper",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 2,
+    "details": "ability count: 1 → 2; triggers: [ON_HOLD] → [STATIC, ON_HOLD]; effects: [CREATE_UNIT_TOKEN] → [AURA, CREATE_UNIT_TOKEN]"
+  },
+  {
+    "cardId": "ogn-050-298",
+    "cardName": "Rune Prison",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 2,
+    "details": "ability count: 1 → 2; triggers: [CAST] → [ALWAYS, CAST]; effects: [STUN] → [GRANT_KEYWORD, STUN]"
+  },
+  {
+    "cardId": "ogn-156-298",
+    "cardName": "Sabotage",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "sfd-172-221",
+    "cardName": "Sacred Shears",
+    "cardType": "GEAR",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "effects: [] → [ATTACH_EQUIPMENT]"
+  },
+  {
+    "cardId": "ogn-174-298",
+    "cardName": "Sai Scout",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 4,
+    "newAbilityCount": 2,
+    "details": "ability count: 4 → 2; triggers: [ALWAYS, ETB, STATIC, STATIC] → [ETB, STATIC]; effects: [GRANT_KEYWORD, LOOK_TOP, PLAY_LOCATION_OVERRIDE, PLAY_RESTRICTION_OVERRIDE] → [VISION, PLAY_RESTRICTION_OVERRIDE]"
+  },
+  {
+    "cardId": "ogn-224-298",
+    "cardName": "Salvage",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 2,
+    "details": "ability count: 1 → 2; triggers: [CAST] → [ALWAYS, CAST]; effects: [DRAW] → [GRANT_KEYWORD, KILL, DRAW]"
+  },
+  {
+    "cardId": "sfd-158-221",
+    "cardName": "Sandshifter",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "ogn-182-298",
+    "cardName": "Scrapheap",
+    "cardType": "GEAR",
+    "status": "fixed",
+    "oldAbilityCount": 3,
+    "newAbilityCount": 1,
+    "details": "ability count: 3 → 1; triggers: [ETB, ON_DISCARD_SELF, ON_DEATH] → [ETB]; effects: [DRAW, DRAW, DRAW] → [DRAW]"
+  },
+  {
+    "cardId": "ogn-020-298",
+    "cardName": "Scrapyard Champion",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 2,
+    "details": "ability count: 1 → 2; triggers: [ETB] → [ALWAYS, ETB]; effects: [DRAW, DISCARD] → [GRANT_KEYWORD, DISCARD, DRAW]"
+  },
+  {
+    "cardId": "sfd-098-221",
+    "cardName": "Sea Monkey",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "triggers: [ETB, STATIC] → [STATIC, ETB]; effects: [READY, BUFF_MIGHT, ADDITIONAL_PLAY_COST] → [OPTIONAL_ADDITIONAL_COST, ADD_BUFF]"
+  },
+  {
+    "cardId": "sfd-234-221",
+    "cardName": "Seal of Discord",
+    "cardType": "GEAR",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "effects: [GRANT_KEYWORD, READY_RUNE] → [GRANT_KEYWORD, ADD_RESOURCE]"
+  },
+  {
+    "cardId": "ogn-204-298",
+    "cardName": "Seal of Discord",
+    "cardType": "GEAR",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "effects: [GRANT_KEYWORD, READY_RUNE] → [GRANT_KEYWORD, ADD_RESOURCE]"
+  },
+  {
+    "cardId": "sfd-226-221",
+    "cardName": "Seal of Focus",
+    "cardType": "GEAR",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "effects: [GRANT_KEYWORD, READY_RUNE] → [GRANT_KEYWORD, ADD_RESOURCE]"
+  },
+  {
+    "cardId": "ogn-081-298",
+    "cardName": "Seal of Focus",
+    "cardType": "GEAR",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "effects: [GRANT_KEYWORD, READY_RUNE] → [GRANT_KEYWORD, ADD_RESOURCE]"
+  },
+  {
+    "cardId": "sfd-229-221",
+    "cardName": "Seal of Insight",
+    "cardType": "GEAR",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "effects: [GRANT_KEYWORD, READY_RUNE] → [GRANT_KEYWORD, ADD_RESOURCE]"
+  },
+  {
+    "cardId": "ogn-120-298",
+    "cardName": "Seal of Insight",
+    "cardType": "GEAR",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "effects: [GRANT_KEYWORD, READY_RUNE] → [GRANT_KEYWORD, ADD_RESOURCE]"
+  },
+  {
+    "cardId": "sfd-222-221",
+    "cardName": "Seal of Rage",
+    "cardType": "GEAR",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "effects: [GRANT_KEYWORD, READY_RUNE] → [GRANT_KEYWORD, ADD_RESOURCE]"
+  },
+  {
+    "cardId": "ogn-040-298",
+    "cardName": "Seal of Rage",
+    "cardType": "GEAR",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "effects: [GRANT_KEYWORD, READY_RUNE] → [GRANT_KEYWORD, ADD_RESOURCE]"
+  },
+  {
+    "cardId": "sfd-231-221",
+    "cardName": "Seal of Strength",
+    "cardType": "GEAR",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "effects: [GRANT_KEYWORD, READY_RUNE] → [GRANT_KEYWORD, ADD_RESOURCE]"
+  },
+  {
+    "cardId": "ogn-163-298",
+    "cardName": "Seal of Strength",
+    "cardType": "GEAR",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "effects: [GRANT_KEYWORD, READY_RUNE] → [GRANT_KEYWORD, ADD_RESOURCE]"
+  },
+  {
+    "cardId": "sfd-238-221",
+    "cardName": "Seal of Unity",
+    "cardType": "GEAR",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "effects: [GRANT_KEYWORD, READY_RUNE] → [GRANT_KEYWORD, ADD_RESOURCE]"
+  },
+  {
+    "cardId": "ogn-245-298",
+    "cardName": "Seal of Unity",
+    "cardType": "GEAR",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "effects: [GRANT_KEYWORD, READY_RUNE] → [GRANT_KEYWORD, ADD_RESOURCE]"
+  },
+  {
+    "cardId": "sfd-217-221",
+    "cardName": "Seat of Power",
+    "cardType": "BATTLEFIELD",
+    "status": "fixed",
+    "oldAbilityCount": 3,
+    "newAbilityCount": 1,
+    "details": "ability count: 3 → 1; triggers: [ON_CONQUER_HERE, ON_CONQUER, ON_CONQUER_HERE] → [ON_CONQUER_HERE]; effects: [DRAW, DRAW, DRAW] → [DRAW]"
+  },
+  {
+    "cardId": "sfd-008-221",
+    "cardName": "Sentinel Adept",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 1,
+    "details": "ability count: 2 → 1; triggers: [ALWAYS, ETB] → [ETB]; effects: [GRANT_KEYWORD, READY] → [ATTACH_EQUIPMENT]"
+  },
+  {
+    "cardId": "sfd-009-221",
+    "cardName": "Serrated Dirk",
+    "cardType": "GEAR",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "effects: [] → [ATTACH_EQUIPMENT]"
+  },
+  {
+    "cardId": "sfd-232-star-221",
+    "cardName": "Sett, Brawler",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "triggers: [ON_CONQUER, ACTIVATED] → [ON_ETB_OR_CONQUER, ACTIVATED]; effects: [BUFF_MIGHT, BUFF_MIGHT] → [ADD_BUFF, BUFF_MIGHT]"
+  },
+  {
+    "cardId": "ogn-164a-298",
+    "cardName": "Sett, Brawler",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "triggers: [ON_CONQUER, ACTIVATED] → [ON_ETB_OR_CONQUER, ACTIVATED]; effects: [BUFF_MIGHT, BUFF_MIGHT] → [ADD_BUFF, BUFF_MIGHT]"
+  },
+  {
+    "cardId": "ogn-240-298",
+    "cardName": "Sett, Kingpin",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 2,
+    "details": "ability count: 1 → 2; triggers: [ALWAYS] → [ALWAYS, STATIC]; effects: [GRANT_KEYWORD] → [GRANT_KEYWORD, DYNAMIC_MIGHT]"
+  },
+  {
+    "cardId": "ogn-033-298",
+    "cardName": "Shakedown",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "effects: [GRANT_KEYWORD, DAMAGE, DRAW] → [GRANT_KEYWORD, CHOOSE]"
+  },
+  {
+    "cardId": "ogn-241-298",
+    "cardName": "Shen, Kinkou",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "sfd-106-221",
+    "cardName": "Show of Strength",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "effects: [GRANT_KEYWORD, GRANT_KEYWORD, DRAW] → [GRANT_KEYWORD, DRAW]"
+  },
+  {
+    "cardId": "ogn-270-298",
+    "cardName": "Showstopper",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "effects: [BUFF_MIGHT] → [ADD_BUFF, MOVE]"
+  },
+  {
+    "cardId": "sfd-192-221",
+    "cardName": "Shurelya's Requiem",
+    "cardType": "GEAR",
+    "status": "fixed",
+    "oldAbilityCount": 3,
+    "newAbilityCount": 3,
+    "details": "triggers: [ALWAYS, ETB, ACTIVATED] → [ALWAYS, ACTIVATED, ETB]; effects: [GRANT_KEYWORD, READY] → [GRANT_KEYWORD, ATTACH_EQUIPMENT, READY]"
+  },
+  {
+    "cardId": "ogn-287-298",
+    "cardName": "Sigil of the Storm",
+    "cardType": "BATTLEFIELD",
+    "status": "fixed",
+    "oldAbilityCount": 3,
+    "newAbilityCount": 1,
+    "details": "ability count: 3 → 1; triggers: [ON_CONQUER_HERE, ON_CONQUER, ON_CONQUER_HERE] → [ON_CONQUER_HERE]; effects: [RECYCLE_RUNE, RECYCLE_RUNE, RECYCLE_RUNE] → [RECYCLE_RUNE]"
+  },
+  {
+    "cardId": "sfd-047-221",
+    "cardName": "Simian Ancestor",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "triggers: [ON_BUFF] → [ON_BECOME_MIGHTY]"
+  },
+  {
+    "cardId": "ogn-105-298",
+    "cardName": "Singularity",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "ogn-266-298",
+    "cardName": "Siphon Power",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "sfd-120-221",
+    "cardName": "Sivir, Ambitious",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 3,
+    "newAbilityCount": 2,
+    "details": "ability count: 3 → 2; triggers: [ALWAYS, ON_CONQUER_AFTER_ATTACK, ON_CONQUER] → [ALWAYS, ON_CONQUER]; effects: [GRANT_KEYWORD, CONDITIONAL, CONDITIONAL] → [GRANT_KEYWORD, VARIABLE_DAMAGE]"
+  },
+  {
+    "cardId": "sfd-143-221",
+    "cardName": "Sivir, Mercenary",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 2,
+    "details": "ability count: 1 → 2; triggers: [ALWAYS] → [ALWAYS, STATIC]; effects: [GRANT_KEYWORD, GRANT_KEYWORD] → [GRANT_KEYWORD, BUFF_MIGHT, GRANT_KEYWORD]"
+  },
+  {
+    "cardId": "ogn-014-298",
+    "cardName": "Sky Splitter",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 3,
+    "details": "ability count: 1 → 3; triggers: [CAST] → [ALWAYS, STATIC, CAST]; effects: [DAMAGE] → [GRANT_KEYWORD, COST_REDUCTION, DAMAGE]"
+  },
+  {
+    "cardId": "sfd-030-221",
+    "cardName": "Skyfall of Areion",
+    "cardType": "GEAR",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "effects: [] → [ATTACH_EQUIPMENT]"
+  },
+  {
+    "cardId": "ogn-093-298",
+    "cardName": "Smoke Screen",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "ogn-176-298",
+    "cardName": "Sneaky Deckhand",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 1,
+    "details": "ability count: 2 → 1; triggers: [STATIC, STATIC] → [STATIC]; effects: [PLAY_LOCATION_OVERRIDE, PLAY_RESTRICTION_OVERRIDE] → [PLAY_RESTRICTION_OVERRIDE]"
+  },
+  {
+    "cardId": "ogn-216-298",
+    "cardName": "Soaring Scout",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 1,
+    "details": "ability count: 2 → 1; triggers: [ON_DEATH, ON_DEATH] → [ON_DEATH]; effects: [CHANNEL_RUNE, CHANNEL_RUNE] → [CHANNEL_RUNE]"
+  },
+  {
+    "cardId": "ogn-225-298",
+    "cardName": "Solari Chief",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "ogn-051-298",
+    "cardName": "Solari Shieldbearer",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "ogn-072-298",
+    "cardName": "Solari Shrine",
+    "cardType": "GEAR",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "triggers: [ON_KILL_STUNNED_ENEMY] → [ON_ENEMY_DEATH]"
+  },
+  {
+    "cardId": "ogn-073-298",
+    "cardName": "Sona, Harmonious",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "triggers: [AT_END_OF_TURN] → [AT_START_OF_BEGINNING_PHASE]"
+  },
+  {
+    "cardId": "sfd-239-star-221",
+    "cardName": "Soraka, Wanderer",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "triggers: [STATIC, REPLACEMENT] → [ALWAYS, STATIC]; effects: [COMBAT_DAMAGE_LAST, SAVE_ALLY] → [GRANT_KEYWORD, REPLACEMENT]"
+  },
+  {
+    "cardId": "ogn-196-298",
+    "cardName": "Soulgorger",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "ogn-226-298",
+    "cardName": "Spectral Matron",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "effects: [PLAY_FROM_TRASH, PLAY_FROM_TRASH] → [PLAY_FROM_TRASH]"
+  },
+  {
+    "cardId": "sfd-186-221",
+    "cardName": "Spinning Axe",
+    "cardType": "GEAR",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "effects: [GRANT_KEYWORD, GRANT_KEYWORD] → [GRANT_KEYWORD, GRANT_KEYWORD, GRANT_KEYWORD, ATTACH_EQUIPMENT]"
+  },
+  {
+    "cardId": "sfd-144-221",
+    "cardName": "Spirit Wheel",
+    "cardType": "GEAR",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "triggers: [ON_CHOOSE_FRIENDLY_UNIT] → [ACTIVATED]"
+  },
+  {
+    "cardId": "ogn-063-298",
+    "cardName": "Spirit's Refuge",
+    "cardType": "GEAR",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "triggers: [ALWAYS, ETB] → [ETB, STATIC]; effects: [GRANT_KEYWORD, BUFF_MIGHT] → [ADD_BUFF, AURA]"
+  },
+  {
+    "cardId": "ogn-144-298",
+    "cardName": "Spoils of War",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "ogn-274-298",
+    "cardName": "Sprite",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 1,
+    "details": "ability count: 2 → 1; triggers: [ALWAYS, AT_START_OF_BEGINNING_PHASE] → [ALWAYS]; effects: [GRANT_KEYWORD, KILL] → [GRANT_KEYWORD]"
+  },
+  {
+    "cardId": "ogn-094-298",
+    "cardName": "Sprite Call",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "effects: [GRANT_KEYWORD, GRANT_KEYWORD, READY, CREATE_UNIT_TOKEN] → [GRANT_KEYWORD, GRANT_KEYWORD, CREATE_UNIT_TOKEN]"
+  },
+  {
+    "cardId": "ogn-106-298",
+    "cardName": "Sprite Mother",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 1,
+    "details": "ability count: 2 → 1; triggers: [ALWAYS, ETB] → [ETB]; effects: [GRANT_KEYWORD, READY, CREATE_UNIT_TOKEN] → [CREATE_UNIT_TOKEN]"
+  },
+  {
+    "cardId": "ogn-183-298",
+    "cardName": "Stacked Deck",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 2,
+    "details": "ability count: 1 → 2; triggers: [CAST] → [ALWAYS, CAST]; effects: [LOOK_TOP] → [GRANT_KEYWORD, LOOK_TOP, DRAW]"
+  },
+  {
+    "cardId": "ogn-053-298",
+    "cardName": "Stand United",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "effects: [GRANT_KEYWORD, READY, BUFF_MIGHT] → [GRANT_KEYWORD, GRANT_KEYWORD, ADD_BUFF, BONUS_DAMAGE]"
+  },
+  {
+    "cardId": "ogn-288-298",
+    "cardName": "Startipped Peak",
+    "cardType": "BATTLEFIELD",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 1,
+    "details": "ability count: 2 → 1; triggers: [ON_HOLD_HERE, ON_HOLD_HERE] → [ON_HOLD_HERE]; effects: [CHANNEL_RUNE, CHANNEL_RUNE] → [CHANNEL_RUNE]"
+  },
+  {
+    "cardId": "ogn-177-298",
+    "cardName": "Stealthy Pursuer",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "triggers: [ON_FRIENDLY_MOVE_FROM_LOCATION] → [ON_FRIENDLY_DEATH]; effects: [MOVE_SELF_WITH] → [MOVE_UNIT]"
+  },
+  {
+    "cardId": "sfd-048-221",
+    "cardName": "Stellacorn Herder",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "sfd-056-221",
+    "cardName": "Sterak's Gage",
+    "cardType": "GEAR",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "effects: [GRANT_KEYWORD] → [GRANT_KEYWORD, GRANT_KEYWORD, ATTACH_EQUIPMENT]"
+  },
+  {
+    "cardId": "ogn-250-298",
+    "cardName": "Stormbringer",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "effects: [DAMAGE] → [VARIABLE_DAMAGE, MOVE]"
+  },
+  {
+    "cardId": "ogn-137-298",
+    "cardName": "Stormclaw Ursine",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "sfd-107-221",
+    "cardName": "Strike Down",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "effects: [DETACH_EQUIPMENT, DAMAGE] → [VARIABLE_DAMAGE, DETACH_EQUIPMENT]"
+  },
+  {
+    "cardId": "ogn-095-298",
+    "cardName": "Stupefy",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "sfd-017-221",
+    "cardName": "Sudden Storm",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "effects: [GRANT_KEYWORD, DAMAGE] → [GRANT_KEYWORD, GRANT_KEYWORD, CONDITIONAL]"
+  },
+  {
+    "cardId": "ogn-021-298",
+    "cardName": "Sun Disc",
+    "cardType": "GEAR",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 2,
+    "details": "ability count: 1 → 2; triggers: [ACTIVATED] → [ALWAYS, ACTIVATED]; effects: [SET_BOARD_FLAG] → [GRANT_KEYWORD, ENTER_READY]"
+  },
+  {
+    "cardId": "sfd-218-221",
+    "cardName": "Sunken Temple",
+    "cardType": "BATTLEFIELD",
+    "status": "fixed",
+    "oldAbilityCount": 4,
+    "newAbilityCount": 1,
+    "details": "ability count: 4 → 1; triggers: [ALWAYS, ON_CONQUER_HERE, ON_CONQUER, ON_CONQUER_HERE] → [ON_CONQUER_HERE]; effects: [GRANT_KEYWORD, DRAW, DRAW, DRAW] → [DRAW]"
+  },
+  {
+    "cardId": "ogn-054-298",
+    "cardName": "Sunlit Guardian",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "ogn-252-298",
+    "cardName": "Super Mega Death Rocket!",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "effects: [DAMAGE, DISCARD, DISCARD] → [DAMAGE, DISCARD, RETURN_FROM_TRASH]"
+  },
+  {
+    "cardId": "sfd-059-221",
+    "cardName": "Svellsongur",
+    "cardType": "GEAR",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 2,
+    "details": "ability count: 1 → 2; triggers: [ACTIVATED] → [ACTIVATED, STATIC]; effects: [] → [ATTACH_EQUIPMENT, COPY_ALL_ABILITIES]"
+  },
+  {
+    "cardId": "ogn-263-298",
+    "cardName": "Swift Scout",
+    "cardType": "LEGEND",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "triggers: [ALWAYS, STATIC] → [STATIC, ACTIVATED]; effects: [GRANT_KEYWORD, COST_MODIFIER] → [COST_MODIFIER, RETURN_CHAMPION]"
+  },
+  {
+    "cardId": "sfd-145-221",
+    "cardName": "Switcheroo",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "effects: [GRANT_KEYWORD, SWAP_MIGHT] → [GRANT_KEYWORD, GRANT_KEYWORD, SWAP_MIGHT]"
+  },
+  {
+    "cardId": "ogn-227-298",
+    "cardName": "Symbol of the Solari",
+    "cardType": "GEAR",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "triggers: [REPLACEMENT] → [STATIC]; effects: [RECALL_BASE] → [REPLACEMENT]"
+  },
+  {
+    "cardId": "ogn-289-298",
+    "cardName": "Targon's Peak",
+    "cardType": "BATTLEFIELD",
+    "status": "fixed",
+    "oldAbilityCount": 3,
+    "newAbilityCount": 1,
+    "details": "ability count: 3 → 1; triggers: [ON_CONQUER_HERE, ON_CONQUER, ON_CONQUER_HERE] → [ON_CONQUER_HERE]; effects: [READY_RUNE, READY_RUNE, READY_RUNE] → [READY_RUNE]"
+  },
+  {
+    "cardId": "ogn-074-298",
+    "cardName": "Taric, Protector",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 2,
+    "details": "ability count: 1 → 2; triggers: [ALWAYS] → [ALWAYS, STATIC]; effects: [GRANT_KEYWORD, GRANT_KEYWORD] → [GRANT_KEYWORD, GRANT_KEYWORD, AURA]"
+  },
+  {
+    "cardId": "ogn-075-298",
+    "cardName": "Tasty Faefolk",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 3,
+    "newAbilityCount": 2,
+    "details": "ability count: 3 → 2; triggers: [ALWAYS, ON_DEATH, ON_DEATH] → [ALWAYS, ON_DEATH]; effects: [GRANT_KEYWORD, DRAW, CHANNEL_RUNE, CHANNEL_RUNE, DRAW] → [GRANT_KEYWORD, CHANNEL_RUNE, DRAW]"
+  },
+  {
+    "cardId": "ogn-197a-298",
+    "cardName": "Teemo, Scout",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "sfd-230-star-221",
+    "cardName": "Teemo, Strategist",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "effects: [GRANT_KEYWORD, DAMAGE, REVEAL_TOP] → [GRANT_KEYWORD, REVEAL_TOP, VARIABLE_DAMAGE, RECYCLE_FROM_TRASH]"
+  },
+  {
+    "cardId": "ogn-121-298",
+    "cardName": "Teemo, Strategist",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "effects: [GRANT_KEYWORD, DAMAGE, REVEAL_TOP] → [GRANT_KEYWORD, REVEAL_TOP, VARIABLE_DAMAGE, RECYCLE_FROM_TRASH]"
+  },
+  {
+    "cardId": "sfd-078-221",
+    "cardName": "Temporal Portal",
+    "cardType": "GEAR",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "effects: [SET_BOARD_FLAG] → [GRANT_KEYWORD]"
+  },
+  {
+    "cardId": "sfd-129-221",
+    "cardName": "Temptation",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 2,
+    "details": "ability count: 1 → 2; triggers: [CAST] → [ALWAYS, CAST]; effects: [MOVE_UNIT] → [GRANT_KEYWORD, MOVE_UNIT]"
+  },
+  {
+    "cardId": "ogn-290-298",
+    "cardName": "The Arena's Greatest",
+    "cardType": "BATTLEFIELD",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 1,
+    "details": "ability count: 2 → 1; triggers: [AT_START_OF_FIRST_BEGINNING_PHASE, AT_START_OF_FIRST_BEGINNING_PHASE] → [AT_START_OF_BEGINNING_PHASE]; effects: [SCORE, SCORE] → [SCORE]"
+  },
+  {
+    "cardId": "ogn-310-star-298",
+    "cardName": "The Boss",
+    "cardType": "LEGEND",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 2,
+    "details": "ability count: 1 → 2; triggers: [ON_CONQUER] → [ACTIVATED, ON_CONQUER]; effects: [READY] → [SPEND_BUFF, RECALL_BASE, READY]"
+  },
+  {
+    "cardId": "ogn-291-298",
+    "cardName": "The Candlelit Sanctum",
+    "cardType": "BATTLEFIELD",
+    "status": "fixed",
+    "oldAbilityCount": 3,
+    "newAbilityCount": 1,
+    "details": "ability count: 3 → 1; triggers: [ON_CONQUER_HERE, ON_CONQUER, ON_CONQUER_HERE] → [ON_CONQUER_HERE]; effects: [LOOK_TOP, LOOK_TOP, LOOK_TOP] → [LOOK_TOP]"
+  },
+  {
+    "cardId": "ogn-292-298",
+    "cardName": "The Dreaming Tree",
+    "cardType": "BATTLEFIELD",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 1,
+    "details": "ability count: 2 → 1; triggers: [ON_CHOOSE_FRIENDLY_UNIT_HERE_FIRST, ON_CHOOSE_FRIENDLY_UNIT_HERE_FIRST] → [FIRST_TIME_EACH_TURN]; effects: [DRAW, DRAW] → [DRAW]"
+  },
+  {
+    "cardId": "ogn-293-298",
+    "cardName": "The Grand Plaza",
+    "cardType": "BATTLEFIELD",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 1,
+    "details": "ability count: 2 → 1; triggers: [ON_HOLD_HERE, ON_HOLD_HERE] → [ON_HOLD_HERE]; effects: [WIN_CONDITION, WIN_CONDITION] → [WIN_CONDITION]"
+  },
+  {
+    "cardId": "ogn-198-298",
+    "cardName": "The Harrowing",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "sfd-219-221",
+    "cardName": "The Papertree",
+    "cardType": "BATTLEFIELD",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 1,
+    "details": "ability count: 2 → 1; triggers: [ON_HOLD_HERE, ON_HOLD_HERE] → [ON_HOLD_HERE]; effects: [CHANNEL_RUNE, CHANNEL_RUNE] → [EACH_PLAYER_CHANNEL]"
+  },
+  {
+    "cardId": "ogn-184-298",
+    "cardName": "The Syren",
+    "cardType": "GEAR",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "effects: [MOVE_UNIT] → [RECALL_BASE]"
+  },
+  {
+    "cardId": "sfd-090-221",
+    "cardName": "The Zero Drive",
+    "cardType": "GEAR",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "effects: [PLAY_BANISHED_UNITS] → [ATTACH_TO_UNIT, PLAY_BANISHED_UNITS]"
+  },
+  {
+    "cardId": "ogn-022-298",
+    "cardName": "Thermo Beam",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 2,
+    "details": "ability count: 1 → 2; triggers: [CAST] → [ALWAYS, CAST]; effects: [KILL] → [GRANT_KEYWORD, KILL]"
+  },
+  {
+    "cardId": "ogn-116-298",
+    "cardName": "Thousand-Tailed Watcher",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "sfd-040-221",
+    "cardName": "Thwonk!",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 2,
+    "details": "ability count: 1 → 2; triggers: [CAST] → [ALWAYS, CAST]; effects: [STUN] → [GRANT_KEYWORD, REPEAT]"
+  },
+  {
+    "cardId": "sfd-060-221",
+    "cardName": "Tianna Crownguard",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 2,
+    "details": "ability count: 1 → 2; triggers: [ALWAYS] → [ALWAYS, STATIC]; effects: [GRANT_KEYWORD] → [GRANT_KEYWORD, SCORING_RESTRICTION]"
+  },
+  {
+    "cardId": "ogs-018-024",
+    "cardName": "Tibbers",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "ogn-199-298",
+    "cardName": "Tideturner",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "ogn-185-298",
+    "cardName": "Traveling Merchant",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "effects: [DRAW, DISCARD] → [DISCARD, DRAW]"
+  },
+  {
+    "cardId": "sfd-220-221",
+    "cardName": "Treasure Hoard",
+    "cardType": "BATTLEFIELD",
+    "status": "fixed",
+    "oldAbilityCount": 3,
+    "newAbilityCount": 1,
+    "details": "ability count: 3 → 1; triggers: [ON_CONQUER_HERE, ON_CONQUER, ON_CONQUER_HERE] → [ON_CONQUER_HERE]; effects: [CREATE_GEAR_TOKEN, CREATE_GEAR_TOKEN, CREATE_GEAR_TOKEN] → [CREATE_GEAR_TOKEN]"
+  },
+  {
+    "cardId": "sfd-130-221",
+    "cardName": "Treasure Hunter",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "ogn-186-298",
+    "cardName": "Treasure Trove",
+    "cardType": "GEAR",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "triggers: [ON_LEAVE_BOARD, ACTIVATED] → [ON_DEATH, ACTIVATED]"
+  },
+  {
+    "cardId": "ogn-217-298",
+    "cardName": "Trifarian Gloryseeker",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 2,
+    "details": "ability count: 1 → 2; triggers: [ETB] → [ALWAYS, ETB]; effects: [BUFF_MIGHT] → [GRANT_KEYWORD, ADD_BUFF]"
+  },
+  {
+    "cardId": "ogn-294-298",
+    "cardName": "Trifarian War Camp",
+    "cardType": "BATTLEFIELD",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "effects: [BUFF_MIGHT] → [AURA]"
+  },
+  {
+    "cardId": "sfd-115-221",
+    "cardName": "Trinity Force",
+    "cardType": "GEAR",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "effects: [] → [ATTACH_EQUIPMENT]"
+  },
+  {
+    "cardId": "sfd-174-221",
+    "cardName": "Trove Golem",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "sfd-159-221",
+    "cardName": "Trusty Ramhound",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "ogn-034-298",
+    "cardName": "Tryndamere, Barbarian",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 1,
+    "details": "ability count: 2 → 1; triggers: [ON_CONQUER_AFTER_ATTACK, ON_CONQUER] → [ON_CONQUER]; effects: [SCORE, SCORE] → [SCORE]"
+  },
+  {
+    "cardId": "ogn-200-298",
+    "cardName": "Twisted Fate, Gambler",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "effects: [DAMAGE, STUN, DRAW] → [REVEAL_TOP, RECYCLE_RUNE, CHOOSE]"
+  },
+  {
+    "cardId": "ogn-157-298",
+    "cardName": "Udyr, Wildman",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 1,
+    "details": "ability count: 2 → 1; triggers: [ALWAYS, ACTIVATED] → [ACTIVATED]; effects: [GRANT_KEYWORD, READY, DAMAGE, STUN, GRANT_KEYWORD] → [CHOOSE]"
+  },
+  {
+    "cardId": "ogn-123-298",
+    "cardName": "Unchecked Power",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "effects: [DAMAGE] → [EXHAUST, DAMAGE]"
+  },
+  {
+    "cardId": "ogn-178-298",
+    "cardName": "Undercover Agent",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "effects: [DRAW, DISCARD] → [DISCARD, DRAW]"
+  },
+  {
+    "cardId": "sfd-175-221",
+    "cardName": "Undertitan",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 2,
+    "details": "ability count: 1 → 2; triggers: [ETB] → [ETB, STATIC]; effects: [BUFF_MIGHT] → [BUFF_MIGHT, ADD_RESOURCE]"
+  },
+  {
+    "cardId": "ogn-305-star-298",
+    "cardName": "Unforgiven",
+    "cardType": "LEGEND",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "ogn-023-298",
+    "cardName": "Unlicensed Armory",
+    "cardType": "GEAR",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "sfd-167-221",
+    "cardName": "Unsung Hero",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 3,
+    "newAbilityCount": 1,
+    "details": "ability count: 3 → 1; triggers: [ALWAYS, ON_DEATH, ON_DEATH] → [ON_DEATH]; effects: [GRANT_KEYWORD, DRAW, CONDITIONAL] → [DRAW]"
+  },
+  {
+    "cardId": "ogn-145-298",
+    "cardName": "Unyielding Spirit",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "effects: [GRANT_KEYWORD, SET_BOARD_FLAG] → [GRANT_KEYWORD, MANUAL]"
+  },
+  {
+    "cardId": "sfd-168-221",
+    "cardName": "Vanguard Armory",
+    "cardType": "GEAR",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "ogs-016-024",
+    "cardName": "Vanguard Attendant",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "triggers: [STATIC] → [ETB]"
+  },
+  {
+    "cardId": "ogn-218-298",
+    "cardName": "Vanguard Captain",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 2,
+    "details": "ability count: 1 → 2; triggers: [ETB] → [ALWAYS, ETB]; effects: [CREATE_UNIT_TOKEN] → [GRANT_KEYWORD, CREATE_UNIT_TOKEN]"
+  },
+  {
+    "cardId": "ogn-228-298",
+    "cardName": "Vanguard Helm",
+    "cardType": "GEAR",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "triggers: [ON_BUFFED_FRIENDLY_DEATH] → [ON_FRIENDLY_DEATH]; effects: [BUFF_MIGHT, ADD_BUFF] → [ADD_BUFF]"
+  },
+  {
+    "cardId": "sfd-223-star-221",
+    "cardName": "Vayne, Hunter",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 3,
+    "details": "ability count: 2 → 3; triggers: [ALWAYS, ON_CONQUER] → [ALWAYS, ETB, ON_CONQUER]; effects: [GRANT_KEYWORD, BOUNCE_HAND] → [GRANT_KEYWORD, ENTER_READY, BOUNCE_HAND]"
+  },
+  {
+    "cardId": "ogn-035-298",
+    "cardName": "Vayne, Hunter",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 3,
+    "details": "ability count: 2 → 3; triggers: [ALWAYS, ON_CONQUER] → [ALWAYS, ETB, ON_CONQUER]; effects: [GRANT_KEYWORD, BOUNCE_HAND] → [GRANT_KEYWORD, ENTER_READY, BOUNCE_HAND]"
+  },
+  {
+    "cardId": "sfd-221-221",
+    "cardName": "Veiled Temple",
+    "cardType": "BATTLEFIELD",
+    "status": "fixed",
+    "oldAbilityCount": 3,
+    "newAbilityCount": 1,
+    "details": "ability count: 3 → 1; triggers: [ON_CONQUER_HERE, ON_CONQUER, ON_CONQUER_HERE] → [ON_CONQUER_HERE]; effects: [READY, READY, READY] → [READY, DETACH_EQUIPMENT]"
+  },
+  {
+    "cardId": "sfd-099-221",
+    "cardName": "Veteran Poro",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 1,
+    "details": "ability count: 2 → 1; triggers: [ALWAYS, ETB] → [ETB]; effects: [GRANT_KEYWORD, READY] → [ATTACH_EQUIPMENT]"
+  },
+  {
+    "cardId": "sfd-146-221",
+    "cardName": "Vex, Cheerless",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "effects: [COST_MODIFIER_AURA] → [COST_MODIFIER, MANUAL]"
+  },
+  {
+    "cardId": "ogn-036-298",
+    "cardName": "Vi, Destructive",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "ogn-246-298",
+    "cardName": "Viktor, Leader",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "ogn-295-298",
+    "cardName": "Vilemaw's Lair",
+    "cardType": "BATTLEFIELD",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "effects: [RESTRICTION] → [MANUAL]"
+  },
+  {
+    "cardId": "sfd-243-221",
+    "cardName": "Void Burrower",
+    "cardType": "LEGEND",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "effects: [REVEAL_TOP] → [REVEAL_TOP, MANUAL]"
+  },
+  {
+    "cardId": "sfd-010-221",
+    "cardName": "Void Drone",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "effects: [COST_MODIFIER] → [COST_REDUCTION]"
+  },
+  {
+    "cardId": "ogn-296-298",
+    "cardName": "Void Gate",
+    "cardType": "BATTLEFIELD",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "sfd-018-221",
+    "cardName": "Void Hatchling",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "triggers: [REPLACEMENT] → [STATIC]; effects: [LOOK_TOP] → [MANUAL]"
+  },
+  {
+    "cardId": "sfd-188-221",
+    "cardName": "Void Rush",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "effects: [REVEAL_TOP] → [REVEAL_TOP, MANUAL]"
+  },
+  {
+    "cardId": "ogn-024-298",
+    "cardName": "Void Seeker",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 2,
+    "details": "ability count: 1 → 2; triggers: [CAST] → [ALWAYS, CAST]; effects: [DAMAGE, DRAW] → [GRANT_KEYWORD, DAMAGE, DRAW]"
+  },
+  {
+    "cardId": "ogn-041-298",
+    "cardName": "Volibear, Furious",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "ogn-158a-298",
+    "cardName": "Volibear, Imposing",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 2,
+    "details": "ability count: 1 → 2; triggers: [ALWAYS] → [ALWAYS, STATIC]; effects: [GRANT_KEYWORD, GRANT_KEYWORD] → [GRANT_KEYWORD, GRANT_KEYWORD, MANUAL]"
+  },
+  {
+    "cardId": "sfd-070-221",
+    "cardName": "Wages of Pain",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "effects: [GRANT_KEYWORD, DAMAGE, CREATE_GEAR_TOKEN] → [GRANT_KEYWORD, GRANT_KEYWORD, DAMAGE, CREATE_GEAR_TOKEN]"
+  },
+  {
+    "cardId": "ogn-146-298",
+    "cardName": "Wallop",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 2,
+    "details": "ability count: 1 → 2; triggers: [CAST] → [ALWAYS, CAST]; effects: [READY] → [GRANT_KEYWORD, CONDITIONAL, READY]"
+  },
+  {
+    "cardId": "sfd-108-221",
+    "cardName": "Warmog's Armor",
+    "cardType": "GEAR",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "effects: [] → [ATTACH_EQUIPMENT]"
+  },
+  {
+    "cardId": "ogn-159-298",
+    "cardName": "Warwick, Hunter",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "triggers: [STATIC, ON_ATTACK] → [ETB, ON_ATTACK]"
+  },
+  {
+    "cardId": "ogn-096-298",
+    "cardName": "Watchful Sentry",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 1,
+    "details": "ability count: 2 → 1; triggers: [ON_DEATH, ON_DEATH] → [ON_DEATH]; effects: [DRAW, DRAW] → [DRAW]"
+  },
+  {
+    "cardId": "ogn-187-298",
+    "cardName": "Whirlwind",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "effects: [BOUNCE_HAND] → [MANUAL]"
+  },
+  {
+    "cardId": "ogn-082-298",
+    "cardName": "Whiteflame Protector",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "ogn-055-298",
+    "cardName": "Wielder of Water",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "ogn-147-298",
+    "cardName": "Wildclaw Shaman",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "effects: [READY, BUFF_MIGHT] → [SPEND_BUFF, ADD_BUFF, READY]"
+  },
+  {
+    "cardId": "ogn-064-298",
+    "cardName": "Wind Wall",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "sfd-138-221",
+    "cardName": "Windsinger",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 2,
+    "details": "ability count: 1 → 2; triggers: [ETB] → [ALWAYS, ETB]; effects: [BOUNCE_HAND] → [GRANT_KEYWORD, BOUNCE_HAND]"
+  },
+  {
+    "cardId": "ogn-297-298",
+    "cardName": "Windswept Hillock",
+    "cardType": "BATTLEFIELD",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 1,
+    "details": "ability count: 2 → 1; triggers: [ALWAYS, STATIC] → [STATIC]; effects: [GRANT_KEYWORD, AURA] → [AURA]"
+  },
+  {
+    "cardId": "ogn-065-298",
+    "cardName": "Wizened Elder",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "sfd-086-221",
+    "cardName": "World Atlas",
+    "cardType": "GEAR",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "effects: [] → [ATTACH_EQUIPMENT]"
+  },
+  {
+    "cardId": "ogn-118-298",
+    "cardName": "Wraith of Echoes",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "triggers: [ON_FRIENDLY_DEATH_FIRST_EACH_TURN] → [FIRST_TIME_EACH_TURN]"
+  },
+  {
+    "cardId": "ogs-019-024",
+    "cardName": "Wuju Bladesman - Starter",
+    "cardType": "LEGEND",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "sfd-176-221",
+    "cardName": "Xin Zhao, Vigilant",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 3,
+    "newAbilityCount": 2,
+    "details": "ability count: 3 → 2; triggers: [ALWAYS, STATIC, STATIC] → [ALWAYS, ETB]; effects: [GRANT_KEYWORD, ENTER_READY, ENTER_READY] → [GRANT_KEYWORD, READY]"
+  },
+  {
+    "cardId": "ogn-076a-298",
+    "cardName": "Yasuo, Remorseful",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "ogn-205-298",
+    "cardName": "Yasuo, Windrider",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 2,
+    "details": "ability count: 1 → 2; triggers: [ALWAYS] → [ALWAYS, ON_MOVE]; effects: [GRANT_KEYWORD] → [GRANT_KEYWORD, SCORE]"
+  },
+  {
+    "cardId": "sfd-235-star-221",
+    "cardName": "Yasuo, Windrider",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 2,
+    "details": "ability count: 1 → 2; triggers: [ALWAYS] → [ALWAYS, ON_MOVE]; effects: [GRANT_KEYWORD] → [GRANT_KEYWORD, SCORE]"
+  },
+  {
+    "cardId": "ogs-009-024",
+    "cardName": "Yi, Honed",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "triggers: [ALWAYS, STATIC] → [ALWAYS, ALWAYS]"
+  },
+  {
+    "cardId": "ogs-004-024",
+    "cardName": "Yi, Meditative",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "sfd-233-221",
+    "cardName": "Yone, Blademaster",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 3,
+    "newAbilityCount": 2,
+    "details": "ability count: 3 → 2; triggers: [ALWAYS, ETB, ON_CONQUER] → [ETB, ON_CONQUER]; effects: [GRANT_KEYWORD, READY, DAMAGE] → [GRANT_KEYWORD, DAMAGE]"
+  },
+  {
+    "cardId": "sfd-100-221",
+    "cardName": "Yordle Explorer",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "triggers: [ON_PLAY_CARD_WITH_POWER] → [ON_PLAY_UNIT]"
+  },
+  {
+    "cardId": "sfd-160-221",
+    "cardName": "Zaun Punk",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "triggers: [ETB, STATIC] → [ALWAYS, ETB]; effects: [KILL, ADDITIONAL_PLAY_COST] → [ADDITIONAL_PLAY_COST, KILL]"
+  },
+  {
+    "cardId": "ogn-298-298",
+    "cardName": "Zaun Warrens",
+    "cardType": "BATTLEFIELD",
+    "status": "fixed",
+    "oldAbilityCount": 3,
+    "newAbilityCount": 1,
+    "details": "ability count: 3 → 1; triggers: [ON_CONQUER_HERE, ON_CONQUER, ON_CONQUER_HERE] → [ON_CONQUER_HERE]; effects: [DRAW, DISCARD, DRAW, DISCARD, DRAW, DISCARD] → [DISCARD, DRAW]"
+  },
+  {
+    "cardId": "ogn-188-298",
+    "cardName": "Zaunite Bouncer",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "ogn-262-298",
+    "cardName": "Zenith Blade",
+    "cardType": "SPELL",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 2,
+    "details": "ability count: 1 → 2; triggers: [CAST] → [ALWAYS, CAST]; effects: [STUN, MOVE_UNIT] → [GRANT_KEYWORD, STUN, MOVE]"
+  },
+  {
+    "cardId": "ogs-005-024",
+    "cardName": "Zephyr Sage",
+    "cardType": "UNIT",
+    "status": "fixed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "minor structural changes"
+  },
+  {
+    "cardId": "ogn-077-298",
+    "cardName": "Zhonya's Hourglass",
+    "cardType": "GEAR",
+    "status": "fixed",
+    "oldAbilityCount": 2,
+    "newAbilityCount": 2,
+    "details": "triggers: [ALWAYS, REPLACEMENT] → [ALWAYS, STATIC]; effects: [GRANT_KEYWORD, SAVE_ALLY] → [GRANT_KEYWORD, REPLACEMENT]"
+  },
+  {
+    "cardId": "sfd-057a-221",
+    "cardName": "Irelia, Fervent",
+    "cardType": "UNIT",
+    "status": "validation_failed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 2,
+    "details": "sfd-057a-221.abilities[1].trigger.kind: invalid value \"MANUAL\""
+  },
+  {
+    "cardId": "sfd-142-221",
+    "cardName": "Jae Medarda",
+    "cardType": "UNIT",
+    "status": "validation_failed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "sfd-142-221.abilities[0].trigger.kind: invalid value \"MANUAL\""
+  },
+  {
+    "cardId": "ogn-143-298",
+    "cardName": "Pirate's Haven",
+    "cardType": "GEAR",
+    "status": "validation_failed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "ogn-143-298.abilities[0].trigger.kind: invalid value \"MANUAL\""
+  },
+  {
+    "cardId": "ogn-091-298",
+    "cardName": "Pit Crew",
+    "cardType": "UNIT",
+    "status": "validation_failed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "ogn-091-298.abilities[0].trigger.kind: invalid value \"MANUAL\""
+  },
+  {
+    "cardId": "sfd-075-221",
+    "cardName": "Prize of Progress",
+    "cardType": "UNIT",
+    "status": "validation_failed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "sfd-075-221.abilities[0].trigger.kind: invalid value \"MANUAL\""
+  },
+  {
+    "cardId": "ogn-117-298",
+    "cardName": "Viktor, Innovator",
+    "cardType": "UNIT",
+    "status": "validation_failed",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": "ogn-117-298.abilities[0].trigger.kind: invalid value \"MANUAL\""
+  },
+  {
+    "cardId": "ogn-001-298",
+    "cardName": "Blazing Scorcher",
+    "cardType": "UNIT",
+    "status": "unchanged",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": ""
+  },
+  {
+    "cardId": "ogn-208-298",
+    "cardName": "Cruel Patron",
+    "cardType": "UNIT",
+    "status": "unchanged",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": ""
+  },
+  {
+    "cardId": "ogn-201-298",
+    "cardName": "Invert Timelines",
+    "cardType": "SPELL",
+    "status": "unchanged",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": ""
+  },
+  {
+    "cardId": "sfd-096-221",
+    "cardName": "Laurent Bladekeeper",
+    "cardType": "UNIT",
+    "status": "unchanged",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": ""
+  },
+  {
+    "cardId": "sfd-156-221",
+    "cardName": "Laurent Duelist",
+    "cardType": "UNIT",
+    "status": "unchanged",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": ""
+  },
+  {
+    "cardId": "ogn-010-298",
+    "cardName": "Legion Rearguard",
+    "cardType": "UNIT",
+    "status": "unchanged",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": ""
+  },
+  {
+    "cardId": "sfd-037-221",
+    "cardName": "Navori Scout",
+    "cardType": "UNIT",
+    "status": "unchanged",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": ""
+  },
+  {
+    "cardId": "ogn-135-298",
+    "cardName": "Pakaa Cub",
+    "cardType": "UNIT",
+    "status": "unchanged",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": ""
+  },
+  {
+    "cardId": "ogn-013-298",
+    "cardName": "Pouty Poro",
+    "cardType": "UNIT",
+    "status": "unchanged",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": ""
+  },
+  {
+    "cardId": "ogn-114-298",
+    "cardName": "Progress Day",
+    "cardType": "SPELL",
+    "status": "unchanged",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": ""
+  },
+  {
+    "cardId": "ogn-052-298",
+    "cardName": "Stalwart Poro",
+    "cardType": "UNIT",
+    "status": "unchanged",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": ""
+  },
+  {
+    "cardId": "ogn-122-298",
+    "cardName": "Time Warp",
+    "cardType": "SPELL",
+    "status": "unchanged",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": ""
+  },
+  {
+    "cardId": "ogn-229-298",
+    "cardName": "Vengeance",
+    "cardType": "SPELL",
+    "status": "unchanged",
+    "oldAbilityCount": 1,
+    "newAbilityCount": 1,
+    "details": ""
+  }
+]

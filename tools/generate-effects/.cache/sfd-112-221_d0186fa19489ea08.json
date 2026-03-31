@@ -1,0 +1,43 @@
+[
+  {
+    "id": "keywords",
+    "trigger": {
+      "kind": "ALWAYS"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "GRANT_KEYWORD",
+        "target": {
+          "targetType": "SELF",
+          "location": "ANY",
+          "count": 0,
+          "upTo": false,
+          "scope": "SELF",
+          "filters": []
+        },
+        "keyword": "DEFLECT",
+        "value": null,
+        "temporary": false
+      }
+    ],
+    "text": "[DEFLECT]"
+  },
+  {
+    "id": "move-to-battlefield",
+    "trigger": {
+      "kind": "ON_MOVE_TO_BATTLEFIELD"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "COPY_ALL_ABILITIES",
+        "source": "self",
+        "description": "Give another friendly unit my keywords and +Might equal to my Might this turn."
+      }
+    ],
+    "text": "When I move to a battlefield, give another friendly unit my keywords and +Might equal to my Might this turn."
+  }
+]

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Riftbound Card Viewer</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #1a1a2e; color: #e0e0e0; }
+
+    .header { background: #16213e; padding: 16px 24px; border-bottom: 2px solid #0f3460; position: sticky; top: 0; z-index: 10; }
+    .header h1 { font-size: 1.4rem; margin-bottom: 12px; color: #e94560; }
+    .controls { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+    .controls select, .controls input {
+      padding: 8px 12px; border-radius: 6px; border: 1px solid #0f3460;
+      background: #1a1a2e; color: #e0e0e0; font-size: 0.9rem;
+    }
+    .controls input { flex: 1; min-width: 200px; }
+    .stats { font-size: 0.85rem; color: #888; margin-top: 8px; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 16px; padding: 24px;
+    }
+
+    .card {
+      background: #16213e; border-radius: 10px; overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.2s; cursor: pointer;
+      border: 1px solid #0f3460;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(233, 69, 96, 0.3); }
+    .card img {
+      width: 100%; aspect-ratio: 744/1039; object-fit: cover;
+      background: #0a0a1a; display: block;
+    }
+    .card-info { padding: 8px 10px; }
+    .card-name { font-size: 0.8rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .card-meta { font-size: 0.7rem; color: #888; margin-top: 2px; }
+
+    .domain-fury { border-color: #e94560; }
+    .domain-calm { border-color: #4ecdc4; }
+    .domain-mind { border-color: #3498db; }
+    .domain-body { border-color: #e67e22; }
+    .domain-chaos { border-color: #9b59b6; }
+    .domain-order { border-color: #f1c40f; }
+
+    .modal-overlay {
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85);
+      z-index: 100; justify-content: center; align-items: center; padding: 20px;
+    }
+    .modal-overlay.active { display: flex; }
+    .modal-content { max-width: 500px; width: 100%; position: relative; }
+    .modal-content img { width: 100%; border-radius: 12px; }
+    .modal-details {
+      background: #16213e; padding: 16px; border-radius: 0 0 12px 12px;
+      margin-top: -8px;
+    }
+    .modal-details h2 { font-size: 1.2rem; color: #e94560; }
+    .modal-details p { font-size: 0.9rem; margin-top: 6px; line-height: 1.5; }
+    .modal-details .tag { display: inline-block; background: #0f3460; padding: 2px 8px; border-radius: 4px; font-size: 0.75rem; margin: 2px; }
+    .modal-close {
+      position: absolute; top: 10px; right: 10px; background: rgba(0,0,0,0.7);
+      border: none; color: white; font-size: 1.5rem; width: 36px; height: 36px;
+      border-radius: 50%; cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>Riftbound Card Viewer</h1>
+    <div class="controls">
+      <select id="setFilter">
+        <option value="all">All Sets</option>
+      </select>
+      <select id="typeFilter">
+        <option value="all">All Types</option>
+      </select>
+      <select id="domainFilter">
+        <option value="all">All Domains</option>
+      </select>
+      <input type="text" id="searchInput" placeholder="Search cards...">
+    </div>
+    <div class="stats" id="stats"></div>
+  </div>
+
+  <div class="grid" id="cardGrid"></div>
+
+  <div class="modal-overlay" id="modal">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal()">&times;</button>
+      <img id="modalImg" src="" alt="">
+      <div class="modal-details">
+        <h2 id="modalName"></h2>
+        <p id="modalMeta"></p>
+        <p id="modalText"></p>
+        <div id="modalTags"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let allCards = [];
+
+    async function loadCards() {
+      const resp = await fetch('./cards.json');
+      allCards = await resp.json();
+      populateFilters();
+      renderCards();
+    }
+
+    function populateFilters() {
+      const sets = [...new Set(allCards.map(c => c.set))].sort();
+      const types = [...new Set(allCards.map(c => c.cardType))].sort();
+      const domains = [...new Set(allCards.flatMap(c => c.domains))].sort();
+
+      const setFilter = document.getElementById('setFilter');
+      sets.forEach(s => {
+        const opt = document.createElement('option');
+        opt.value = s; opt.textContent = s;
+        setFilter.appendChild(opt);
+      });
+
+      const typeFilter = document.getElementById('typeFilter');
+      types.forEach(t => {
+        const opt = document.createElement('option');
+        opt.value = t; opt.textContent = t;
+        typeFilter.appendChild(opt);
+      });
+
+      const domainFilter = document.getElementById('domainFilter');
+      domains.forEach(d => {
+        const opt = document.createElement('option');
+        opt.value = d; opt.textContent = d;
+        domainFilter.appendChild(opt);
+      });
+    }
+
+    function getFilteredCards() {
+      const set = document.getElementById('setFilter').value;
+      const type = document.getElementById('typeFilter').value;
+      const domain = document.getElementById('domainFilter').value;
+      const search = document.getElementById('searchInput').value.toLowerCase();
+
+      return allCards.filter(c => {
+        if (set !== 'all' && c.set !== set) return false;
+        if (type !== 'all' && c.cardType !== type) return false;
+        if (domain !== 'all' && !c.domains.includes(domain)) return false;
+        if (search && !c.name.toLowerCase().includes(search) && !c.text.toLowerCase().includes(search)) return false;
+        return true;
+      });
+    }
+
+    function renderCards() {
+      const filtered = getFilteredCards();
+      const grid = document.getElementById('cardGrid');
+      document.getElementById('stats').textContent = `Showing ${filtered.length} of ${allCards.length} cards`;
+
+      grid.innerHTML = filtered.map(c => {
+        const domainClass = c.domains[0] ? 'domain-' + c.domains[0].toLowerCase() : '';
+        const imgUrl = c.imageUrl ? c.imageUrl + '?w=400' : '';
+        return `
+          <div class="card ${domainClass}" onclick='showCard(${JSON.stringify(c.id)})'>
+            <img src="${imgUrl}" alt="${c.name}" loading="lazy">
+            <div class="card-info">
+              <div class="card-name">${c.name}</div>
+              <div class="card-meta">${c.set} · ${c.cardType}${c.might != null ? ' · M:' + c.might : ''}${c.energyCost ? ' · E:' + c.energyCost : ''}</div>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    function showCard(id) {
+      const c = allCards.find(card => card.id === id);
+      if (!c) return;
+      document.getElementById('modalImg').src = c.imageUrl || '';
+      document.getElementById('modalName').textContent = c.name;
+      document.getElementById('modalMeta').textContent =
+        `${c.set} · ${c.cardType} · ${c.rarity} · ${c.domains.join('/')}` +
+        (c.energyCost ? ` · Energy: ${c.energyCost}` : '') +
+        (c.might != null ? ` · Might: ${c.might}` : '');
+      document.getElementById('modalText').textContent = c.text || '';
+      const tags = document.getElementById('modalTags');
+      tags.innerHTML = (c.keywords || []).map(k =>
+        `<span class="tag">${k.keyword}${k.value != null ? ' ' + k.value : ''}</span>`
+      ).join('');
+      document.getElementById('modal').classList.add('active');
+    }
+
+    function closeModal() {
+      document.getElementById('modal').classList.remove('active');
+    }
+
+    document.getElementById('modal').addEventListener('click', e => {
+      if (e.target === e.currentTarget) closeModal();
+    });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+    document.getElementById('setFilter').addEventListener('change', renderCards);
+    document.getElementById('typeFilter').addEventListener('change', renderCards);
+    document.getElementById('domainFilter').addEventListener('change', renderCards);
+    document.getElementById('searchInput').addEventListener('input', renderCards);
+
+    loadCards();
+  </script>
+</body>
+</html>

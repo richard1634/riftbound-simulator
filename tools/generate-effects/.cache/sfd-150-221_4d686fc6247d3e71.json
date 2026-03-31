@@ -1,0 +1,51 @@
+[
+  {
+    "id": "equip",
+    "trigger": {
+      "kind": "ACTIVATED"
+    },
+    "cost": {
+      "energy": 0,
+      "power": 0,
+      "exhaust": true,
+      "additional": [
+        {
+          "kind": "RECYCLE_RUNE",
+          "count": 2
+        }
+      ]
+    },
+    "condition": null,
+    "effects": [
+      {
+        "type": "ATTACH_TO_UNIT",
+        "target": {
+          "targetType": "FRIENDLY_UNIT",
+          "location": "ANY",
+          "count": 1,
+          "upTo": false,
+          "scope": null,
+          "filters": []
+        }
+      }
+    ],
+    "text": "[Equip] — , Recycle 2 cards from your trash"
+  },
+  {
+    "id": "conquer-or-hold",
+    "trigger": {
+      "kind": "ON_CONQUER_OR_HOLD"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "RETURN_FROM_TRASH",
+        "cardFilter": "any card",
+        "count": 1,
+        "to": "HAND"
+      }
+    ],
+    "text": "When you conquer or hold, draw 1 card from your trash."
+  }
+]

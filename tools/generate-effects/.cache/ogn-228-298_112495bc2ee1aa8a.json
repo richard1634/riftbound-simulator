@@ -1,0 +1,26 @@
+[
+  {
+    "id": "buffed-death-trigger",
+    "trigger": {
+      "kind": "ON_FRIENDLY_DEATH"
+    },
+    "cost": null,
+    "condition": {
+      "kind": "IS_BUFFED"
+    },
+    "effects": [
+      {
+        "type": "ADD_BUFF",
+        "target": {
+          "targetType": "FRIENDLY_UNIT",
+          "location": "ANY",
+          "count": 1,
+          "upTo": false,
+          "scope": null,
+          "filters": []
+        }
+      }
+    ],
+    "text": "When a buffed friendly unit dies, buff another friendly unit."
+  }
+]

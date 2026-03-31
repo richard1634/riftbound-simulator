@@ -1,0 +1,73 @@
+[
+  {
+    "id": "keywords",
+    "trigger": {
+      "kind": "ALWAYS"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "GRANT_KEYWORD",
+        "target": {
+          "targetType": "SELF",
+          "location": "ANY",
+          "count": 0,
+          "upTo": false,
+          "scope": "SELF",
+          "filters": []
+        },
+        "keyword": "TANK",
+        "value": null,
+        "temporary": false
+      }
+    ],
+    "text": "[TANK]"
+  },
+  {
+    "id": "etb-move-enemy",
+    "trigger": {
+      "kind": "ETB"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "MOVE",
+        "target": {
+          "targetType": "ENEMY_UNIT",
+          "location": "ANY",
+          "count": 1,
+          "upTo": true,
+          "scope": null,
+          "filters": []
+        },
+        "destination": "HERE",
+        "destinationBattlefieldId": null
+      }
+    ],
+    "text": "When you play me to a battlefield, you may move an enemy unit to here."
+  },
+  {
+    "id": "hold-bounce",
+    "trigger": {
+      "kind": "ON_HOLD"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "BOUNCE_HAND",
+        "target": {
+          "targetType": "SELF",
+          "location": "ANY",
+          "count": 0,
+          "upTo": false,
+          "scope": "SELF",
+          "filters": []
+        }
+      }
+    ],
+    "text": "When I hold, return me to my owner's hand."
+  }
+]

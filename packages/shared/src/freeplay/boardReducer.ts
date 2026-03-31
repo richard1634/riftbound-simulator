@@ -42,6 +42,7 @@ function applyBoardAction(state: BoardState, action: BoardAction): BoardState {
     case 'ATTACH_CARD': return handleAttachCard(state, action);
     case 'DETACH_CARD': return handleDetachCard(state, action);
     case 'SET_MIGHT_MODIFIER': return handleSetMightModifier(state, action);
+    case 'SET_PERMANENT_MIGHT_MODIFIER': return handleSetPermanentMightModifier(state, action);
     case 'ADD_KEYWORD': return handleAddKeyword(state, action);
     case 'REMOVE_KEYWORD': return handleRemoveKeyword(state, action);
     case 'ADD_STATUS_MARKER': return handleAddStatusMarker(state, action);
@@ -287,6 +288,7 @@ function handleCreateToken(state: BoardState, action: BoardAction & { type: 'CRE
     attachedTo: null,
     attachments: [],
     mightModifier: 0,
+    permanentMightModifier: 0,
     gearMightBonus: 0,
     damage: 0,
     keywords: [],
@@ -440,6 +442,12 @@ function handleSetMightModifier(state: BoardState, action: BoardAction & { type:
   return updateCard(state, action.cardInstanceId, { mightModifier: action.modifier });
 }
 
+function handleSetPermanentMightModifier(state: BoardState, action: BoardAction & { type: 'SET_PERMANENT_MIGHT_MODIFIER' }): BoardState {
+  const card = state.cards[action.cardInstanceId];
+  if (!card) return state;
+  return updateCard(state, action.cardInstanceId, { permanentMightModifier: action.modifier });
+}
+
 function handleAddKeyword(state: BoardState, action: BoardAction & { type: 'ADD_KEYWORD' }): BoardState {
   const card = state.cards[action.cardInstanceId];
   if (!card) return state;
@@ -517,6 +525,7 @@ function handleResetCard(state: BoardState, action: BoardAction & { type: 'RESET
   if (!card) return state;
   return updateCard(state, action.cardInstanceId, {
     mightModifier: 0,
+    permanentMightModifier: 0,
     gearMightBonus: 0,
     damage: 0,
     keywords: [],

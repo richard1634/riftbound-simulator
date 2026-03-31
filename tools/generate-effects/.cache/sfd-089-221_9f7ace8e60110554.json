@@ -1,0 +1,72 @@
+[
+  {
+    "id": "mech-aura",
+    "trigger": {
+      "kind": "STATIC"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "AURA",
+        "target": {
+          "targetType": "FRIENDLY_UNIT",
+          "location": "ANY",
+          "count": 0,
+          "upTo": false,
+          "scope": "ALL_FRIENDLY",
+          "filters": [
+            {
+              "field": "cardType",
+              "op": "EQ",
+              "value": "Mech"
+            }
+          ]
+        },
+        "grantedEffects": [
+          {
+            "type": "BUFF_MIGHT",
+            "target": {
+              "targetType": "FRIENDLY_UNIT",
+              "location": "ANY",
+              "count": 0,
+              "upTo": false,
+              "scope": "ALL_FRIENDLY",
+              "filters": [
+                {
+                  "field": "cardType",
+                  "op": "EQ",
+                  "value": "Mech"
+                }
+              ]
+            },
+            "amount": 1,
+            "temporary": false
+          }
+        ],
+        "excludeSelf": false
+      }
+    ],
+    "text": "Your Mechs have +1 Might (including me)."
+  },
+  {
+    "id": "hold-trigger",
+    "trigger": {
+      "kind": "ON_HOLD"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "CREATE_UNIT_TOKEN",
+        "tokenName": "Mech",
+        "might": 3,
+        "keywords": [],
+        "destination": "BASE",
+        "count": 1,
+        "enterReady": false
+      }
+    ],
+    "text": "When I hold, play a 3 Might Mech unit token to your base."
+  }
+]

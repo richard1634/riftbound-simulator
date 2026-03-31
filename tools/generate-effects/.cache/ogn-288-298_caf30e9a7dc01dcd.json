@@ -1,0 +1,18 @@
+[
+  {
+    "id": "hold",
+    "trigger": {
+      "kind": "ON_HOLD_HERE"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "CHANNEL_RUNE",
+        "count": 1,
+        "exhausted": true
+      }
+    ],
+    "text": "When you hold here, you may channel 1 rune exhausted."
+  }
+]

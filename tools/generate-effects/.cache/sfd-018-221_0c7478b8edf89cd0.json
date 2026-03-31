@@ -1,0 +1,17 @@
+[
+  {
+    "id": "reveal-replacement",
+    "trigger": {
+      "kind": "STATIC"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "MANUAL",
+        "description": "If you would reveal cards from a deck, look at the top card first. You may recycle it. Then reveal those cards."
+      }
+    ],
+    "text": "If you would reveal cards from a deck, look at the top card first. You may recycle it. Then reveal those cards."
+  }
+]

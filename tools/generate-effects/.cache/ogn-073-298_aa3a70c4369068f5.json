@@ -1,0 +1,27 @@
+[
+  {
+    "id": "end-of-turn",
+    "trigger": {
+      "kind": "AT_START_OF_BEGINNING_PHASE"
+    },
+    "cost": null,
+    "condition": {
+      "kind": "AND",
+      "conditions": [
+        {
+          "kind": "CARD_IN_ZONE",
+          "zone": "BATTLEFIELD",
+          "count": 1
+        }
+      ]
+    },
+    "effects": [
+      {
+        "type": "READY_RUNE",
+        "count": 4,
+        "upTo": true
+      }
+    ],
+    "text": "At the end of your turn, if I'm at a battlefield, ready up to 4 friendly runes."
+  }
+]

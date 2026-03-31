@@ -1,0 +1,64 @@
+[
+  {
+    "id": "keywords",
+    "trigger": {
+      "kind": "ALWAYS"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "GRANT_KEYWORD",
+        "target": {
+          "targetType": "SELF",
+          "location": "ANY",
+          "count": 0,
+          "upTo": false,
+          "scope": "SELF",
+          "filters": []
+        },
+        "keyword": "TANK",
+        "value": null,
+        "temporary": false
+      }
+    ],
+    "text": "[TANK]"
+  },
+  {
+    "id": "attack-trigger",
+    "trigger": {
+      "kind": "ON_ATTACK"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "PLAY_FROM_HAND",
+        "cardFilter": "EQUIPMENT",
+        "costReduction": true,
+        "description": "Play an Equipment with Energy cost no more than X, ignoring its cost"
+      },
+      {
+        "type": "ATTACH_EQUIPMENT",
+        "equipmentTarget": {
+          "targetType": "FRIENDLY_GEAR",
+          "location": "ANY",
+          "count": 1,
+          "upTo": false,
+          "scope": null,
+          "filters": []
+        },
+        "unitTarget": {
+          "targetType": "SELF",
+          "location": "ANY",
+          "count": 0,
+          "upTo": false,
+          "scope": "SELF",
+          "filters": []
+        },
+        "costReduction": 0
+      }
+    ],
+    "text": "When I attack, you may play an Equipment with Energy cost no more than X, ignoring its cost. If you do, then do this: Attach it to me."
+  }
+]

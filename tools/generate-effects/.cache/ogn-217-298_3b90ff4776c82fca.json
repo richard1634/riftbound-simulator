@@ -1,0 +1,51 @@
+[
+  {
+    "id": "keywords",
+    "trigger": {
+      "kind": "ALWAYS"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "GRANT_KEYWORD",
+        "target": {
+          "targetType": "SELF",
+          "location": "ANY",
+          "count": 0,
+          "upTo": false,
+          "scope": "SELF",
+          "filters": []
+        },
+        "keyword": "LEGION",
+        "value": null,
+        "temporary": false
+      }
+    ],
+    "text": "[LEGION]"
+  },
+  {
+    "id": "legion-etb",
+    "trigger": {
+      "kind": "ETB"
+    },
+    "cost": null,
+    "condition": {
+      "kind": "PLAYED_CARD_THIS_TURN"
+    },
+    "effects": [
+      {
+        "type": "ADD_BUFF",
+        "target": {
+          "targetType": "SELF",
+          "location": "ANY",
+          "count": 0,
+          "upTo": false,
+          "scope": "SELF",
+          "filters": []
+        }
+      }
+    ],
+    "text": "When you play me, buff me."
+  }
+]

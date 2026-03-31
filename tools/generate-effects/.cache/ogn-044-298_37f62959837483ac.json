@@ -1,0 +1,20 @@
+[
+  {
+    "id": "etb",
+    "trigger": {
+      "kind": "ETB"
+    },
+    "cost": null,
+    "condition": {
+      "kind": "PAID_ADDITIONAL_COST"
+    },
+    "effects": [
+      {
+        "type": "DRAW",
+        "count": 1,
+        "player": "CONTROLLER"
+      }
+    ],
+    "text": "When you play me, if you paid the additional cost, draw 1."
+  }
+]

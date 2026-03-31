@@ -1,0 +1,26 @@
+[
+  {
+    "id": "cast",
+    "trigger": {
+      "kind": "CAST"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "DAMAGE",
+        "target": {
+          "targetType": "ENEMY_UNIT",
+          "location": "BATTLEFIELD",
+          "count": 0,
+          "upTo": false,
+          "scope": "ALL_ENEMY_AT_BF",
+          "filters": []
+        },
+        "amount": 3,
+        "splitAmong": false
+      }
+    ],
+    "text": "Deal 3 to all enemy units at a battlefield."
+  }
+]

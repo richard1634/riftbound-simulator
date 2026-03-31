@@ -1,0 +1,39 @@
+[
+  {
+    "id": "cast",
+    "trigger": {
+      "kind": "CAST"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "CHOOSE",
+        "options": [
+          {
+            "label": "Cards",
+            "effects": [
+              {
+                "type": "DRAW",
+                "count": 1,
+                "player": "BOTH"
+              }
+            ]
+          },
+          {
+            "label": "Runes",
+            "effects": [
+              {
+                "type": "CHANNEL_RUNE",
+                "count": 1,
+                "exhausted": true
+              }
+            ]
+          }
+        ],
+        "uniquePerTurn": false
+      }
+    ],
+    "text": "Each other player chooses Cards or Runes. For each player that chooses Cards, you and that player each draw 1. For each player that chooses Runes, you and that player each channel 1 rune exhausted."
+  }
+]

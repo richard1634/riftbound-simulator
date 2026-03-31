@@ -1,0 +1,55 @@
+[
+  {
+    "id": "keywords",
+    "trigger": {
+      "kind": "ALWAYS"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "GRANT_KEYWORD",
+        "target": {
+          "targetType": "SELF",
+          "location": "ANY",
+          "count": 0,
+          "upTo": false,
+          "scope": "SELF",
+          "filters": []
+        },
+        "keyword": "HIDDEN",
+        "value": null,
+        "temporary": false
+      }
+    ],
+    "text": "[HIDDEN]"
+  },
+  {
+    "id": "cast",
+    "trigger": {
+      "kind": "CAST"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "SEQUENCE",
+        "steps": [
+          {
+            "type": "MANUAL",
+            "description": "Friendly units enter ready this turn."
+          },
+          {
+            "type": "CREATE_GEAR_TOKEN",
+            "tokenName": "Gold",
+            "mightBonus": 1,
+            "keywords": [],
+            "destination": "BASE",
+            "count": 1
+          }
+        ]
+      }
+    ],
+    "text": "Friendly units enter ready this turn. Play a Gold gear token exhausted."
+  }
+]

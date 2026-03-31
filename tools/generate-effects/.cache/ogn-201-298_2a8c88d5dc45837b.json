@@ -1,0 +1,18 @@
+[
+  {
+    "id": "cast",
+    "trigger": {
+      "kind": "CAST"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "MASS_DISCARD_AND_DRAW",
+        "drawCount": 4,
+        "description": "Each player discards their hand, then draws 4."
+      }
+    ],
+    "text": "Each player discards their hand, then draws 4."
+  }
+]

@@ -1,0 +1,46 @@
+[
+  {
+    "id": "keywords",
+    "trigger": {
+      "kind": "ALWAYS"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "GRANT_KEYWORD",
+        "target": {
+          "targetType": "SELF",
+          "location": "ANY",
+          "count": 0,
+          "upTo": false,
+          "scope": "SELF",
+          "filters": []
+        },
+        "keyword": "GANKING",
+        "value": null,
+        "temporary": false
+      }
+    ],
+    "text": "[GANKING]"
+  },
+  {
+    "id": "third-move-score",
+    "trigger": {
+      "kind": "ON_MOVE"
+    },
+    "cost": null,
+    "condition": {
+      "kind": "CUSTOM",
+      "description": "third time I move in a turn"
+    },
+    "effects": [
+      {
+        "type": "SCORE",
+        "amount": 1,
+        "player": "CONTROLLER"
+      }
+    ],
+    "text": "The third time I move in a turn, you score 1 point."
+  }
+]

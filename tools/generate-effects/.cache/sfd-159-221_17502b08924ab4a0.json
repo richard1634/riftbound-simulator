@@ -1,0 +1,30 @@
+[
+  {
+    "id": "conditional-might",
+    "trigger": {
+      "kind": "STATIC"
+    },
+    "cost": null,
+    "condition": {
+      "kind": "FRIENDLY_UNIT_COUNT_HERE",
+      "minimum": 1,
+      "includeSelf": false
+    },
+    "effects": [
+      {
+        "type": "BUFF_MIGHT",
+        "target": {
+          "targetType": "SELF",
+          "location": "ANY",
+          "count": 0,
+          "upTo": false,
+          "scope": "SELF",
+          "filters": []
+        },
+        "amount": 1,
+        "temporary": false
+      }
+    ],
+    "text": "While you have another unit here, I have +1 Might."
+  }
+]

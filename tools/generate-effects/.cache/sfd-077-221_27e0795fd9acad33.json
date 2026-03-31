@@ -1,0 +1,78 @@
+[
+  {
+    "id": "keywords",
+    "trigger": {
+      "kind": "ALWAYS"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "GRANT_KEYWORD",
+        "target": {
+          "targetType": "SELF",
+          "location": "ANY",
+          "count": 0,
+          "upTo": false,
+          "scope": "SELF",
+          "filters": []
+        },
+        "keyword": "REPEAT",
+        "value": 1,
+        "temporary": false
+      }
+    ],
+    "text": "[REPEAT 1]"
+  },
+  {
+    "id": "cast",
+    "trigger": {
+      "kind": "CAST"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "CHOOSE",
+        "options": [
+          {
+            "label": "Deal 4 to a unit in a base",
+            "effects": [
+              {
+                "type": "DAMAGE",
+                "target": {
+                  "targetType": "UNIT",
+                  "location": "BASE",
+                  "count": 1,
+                  "upTo": false,
+                  "scope": null,
+                  "filters": []
+                },
+                "amount": 4,
+                "splitAmong": false
+              }
+            ]
+          },
+          {
+            "label": "Kill a gear",
+            "effects": [
+              {
+                "type": "KILL",
+                "target": {
+                  "targetType": "GEAR",
+                  "location": "ANY",
+                  "count": 1,
+                  "upTo": false,
+                  "scope": null,
+                  "filters": []
+                }
+              }
+            ]
+          }
+        ],
+        "uniquePerTurn": false
+      }
+    ],
+    "text": "Choose one — Deal 4 to a unit in a base. Kill a gear."
+  }
+]

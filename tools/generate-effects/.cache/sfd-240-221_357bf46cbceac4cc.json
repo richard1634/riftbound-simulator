@@ -1,0 +1,53 @@
+[
+  {
+    "id": "aura-mechs-shield",
+    "trigger": {
+      "kind": "STATIC"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "AURA",
+        "target": {
+          "targetType": "FRIENDLY_UNIT",
+          "location": "ANY",
+          "count": 0,
+          "upTo": false,
+          "scope": "ALL_FRIENDLY",
+          "filters": [
+            {
+              "field": "cardType",
+              "op": "HAS",
+              "value": "Mech"
+            }
+          ]
+        },
+        "grantedEffects": [
+          {
+            "type": "GRANT_KEYWORD",
+            "target": {
+              "targetType": "FRIENDLY_UNIT",
+              "location": "ANY",
+              "count": 0,
+              "upTo": false,
+              "scope": "ALL_FRIENDLY",
+              "filters": [
+                {
+                  "field": "cardType",
+                  "op": "HAS",
+                  "value": "Mech"
+                }
+              ]
+            },
+            "keyword": "SHIELD",
+            "value": 1,
+            "temporary": false
+          }
+        ],
+        "excludeSelf": false
+      }
+    ],
+    "text": "Your Mechs have [Shield]."
+  }
+]

@@ -1,0 +1,89 @@
+[
+  {
+    "id": "keywords",
+    "trigger": {
+      "kind": "ALWAYS"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "GRANT_KEYWORD",
+        "target": {
+          "targetType": "SELF",
+          "location": "ANY",
+          "count": 0,
+          "upTo": false,
+          "scope": "SELF",
+          "filters": []
+        },
+        "keyword": "HIDDEN",
+        "value": null,
+        "temporary": false
+      },
+      {
+        "type": "GRANT_KEYWORD",
+        "target": {
+          "targetType": "SELF",
+          "location": "ANY",
+          "count": 0,
+          "upTo": false,
+          "scope": "SELF",
+          "filters": []
+        },
+        "keyword": "ACTION",
+        "value": null,
+        "temporary": false
+      }
+    ],
+    "text": "[HIDDEN] [ACTION]"
+  },
+  {
+    "id": "cast",
+    "trigger": {
+      "kind": "CAST"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "CONDITIONAL",
+        "condition": {
+          "kind": "HAS_KEYWORD",
+          "keyword": "ATTACKING"
+        },
+        "then": [
+          {
+            "type": "DAMAGE",
+            "target": {
+              "targetType": "UNIT",
+              "location": "BATTLEFIELD",
+              "count": 1,
+              "upTo": false,
+              "scope": null,
+              "filters": []
+            },
+            "amount": 4,
+            "splitAmong": false
+          }
+        ],
+        "else": [
+          {
+            "type": "DAMAGE",
+            "target": {
+              "targetType": "UNIT",
+              "location": "BATTLEFIELD",
+              "count": 1,
+              "upTo": false,
+              "scope": null,
+              "filters": []
+            },
+            "amount": 2,
+            "splitAmong": false
+          }
+        ]
+      }
+    ],
+    "text": "Deal 2 to a unit at a battlefield. If it's attacking, deal 4 to it instead."
+  }
+]

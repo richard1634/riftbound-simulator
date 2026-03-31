@@ -1,0 +1,27 @@
+[
+  {
+    "id": "defend-here",
+    "trigger": {
+      "kind": "ON_DEFEND_HERE"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "GRANT_KEYWORD",
+        "target": {
+          "targetType": "UNIT",
+          "location": "HERE",
+          "count": 1,
+          "upTo": false,
+          "scope": null,
+          "filters": []
+        },
+        "keyword": "SHIELD",
+        "value": 2,
+        "temporary": true
+      }
+    ],
+    "text": "When you defend here, choose a unit. It gains [Shield 2] this combat."
+  }
+]

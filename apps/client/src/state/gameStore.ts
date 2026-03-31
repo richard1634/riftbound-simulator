@@ -41,6 +41,10 @@ export interface GameStore {
   botChainPassCounter: number;
   botSpellPlayed: { cardId: string; targets: string[]; ownerId: string } | null;
   cardsPlayedThisTurn: Record<string, number>; // playerId -> count of cards played from hand this turn
+  holdingScoreThisTurn: Record<string, number>; // playerId -> points scored from holding this turn
+  enemyDiedThisTurn: boolean; // whether any enemy unit died this turn (for Spoils of War cost reduction)
+  sealPower: Record<string, number>; // domain -> available power from tapped seals
+  pendingGraveyardPick: { playerId: string; selectMode: string; selectCount: number; sourceName: string; filter?: string } | null;
   pendingRevealETB: { cardId: string; ownerId: string } | null;
   soloMode: 'bot' | 'manual';
   gameMode: 'enforced' | 'free';
@@ -128,6 +132,10 @@ export const useGameStore = create<GameStore>((set, get) => ({
   botChainPassCounter: 0,
   botSpellPlayed: null,
   cardsPlayedThisTurn: {},
+  holdingScoreThisTurn: {},
+  enemyDiedThisTurn: false,
+  sealPower: {},
+  pendingGraveyardPick: null,
   pendingRevealETB: null,
   soloMode: 'bot',
   gameMode: 'enforced',

@@ -1,0 +1,58 @@
+[
+  {
+    "id": "etb-conquer-buff",
+    "trigger": {
+      "kind": "ON_ETB_OR_CONQUER"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "ADD_BUFF",
+        "target": {
+          "targetType": "SELF",
+          "location": "ANY",
+          "count": 0,
+          "upTo": false,
+          "scope": "SELF",
+          "filters": []
+        }
+      }
+    ],
+    "text": "When I'm played and when I conquer, buff me."
+  },
+  {
+    "id": "spend-buff",
+    "trigger": {
+      "kind": "ACTIVATED"
+    },
+    "cost": {
+      "energy": 0,
+      "power": 0,
+      "exhaust": false,
+      "additional": [
+        {
+          "kind": "SPEND_BUFF",
+          "count": 1
+        }
+      ]
+    },
+    "condition": null,
+    "effects": [
+      {
+        "type": "BUFF_MIGHT",
+        "target": {
+          "targetType": "SELF",
+          "location": "ANY",
+          "count": 0,
+          "upTo": false,
+          "scope": "SELF",
+          "filters": []
+        },
+        "amount": 4,
+        "temporary": true
+      }
+    ],
+    "text": "Spend my buff: Give me +4 Might this turn."
+  }
+]

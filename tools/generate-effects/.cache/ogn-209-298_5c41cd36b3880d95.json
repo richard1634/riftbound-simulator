@@ -1,0 +1,19 @@
+[
+  {
+    "id": "cast",
+    "trigger": {
+      "kind": "CAST"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "EACH_PLAYER_KILLS",
+        "target": "unit",
+        "count": 1,
+        "description": "Each player kills one of their units."
+      }
+    ],
+    "text": "Each player kills one of their units."
+  }
+]

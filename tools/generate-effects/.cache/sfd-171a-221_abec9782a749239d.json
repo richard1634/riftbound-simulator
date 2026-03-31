@@ -1,0 +1,30 @@
+[
+  {
+    "id": "token-aura",
+    "trigger": {
+      "kind": "STATIC"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "ENTER_READY",
+        "target": {
+          "targetType": "FRIENDLY_UNIT",
+          "location": "ANY",
+          "count": 0,
+          "upTo": false,
+          "scope": "ALL_FRIENDLY",
+          "filters": [
+            {
+              "field": "cardType",
+              "op": "EQ",
+              "value": "TOKEN"
+            }
+          ]
+        }
+      }
+    ],
+    "text": "Your tokens enter ready."
+  }
+]

@@ -1,0 +1,76 @@
+[
+  {
+    "id": "keywords",
+    "trigger": {
+      "kind": "ALWAYS"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "GRANT_KEYWORD",
+        "target": {
+          "targetType": "SELF",
+          "location": "ANY",
+          "count": 0,
+          "upTo": false,
+          "scope": "SELF",
+          "filters": []
+        },
+        "keyword": "ACTION",
+        "value": null,
+        "temporary": false
+      }
+    ],
+    "text": "[ACTION]"
+  },
+  {
+    "id": "cost-reduction",
+    "trigger": {
+      "kind": "STATIC"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "COST_REDUCTION",
+        "reductionSource": {
+          "kind": "highest_might_friendly",
+          "description": "highest Might among units you control"
+        },
+        "amount": {
+          "kind": "STAT",
+          "stat": "MIGHT",
+          "source": "CONTROLLER"
+        },
+        "minimumCost": 0,
+        "description": "This spell's Energy cost is reduced by the highest Might among units you control."
+      }
+    ],
+    "text": "This spell's Energy cost is reduced by the highest Might among units you control."
+  },
+  {
+    "id": "cast",
+    "trigger": {
+      "kind": "CAST"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "DAMAGE",
+        "target": {
+          "targetType": "UNIT",
+          "location": "BATTLEFIELD",
+          "count": 1,
+          "upTo": false,
+          "scope": null,
+          "filters": []
+        },
+        "amount": 5,
+        "splitAmong": false
+      }
+    ],
+    "text": "Deal 5 to a unit at a battlefield."
+  }
+]

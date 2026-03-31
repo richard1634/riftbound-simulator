@@ -1,0 +1,47 @@
+[
+  {
+    "id": "cast",
+    "trigger": {
+      "kind": "CAST"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "CREATE_UNIT_TOKEN",
+        "tokenName": "Sand Soldier",
+        "might": 2,
+        "keywords": [],
+        "destination": "BASE",
+        "count": {
+          "kind": "COUNT",
+          "scope": "ALL_FRIENDLY",
+          "filter": {
+            "field": "cardType",
+            "op": "EQ",
+            "value": "GEAR"
+          }
+        },
+        "enterReady": false
+      },
+      {
+        "type": "READY",
+        "target": {
+          "targetType": "UNIT",
+          "location": "ANY",
+          "count": 2,
+          "upTo": true,
+          "scope": null,
+          "filters": [
+            {
+              "field": "cardType",
+              "op": "EQ",
+              "value": "UNIT"
+            }
+          ]
+        }
+      }
+    ],
+    "text": "Play a 2 Might Sand Soldier unit token for each Equipment you control. Then do this: Ready up to two of them."
+  }
+]

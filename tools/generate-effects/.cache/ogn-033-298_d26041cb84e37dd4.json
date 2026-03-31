@@ -1,0 +1,72 @@
+[
+  {
+    "id": "keywords",
+    "trigger": {
+      "kind": "ALWAYS"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "GRANT_KEYWORD",
+        "target": {
+          "targetType": "SELF",
+          "location": "ANY",
+          "count": 0,
+          "upTo": false,
+          "scope": "SELF",
+          "filters": []
+        },
+        "keyword": "REACTION",
+        "value": null,
+        "temporary": false
+      }
+    ],
+    "text": "[REACTION]"
+  },
+  {
+    "id": "cast",
+    "trigger": {
+      "kind": "CAST"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "CHOOSE",
+        "options": [
+          {
+            "label": "Deal 6 damage",
+            "effects": [
+              {
+                "type": "DAMAGE",
+                "target": {
+                  "targetType": "ENEMY_UNIT",
+                  "location": "ANY",
+                  "count": 1,
+                  "upTo": false,
+                  "scope": null,
+                  "filters": []
+                },
+                "amount": 6,
+                "splitAmong": false
+              }
+            ]
+          },
+          {
+            "label": "Controller draws 2",
+            "effects": [
+              {
+                "type": "DRAW",
+                "count": 2,
+                "player": "CONTROLLER"
+              }
+            ]
+          }
+        ],
+        "uniquePerTurn": false
+      }
+    ],
+    "text": "Choose an enemy unit. Deal 6 to it unless its controller has you draw 2."
+  }
+]

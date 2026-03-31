@@ -1,0 +1,28 @@
+[
+  {
+    "id": "conquer-ready-gear",
+    "trigger": {
+      "kind": "ON_CONQUER_HERE"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "READY",
+        "target": {
+          "targetType": "FRIENDLY_GEAR",
+          "location": "ANY",
+          "count": 1,
+          "upTo": true,
+          "scope": null,
+          "filters": []
+        }
+      },
+      {
+        "type": "DETACH_EQUIPMENT",
+        "description": "If it's an Equipment, you may detach it."
+      }
+    ],
+    "text": "When you conquer here, you may ready a friendly gear. If it's an Equipment, you may detach it."
+  }
+]

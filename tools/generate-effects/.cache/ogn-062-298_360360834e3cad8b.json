@@ -1,0 +1,23 @@
+[
+  {
+    "id": "cast",
+    "trigger": {
+      "kind": "CAST"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "LOOK_TOP",
+        "count": 5,
+        "mayRecycle": false,
+        "reorder": false
+      },
+      {
+        "type": "MANUAL",
+        "description": "You may banish a unit from among them, then play it, reducing its cost by 1. Recycle the remaining cards."
+      }
+    ],
+    "text": "Look at the top 5 cards of your Main Deck. You may banish a unit from among them, then play it, reducing its cost by 1. Recycle the remaining cards."
+  }
+]

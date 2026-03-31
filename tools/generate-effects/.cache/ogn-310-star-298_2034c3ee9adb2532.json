@@ -1,0 +1,65 @@
+[
+  {
+    "id": "replacement-death",
+    "trigger": {
+      "kind": "ACTIVATED"
+    },
+    "cost": {
+      "energy": 1,
+      "power": 0,
+      "exhaust": true,
+      "additional": []
+    },
+    "condition": {
+      "kind": "IS_BUFFED"
+    },
+    "effects": [
+      {
+        "type": "SPEND_BUFF",
+        "target": {
+          "targetType": "FRIENDLY_UNIT",
+          "location": "ANY",
+          "count": 1,
+          "upTo": false,
+          "scope": null,
+          "filters": []
+        },
+        "count": 1
+      },
+      {
+        "type": "RECALL_BASE",
+        "target": {
+          "targetType": "FRIENDLY_UNIT",
+          "location": "ANY",
+          "count": 1,
+          "upTo": false,
+          "scope": null,
+          "filters": []
+        }
+      }
+    ],
+    "text": "When a buffed unit you control would die, you may pay 1 and exhaust me to spend its buff and recall it exhausted instead."
+  },
+  {
+    "id": "conquer-ready",
+    "trigger": {
+      "kind": "ON_CONQUER"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "READY",
+        "target": {
+          "targetType": "SELF",
+          "location": "ANY",
+          "count": 0,
+          "upTo": false,
+          "scope": "SELF",
+          "filters": []
+        }
+      }
+    ],
+    "text": "When you conquer, ready me."
+  }
+]

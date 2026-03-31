@@ -24,6 +24,7 @@ export type BoardAction =
   | AttachCardAction
   | DetachCardAction
   | SetMightModifierAction
+  | SetPermanentMightModifierAction
   | AddKeywordAction
   | RemoveKeywordAction
   | AddStatusMarkerAction
@@ -163,12 +164,20 @@ export interface DetachCardAction {
   readonly gearInstanceId: string;
 }
 
-/** Adjust the might modifier on a unit (buff/debuff). */
+/** Adjust the temporary might modifier on a unit (buff/debuff, cleared at end of turn). */
 export interface SetMightModifierAction {
   readonly type: 'SET_MIGHT_MODIFIER';
   readonly playerId: string;
   readonly cardInstanceId: string;
   readonly modifier: number;           // e.g., +2 or -1 (added to base might)
+}
+
+/** Adjust the permanent might modifier on a unit (persists across turns). */
+export interface SetPermanentMightModifierAction {
+  readonly type: 'SET_PERMANENT_MIGHT_MODIFIER';
+  readonly playerId: string;
+  readonly cardInstanceId: string;
+  readonly modifier: number;
 }
 
 /** Manually add a keyword to a card (e.g., granting Shield or Tank). */

@@ -1,0 +1,17 @@
+[
+  {
+    "id": "static",
+    "trigger": {
+      "kind": "STATIC"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "SCORING_RESTRICTION",
+        "description": "Players can't score here until their third turn."
+      }
+    ],
+    "text": "Players can't score here until their third turn."
+  }
+]

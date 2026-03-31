@@ -1,0 +1,24 @@
+[
+  {
+    "id": "on-move",
+    "trigger": {
+      "kind": "ON_MOVE"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "DISCARD",
+        "count": 1,
+        "player": "CONTROLLER",
+        "chooser": "CONTROLLER"
+      },
+      {
+        "type": "DRAW",
+        "count": 1,
+        "player": "CONTROLLER"
+      }
+    ],
+    "text": "When I move, discard 1, then draw 1."
+  }
+]

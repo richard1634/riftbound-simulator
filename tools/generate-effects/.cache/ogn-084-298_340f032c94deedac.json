@@ -1,0 +1,22 @@
+[
+  {
+    "id": "cost-reduction-aura",
+    "trigger": {
+      "kind": "STATIC"
+    },
+    "cost": null,
+    "condition": {
+      "kind": "CUSTOM",
+      "description": "while I'm at a battlefield"
+    },
+    "effects": [
+      {
+        "type": "COST_MODIFIER",
+        "amount": -1,
+        "appliesTo": "ALL_SPELLS",
+        "temporary": false
+      }
+    ],
+    "text": "While I'm at a battlefield, the Energy costs for spells you play is reduced by 1, to a minimum of 0."
+  }
+]

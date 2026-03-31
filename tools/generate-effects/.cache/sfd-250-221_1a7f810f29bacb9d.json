@@ -1,0 +1,43 @@
+[
+  {
+    "id": "on-recycle-rune",
+    "trigger": {
+      "kind": "ON_RECYCLE"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "CREATE_GEAR_TOKEN",
+        "tokenName": "Gold",
+        "mightBonus": 1,
+        "keywords": [],
+        "destination": "BASE",
+        "count": 1
+      }
+    ],
+    "text": "When you recycle a rune, you may exhaust me to play a Gold gear token exhausted."
+  },
+  {
+    "id": "on-enemy-death",
+    "trigger": {
+      "kind": "ON_ENEMY_DEATH"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "READY",
+        "target": {
+          "targetType": "SELF",
+          "location": "ANY",
+          "count": 0,
+          "upTo": false,
+          "scope": "SELF",
+          "filters": []
+        }
+      }
+    ],
+    "text": "When one or more enemy units die, ready me."
+  }
+]

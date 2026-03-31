@@ -1,0 +1,18 @@
+[
+  {
+    "id": "play-restriction-override",
+    "trigger": {
+      "kind": "STATIC"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "PLAY_RESTRICTION_OVERRIDE",
+        "restriction": "battlefield",
+        "description": "You may play me to an open battlefield."
+      }
+    ],
+    "text": "You may play me to an open battlefield."
+  }
+]

@@ -1,0 +1,87 @@
+[
+  {
+    "id": "aura-mechs",
+    "trigger": {
+      "kind": "STATIC"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "AURA",
+        "target": {
+          "targetType": "FRIENDLY_UNIT",
+          "location": "ANY",
+          "count": 0,
+          "upTo": false,
+          "scope": null,
+          "filters": [
+            {
+              "field": "cardType",
+              "op": "EQ",
+              "value": "Mech"
+            }
+          ]
+        },
+        "grantedEffects": [
+          {
+            "type": "GRANT_KEYWORD",
+            "target": {
+              "targetType": "FRIENDLY_UNIT",
+              "location": "ANY",
+              "count": 0,
+              "upTo": false,
+              "scope": null,
+              "filters": []
+            },
+            "keyword": "DEFLECT",
+            "value": null,
+            "temporary": false
+          },
+          {
+            "type": "GRANT_KEYWORD",
+            "target": {
+              "targetType": "FRIENDLY_UNIT",
+              "location": "ANY",
+              "count": 0,
+              "upTo": false,
+              "scope": null,
+              "filters": []
+            },
+            "keyword": "GANKING",
+            "value": null,
+            "temporary": false
+          }
+        ],
+        "excludeSelf": false
+      }
+    ],
+    "text": "Your Mechs have [Deflect] and [Ganking]."
+  },
+  {
+    "id": "enter-ready",
+    "trigger": {
+      "kind": "ETB"
+    },
+    "cost": null,
+    "condition": {
+      "kind": "COUNT_GTE",
+      "scope": "ALL_FRIENDLY",
+      "count": 1
+    },
+    "effects": [
+      {
+        "type": "ENTER_READY",
+        "target": {
+          "targetType": "SELF",
+          "location": "ANY",
+          "count": 0,
+          "upTo": false,
+          "scope": "SELF",
+          "filters": []
+        }
+      }
+    ],
+    "text": "I enter ready if you control another Mech."
+  }
+]

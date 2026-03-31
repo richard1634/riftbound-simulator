@@ -1,0 +1,73 @@
+[
+  {
+    "id": "keywords",
+    "trigger": {
+      "kind": "ALWAYS"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "GRANT_KEYWORD",
+        "target": {
+          "targetType": "SELF",
+          "location": "ANY",
+          "count": 0,
+          "upTo": false,
+          "scope": "SELF",
+          "filters": []
+        },
+        "keyword": "HIDDEN",
+        "value": null,
+        "temporary": false
+      }
+    ],
+    "text": "[HIDDEN]"
+  },
+  {
+    "id": "cast",
+    "trigger": {
+      "kind": "CAST"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "CREATE_UNIT_TOKEN",
+        "tokenName": "Sand Soldier",
+        "might": 2,
+        "keywords": [],
+        "destination": "BASE",
+        "count": 1,
+        "enterReady": false
+      },
+      {
+        "type": "CONDITIONAL",
+        "condition": {
+          "kind": "PAID_ADDITIONAL_COST"
+        },
+        "then": [
+          {
+            "type": "READY",
+            "target": {
+              "targetType": "UNIT",
+              "location": "ANY",
+              "count": 1,
+              "upTo": false,
+              "scope": null,
+              "filters": [
+                {
+                  "field": "cardName",
+                  "op": "EQ",
+                  "value": "Sand Soldier"
+                }
+              ]
+            }
+          }
+        ],
+        "else": null
+      }
+    ],
+    "text": "Play a 2 Might Sand Soldier unit token. You may pay 1 to ready it."
+  }
+]

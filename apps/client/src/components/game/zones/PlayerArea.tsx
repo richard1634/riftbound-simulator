@@ -12,6 +12,45 @@ interface PlayerAreaProps {
   boardState: BoardState;
 }
 
+/** Shows accumulated seal/gold power as colored badges */
+function SealPowerIndicator({ playerId }: { playerId: string }) {
+  const sealPower = useGameStore(s => s.sealPower);
+  // Only show for the local player
+  const localIdx = useGameStore(s => s.playerIndex);
+  const isLocal = useGameStore(s => s.boardState?.players[localIdx]?.id === playerId);
+  if (!isLocal) return null;
+
+  const entries = Object.entries(sealPower).filter(([, v]) => v > 0);
+  if (entries.length === 0) return null;
+
+  const domainColors: Record<string, string> = {
+    FURY: '#e74c3c', MIND: '#3498db', CHAOS: '#9b59b6',
+    NATURE: '#27ae60', ORDER: '#f1c40f', SHADOW: '#7f8c8d',
+    GENERIC: '#f39c12',
+  };
+
+  return (
+    <div style={{
+      display: 'flex', gap: 4, padding: '2px 4px',
+      background: 'rgba(0,0,0,0.5)', borderRadius: 4,
+      marginBottom: 2, alignItems: 'center',
+    }}>
+      <span style={{ fontSize: 10, color: '#aaa', marginRight: 2 }}>Power:</span>
+      {entries.map(([domain, count]) => (
+        <span key={domain} style={{
+          display: 'inline-flex', alignItems: 'center', gap: 2,
+          background: domainColors[domain] ?? '#666',
+          color: '#fff', fontSize: 10, fontWeight: 'bold',
+          padding: '1px 5px', borderRadius: 8, minWidth: 18,
+          textAlign: 'center', justifyContent: 'center',
+        }}>
+          {count} {domain === 'GENERIC' ? '(any)' : domain.charAt(0) + domain.slice(1).toLowerCase()}
+        </span>
+      ))}
+    </div>
+  );
+}
+
 function OverlappingCards({ cards, size }: {
   cards: any[]; cardWidth?: number; cardHeight?: number;
   size?: 'small' | 'medium' | 'full';
@@ -151,19 +190,25 @@ export function PlayerArea({ player, boardState }: PlayerAreaProps) {
 
           // Apply effect
           switch (effect.type) {
-            case 'BUFF_MIGHT':
-              dispatchBoardAction({ type: 'SET_MIGHT_MODIFIER', playerId: player.id, cardInstanceId: targetCardId, modifier: tgt.mightModifier + effect.amount });
+            case 'BUFF_MIGHT': {
+              const actionType = effect.temporary ? 'SET_MIGHT_MODIFIER' as const : 'SET_PERMANENT_MIGHT_MODIFIER' as const;
+              const currentMod = effect.temporary ? tgt.mightModifier : (tgt.permanentMightModifier ?? 0);
+              dispatchBoardAction({ type: actionType, playerId: player.id, cardInstanceId: targetCardId, modifier: currentMod + effect.amount });
               break;
+            }
             case 'DEBUFF_MIGHT': {
-              let newMod = tgt.mightModifier - effect.amount;
+              const dActionType = effect.temporary ? 'SET_MIGHT_MODIFIER' as const : 'SET_PERMANENT_MIGHT_MODIFIER' as const;
+              const dCurrentMod = effect.temporary ? tgt.mightModifier : (tgt.permanentMightModifier ?? 0);
+              let newMod = dCurrentMod - effect.amount;
               if (effect.minimumMight != null && tgtDef) {
                 const baseMight = tgtDef.might ?? 0;
-                const effectiveAfter = baseMight + newMod + tgt.gearMightBonus;
+                const totalOtherMod = (effect.temporary ? (tgt.permanentMightModifier ?? 0) : tgt.mightModifier) + tgt.gearMightBonus;
+                const effectiveAfter = baseMight + newMod + totalOtherMod;
                 if (effectiveAfter < effect.minimumMight) {
-                  newMod = effect.minimumMight - baseMight - tgt.gearMightBonus;
+                  newMod = effect.minimumMight - baseMight - totalOtherMod;
                 }
               }
-              dispatchBoardAction({ type: 'SET_MIGHT_MODIFIER', playerId: player.id, cardInstanceId: targetCardId, modifier: newMod });
+              dispatchBoardAction({ type: dActionType, playerId: player.id, cardInstanceId: targetCardId, modifier: newMod });
               break;
             }
             case 'DAMAGE':
@@ -213,7 +258,7 @@ export function PlayerArea({ player, boardState }: PlayerAreaProps) {
   const handleDrawRune = () => dispatchBoardAction({ type: 'DRAW_RUNE', playerId: player.id, count: 1 });
 
   const baseCards = [...player.field, ...player.base]
-    .filter(id => { const c = boardState.cards[id]; return c && !c.battlefieldId; })
+    .filter(id => { const c = boardState.cards[id]; return c && !c.battlefieldId && !c.attachedTo; })
     .map(id => boardState.cards[id])
     .filter(Boolean);
 
@@ -300,6 +345,7 @@ export function PlayerArea({ player, boardState }: PlayerAreaProps) {
         {/* Rune Pool */}
         <DropZone id={`${player.id}-runePool`} style={st.runePoolInRow}>
           <div style={st.zonePinnedLabel}>RUNE POOL ({player.runePool.length})</div>
+          <SealPowerIndicator playerId={player.id} />
           <RunePoolCards
             cards={player.runePool.map(id => boardState.cards[id]).filter(Boolean)}
             onRecycle={(id) => dispatchBoardAction({ type: 'RECYCLE_RUNE', playerId: player.id, runeInstanceId: id })}
@@ -310,7 +356,7 @@ export function PlayerArea({ player, boardState }: PlayerAreaProps) {
         <DropZone id={`${player.id}-runeDeck`} style={st.deckSlot}>
           <div style={st.slotLabel}>RUNES</div>
           <div style={st.deckPile} onClick={handleDrawRune} title="Channel a rune">
-            <img src="https://cardgamer.com/wp-content/uploads/2025/06/riftbound-white-cards-1024x576.jpg" alt="Rune Deck" style={st.deckPileImg} draggable={false} />
+            <img src="/back_of_rune.png" alt="Rune Deck" style={st.deckPileImg} draggable={false} />
             <div style={st.deckPileOverlay}>
               <span style={st.deckCount}>{player.runeDeck.length}</span>
             </div>

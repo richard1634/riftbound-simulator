@@ -1,0 +1,24 @@
+[
+  {
+    "id": "hold",
+    "trigger": {
+      "kind": "ON_HOLD_HERE"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "ADD_BUFF",
+        "target": {
+          "targetType": "UNIT",
+          "location": "HERE",
+          "count": 1,
+          "upTo": false,
+          "scope": null,
+          "filters": []
+        }
+      }
+    ],
+    "text": "When you hold here, buff a unit here."
+  }
+]

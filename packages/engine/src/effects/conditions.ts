@@ -19,7 +19,7 @@ export function evaluateCondition(condition: EffectCondition, ctx: EffectContext
       if (!card) return false;
       const def = ctx.cardDefs.get(card.definitionId);
       if (!def) return false;
-      const effectiveMight = (def.might ?? 0) + card.mightModifier + card.gearMightBonus;
+      const effectiveMight = (def.might ?? 0) + card.mightModifier + (card.permanentMightModifier ?? 0) + card.gearMightBonus;
       return card.damage >= effectiveMight;
     }
 
@@ -28,7 +28,7 @@ export function evaluateCondition(condition: EffectCondition, ctx: EffectContext
       if (!card) return false;
       const def = ctx.cardDefs.get(card.definitionId);
       if (!def) return false;
-      return (def.might ?? 0) + card.mightModifier + card.gearMightBonus >= 5;
+      return (def.might ?? 0) + card.mightModifier + (card.permanentMightModifier ?? 0) + card.gearMightBonus >= 5;
     }
 
     case 'IS_ALONE': {
@@ -42,7 +42,7 @@ export function evaluateCondition(condition: EffectCondition, ctx: EffectContext
 
     case 'IS_BUFFED': {
       const card = ctx.boardState.cards[ctx.sourceCardId];
-      return card ? card.mightModifier > 0 : false;
+      return card ? (card.mightModifier > 0 || (card.permanentMightModifier ?? 0) > 0) : false;
     }
 
     case 'IS_STUNNED': {

@@ -412,6 +412,9 @@ export interface DiscardEffect {
 export interface CounterEffect {
   readonly type: 'COUNTER';
   readonly target: TargetSpec;
+  readonly maxEnergyCost?: number;
+  readonly maxPowerCost?: number;
+  readonly unlessPayAmount?: number;
 }
 
 export interface BanishEffect {
@@ -675,7 +678,15 @@ export interface LogOnlyEffect {
     | 'MOVE_SELF_WITH'
     | 'COST_MODIFIER_AURA'
     | 'VICTORY_SCORE_MODIFIER'
-    | 'MOVE_UNITS_TO_BF';
+    | 'MOVE_UNITS_TO_BF'
+    | 'PLAY_LOCATION_OVERRIDE'
+    | 'PLAY_UNIT_TO_BATTLEFIELD'
+    | 'PLAY_AND_ATTACH_EQUIPMENT'
+    | 'RECYCLE_UNIT_TO_PLAY_FROM_TRASH'
+    | 'COPY_STATS_TO_ALLY'
+    | 'EXCESS_DAMAGE_TO_TARGET'
+    | 'PLAY_RESTRICTION_OVERRIDE'
+    | 'PLAY_FROM_DECK_TOP';
   readonly description?: string;
   readonly target?: TargetSpec;
   readonly [key: string]: any;

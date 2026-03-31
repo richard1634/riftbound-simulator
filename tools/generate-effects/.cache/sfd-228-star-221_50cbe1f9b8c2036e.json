@@ -1,0 +1,38 @@
+[
+  {
+    "id": "etb",
+    "trigger": {
+      "kind": "ETB"
+    },
+    "cost": null,
+    "condition": {
+      "kind": "PAID_ADDITIONAL_COST"
+    },
+    "effects": [
+      {
+        "type": "MANUAL",
+        "description": "Move any number of your units to an open battlefield."
+      }
+    ],
+    "text": "When you play me, if you paid the additional cost, move any number of your units to an open battlefield."
+  },
+  {
+    "id": "additional-cost",
+    "trigger": {
+      "kind": "STATIC"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "ADDITIONAL_PLAY_COST",
+        "additionalCost": {
+          "kind": "EXHAUST_LEGEND",
+          "description": "You may exhaust your legend as an additional cost to play me."
+        },
+        "description": "You may exhaust your legend as an additional cost to play me."
+      }
+    ],
+    "text": "You may exhaust your legend as an additional cost to play me."
+  }
+]

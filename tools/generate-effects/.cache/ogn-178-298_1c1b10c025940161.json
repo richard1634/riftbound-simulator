@@ -1,0 +1,24 @@
+[
+  {
+    "id": "deathknell",
+    "trigger": {
+      "kind": "ON_DEATH"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "DISCARD",
+        "count": 2,
+        "player": "CONTROLLER",
+        "chooser": "CONTROLLER"
+      },
+      {
+        "type": "DRAW",
+        "count": 2,
+        "player": "CONTROLLER"
+      }
+    ],
+    "text": "Discard 2, then draw 2."
+  }
+]

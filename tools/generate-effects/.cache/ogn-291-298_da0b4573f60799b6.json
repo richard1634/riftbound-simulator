@@ -1,0 +1,19 @@
+[
+  {
+    "id": "conquer",
+    "trigger": {
+      "kind": "ON_CONQUER_HERE"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "LOOK_TOP",
+        "count": 2,
+        "mayRecycle": true,
+        "reorder": true
+      }
+    ],
+    "text": "When you conquer here, look at the top two cards of your Main Deck. You may recycle one or both of them. Put those you don't back in any order."
+  }
+]

@@ -1,0 +1,45 @@
+[
+  {
+    "id": "etb",
+    "trigger": {
+      "kind": "ETB"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "ADD_BUFF",
+        "target": {
+          "targetType": "SELF",
+          "location": "ANY",
+          "count": 0,
+          "upTo": false,
+          "scope": "SELF",
+          "filters": []
+        }
+      },
+      {
+        "type": "CONDITIONAL",
+        "condition": {
+          "kind": "CUSTOM",
+          "description": "I am at a battlefield"
+        },
+        "then": [
+          {
+            "type": "ADD_BUFF",
+            "target": {
+              "targetType": "FRIENDLY_UNIT",
+              "location": "HERE",
+              "count": 0,
+              "upTo": false,
+              "scope": "ALL_FRIENDLY_HERE",
+              "filters": []
+            }
+          }
+        ],
+        "else": null
+      }
+    ],
+    "text": "When you play me, buff me. Then, if I am at a battlefield, buff all other friendly units there."
+  }
+]

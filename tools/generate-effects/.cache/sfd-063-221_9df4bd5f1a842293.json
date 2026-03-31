@@ -1,0 +1,29 @@
+[
+  {
+    "id": "spell-trigger",
+    "trigger": {
+      "kind": "ON_PLAY_SPELL"
+    },
+    "cost": {
+      "energy": 0,
+      "power": 0,
+      "exhaust": true,
+      "additional": []
+    },
+    "condition": {
+      "kind": "CUSTOM",
+      "description": "on opponent's turn"
+    },
+    "effects": [
+      {
+        "type": "CREATE_GEAR_TOKEN",
+        "tokenName": "Gold",
+        "mightBonus": 0,
+        "keywords": [],
+        "destination": "BASE",
+        "count": 1
+      }
+    ],
+    "text": "When you play a spell on an opponent's turn, you may exhaust me to play a Gold gear token exhausted."
+  }
+]

@@ -1,0 +1,28 @@
+[
+  {
+    "id": "etb-ready",
+    "trigger": {
+      "kind": "ETB"
+    },
+    "cost": null,
+    "condition": {
+      "kind": "COUNT_GTE",
+      "scope": "FRIENDLY_GEAR",
+      "count": 2
+    },
+    "effects": [
+      {
+        "type": "READY",
+        "target": {
+          "targetType": "SELF",
+          "location": "ANY",
+          "count": 0,
+          "upTo": false,
+          "scope": "SELF",
+          "filters": []
+        }
+      }
+    ],
+    "text": "When you play me, if you control two or more gear, ready me."
+  }
+]

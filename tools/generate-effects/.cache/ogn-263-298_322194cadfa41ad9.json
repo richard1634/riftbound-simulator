@@ -1,0 +1,41 @@
+[
+  {
+    "id": "hide-cost-reduction",
+    "trigger": {
+      "kind": "STATIC"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "COST_MODIFIER",
+        "amount": -1,
+        "appliesTo": "ADDITIONAL_COSTS",
+        "temporary": false
+      }
+    ],
+    "text": "You may pay 1 to hide a card with [Hidden] instead of 2."
+  },
+  {
+    "id": "activated",
+    "trigger": {
+      "kind": "ACTIVATED"
+    },
+    "cost": {
+      "energy": 0,
+      "power": 0,
+      "exhaust": true,
+      "additional": []
+    },
+    "condition": null,
+    "effects": [
+      {
+        "type": "RETURN_CHAMPION",
+        "from": "CHAMPION_ZONE",
+        "to": "HAND",
+        "condition": null
+      }
+    ],
+    "text": "Put a Teemo unit you own into your hand from your Champion Zone or the board."
+  }
+]

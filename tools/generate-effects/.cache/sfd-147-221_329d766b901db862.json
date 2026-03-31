@@ -1,0 +1,35 @@
+[
+  {
+    "id": "cast",
+    "trigger": {
+      "kind": "CAST"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "BOUNCE_HAND",
+        "target": {
+          "targetType": "UNIT",
+          "location": "ANY",
+          "count": 0,
+          "upTo": false,
+          "scope": "ALL_UNITS",
+          "filters": []
+        }
+      },
+      {
+        "type": "BOUNCE_HAND",
+        "target": {
+          "targetType": "GEAR",
+          "location": "ANY",
+          "count": 0,
+          "upTo": false,
+          "scope": "ALL_FRIENDLY",
+          "filters": []
+        }
+      }
+    ],
+    "text": "Return all units and gear to their owners' hands."
+  }
+]

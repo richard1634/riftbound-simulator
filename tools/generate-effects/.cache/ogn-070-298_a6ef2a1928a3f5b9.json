@@ -1,0 +1,38 @@
+[
+  {
+    "id": "play-restriction",
+    "trigger": {
+      "kind": "STATIC"
+    },
+    "cost": null,
+    "condition": {
+      "kind": "CUSTOM",
+      "description": "while I'm at a battlefield"
+    },
+    "effects": [
+      {
+        "type": "PLAY_RESTRICTION",
+        "description": "While I'm at a battlefield, opponents can only play units to their base."
+      }
+    ],
+    "text": "While I'm at a battlefield, opponents can only play units to their base."
+  },
+  {
+    "id": "ready-restriction",
+    "trigger": {
+      "kind": "STATIC"
+    },
+    "cost": null,
+    "condition": {
+      "kind": "CUSTOM",
+      "description": "while I'm at a battlefield"
+    },
+    "effects": [
+      {
+        "type": "RESTRICTION",
+        "description": "While I'm at a battlefield, spells and abilities can't ready enemy units and gear."
+      }
+    ],
+    "text": "While I'm at a battlefield, spells and abilities can't ready enemy units and gear."
+  }
+]

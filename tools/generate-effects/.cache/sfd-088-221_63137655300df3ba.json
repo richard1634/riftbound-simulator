@@ -1,0 +1,52 @@
+[
+  {
+    "id": "activated-draw",
+    "trigger": {
+      "kind": "ACTIVATED"
+    },
+    "cost": {
+      "energy": 1,
+      "power": 0,
+      "exhaust": false,
+      "additional": []
+    },
+    "condition": {
+      "kind": "CARD_IN_ZONE",
+      "zone": "BATTLEFIELD",
+      "count": 1
+    },
+    "effects": [
+      {
+        "type": "DRAW",
+        "count": 1,
+        "player": "CONTROLLER"
+      }
+    ],
+    "text": "⚡: Draw 1."
+  },
+  {
+    "id": "activated-score",
+    "trigger": {
+      "kind": "ACTIVATED"
+    },
+    "cost": {
+      "energy": 1,
+      "power": 0,
+      "exhaust": true,
+      "additional": []
+    },
+    "condition": {
+      "kind": "CARD_IN_ZONE",
+      "zone": "BATTLEFIELD",
+      "count": 1
+    },
+    "effects": [
+      {
+        "type": "SCORE",
+        "amount": 1,
+        "player": "CONTROLLER"
+      }
+    ],
+    "text": "⚡, ⟲: Score 1 point."
+  }
+]

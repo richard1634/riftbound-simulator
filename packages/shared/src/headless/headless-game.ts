@@ -49,6 +49,8 @@ export class HeadlessGame {
   private winner: string | null = null;
   private turnStarted: boolean = false;
   private cardsPlayedThisTurn: Record<string, number> = {};
+  private enemyDiedThisTurn: boolean = false;
+  private holdingScoreThisTurn: Record<string, number> = {};
   /** Rule 447: track which battlefields each player has scored this turn */
   private battlefieldsScoredThisTurn: Record<string, Set<string>> = {};
   private actionLog: Array<{ turn: number; playerId: string; action: HeadlessAction }> = [];
@@ -131,7 +133,7 @@ export class HeadlessGame {
 
     const moves = getLegalMoves(
       this.state, playerId, this.cardDefs, false, true,
-      { cardsPlayedThisTurn: this.cardsPlayedThisTurn },
+      { cardsPlayedThisTurn: this.cardsPlayedThisTurn, enemyDiedThisTurn: this.enemyDiedThisTurn, holdingScoreThisTurn: this.holdingScoreThisTurn },
     );
 
     return this.convertMovesToActions(moves);
@@ -168,6 +170,8 @@ export class HeadlessGame {
     if (this.getPhase() !== 'PLAYING') return;
 
     this.cardsPlayedThisTurn = {};
+    this.enemyDiedThisTurn = false;
+    this.holdingScoreThisTurn = {};
     this.battlefieldsScoredThisTurn = {};
 
     if (!this.state.gameStarted) {
@@ -184,13 +188,18 @@ export class HeadlessGame {
 
     // Track which battlefields were scored via Hold (rule 447: once per bf per turn)
     const turnPlayer = this.state.players[this.state.activePlayerIndex]!;
+    let holdPoints = 0;
     for (const bf of this.state.battlefields) {
       if (bf.controlledBy === turnPlayer.id) {
+        holdPoints++;
         if (!this.battlefieldsScoredThisTurn[turnPlayer.id]) {
           this.battlefieldsScoredThisTurn[turnPlayer.id] = new Set();
         }
         this.battlefieldsScoredThisTurn[turnPlayer.id]!.add(bf.id);
       }
+    }
+    if (holdPoints > 0) {
+      this.holdingScoreThisTurn[turnPlayer.id] = holdPoints;
     }
 
     if (winner) {
@@ -244,7 +253,7 @@ export class HeadlessGame {
     // Find matching legal move to get rune assignments
     const moves = getLegalMoves(
       this.state, playerId, this.cardDefs, false, true,
-      { cardsPlayedThisTurn: this.cardsPlayedThisTurn },
+      { cardsPlayedThisTurn: this.cardsPlayedThisTurn, enemyDiedThisTurn: this.enemyDiedThisTurn, holdingScoreThisTurn: this.holdingScoreThisTurn },
     );
     const move = moves.find(m =>
       (m.type === 'PLAY_UNIT' || m.type === 'PLAY_SPELL' || m.type === 'PLAY_CHAMPION')
@@ -425,6 +434,11 @@ export class HeadlessGame {
     this.state = applyActions(this.state, cleanupActions);
 
     this._unitsKilled += deadUnitIds.length;
+
+    // Track enemy deaths for cost reduction (e.g. Spoils of War)
+    if (deadUnitIds.length > 0) {
+      this.enemyDiedThisTurn = true;
+    }
 
     const deadNames = deadUnitIds.map(id => `${this.cardName(id)}(${this.state.cards[id]?.ownerId})`);
     const survivorNames = survivorIds.map(id => `${this.cardName(id)}(${this.state.cards[id]?.ownerId})`);

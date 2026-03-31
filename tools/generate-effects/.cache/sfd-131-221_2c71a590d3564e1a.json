@@ -1,0 +1,55 @@
+[
+  {
+    "id": "keywords",
+    "trigger": {
+      "kind": "ALWAYS"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "GRANT_KEYWORD",
+        "target": {
+          "targetType": "SELF",
+          "location": "ANY",
+          "count": 0,
+          "upTo": false,
+          "scope": "SELF",
+          "filters": []
+        },
+        "keyword": "ACCELERATE",
+        "value": null,
+        "temporary": false
+      }
+    ],
+    "text": "[ACCELERATE]"
+  },
+  {
+    "id": "dynamic-assault",
+    "trigger": {
+      "kind": "STATIC"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "GRANT_KEYWORD",
+        "target": {
+          "targetType": "SELF",
+          "location": "ANY",
+          "count": 0,
+          "upTo": false,
+          "scope": "SELF",
+          "filters": []
+        },
+        "keyword": "ASSAULT",
+        "value": {
+          "kind": "COUNT",
+          "scope": "ALL_ENEMY_HERE"
+        },
+        "temporary": false
+      }
+    ],
+    "text": "I have [Assault] equal to the number of enemy units here."
+  }
+]

@@ -1,0 +1,18 @@
+[
+  {
+    "id": "cast",
+    "trigger": {
+      "kind": "CAST"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "DRAW",
+        "count": 4,
+        "player": "CONTROLLER"
+      }
+    ],
+    "text": "Draw 4."
+  }
+]

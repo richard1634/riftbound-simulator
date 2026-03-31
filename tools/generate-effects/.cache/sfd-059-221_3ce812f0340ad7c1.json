@@ -1,0 +1,54 @@
+[
+  {
+    "id": "equip",
+    "trigger": {
+      "kind": "ACTIVATED"
+    },
+    "cost": {
+      "energy": 3,
+      "power": 0,
+      "exhaust": true,
+      "additional": []
+    },
+    "condition": null,
+    "effects": [
+      {
+        "type": "ATTACH_EQUIPMENT",
+        "equipmentTarget": {
+          "targetType": "SELF",
+          "location": "ANY",
+          "count": 0,
+          "upTo": false,
+          "scope": "SELF",
+          "filters": []
+        },
+        "unitTarget": {
+          "targetType": "FRIENDLY_UNIT",
+          "location": "ANY",
+          "count": 1,
+          "upTo": false,
+          "scope": null,
+          "filters": []
+        },
+        "costReduction": 0
+      }
+    ],
+    "text": "Attach this to a unit you control."
+  },
+  {
+    "id": "copy-abilities",
+    "trigger": {
+      "kind": "STATIC"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "COPY_ALL_ABILITIES",
+        "source": "ATTACHED_UNIT",
+        "description": "Copy that unit's text to this Equipment's effect text for as long as this is attached to it."
+      }
+    ],
+    "text": "As this is attached to a unit, copy that unit's text to this Equipment's effect text for as long as this is attached to it."
+  }
+]

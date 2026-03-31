@@ -1,0 +1,21 @@
+[
+  {
+    "id": "beginning-phase",
+    "trigger": {
+      "kind": "AT_START_OF_BEGINNING_PHASE"
+    },
+    "cost": null,
+    "condition": {
+      "kind": "CUSTOM",
+      "description": "you control a facedown card at a battlefield"
+    },
+    "effects": [
+      {
+        "type": "DRAW",
+        "count": 1,
+        "player": "CONTROLLER"
+      }
+    ],
+    "text": "At the start of your Beginning Phase, if you control a facedown card at a battlefield, draw 1."
+  }
+]

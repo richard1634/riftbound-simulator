@@ -1,0 +1,21 @@
+[
+  {
+    "id": "hold-trigger",
+    "trigger": {
+      "kind": "ON_HOLD"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "CREATE_GEAR_TOKEN",
+        "tokenName": "Gold",
+        "mightBonus": 0,
+        "keywords": [],
+        "destination": "BASE",
+        "count": 2
+      }
+    ],
+    "text": "When I hold, play two Gold gear tokens exhausted."
+  }
+]

@@ -1,0 +1,73 @@
+[
+  {
+    "id": "keywords",
+    "trigger": {
+      "kind": "ALWAYS"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "GRANT_KEYWORD",
+        "target": {
+          "targetType": "SELF",
+          "location": "ANY",
+          "count": 0,
+          "upTo": false,
+          "scope": "SELF",
+          "filters": []
+        },
+        "keyword": "DEFLECT",
+        "value": 2,
+        "temporary": false
+      },
+      {
+        "type": "GRANT_KEYWORD",
+        "target": {
+          "targetType": "SELF",
+          "location": "ANY",
+          "count": 0,
+          "upTo": false,
+          "scope": "SELF",
+          "filters": []
+        },
+        "keyword": "WEAPONMASTER",
+        "value": null,
+        "temporary": false
+      }
+    ],
+    "text": "[DEFLECT 2] [WEAPONMASTER]"
+  },
+  {
+    "id": "might-bonus",
+    "trigger": {
+      "kind": "STATIC"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "BUFF_MIGHT",
+        "target": {
+          "targetType": "SELF",
+          "location": "ANY",
+          "count": 0,
+          "upTo": false,
+          "scope": "SELF",
+          "filters": []
+        },
+        "amount": {
+          "kind": "COUNT",
+          "scope": "ALL_FRIENDLY",
+          "filter": {
+            "field": "cardType",
+            "op": "EQ",
+            "value": "GEAR"
+          }
+        },
+        "temporary": false
+      }
+    ],
+    "text": "I have +1 Might for each friendly gear."
+  }
+]

@@ -1,0 +1,38 @@
+[
+  {
+    "id": "attack-trigger",
+    "trigger": {
+      "kind": "ON_ATTACK"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "REVEAL_TOP",
+        "count": 2
+      },
+      {
+        "type": "BANISH",
+        "target": {
+          "targetType": "CARD",
+          "location": "ANY",
+          "count": 1,
+          "upTo": true,
+          "scope": null,
+          "filters": []
+        }
+      },
+      {
+        "type": "PLAY_FROM_ZONE",
+        "fromZone": "BANISHED",
+        "payAdditionalCost": false,
+        "description": "Play banished card, if unit may play here"
+      },
+      {
+        "type": "RECYCLE_RUNE",
+        "count": 99
+      }
+    ],
+    "text": "When I attack, you may reveal the top 2 cards of your Main Deck. You may banish one, then play it. If it is a unit, you may play it here. Recycle the rest."
+  }
+]

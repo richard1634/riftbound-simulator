@@ -1,0 +1,28 @@
+[
+  {
+    "id": "activated",
+    "trigger": {
+      "kind": "ACTIVATED"
+    },
+    "cost": {
+      "energy": 0,
+      "power": 0,
+      "exhaust": true,
+      "additional": [
+        {
+          "kind": "RECYCLE_RUNE",
+          "count": 3
+        }
+      ]
+    },
+    "condition": null,
+    "effects": [
+      {
+        "type": "DRAW",
+        "count": 1,
+        "player": "CONTROLLER"
+      }
+    ],
+    "text": "Recycle 3 from your trash, exhaust: Draw 1."
+  }
+]

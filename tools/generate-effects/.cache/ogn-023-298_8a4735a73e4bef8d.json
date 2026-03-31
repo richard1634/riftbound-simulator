@@ -1,0 +1,35 @@
+[
+  {
+    "id": "save-unit",
+    "trigger": {
+      "kind": "ACTIVATED"
+    },
+    "cost": {
+      "energy": 0,
+      "power": 0,
+      "exhaust": true,
+      "additional": [
+        {
+          "kind": "DISCARD",
+          "count": 1
+        }
+      ]
+    },
+    "condition": null,
+    "effects": [
+      {
+        "type": "SAVE_ALLY",
+        "description": "Choose a friendly unit. The next time it would die this turn, you may pay 1 to heal it, exhaust it, and recall it instead.",
+        "target": {
+          "targetType": "FRIENDLY_UNIT",
+          "location": "ANY",
+          "count": 1,
+          "upTo": false,
+          "scope": null,
+          "filters": []
+        }
+      }
+    ],
+    "text": "Choose a friendly unit. The next time it would die this turn, you may pay 1 to heal it, exhaust it, and recall it instead."
+  }
+]

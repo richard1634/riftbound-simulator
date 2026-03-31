@@ -1,0 +1,41 @@
+[
+  {
+    "id": "etb-buff",
+    "trigger": {
+      "kind": "ETB"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "BUFF_MIGHT",
+        "target": {
+          "targetType": "FRIENDLY_UNIT",
+          "location": "ANY",
+          "count": 0,
+          "upTo": false,
+          "scope": "ALL_FRIENDLY",
+          "filters": []
+        },
+        "amount": 2,
+        "temporary": true
+      }
+    ],
+    "text": "When you play me, give your other units +2 Might this turn."
+  },
+  {
+    "id": "revealed-add",
+    "trigger": {
+      "kind": "STATIC"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "ADD_RESOURCE",
+        "description": "As I'm revealed from your deck, [Add]."
+      }
+    ],
+    "text": "As I'm revealed from your deck, [Add]."
+  }
+]

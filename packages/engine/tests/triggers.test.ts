@@ -100,6 +100,7 @@ function makeBasicBoardState(overrides?: {
       status: CardStatus.READY,
       battlefieldId: bfId,
       mightModifier: opts.sourceMightModifier ?? 0,
+      permanentMightModifier: 0,
       gearMightBonus: opts.sourceGearMightBonus ?? 0,
       damage: 0,
       keywords: opts.sourceKeywords ?? [],
@@ -121,6 +122,7 @@ function makeBasicBoardState(overrides?: {
       status: CardStatus.READY,
       battlefieldId: bfId,
       mightModifier: 0,
+      permanentMightModifier: 0,
       gearMightBonus: 0,
       damage: 0,
       keywords: [],
@@ -143,6 +145,7 @@ function makeBasicBoardState(overrides?: {
       status: CardStatus.READY,
       battlefieldId: null,
       mightModifier: 0,
+      permanentMightModifier: 0,
       gearMightBonus: 0,
       damage: 0,
       keywords: [],
@@ -642,7 +645,7 @@ describe('resolveAbility with conditions', () => {
     const result = resolveAbility(ability, ctx);
     expect(result.actions).toHaveLength(1);
     expect(result.actions[0]).toMatchObject({
-      type: 'SET_MIGHT_MODIFIER',
+      type: 'SET_PERMANENT_MIGHT_MODIFIER',
       cardInstanceId: 'source-card',
       modifier: 2,
     });

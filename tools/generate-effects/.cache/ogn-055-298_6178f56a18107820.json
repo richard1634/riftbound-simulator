@@ -1,0 +1,28 @@
+[
+  {
+    "id": "conditional-might",
+    "trigger": {
+      "kind": "STATIC"
+    },
+    "cost": null,
+    "condition": {
+      "kind": "IS_ALONE_IN_COMBAT"
+    },
+    "effects": [
+      {
+        "type": "BUFF_MIGHT",
+        "target": {
+          "targetType": "SELF",
+          "location": "ANY",
+          "count": 0,
+          "upTo": false,
+          "scope": "SELF",
+          "filters": []
+        },
+        "amount": 2,
+        "temporary": false
+      }
+    ],
+    "text": "While I'm attacking or defending alone, I have +2 Might."
+  }
+]

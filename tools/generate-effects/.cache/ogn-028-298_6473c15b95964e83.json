@@ -1,0 +1,20 @@
+[
+  {
+    "id": "dynamic-might",
+    "trigger": {
+      "kind": "STATIC"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "DYNAMIC_MIGHT",
+        "source": {
+          "kind": "SCORE"
+        },
+        "description": "My Might is increased by your points."
+      }
+    ],
+    "text": "My Might is increased by your points."
+  }
+]

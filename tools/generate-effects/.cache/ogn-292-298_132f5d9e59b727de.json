@@ -1,0 +1,21 @@
+[
+  {
+    "id": "spell-target-trigger",
+    "trigger": {
+      "kind": "FIRST_TIME_EACH_TURN",
+      "innerTrigger": {
+        "kind": "ON_PLAY_SPELL"
+      }
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "DRAW",
+        "count": 1,
+        "player": "CONTROLLER"
+      }
+    ],
+    "text": "When a player chooses a friendly unit here with a spell for the first time each turn, they draw 1."
+  }
+]

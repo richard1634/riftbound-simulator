@@ -1,0 +1,21 @@
+[
+  {
+    "id": "defend-here",
+    "trigger": {
+      "kind": "ON_DEFEND_HERE"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "REVEAL_TOP",
+        "count": 1
+      },
+      {
+        "type": "MANUAL",
+        "description": "If it's a spell, put it in your hand. Otherwise, recycle it."
+      }
+    ],
+    "text": "When you defend here, reveal the top card of your Main Deck. If it's a spell, put it in your hand. Otherwise, recycle it."
+  }
+]

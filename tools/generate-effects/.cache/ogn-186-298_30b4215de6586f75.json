@@ -1,0 +1,50 @@
+[
+  {
+    "id": "leaves-board",
+    "trigger": {
+      "kind": "ON_DEATH"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "DRAW",
+        "count": 1,
+        "player": "CONTROLLER"
+      },
+      {
+        "type": "CHANNEL_RUNE",
+        "count": 1,
+        "exhausted": true
+      }
+    ],
+    "text": "When this leaves the board, draw 1 and channel 1 rune exhausted."
+  },
+  {
+    "id": "activated-kill",
+    "trigger": {
+      "kind": "ACTIVATED"
+    },
+    "cost": {
+      "energy": 0,
+      "power": 0,
+      "exhaust": true,
+      "additional": []
+    },
+    "condition": null,
+    "effects": [
+      {
+        "type": "KILL",
+        "target": {
+          "targetType": "SELF",
+          "location": "ANY",
+          "count": 0,
+          "upTo": false,
+          "scope": "SELF",
+          "filters": []
+        }
+      }
+    ],
+    "text": ", : Kill this."
+  }
+]

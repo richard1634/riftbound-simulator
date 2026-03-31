@@ -1,0 +1,2788 @@
+[
+  {
+    "id": "ogs-001-024",
+    "name": "Annie, Fiery",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-001-298",
+    "name": "Blazing Scorcher",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-002-298",
+    "name": "Brazen Buccaneer",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogs-002-024",
+    "name": "Firestorm",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-003-298",
+    "name": "Chemtech Enforcer",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogs-003-024",
+    "name": "Incinerate",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-004-298",
+    "name": "Cleave",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogs-004-024",
+    "name": "Yi, Meditative",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-005-298",
+    "name": "Disintegrate",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogs-005-024",
+    "name": "Zephyr Sage",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-006-298",
+    "name": "Flame Chompers",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogs-006-024",
+    "name": "Lux, Illuminated",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-007a-298",
+    "name": "Fury Rune",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-007-298",
+    "name": "Fury Rune",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogs-007-024",
+    "name": "Garen, Rugged",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogs-008-024",
+    "name": "Gentlemen's Duel",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-008-298",
+    "name": "Get Excited!",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-009-298",
+    "name": "Hextech Ray",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogs-009-024",
+    "name": "Yi, Honed",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogs-010-024",
+    "name": "Annie, Stubborn",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-010-298",
+    "name": "Legion Rearguard",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogs-011-024",
+    "name": "Flash",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-011-298",
+    "name": "Magma Wurm",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogs-012-024",
+    "name": "Blast of Power",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-012-298",
+    "name": "Noxus Hopeful",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogs-013-024",
+    "name": "Garen, Commander",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-013-298",
+    "name": "Pouty Poro",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogs-014-024",
+    "name": "Lux, Crownguard",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-014-298",
+    "name": "Sky Splitter",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-015-298",
+    "name": "Captain Farron",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogs-015-024",
+    "name": "Recruit the Vanguard",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-016-298",
+    "name": "Dangerous Duo",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogs-016-024",
+    "name": "Vanguard Attendant",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogs-017-024",
+    "name": "Dark Child - Starter",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-017-298",
+    "name": "Iron Ballista",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-018-298",
+    "name": "Noxus Saboteur",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogs-018-024",
+    "name": "Tibbers",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-019-298",
+    "name": "Raging Soul",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogs-019-024",
+    "name": "Wuju Bladesman - Starter",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "sfd-020-221",
+    "name": "Draven, Vanquisher",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "sfd-020a-221",
+    "name": "Draven, Vanquisher",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogs-020-024",
+    "name": "Highlander",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-020-298",
+    "name": "Scrapyard Champion",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogs-021-024",
+    "name": "Lady of Luminosity - Starter",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-021-298",
+    "name": "Sun Disc",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogs-022-024",
+    "name": "Final Spark",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "sfd-022-221",
+    "name": "Long Sword",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-022-298",
+    "name": "Thermo Beam",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogs-023-024",
+    "name": "Might of Demacia - Starter",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-023-298",
+    "name": "Unlicensed Armory",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogs-024-024",
+    "name": "Decisive Strike",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-024-298",
+    "name": "Void Seeker",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-025-298",
+    "name": "Blind Fury",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-026-298",
+    "name": "Brynhir Thundersong",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-027-298",
+    "name": "Darius, Trifarian",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-027a-298",
+    "name": "Darius, Trifarian",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-028-298",
+    "name": "Draven, Showboat",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-029-298",
+    "name": "Falling Star",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-030-298",
+    "name": "Jinx, Demolitionist",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-030a-298",
+    "name": "Jinx, Demolitionist",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-031-298",
+    "name": "Raging Firebrand",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-032-298",
+    "name": "Ravenborn Tome",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "sfd-033-221",
+    "name": "Doran's Shield",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-033-298",
+    "name": "Shakedown",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-034-298",
+    "name": "Tryndamere, Barbarian",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-035-298",
+    "name": "Vayne, Hunter",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-036-298",
+    "name": "Vi, Destructive",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-037-298",
+    "name": "Immortal Phoenix",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-038-298",
+    "name": "Kadregrin the Infernal",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-039a-298",
+    "name": "Kai'Sa, Survivor",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-039-298",
+    "name": "Kai'Sa, Survivor",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-040-298",
+    "name": "Seal of Rage",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-041-298",
+    "name": "Volibear, Furious",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-041a-298",
+    "name": "Volibear, Furious",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-042-298",
+    "name": "Calm Rune",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-042a-298",
+    "name": "Calm Rune",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-043-298",
+    "name": "Charm",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-044-298",
+    "name": "Clockwork Keeper",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-045-298",
+    "name": "Defy",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-046-298",
+    "name": "En Garde",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-047-298",
+    "name": "Find Your Center",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-048-298",
+    "name": "Meditation",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-049-298",
+    "name": "Playful Phantom",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-050-298",
+    "name": "Rune Prison",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "sfd-051-221",
+    "name": "Guardian Angel",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-051-298",
+    "name": "Solari Shieldbearer",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-052-298",
+    "name": "Stalwart Poro",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-053-298",
+    "name": "Stand United",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-054-298",
+    "name": "Sunlit Guardian",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-055-298",
+    "name": "Wielder of Water",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-056-298",
+    "name": "Adaptatron",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "sfd-056-221",
+    "name": "Sterak's Gage",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-057-298",
+    "name": "Block",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-058-298",
+    "name": "Discipline",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-059-298",
+    "name": "Eclipse Herald",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "sfd-059-221",
+    "name": "Svellsongur",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-060-298",
+    "name": "Mask of Foresight",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-061-298",
+    "name": "Poro Herder",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-062-298",
+    "name": "Reinforce",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-063-298",
+    "name": "Spirit's Refuge",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-064-298",
+    "name": "Wind Wall",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-065-298",
+    "name": "Wizened Elder",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-066-298",
+    "name": "Ahri, Alluring",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-066a-298",
+    "name": "Ahri, Alluring",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-067-298",
+    "name": "Blitzcrank, Impassive",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-068-298",
+    "name": "Caitlyn, Patrolling",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-069-298",
+    "name": "Last Stand",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-070-298",
+    "name": "Mageseeker Warden",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-071-298",
+    "name": "Party Favors",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-072-298",
+    "name": "Solari Shrine",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-073-298",
+    "name": "Sona, Harmonious",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-074-298",
+    "name": "Taric, Protector",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-075-298",
+    "name": "Tasty Faefolk",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-076a-298",
+    "name": "Yasuo, Remorseful",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-076-298",
+    "name": "Yasuo, Remorseful",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-077-298",
+    "name": "Zhonya's Hourglass",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-078-298",
+    "name": "Lee Sin, Ascetic",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-078a-298",
+    "name": "Lee Sin, Ascetic",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-079a-298",
+    "name": "Leona, Zealot",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-079-298",
+    "name": "Leona, Zealot",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-080-298",
+    "name": "Mystic Reversal",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-081-298",
+    "name": "Seal of Focus",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-082-298",
+    "name": "Whiteflame Protector",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-083-298",
+    "name": "Consult the Past",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-084-298",
+    "name": "Eager Apprentice",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-085-298",
+    "name": "Falling Comet",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-086-298",
+    "name": "Jeweled Colossus",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-087-298",
+    "name": "Lecturing Yordle",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-088-298",
+    "name": "Mega-Mech",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-089a-298",
+    "name": "Mind Rune",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-089-298",
+    "name": "Mind Rune",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-090-298",
+    "name": "Orb of Regret",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-091-298",
+    "name": "Pit Crew",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-092-298",
+    "name": "Riptide Rex",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-093-298",
+    "name": "Smoke Screen",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-094-298",
+    "name": "Sprite Call",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-095-298",
+    "name": "Stupefy",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-096-298",
+    "name": "Watchful Sentry",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-097-298",
+    "name": "Blastcone Fae",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-098-298",
+    "name": "Energy Conduit",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-099-298",
+    "name": "Garbage Grabber",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-100-298",
+    "name": "Gemcraft Seer",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-101-298",
+    "name": "Mushroom Pouch",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-102-298",
+    "name": "Portal Rescue",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-103-298",
+    "name": "Ravenbloom Student",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-104-298",
+    "name": "Retreat",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-105-298",
+    "name": "Singularity",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-106-298",
+    "name": "Sprite Mother",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-107-298",
+    "name": "Ava Achiever",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-108-298",
+    "name": "Convergent Mutation",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-109-298",
+    "name": "Dr. Mundo, Expert",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-110-298",
+    "name": "Ekko, Recurrent",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-111-298",
+    "name": "Heimerdinger, Inventor",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-112a-298",
+    "name": "Kai'Sa, Evolutionary",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-112-298",
+    "name": "Kai'Sa, Evolutionary",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "sfd-113-221",
+    "name": "Lucian, Merciless",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "sfd-113a-221",
+    "name": "Lucian, Merciless",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-113-298",
+    "name": "Malzahar, Fanatic",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-114-298",
+    "name": "Progress Day",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-115-298",
+    "name": "Promising Future",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "sfd-115-221",
+    "name": "Trinity Force",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-116-298",
+    "name": "Thousand-Tailed Watcher",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-117-298",
+    "name": "Viktor, Innovator",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-117a-298",
+    "name": "Viktor, Innovator",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-118-298",
+    "name": "Wraith of Echoes",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-119-298",
+    "name": "Ahri, Inquisitive",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-119a-298",
+    "name": "Ahri, Inquisitive",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-120-298",
+    "name": "Seal of Insight",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-121a-298",
+    "name": "Teemo, Strategist",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-121-298",
+    "name": "Teemo, Strategist",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-122-298",
+    "name": "Time Warp",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-123-298",
+    "name": "Unchecked Power",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-124-298",
+    "name": "Arena Bar",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-125-298",
+    "name": "Bilgewater Bully",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-126-298",
+    "name": "Body Rune",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-126a-298",
+    "name": "Body Rune",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-127-298",
+    "name": "Cannon Barrage",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-128-298",
+    "name": "Challenge",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "sfd-128-221",
+    "name": "Overzealous Fan",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-129-298",
+    "name": "Confront",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-130-298",
+    "name": "Crackshot Corsair",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-131-298",
+    "name": "Dune Drake",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-132-298",
+    "name": "First Mate",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-133-298",
+    "name": "Flurry of Blades",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-134-298",
+    "name": "Mobilize",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-135-298",
+    "name": "Pakaa Cub",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-136-298",
+    "name": "Pit Rookie",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-137-298",
+    "name": "Stormclaw Ursine",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-138-298",
+    "name": "Catalyst of Aeons",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-139-298",
+    "name": "Cithria of Cloudfield",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-140-298",
+    "name": "Herald of Scales",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-141-298",
+    "name": "Kinkou Monk",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-142-298",
+    "name": "Mountain Drake",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-143-298",
+    "name": "Pirate's Haven",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-144-298",
+    "name": "Spoils of War",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-145-298",
+    "name": "Unyielding Spirit",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-146-298",
+    "name": "Wallop",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-147-298",
+    "name": "Wildclaw Shaman",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-148-298",
+    "name": "Anivia, Primal",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-149-298",
+    "name": "Carnivorous Snapvine",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-150-298",
+    "name": "Kraken Hunter",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-151-298",
+    "name": "Lee Sin, Centered",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-151a-298",
+    "name": "Lee Sin, Centered",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-152-298",
+    "name": "Mistfall",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-153-298",
+    "name": "Overt Operation",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-154-298",
+    "name": "Primal Strength",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-155-298",
+    "name": "Qiyana, Victorious",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-156-298",
+    "name": "Sabotage",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-157-298",
+    "name": "Udyr, Wildman",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-158-298",
+    "name": "Volibear, Imposing",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-158a-298",
+    "name": "Volibear, Imposing",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-159-298",
+    "name": "Warwick, Hunter",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-160-298",
+    "name": "Dazzling Aurora",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-161-298",
+    "name": "Deadbloom Predator",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-162a-298",
+    "name": "Miss Fortune, Captain",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-162-298",
+    "name": "Miss Fortune, Captain",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-163-298",
+    "name": "Seal of Strength",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-164a-298",
+    "name": "Sett, Brawler",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-164-298",
+    "name": "Sett, Brawler",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-165-298",
+    "name": "Cemetery Attendant",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-166-298",
+    "name": "Chaos Rune",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-166a-298",
+    "name": "Chaos Rune",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-167-298",
+    "name": "Ember Monk",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-168-298",
+    "name": "Fight or Flight",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-169-298",
+    "name": "Gust",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-170-298",
+    "name": "Morbid Return",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-171-298",
+    "name": "Mystic Poro",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-172-298",
+    "name": "Rebuke",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-173-298",
+    "name": "Ride the Wind",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-174-298",
+    "name": "Sai Scout",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-175-298",
+    "name": "Shipyard Skulker",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-176-298",
+    "name": "Sneaky Deckhand",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-177-298",
+    "name": "Stealthy Pursuer",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "sfd-178-221",
+    "name": "Blade of the Ruined King",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-178-298",
+    "name": "Undercover Agent",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-179-298",
+    "name": "Acceptable Losses",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-180-298",
+    "name": "Fading Memories",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-181-298",
+    "name": "Pack of Wonders",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-182-298",
+    "name": "Scrapheap",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-183-298",
+    "name": "Stacked Deck",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-184-298",
+    "name": "The Syren",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "sfd-185-221",
+    "name": "Glorious Executioner",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-185-298",
+    "name": "Traveling Merchant",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "sfd-186-221",
+    "name": "Spinning Axe",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-186-298",
+    "name": "Treasure Trove",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-187-298",
+    "name": "Whirlwind",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-188-298",
+    "name": "Zaunite Bouncer",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-189-298",
+    "name": "Kayn, Unleashed",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-190-298",
+    "name": "Kog'Maw, Caustic",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-191-298",
+    "name": "Maddened Marauder",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-192-298",
+    "name": "Mindsplitter",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-193-298",
+    "name": "Miss Fortune, Buccaneer",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-193a-298",
+    "name": "Miss Fortune, Buccaneer",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-194-298",
+    "name": "Nocturne, Horrifying",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "sfd-195-221",
+    "name": "Blade Dancer",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-195-298",
+    "name": "Rhasa the Sunderer",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-196-298",
+    "name": "Soulgorger",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "sfd-197-221",
+    "name": "Emperor of the Sands",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-197-298",
+    "name": "Teemo, Scout",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-197a-298",
+    "name": "Teemo, Scout",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-198-298",
+    "name": "The Harrowing",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-199-298",
+    "name": "Tideturner",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-200-298",
+    "name": "Twisted Fate, Gambler",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "sfd-201-221",
+    "name": "Chem-Baroness",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-201-298",
+    "name": "Invert Timelines",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-202-298",
+    "name": "Jinx, Rebel",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-202a-298",
+    "name": "Jinx, Rebel",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "sfd-203-221",
+    "name": "Battle Mistress",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-203-298",
+    "name": "Possession",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-204-298",
+    "name": "Seal of Discord",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-205a-298",
+    "name": "Yasuo, Windrider",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-205-298",
+    "name": "Yasuo, Windrider",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-206-298",
+    "name": "Back to Back",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-207-298",
+    "name": "Call to Glory",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-208-298",
+    "name": "Cruel Patron",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-209-298",
+    "name": "Cull the Weak",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-210-298",
+    "name": "Daring Poro",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-211-298",
+    "name": "Faithful Manufactor",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-212-298",
+    "name": "Forge of the Future",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-213-298",
+    "name": "Hidden Blade",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-214a-298",
+    "name": "Order Rune",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-214-298",
+    "name": "Order Rune",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-215-298",
+    "name": "Petty Officer",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-216-298",
+    "name": "Soaring Scout",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-217-298",
+    "name": "Trifarian Gloryseeker",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-218-298",
+    "name": "Vanguard Captain",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-219-298",
+    "name": "Vanguard Sergeant",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-220-298",
+    "name": "Facebreaker",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-221-298",
+    "name": "Imperial Decree",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-222-298",
+    "name": "Noxian Drummer",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-223-298",
+    "name": "Peak Guardian",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-224-298",
+    "name": "Salvage",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-225-298",
+    "name": "Solari Chief",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-226-298",
+    "name": "Spectral Matron",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-227-298",
+    "name": "Symbol of the Solari",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-228-298",
+    "name": "Vanguard Helm",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-229-298",
+    "name": "Vengeance",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-230-298",
+    "name": "Albus Ferros",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-231-298",
+    "name": "Commander Ledros",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-232-298",
+    "name": "Fiora, Victorious",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-233-298",
+    "name": "Grand Strategem",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-234-298",
+    "name": "Harnessed Dragon",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-235-298",
+    "name": "Karma, Channeler",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-236-298",
+    "name": "Karthus, Eternal",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-237-298",
+    "name": "King's Edict",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-238a-298",
+    "name": "Leona, Determined",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-238-298",
+    "name": "Leona, Determined",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-239-298",
+    "name": "Machine Evangel",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-240-298",
+    "name": "Sett, Kingpin",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-240a-298",
+    "name": "Sett, Kingpin",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-241-298",
+    "name": "Shen, Kinkou",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-242-298",
+    "name": "Baited Hook",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-243a-298",
+    "name": "Darius, Executioner",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-243-298",
+    "name": "Darius, Executioner",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-244-298",
+    "name": "Divine Judgment",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-245-298",
+    "name": "Seal of Unity",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-246a-298",
+    "name": "Viktor, Leader",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-246-298",
+    "name": "Viktor, Leader",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-247-298",
+    "name": "Daughter of the Void",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-248-298",
+    "name": "Icathian Rain",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-249-298",
+    "name": "Relentless Storm",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-250-298",
+    "name": "Stormbringer",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-251-298",
+    "name": "Loose Cannon",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-252-298",
+    "name": "Super Mega Death Rocket!",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-253-298",
+    "name": "Hand of Noxus",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-254-298",
+    "name": "Noxian Guillotine",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-255-298",
+    "name": "Nine-Tailed Fox",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-256-298",
+    "name": "Fox-Fire",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-257-298",
+    "name": "Blind Monk",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-258-298",
+    "name": "Dragon's Rage",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-259-298",
+    "name": "Unforgiven",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-260-298",
+    "name": "Last Breath",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-261-298",
+    "name": "Radiant Dawn",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-262-298",
+    "name": "Zenith Blade",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-263-298",
+    "name": "Swift Scout",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-264-298",
+    "name": "Guerilla Warfare",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-265-298",
+    "name": "Herald of the Arcane",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-266-298",
+    "name": "Siphon Power",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-267-298",
+    "name": "Bounty Hunter",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-268-298",
+    "name": "Bullet Time",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-269-298",
+    "name": "The Boss",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-270-298",
+    "name": "Showstopper",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-271-298",
+    "name": "Recruit (DE)",
+    "issues": [
+      "collectorNumber: Expected string, received number",
+      "domains.0: Invalid enum value. Expected 'FURY' | 'CALM' | 'MIND' | 'BODY' | 'CHAOS' | 'ORDER', received 'COLORLESS'"
+    ]
+  },
+  {
+    "id": "ogn-272-298",
+    "name": "Recruit (NX)",
+    "issues": [
+      "collectorNumber: Expected string, received number",
+      "domains.0: Invalid enum value. Expected 'FURY' | 'CALM' | 'MIND' | 'BODY' | 'CHAOS' | 'ORDER', received 'COLORLESS'"
+    ]
+  },
+  {
+    "id": "ogn-273-298",
+    "name": "Recruit (ZN)",
+    "issues": [
+      "collectorNumber: Expected string, received number",
+      "domains.0: Invalid enum value. Expected 'FURY' | 'CALM' | 'MIND' | 'BODY' | 'CHAOS' | 'ORDER', received 'COLORLESS'"
+    ]
+  },
+  {
+    "id": "ogn-274-298",
+    "name": "Sprite",
+    "issues": [
+      "collectorNumber: Expected string, received number",
+      "domains.0: Invalid enum value. Expected 'FURY' | 'CALM' | 'MIND' | 'BODY' | 'CHAOS' | 'ORDER', received 'COLORLESS'"
+    ]
+  },
+  {
+    "id": "ogn-275-298",
+    "name": "Altar to Unity",
+    "issues": [
+      "collectorNumber: Expected string, received number",
+      "domains.0: Invalid enum value. Expected 'FURY' | 'CALM' | 'MIND' | 'BODY' | 'CHAOS' | 'ORDER', received 'COLORLESS'"
+    ]
+  },
+  {
+    "id": "ogn-276-298",
+    "name": "Aspirant's Climb",
+    "issues": [
+      "collectorNumber: Expected string, received number",
+      "domains.0: Invalid enum value. Expected 'FURY' | 'CALM' | 'MIND' | 'BODY' | 'CHAOS' | 'ORDER', received 'COLORLESS'"
+    ]
+  },
+  {
+    "id": "ogn-277-298",
+    "name": "Back-Alley Bar",
+    "issues": [
+      "collectorNumber: Expected string, received number",
+      "domains.0: Invalid enum value. Expected 'FURY' | 'CALM' | 'MIND' | 'BODY' | 'CHAOS' | 'ORDER', received 'COLORLESS'"
+    ]
+  },
+  {
+    "id": "ogn-278-298",
+    "name": "Bandle Tree",
+    "issues": [
+      "collectorNumber: Expected string, received number",
+      "domains.0: Invalid enum value. Expected 'FURY' | 'CALM' | 'MIND' | 'BODY' | 'CHAOS' | 'ORDER', received 'COLORLESS'"
+    ]
+  },
+  {
+    "id": "ogn-279-298",
+    "name": "Fortified Position",
+    "issues": [
+      "collectorNumber: Expected string, received number",
+      "domains.0: Invalid enum value. Expected 'FURY' | 'CALM' | 'MIND' | 'BODY' | 'CHAOS' | 'ORDER', received 'COLORLESS'"
+    ]
+  },
+  {
+    "id": "ogn-280-298",
+    "name": "Grove of the God-Willow",
+    "issues": [
+      "collectorNumber: Expected string, received number",
+      "domains.0: Invalid enum value. Expected 'FURY' | 'CALM' | 'MIND' | 'BODY' | 'CHAOS' | 'ORDER', received 'COLORLESS'"
+    ]
+  },
+  {
+    "id": "ogn-281-298",
+    "name": "Hallowed Tomb",
+    "issues": [
+      "collectorNumber: Expected string, received number",
+      "domains.0: Invalid enum value. Expected 'FURY' | 'CALM' | 'MIND' | 'BODY' | 'CHAOS' | 'ORDER', received 'COLORLESS'"
+    ]
+  },
+  {
+    "id": "ogn-282-298",
+    "name": "Monastery of Hirana",
+    "issues": [
+      "collectorNumber: Expected string, received number",
+      "domains.0: Invalid enum value. Expected 'FURY' | 'CALM' | 'MIND' | 'BODY' | 'CHAOS' | 'ORDER', received 'COLORLESS'"
+    ]
+  },
+  {
+    "id": "ogn-283-298",
+    "name": "Navori Fighting Pit",
+    "issues": [
+      "collectorNumber: Expected string, received number",
+      "domains.0: Invalid enum value. Expected 'FURY' | 'CALM' | 'MIND' | 'BODY' | 'CHAOS' | 'ORDER', received 'COLORLESS'"
+    ]
+  },
+  {
+    "id": "ogn-284-298",
+    "name": "Obelisk of Power",
+    "issues": [
+      "collectorNumber: Expected string, received number",
+      "domains.0: Invalid enum value. Expected 'FURY' | 'CALM' | 'MIND' | 'BODY' | 'CHAOS' | 'ORDER', received 'COLORLESS'"
+    ]
+  },
+  {
+    "id": "ogn-285-298",
+    "name": "Reaver's Row",
+    "issues": [
+      "collectorNumber: Expected string, received number",
+      "domains.0: Invalid enum value. Expected 'FURY' | 'CALM' | 'MIND' | 'BODY' | 'CHAOS' | 'ORDER', received 'COLORLESS'"
+    ]
+  },
+  {
+    "id": "ogn-286-298",
+    "name": "Reckoner's Arena",
+    "issues": [
+      "collectorNumber: Expected string, received number",
+      "domains.0: Invalid enum value. Expected 'FURY' | 'CALM' | 'MIND' | 'BODY' | 'CHAOS' | 'ORDER', received 'COLORLESS'"
+    ]
+  },
+  {
+    "id": "ogn-287-298",
+    "name": "Sigil of the Storm",
+    "issues": [
+      "collectorNumber: Expected string, received number",
+      "domains.0: Invalid enum value. Expected 'FURY' | 'CALM' | 'MIND' | 'BODY' | 'CHAOS' | 'ORDER', received 'COLORLESS'"
+    ]
+  },
+  {
+    "id": "ogn-288-298",
+    "name": "Startipped Peak",
+    "issues": [
+      "collectorNumber: Expected string, received number",
+      "domains.0: Invalid enum value. Expected 'FURY' | 'CALM' | 'MIND' | 'BODY' | 'CHAOS' | 'ORDER', received 'COLORLESS'"
+    ]
+  },
+  {
+    "id": "ogn-289-298",
+    "name": "Targon's Peak",
+    "issues": [
+      "collectorNumber: Expected string, received number",
+      "domains.0: Invalid enum value. Expected 'FURY' | 'CALM' | 'MIND' | 'BODY' | 'CHAOS' | 'ORDER', received 'COLORLESS'"
+    ]
+  },
+  {
+    "id": "ogn-290-298",
+    "name": "The Arena's Greatest",
+    "issues": [
+      "collectorNumber: Expected string, received number",
+      "domains.0: Invalid enum value. Expected 'FURY' | 'CALM' | 'MIND' | 'BODY' | 'CHAOS' | 'ORDER', received 'COLORLESS'"
+    ]
+  },
+  {
+    "id": "ogn-291-298",
+    "name": "The Candlelit Sanctum",
+    "issues": [
+      "collectorNumber: Expected string, received number",
+      "domains.0: Invalid enum value. Expected 'FURY' | 'CALM' | 'MIND' | 'BODY' | 'CHAOS' | 'ORDER', received 'COLORLESS'"
+    ]
+  },
+  {
+    "id": "ogn-292-298",
+    "name": "The Dreaming Tree",
+    "issues": [
+      "collectorNumber: Expected string, received number",
+      "domains.0: Invalid enum value. Expected 'FURY' | 'CALM' | 'MIND' | 'BODY' | 'CHAOS' | 'ORDER', received 'COLORLESS'"
+    ]
+  },
+  {
+    "id": "ogn-293-298",
+    "name": "The Grand Plaza",
+    "issues": [
+      "collectorNumber: Expected string, received number",
+      "domains.0: Invalid enum value. Expected 'FURY' | 'CALM' | 'MIND' | 'BODY' | 'CHAOS' | 'ORDER', received 'COLORLESS'"
+    ]
+  },
+  {
+    "id": "ogn-294-298",
+    "name": "Trifarian War Camp",
+    "issues": [
+      "collectorNumber: Expected string, received number",
+      "domains.0: Invalid enum value. Expected 'FURY' | 'CALM' | 'MIND' | 'BODY' | 'CHAOS' | 'ORDER', received 'COLORLESS'"
+    ]
+  },
+  {
+    "id": "ogn-295-298",
+    "name": "Vilemaw's Lair",
+    "issues": [
+      "collectorNumber: Expected string, received number",
+      "domains.0: Invalid enum value. Expected 'FURY' | 'CALM' | 'MIND' | 'BODY' | 'CHAOS' | 'ORDER', received 'COLORLESS'"
+    ]
+  },
+  {
+    "id": "ogn-296-298",
+    "name": "Void Gate",
+    "issues": [
+      "collectorNumber: Expected string, received number",
+      "domains.0: Invalid enum value. Expected 'FURY' | 'CALM' | 'MIND' | 'BODY' | 'CHAOS' | 'ORDER', received 'COLORLESS'"
+    ]
+  },
+  {
+    "id": "ogn-297-298",
+    "name": "Windswept Hillock",
+    "issues": [
+      "collectorNumber: Expected string, received number",
+      "domains.0: Invalid enum value. Expected 'FURY' | 'CALM' | 'MIND' | 'BODY' | 'CHAOS' | 'ORDER', received 'COLORLESS'"
+    ]
+  },
+  {
+    "id": "ogn-298-298",
+    "name": "Zaun Warrens",
+    "issues": [
+      "collectorNumber: Expected string, received number",
+      "domains.0: Invalid enum value. Expected 'FURY' | 'CALM' | 'MIND' | 'BODY' | 'CHAOS' | 'ORDER', received 'COLORLESS'"
+    ]
+  },
+  {
+    "id": "ogn-299-star-298",
+    "name": "Daughter of the Void",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-299-298",
+    "name": "Daughter of the Void",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-300-298",
+    "name": "Relentless Storm",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-300-star-298",
+    "name": "Relentless Storm",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-301-star-298",
+    "name": "Loose Cannon",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-301-298",
+    "name": "Loose Cannon",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-302-star-298",
+    "name": "Hand of Noxus",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-302-298",
+    "name": "Hand of Noxus",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-303-298",
+    "name": "Nine-Tailed Fox",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-303-star-298",
+    "name": "Nine-Tailed Fox",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-304-star-298",
+    "name": "Blind Monk",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-304-298",
+    "name": "Blind Monk",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-305-298",
+    "name": "Unforgiven",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-305-star-298",
+    "name": "Unforgiven",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-306-298",
+    "name": "Radiant Dawn",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-306-star-298",
+    "name": "Radiant Dawn",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-307-star-298",
+    "name": "Swift Scout",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-307-298",
+    "name": "Swift Scout",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-308-star-298",
+    "name": "Herald of the Arcane",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-308-298",
+    "name": "Herald of the Arcane",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-309-298",
+    "name": "Bounty Hunter",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-309-star-298",
+    "name": "Bounty Hunter",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-310-star-298",
+    "name": "The Boss",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  },
+  {
+    "id": "ogn-310-298",
+    "name": "The Boss",
+    "issues": [
+      "collectorNumber: Expected string, received number"
+    ]
+  }
+]

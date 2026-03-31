@@ -1,0 +1,35 @@
+[
+  {
+    "id": "move-to-battlefield",
+    "trigger": {
+      "kind": "ON_MOVE_TO_BATTLEFIELD"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "DISCARD",
+        "count": 1,
+        "player": "CONTROLLER",
+        "chooser": "CONTROLLER"
+      }
+    ],
+    "text": "When I move to a battlefield, discard 1."
+  },
+  {
+    "id": "win-combat",
+    "trigger": {
+      "kind": "ON_WIN_COMBAT"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "DRAW",
+        "count": 1,
+        "player": "CONTROLLER"
+      }
+    ],
+    "text": "When I win a combat, draw 1."
+  }
+]

@@ -1,0 +1,26 @@
+[
+  {
+    "id": "activated-add-resource",
+    "trigger": {
+      "kind": "ACTIVATED"
+    },
+    "cost": {
+      "energy": 0,
+      "power": 0,
+      "exhaust": true,
+      "additional": [
+        {
+          "kind": "KILL_FRIENDLY_UNIT"
+        }
+      ]
+    },
+    "condition": null,
+    "effects": [
+      {
+        "type": "ADD_RESOURCE",
+        "description": "[Add] ."
+      }
+    ],
+    "text": "Kill a friendly unit or gear, : [Action] — [Add] ."
+  }
+]

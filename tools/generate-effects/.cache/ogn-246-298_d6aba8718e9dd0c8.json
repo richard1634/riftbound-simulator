@@ -1,0 +1,25 @@
+[
+  {
+    "id": "non-recruit-death-trigger",
+    "trigger": {
+      "kind": "ON_FRIENDLY_DEATH"
+    },
+    "cost": null,
+    "condition": {
+      "kind": "CUSTOM",
+      "description": "another non-Recruit unit you control"
+    },
+    "effects": [
+      {
+        "type": "CREATE_UNIT_TOKEN",
+        "tokenName": "Recruit",
+        "might": 1,
+        "keywords": [],
+        "destination": "BASE",
+        "count": 1,
+        "enterReady": false
+      }
+    ],
+    "text": "When another non-Recruit unit you control dies, play a 1 Might Recruit unit token into your base."
+  }
+]

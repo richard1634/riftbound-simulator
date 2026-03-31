@@ -1,0 +1,47 @@
+[
+  {
+    "id": "keywords",
+    "trigger": {
+      "kind": "ALWAYS"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "GRANT_KEYWORD",
+        "target": {
+          "targetType": "SELF",
+          "location": "ANY",
+          "count": 0,
+          "upTo": false,
+          "scope": "SELF",
+          "filters": []
+        },
+        "keyword": "ASSAULT",
+        "value": 2,
+        "temporary": false
+      }
+    ],
+    "text": "[ASSAULT 2]"
+  },
+  {
+    "id": "spell-kill-trigger",
+    "trigger": {
+      "kind": "ON_PLAY_SPELL"
+    },
+    "cost": null,
+    "condition": {
+      "kind": "CUSTOM",
+      "description": "when you kill a unit with a spell"
+    },
+    "effects": [
+      {
+        "type": "PLAY_FROM_TRASH",
+        "cardFilter": "self",
+        "ignoreEnergyCost": false,
+        "description": "you may pay 1 to play me from your trash"
+      }
+    ],
+    "text": "When you kill a unit with a spell, you may pay 1 to play me from your trash."
+  }
+]

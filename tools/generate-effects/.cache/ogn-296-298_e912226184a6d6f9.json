@@ -1,0 +1,18 @@
+[
+  {
+    "id": "bonus-damage-aura",
+    "trigger": {
+      "kind": "STATIC"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "BONUS_DAMAGE_ZONE",
+        "amount": 1,
+        "scope": "units here"
+      }
+    ],
+    "text": "Spells and abilities deal 1 Bonus Damage to units here."
+  }
+]

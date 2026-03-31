@@ -1,0 +1,40 @@
+[
+  {
+    "id": "cast",
+    "trigger": {
+      "kind": "CAST"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "DAMAGE",
+        "target": {
+          "targetType": "UNIT",
+          "location": "BATTLEFIELD",
+          "count": 1,
+          "upTo": false,
+          "scope": null,
+          "filters": []
+        },
+        "amount": 3,
+        "splitAmong": false
+      },
+      {
+        "type": "CONDITIONAL",
+        "condition": {
+          "kind": "TARGET_WOULD_DIE"
+        },
+        "then": [
+          {
+            "type": "DRAW",
+            "count": 1,
+            "player": "CONTROLLER"
+          }
+        ],
+        "else": null
+      }
+    ],
+    "text": "Deal 3 to a unit at a battlefield. If this kills it, draw 1."
+  }
+]

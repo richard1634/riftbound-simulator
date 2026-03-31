@@ -1,0 +1,17 @@
+[
+  {
+    "id": "extra-hidden-slot",
+    "trigger": {
+      "kind": "STATIC"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "EXTRA_HIDDEN_SLOT",
+        "description": "You may hide an additional card here."
+      }
+    ],
+    "text": "You may hide an additional card here."
+  }
+]

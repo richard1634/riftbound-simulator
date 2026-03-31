@@ -1,0 +1,61 @@
+[
+  {
+    "id": "keywords",
+    "trigger": {
+      "kind": "ALWAYS"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "GRANT_KEYWORD",
+        "target": {
+          "targetType": "SELF",
+          "location": "ANY",
+          "count": 0,
+          "upTo": false,
+          "scope": "SELF",
+          "filters": []
+        },
+        "keyword": "SHIELD",
+        "value": 5,
+        "temporary": false
+      },
+      {
+        "type": "GRANT_KEYWORD",
+        "target": {
+          "targetType": "SELF",
+          "location": "ANY",
+          "count": 0,
+          "upTo": false,
+          "scope": "SELF",
+          "filters": []
+        },
+        "keyword": "TANK",
+        "value": null,
+        "temporary": false
+      }
+    ],
+    "text": "[SHIELD 5] [TANK]"
+  },
+  {
+    "id": "cost-reduction",
+    "trigger": {
+      "kind": "STATIC"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "COST_REDUCTION",
+        "reductionSource": {
+          "kind": "SCORE_FROM_HOLDING",
+          "description": "each point you scored from holding this turn"
+        },
+        "amount": 1,
+        "description": "I cost 1 less for each point you scored from holding this turn."
+      }
+    ],
+    "text": "I cost 1 less for each point you scored from holding this turn."
+  }
+]

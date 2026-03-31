@@ -639,6 +639,7 @@ function findOrCreateCard(
     attachedTo: null,
     attachments: [],
     mightModifier: 0,
+    permanentMightModifier: 0,
     gearMightBonus: 0,
     damage: 0,
     keywords: [],

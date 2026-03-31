@@ -37,6 +37,7 @@ export interface ResolverCardInstance {
   readonly status: CardStatus;
   readonly battlefieldId: string | null;
   readonly mightModifier: number;
+  readonly permanentMightModifier: number;
   readonly gearMightBonus: number;
   readonly damage: number;
   readonly keywords: readonly string[];
@@ -62,6 +63,7 @@ export interface ResolverBattlefieldState {
 export type ResolverAction =
   | { readonly type: 'SET_DAMAGE'; readonly playerId: string; readonly cardInstanceId: string; readonly damage: number }
   | { readonly type: 'SET_MIGHT_MODIFIER'; readonly playerId: string; readonly cardInstanceId: string; readonly modifier: number }
+  | { readonly type: 'SET_PERMANENT_MIGHT_MODIFIER'; readonly playerId: string; readonly cardInstanceId: string; readonly modifier: number }
   | { readonly type: 'MOVE_CARD'; readonly playerId: string; readonly cardInstanceId: string; readonly toZone: { readonly playerId: string; readonly zone: Zone; readonly battlefieldId?: string } }
   | { readonly type: 'TAP_CARD'; readonly playerId: string; readonly cardInstanceId: string }
   | { readonly type: 'UNTAP_CARD'; readonly playerId: string; readonly cardInstanceId: string }

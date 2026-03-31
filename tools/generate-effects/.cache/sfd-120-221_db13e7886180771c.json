@@ -1,0 +1,54 @@
+[
+  {
+    "id": "keywords",
+    "trigger": {
+      "kind": "ALWAYS"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "GRANT_KEYWORD",
+        "target": {
+          "targetType": "SELF",
+          "location": "ANY",
+          "count": 0,
+          "upTo": false,
+          "scope": "SELF",
+          "filters": []
+        },
+        "keyword": "DEFLECT",
+        "value": 2,
+        "temporary": false
+      }
+    ],
+    "text": "[DEFLECT 2]"
+  },
+  {
+    "id": "conquer-trigger",
+    "trigger": {
+      "kind": "ON_CONQUER"
+    },
+    "cost": null,
+    "condition": {
+      "kind": "CUSTOM",
+      "description": "if you assigned 5 or more excess damage to enemy units"
+    },
+    "effects": [
+      {
+        "type": "VARIABLE_DAMAGE",
+        "target": {
+          "targetType": "ENEMY_UNIT",
+          "location": "ANY",
+          "count": 1,
+          "upTo": false,
+          "scope": null,
+          "filters": []
+        },
+        "amountSource": "excess_damage",
+        "description": "deal that much to an enemy unit"
+      }
+    ],
+    "text": "When I conquer after an attack, if you assigned 5 or more excess damage to enemy units, you may deal that much to an enemy unit."
+  }
+]

@@ -1,0 +1,51 @@
+[
+  {
+    "id": "keywords",
+    "trigger": {
+      "kind": "ALWAYS"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "GRANT_KEYWORD",
+        "target": {
+          "targetType": "SELF",
+          "location": "ANY",
+          "count": 0,
+          "upTo": false,
+          "scope": "SELF",
+          "filters": []
+        },
+        "keyword": "ASSAULT",
+        "value": null,
+        "temporary": false
+      }
+    ],
+    "text": "[ASSAULT]"
+  },
+  {
+    "id": "attack-trigger",
+    "trigger": {
+      "kind": "ON_ATTACK"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "VARIABLE_DAMAGE",
+        "target": {
+          "targetType": "ENEMY_UNIT",
+          "location": "HERE",
+          "count": 1,
+          "upTo": false,
+          "scope": null,
+          "filters": []
+        },
+        "amountSource": "assault_value",
+        "description": "Deal damage equal to my [Assault] to an enemy unit here."
+      }
+    ],
+    "text": "When I attack, deal damage equal to my [Assault] to an enemy unit here."
+  }
+]

@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import type { BoardAction } from '@riftbound/shared';
 import { useGameStore } from '../../state/gameStore.js';
 import { SmartBot, executeBotAction } from './SmartBot.js';
@@ -12,49 +12,70 @@ export function useSoloTestMode() {
   const isSolo = roomCode === 'SOLO';
   const soloMode = useGameStore(s => s.soloMode);
   const botPlayerId = boardState?.players[1]?.id ?? '';
+
+  // Initialize bot early (useMemo) so it's available for battlefield/mulligan decisions
   const botRef = useRef<SmartBot | null>(null);
-
-  // Initialize bot
-  useEffect(() => {
-    if (!isSolo || soloMode !== 'bot') return;
-    const cardDefs = useGameStore.getState().cardDefs;
+  const cardDefs = useGameStore(s => s.cardDefs);
+  useMemo(() => {
+    if (!isSolo || soloMode !== 'bot' || !botPlayerId) return;
     botRef.current = new SmartBot(botPlayerId, cardDefs);
-  }, [isSolo, soloMode, botPlayerId]);
+  }, [isSolo, soloMode, botPlayerId, cardDefs]);
 
-  // Auto-pick battlefield for bot
+  // Auto-pick battlefield for bot (strategic selection)
   useEffect(() => {
     if (!isSolo || !boardState || soloMode !== 'bot') return;
     if (boardState.phase !== 'BATTLEFIELD_SELECT') return;
     if (boardState.battlefieldsChosen[1]) return;
 
-    const cardDefs = useGameStore.getState().cardDefs;
+    const bot = botRef.current;
     const botPlayer = boardState.players[1];
     const botOptions = botPlayer?.battlefieldOptions ?? [];
-    const available = botOptions
-      .map(id => cardDefs.get(id))
-      .filter((c): c is NonNullable<typeof c> => !!c)
-      .filter(bf => !boardState.battlefields.some(b => b.definitionId === bf.id));
-    const pick = available[Math.floor(Math.random() * available.length)];
 
-    if (pick) {
-      const timer = setTimeout(() => {
+    const timer = setTimeout(() => {
+      let pick: string | null = null;
+
+      if (bot) {
+        pick = bot.chooseBattlefield(boardState, [...botOptions]);
+      }
+
+      // Fallback: random pick
+      if (!pick) {
+        const available = botOptions
+          .map(id => cardDefs.get(id))
+          .filter((c): c is NonNullable<typeof c> => !!c)
+          .filter(bf => !boardState.battlefields.some(b => b.definitionId === bf.id));
+        const random = available[Math.floor(Math.random() * available.length)];
+        pick = random?.id ?? null;
+      }
+
+      if (pick) {
         useGameStore.getState().dispatchBoardAction({
-          type: 'CHOOSE_BATTLEFIELD', playerId: botPlayerId, battlefieldDefinitionId: pick.id,
+          type: 'CHOOSE_BATTLEFIELD', playerId: botPlayerId, battlefieldDefinitionId: pick,
         });
-      }, 800);
-      return () => clearTimeout(timer);
-    }
+      }
+    }, 800);
+    return () => clearTimeout(timer);
   }, [isSolo, boardState?.phase, boardState?.battlefieldsChosen[1], botPlayerId, soloMode]);
 
-  // Auto-mulligan for bot
+  // Auto-mulligan for bot (smart card evaluation)
   useEffect(() => {
     if (!isSolo || !boardState || soloMode !== 'bot') return;
     if (boardState.phase !== 'MULLIGAN') return;
     if (boardState.mulligansComplete[1]) return;
 
     const timer = setTimeout(() => {
+      const bot = botRef.current;
+      let mulliganCards: string[] = [];
+
+      if (bot) {
+        const currentState = useGameStore.getState().boardState;
+        if (currentState) {
+          mulliganCards = bot.chooseMulliganCards(currentState);
+        }
+      }
+
       useGameStore.getState().dispatchBoardAction({
-        type: 'MULLIGAN', playerId: botPlayerId, cardInstanceIds: [],
+        type: 'MULLIGAN', playerId: botPlayerId, cardInstanceIds: mulliganCards,
       });
     }, 1000);
     return () => clearTimeout(timer);
@@ -102,16 +123,15 @@ export function useSoloTestMode() {
 
       if (action.type === 'PASS_TURN') {
         const dispatchBoardAction = useGameStore.getState().dispatchBoardAction;
-        // End turn triggers auto-channel for next player (handled by GameBoard)
         dispatchBoardAction({ type: 'PASS_TURN', playerId: botPlayerId });
         clearInterval(interval);
         bot.resetTurn();
         return;
       }
 
-      const cardDefs = useGameStore.getState().cardDefs;
+      const defs = useGameStore.getState().cardDefs;
       const dispatchBoardAction = useGameStore.getState().dispatchBoardAction;
-      executeBotAction(action, botPlayerId, state, dispatchBoardAction, cardDefs);
+      executeBotAction(action, botPlayerId, state, dispatchBoardAction, defs);
 
     }, 2000); // 2 second delay between bot actions
 
@@ -132,13 +152,12 @@ export function useSoloTestMode() {
       if (!bot) return;
 
       // Bot decides whether to respond to the chain
-      // For now, get the chain cards from GameBoard — we pass empty and let bot check for counters
       const action = bot.chooseAction(state, [{ cardId: 'unknown', targets: [] }]);
       const dispatchBoardAction = useGameStore.getState().dispatchBoardAction;
 
       if (action && action.type === 'PLAY_SPELL') {
-        const cardDefs = useGameStore.getState().cardDefs;
-        executeBotAction(action, botPlayerId, state, dispatchBoardAction as (a: BoardAction) => void, cardDefs);
+        const defs = useGameStore.getState().cardDefs;
+        executeBotAction(action, botPlayerId, state, dispatchBoardAction as (a: BoardAction) => void, defs);
       }
 
       // Signal GameBoard to process a chain pass (bot can't access local chain state directly)
@@ -148,7 +167,7 @@ export function useSoloTestMode() {
     return () => clearTimeout(timer);
   }, [isSolo, soloMode, chainPriorityPlayerId, botPlayerId]);
 
-  // Bot responds to showdowns — acts whenever it has priority
+  // Bot responds to showdowns — plays reaction spells or passes
   useEffect(() => {
     if (!isSolo || soloMode !== 'bot' || !boardState) return;
     if (!boardState.showdown) return;
@@ -161,8 +180,19 @@ export function useSoloTestMode() {
     const timer = setTimeout(() => {
       const currentState = useGameStore.getState().boardState;
       if (!currentState?.showdown || currentState.showdown.phase === 'RESOLVING') return;
+      const bot = botRef.current;
       const dispatchBoardAction = useGameStore.getState().dispatchBoardAction;
-      // Bot passes (basic behavior — could play reaction spells here in future)
+
+      if (bot) {
+        const reaction = bot.chooseShowdownReaction(currentState);
+        if (reaction.type === 'PLAY_SPELL') {
+          const defs = useGameStore.getState().cardDefs;
+          executeBotAction(reaction, botPlayerId, currentState, dispatchBoardAction, defs);
+          return; // Don't pass — we played a spell (priority will shift back)
+        }
+      }
+
+      // Pass priority
       dispatchBoardAction({
         type: 'RESPOND_SHOWDOWN',
         playerId: botPlayerId,
@@ -172,7 +202,7 @@ export function useSoloTestMode() {
     return () => clearTimeout(timer);
   }, [isSolo, soloMode, boardState?.showdown?.phase, boardState?.showdown?.consecutivePasses, boardState?.priorityPlayerIndex, botPlayerId]);
 
-  // Bot responds to retreats — acts whenever it has priority
+  // Bot responds to retreats — plays reaction spells or passes
   useEffect(() => {
     if (!isSolo || soloMode !== 'bot' || !boardState) return;
     if (!boardState.retreat) return;
@@ -185,8 +215,19 @@ export function useSoloTestMode() {
     const timer = setTimeout(() => {
       const currentState = useGameStore.getState().boardState;
       if (!currentState?.retreat || currentState.retreat.phase === 'RESOLVING') return;
+      const bot = botRef.current;
       const dispatchBoardAction = useGameStore.getState().dispatchBoardAction;
-      // Bot passes (basic behavior — could play reaction spells here in future)
+
+      if (bot) {
+        const reaction = bot.chooseRetreatReaction(currentState);
+        if (reaction.type === 'PLAY_SPELL') {
+          const defs = useGameStore.getState().cardDefs;
+          executeBotAction(reaction, botPlayerId, currentState, dispatchBoardAction, defs);
+          return;
+        }
+      }
+
+      // Pass priority
       dispatchBoardAction({
         type: 'RESPOND_RETREAT',
         playerId: botPlayerId,

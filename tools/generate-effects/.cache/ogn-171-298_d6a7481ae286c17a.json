@@ -1,0 +1,16 @@
+[
+  {
+    "id": "vision",
+    "trigger": {
+      "kind": "ETB"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "VISION"
+      }
+    ],
+    "text": "[Vision] - Look at the top card of your Main Deck. You may recycle it."
+  }
+]

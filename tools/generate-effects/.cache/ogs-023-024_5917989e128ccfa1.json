@@ -1,0 +1,22 @@
+[
+  {
+    "id": "conquer-trigger",
+    "trigger": {
+      "kind": "ON_CONQUER"
+    },
+    "cost": null,
+    "condition": {
+      "kind": "COUNT_GTE",
+      "scope": "ALL_FRIENDLY_AT_BF",
+      "count": 4
+    },
+    "effects": [
+      {
+        "type": "DRAW",
+        "count": 2,
+        "player": "CONTROLLER"
+      }
+    ],
+    "text": "When you conquer, if you have 4+ units at that battlefield, draw 2."
+  }
+]

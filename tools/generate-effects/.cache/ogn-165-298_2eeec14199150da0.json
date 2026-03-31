@@ -1,0 +1,19 @@
+[
+  {
+    "id": "etb",
+    "trigger": {
+      "kind": "ETB"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "RETURN_FROM_TRASH",
+        "cardFilter": "unit",
+        "count": 1,
+        "to": "HAND"
+      }
+    ],
+    "text": "When you play me, return a unit from your trash to your hand."
+  }
+]

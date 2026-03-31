@@ -14,9 +14,22 @@ import { postCombatCleanup } from '../../data/combat.js';
 import { getEffectiveMight, getBattlefieldMight, getCostReduction } from '../../data/legalMoves.js';
 import { resolveCardEffects, hasStructuredAbilities } from '../../data/effectBridge.js';
 
-/** Check if a card definition has a given keyword. */
+/** Check if a card definition has a given keyword — uses structured data first. */
 function defHasKeyword(def: any, kw: string): boolean {
-  return def.keywords?.some((k: any) => (typeof k === 'string' ? k === kw : k.keyword === kw)) ?? false;
+  // Check keywords array
+  if (def.keywords?.some((k: any) => (typeof k === 'string' ? k === kw : k.keyword === kw))) return true;
+  // Check structured abilities for GRANT_KEYWORD effects
+  if (def.structuredAbilities?.some((a: any) =>
+    a.effects?.some((e: any) => e.type === 'GRANT_KEYWORD' && e.keyword === kw)
+  )) return true;
+  // Special: ADD keyword = ACTIVATED ability with READY_RUNE effect
+  if (kw === 'ADD') {
+    return def.structuredAbilities?.some((a: any) =>
+      a.trigger?.kind === 'ACTIVATED' &&
+      a.effects?.some((e: any) => e.type === 'READY_RUNE')
+    ) || false;
+  }
+  return false;
 }
 
 /** Get keyword value from card definition (e.g., Hunt 2 → 2). */
@@ -97,6 +110,14 @@ function playerName(playerId: string): string {
 
 export function GameBoard() {
   const { boardState, dispatchBoardAction, playerIndex, undo, getCardDef, devMode, toggleDevMode } = useGameStore();
+
+  /** Returns true if the given playerId belongs to the bot in solo bot mode. */
+  const isBotId = (playerId: string): boolean => {
+    return useGameStore.getState().soloMode === 'bot' &&
+      useGameStore.getState().roomCode === 'SOLO' &&
+      playerId === boardState?.players[1]?.id;
+  };
+
   const [activeDragId, setActiveDragId] = React.useState<string | null>(null);
   const [mulliganSelection, setMulliganSelection] = React.useState<Set<string>>(new Set());
 
@@ -133,6 +154,7 @@ export function GameBoard() {
     count: number;
     selected: string[];
     onComplete: () => void;
+    sourceName?: string; // which card triggered this discard
   } | null>(null);
 
   // Repeat prompt state — shown after a [Repeat] spell resolves
@@ -153,13 +175,17 @@ export function GameBoard() {
     revealed: string[];   // card instance IDs revealed so far
     maxPeek: number;      // max cards to peek (1 for Vision, 3 for Stacked Deck, etc)
     mode: 'browse' | 'vision' | 'pick1'; // browse = free draw/recycle, vision = may recycle top, pick1 = pick 1 draw rest recycle
+    sourceName?: string;  // which card triggered this peek
   } | null>(null);
   const [graveyardView, setGraveyardView] = React.useState<{
     playerId: string;
     filter?: string; // optional cardType filter like 'SPELL', 'GEAR'
     maxEnergyCost?: number; // optional max energy cost filter
-    selectMode?: 'return-to-hand' | 'play-from-trash'; // clicking returns to hand or plays from trash
+    selectMode?: 'return-to-hand' | 'play-from-trash' | 'recycle'; // clicking returns to hand, plays, or recycles
     recycleAfterPlay?: boolean; // if true, recycle the card after playing it
+    sourceName?: string; // which card triggered this graveyard selection
+    selectCount?: number; // how many cards to select (default 1)
+    onSelectComplete?: () => void; // callback after all selections made
   } | null>(null);
 
   // Rune payment picker — for Nocturne-style "play from deck for 1 power" effects
@@ -209,6 +235,20 @@ export function GameBoard() {
 
   useSoloTestMode();
 
+  // React to pendingGraveyardPick from store (set by Card.tsx equip handler)
+  const pendingGraveyardPick = useGameStore(s => s.pendingGraveyardPick);
+  React.useEffect(() => {
+    if (!pendingGraveyardPick) return;
+    setGraveyardView({
+      playerId: pendingGraveyardPick.playerId,
+      selectMode: pendingGraveyardPick.selectMode as any,
+      selectCount: pendingGraveyardPick.selectCount,
+      sourceName: pendingGraveyardPick.sourceName,
+      filter: pendingGraveyardPick.filter,
+    });
+    useGameStore.setState({ pendingGraveyardPick: null });
+  }, [pendingGraveyardPick]);
+
   // ── Queued showdown: fires after prompts close ──
   React.useEffect(() => {
     if (!queuedShowdown || !boardState) return;
@@ -243,17 +283,76 @@ export function GameBoard() {
   // Handles pendingDiscard (defers actions), pendingPredict/Vision (opens deck peek),
   // and needsTargets (enters targeting mode). Used by fireTrigger, ETB, and CAST paths.
   const handleEffectResult = (result: ReturnType<typeof resolveCardEffects>, sourceOwnerId: string, sourceCardId: string, logPrefix?: string) => {
+    // Board flag: PREVENT_SPELL_DAMAGE — filter out all SET_DAMAGE actions from spells/abilities
+    if (boardFlagsRef.current['PREVENT_SPELL_DAMAGE']) {
+      const before = result.actions.length;
+      result.actions = result.actions.filter(a => a.type !== 'SET_DAMAGE');
+      if (result.actions.length < before) {
+        gameLog(`  ⛔ Spell/ability damage prevented (Unyielding Spirit)`);
+      }
+    }
+
+    // BONUS_DAMAGE_ZONE: increase damage to units at battlefields with bonus damage
+    if (boardState) {
+      const cdefs = useGameStore.getState().cardDefs;
+      const bonusZones = new Map<string, number>();
+      for (const bf of boardState.battlefields) {
+        const bfDef = cdefs.get(bf.definitionId);
+        if (!bfDef) continue;
+        for (const a of (bfDef as any).structuredAbilities ?? []) {
+          for (const e of a.effects ?? []) {
+            if (e.type === 'BONUS_DAMAGE_ZONE') {
+              bonusZones.set(bf.id, (bonusZones.get(bf.id) ?? 0) + (e.amount ?? 1));
+            }
+          }
+        }
+      }
+      if (bonusZones.size > 0) {
+        result.actions = result.actions.map(a => {
+          if (a.type !== 'SET_DAMAGE') return a;
+          const targetCard = boardState.cards[(a as any).cardInstanceId];
+          if (!targetCard?.battlefieldId) return a;
+          const bonus = bonusZones.get(targetCard.battlefieldId);
+          if (!bonus) return a;
+          return { ...a, damage: (a as any).damage + bonus };
+        });
+      }
+    }
+
     if (result.pendingDiscard && !pendingDiscard) {
-      // Discard needed — defer ALL other actions until discard completes
       const deferredActions = result.actions;
-      setPendingDiscard({
-        playerId: result.pendingDiscard.playerId,
-        count: result.pendingDiscard.count,
-        selected: [],
-        onComplete: () => {
+      // Auto-resolve for bot: discard lowest-cost cards from hand
+      const isBotDiscard = isBotId(result.pendingDiscard.playerId);
+      if (isBotDiscard) {
+        const discardPlayer = useGameStore.getState().boardState?.players.find(p => p.id === result.pendingDiscard!.playerId);
+        if (discardPlayer) {
+          const cdefs = useGameStore.getState().cardDefs;
+          const handScored = discardPlayer.hand.map(id => {
+            const c = useGameStore.getState().boardState?.cards[id];
+            const d = c ? cdefs.get(c.definitionId) : null;
+            return { id, cost: d?.energyCost ?? 0 };
+          }).sort((a, b) => a.cost - b.cost); // lowest cost first (discard cheapest)
+          const toDiscard = handScored.slice(0, result.pendingDiscard.count);
+          for (const card of toDiscard) {
+            dispatchBoardAction({ type: 'MOVE_CARD', playerId: result.pendingDiscard.playerId,
+              cardInstanceId: card.id, toZone: { playerId: result.pendingDiscard.playerId, zone: Zone.GRAVEYARD } });
+          }
+          gameLog(`🤖 Bot discards ${toDiscard.length} card(s)`);
           for (const action of deferredActions) dispatchBoardAction(action);
-        },
-      });
+        }
+      } else {
+        // Discard needed — defer ALL other actions until discard completes
+        const srcDef = useGameStore.getState().cardDefs.get(boardState?.cards[sourceCardId]?.definitionId ?? '');
+        setPendingDiscard({
+          playerId: result.pendingDiscard.playerId,
+          count: result.pendingDiscard.count,
+          selected: [],
+          sourceName: srcDef?.name ?? cardName(sourceCardId),
+          onComplete: () => {
+            for (const action of deferredActions) dispatchBoardAction(action);
+          },
+        });
+      }
     } else if (!result.pendingDiscard) {
       // No discard — dispatch actions immediately
       for (const action of result.actions) dispatchBoardAction(action);
@@ -268,39 +367,133 @@ export function GameBoard() {
       const peekPlayer = useGameStore.getState().boardState?.players.find(p => p.id === pp.playerId);
       if (peekPlayer && peekPlayer.deck.length > 0) {
         const topCards = peekPlayer.deck.slice(0, Math.min(pp.peekCount, peekPlayer.deck.length));
-        setDeckPeek({ playerId: pp.playerId, revealed: topCards, maxPeek: pp.peekCount, mode: 'pick1' });
+        // Auto-resolve for bot: pick the highest-cost card to draw, recycle the rest
+        if (isBotId(pp.playerId)) {
+          const cdefs = useGameStore.getState().cardDefs;
+          // Bot picks the card with highest energy cost (most valuable)
+          const scored = topCards.map(id => {
+            const c = useGameStore.getState().boardState?.cards[id];
+            const d = c ? cdefs.get(c.definitionId) : null;
+            return { id, cost: d?.energyCost ?? 0 };
+          }).sort((a, b) => b.cost - a.cost);
+          const picked = scored[0]?.id;
+          if (picked) {
+            dispatchBoardAction({ type: 'MOVE_CARD', playerId: pp.playerId, cardInstanceId: picked,
+              toZone: { playerId: pp.playerId, zone: Zone.HAND } });
+            for (const card of topCards) {
+              if (card !== picked) {
+                dispatchBoardAction({ type: 'MOVE_CARD', playerId: pp.playerId, cardInstanceId: card,
+                  toZone: { playerId: pp.playerId, zone: Zone.DECK } });
+              }
+            }
+            gameLog(`🤖 Bot picks a card from top ${topCards.length}`);
+          }
+        } else {
+          const peekSrcDef = useGameStore.getState().cardDefs.get(boardState?.cards[sourceCardId]?.definitionId ?? '');
+          setDeckPeek({ playerId: pp.playerId, revealed: topCards, maxPeek: pp.peekCount, mode: 'pick1', sourceName: peekSrcDef?.name ?? cardName(sourceCardId) });
+        }
       }
     }
     if (result.pendingVision) {
       const pv = result.pendingVision;
       const peekPlayer = useGameStore.getState().boardState?.players.find(p => p.id === pv.playerId);
       if (peekPlayer && peekPlayer.deck.length > 0) {
-        setDeckPeek({ playerId: pv.playerId, revealed: [peekPlayer.deck[0]!], maxPeek: 1, mode: 'vision' });
+        // Auto-resolve for bot: just recycle the top card (bot doesn't need to see it)
+        if (isBotId(pv.playerId)) {
+          // Bot keeps the top card (no action needed for vision — it's just peeking)
+          gameLog(`🤖 Bot peeks at top card`);
+        } else {
+          const visSrcDef = useGameStore.getState().cardDefs.get(boardState?.cards[sourceCardId]?.definitionId ?? '');
+          setDeckPeek({ playerId: pv.playerId, revealed: [peekPlayer.deck[0]!], maxPeek: 1, mode: 'vision', sourceName: visSrcDef?.name ?? cardName(sourceCardId) });
+        }
       }
     }
 
     // PLAY_FROM_TRASH: open graveyard viewer with play mode
     if (result.pendingPlayFromTrash) {
       const pft = result.pendingPlayFromTrash;
-      const maxEnergyCost = pft.maxEnergyCost >= 999 ? undefined : pft.maxEnergyCost;
-      setGraveyardView({
-        playerId: pft.playerId,
-        filter: pft.cardFilter,
-        maxEnergyCost,
-        selectMode: 'play-from-trash',
-      });
-      gameLog(`Choose a ${pft.cardFilter.toLowerCase()} from graveyard to play`);
+      const isBotPft = isBotId(pft.playerId);
+      if (isBotPft) {
+        // Bot picks the highest-cost matching card from graveyard to play
+        const cdefs = useGameStore.getState().cardDefs;
+        const botPlayer = useGameStore.getState().boardState?.players.find(p => p.id === pft.playerId);
+        if (botPlayer) {
+          const maxCost = pft.maxEnergyCost >= 999 ? Infinity : pft.maxEnergyCost;
+          const candidates = botPlayer.graveyard
+            .map(id => ({ id, card: useGameStore.getState().boardState?.cards[id] }))
+            .filter(({ card }) => {
+              if (!card) return false;
+              const d = cdefs.get(card.definitionId);
+              if (!d) return false;
+              if (pft.cardFilter && pft.cardFilter !== 'ANY' && d.cardType !== pft.cardFilter) return false;
+              if (maxCost !== Infinity && (d.energyCost ?? 0) > maxCost) return false;
+              return true;
+            })
+            .map(({ id, card }) => {
+              const d = cdefs.get(card!.definitionId);
+              return { id, cost: d?.energyCost ?? 0 };
+            })
+            .sort((a, b) => b.cost - a.cost);
+          if (candidates.length > 0) {
+            dispatchBoardAction({ type: 'MOVE_CARD', playerId: pft.playerId, cardInstanceId: candidates[0]!.id,
+              toZone: { playerId: pft.playerId, zone: Zone.FIELD } });
+            gameLog(`🤖 Bot plays a card from graveyard`);
+          }
+        }
+      } else {
+        const maxEnergyCost = pft.maxEnergyCost >= 999 ? undefined : pft.maxEnergyCost;
+        const pftSrcDef = useGameStore.getState().cardDefs.get(boardState?.cards[sourceCardId]?.definitionId ?? '');
+        setGraveyardView({
+          playerId: pft.playerId,
+          filter: pft.cardFilter,
+          maxEnergyCost,
+          selectMode: 'play-from-trash',
+          sourceName: pftSrcDef?.name ?? cardName(sourceCardId),
+        });
+        gameLog(`${pftSrcDef?.name ?? 'Effect'}: Choose a ${pft.cardFilter.toLowerCase()} from graveyard to play`);
+      }
     }
 
     // RETURN_FROM_TRASH: open graveyard viewer with return mode
     if (result.pendingReturnFromTrash) {
       const rft = result.pendingReturnFromTrash;
-      setGraveyardView({
-        playerId: rft.playerId,
-        filter: rft.cardFilter,
-        selectMode: 'return-to-hand',
-      });
-      gameLog(`Choose a ${rft.cardFilter.toLowerCase()} from graveyard to return to ${rft.to.toLowerCase()}`);
+      const isBotRft = isBotId(rft.playerId);
+      if (isBotRft) {
+        // Bot picks the highest-cost matching card from graveyard to return
+        const cdefs = useGameStore.getState().cardDefs;
+        const botPlayer = useGameStore.getState().boardState?.players.find(p => p.id === rft.playerId);
+        if (botPlayer) {
+          const candidates = botPlayer.graveyard
+            .map(id => ({ id, card: useGameStore.getState().boardState?.cards[id] }))
+            .filter(({ card }) => {
+              if (!card) return false;
+              const d = cdefs.get(card.definitionId);
+              if (!d) return false;
+              if (rft.cardFilter && rft.cardFilter !== 'ANY' && d.cardType !== rft.cardFilter) return false;
+              return true;
+            })
+            .map(({ id, card }) => {
+              const d = cdefs.get(card!.definitionId);
+              return { id, cost: d?.energyCost ?? 0 };
+            })
+            .sort((a, b) => b.cost - a.cost);
+          if (candidates.length > 0) {
+            const toZone = rft.to === 'HAND' ? Zone.HAND : Zone.FIELD;
+            dispatchBoardAction({ type: 'MOVE_CARD', playerId: rft.playerId, cardInstanceId: candidates[0]!.id,
+              toZone: { playerId: rft.playerId, zone: toZone } });
+            gameLog(`🤖 Bot returns a card from graveyard`);
+          }
+        }
+      } else {
+        const rftSrcDef = useGameStore.getState().cardDefs.get(boardState?.cards[sourceCardId]?.definitionId ?? '');
+        setGraveyardView({
+          playerId: rft.playerId,
+          filter: rft.cardFilter,
+          selectMode: 'return-to-hand',
+          sourceName: rftSrcDef?.name ?? cardName(sourceCardId),
+        });
+        gameLog(`${rftSrcDef?.name ?? 'Effect'}: Choose a ${rft.cardFilter.toLowerCase()} from graveyard to return to ${rft.to.toLowerCase()}`);
+      }
     }
 
     // SET_BOARD_FLAG: store temporary board-wide flag
@@ -308,7 +501,7 @@ export function GameBoard() {
       const bf = result.pendingBoardFlag;
       boardFlagsRef.current = {
         ...boardFlagsRef.current,
-        [bf.flag]: { playerId: bf.playerId, duration: bf.duration, setOnTurn: turnCountRef.current },
+        [bf.flag]: { playerId: bf.playerId, duration: bf.duration, setOnTurn: turnCountRef.current, amount: bf.amount },
       };
       gameLog(`Board flag set: ${bf.flag.replace(/_/g, ' ').toLowerCase()}`);
     }
@@ -370,47 +563,74 @@ export function GameBoard() {
 
     // Targeting (but NOT if discard is handling it)
     if (result.needsTargets && !result.pendingDiscard) {
-      setTargetingSpell(sourceCardId);
-      let remaining = result.remainingTargets;
-      useGameStore.setState({
-        onTargetSelect: (targetCardId: string) => {
+      // Auto-resolve for bot: pick the best valid target automatically
+      if (isBotId(sourceOwnerId)) {
+        const validIds = result.validTargetIds;
+        if (validIds.length > 0) {
+          // Bot picks the highest-might enemy unit, or first valid target
+          const cdefs = useGameStore.getState().cardDefs;
           const freshState = useGameStore.getState().boardState!;
-          const cardDefs = useGameStore.getState().cardDefs;
-
-          // Feature 6: Deflect — targeting an enemy unit with DEFLECT costs 1 extra energy
-          const targetCard = freshState.cards[targetCardId];
-          if (targetCard && targetCard.ownerId !== sourceOwnerId) {
-            const hasDeflect = targetCard.keywords.includes('DEFLECT') || targetCard.gearKeywords.includes('DEFLECT');
-            if (hasDeflect) {
-              const casterOwner = freshState.players.find(p => p.id === sourceOwnerId);
-              if (casterOwner) {
-                const readyRune = casterOwner.runePool.find(id => {
-                  const r = freshState.cards[id];
-                  return r && r.status === 'READY';
-                });
-                if (!readyRune) {
-                  alert('Target has Deflect! You need 1 extra ready rune to target it, but have none.');
-                  return;
-                }
-                dispatchBoardAction({ type: 'TAP_CARD', playerId: sourceOwnerId, cardInstanceId: readyRune });
-                gameLog(`Deflect: paid 1 extra energy to target ${cardName(targetCardId)}`);
-              }
-            }
-          }
-
-          remaining--;
+          const scored = validIds.map(id => {
+            const c = freshState.cards[id];
+            const d = c ? cdefs.get(c.definitionId) : null;
+            const isEnemy = c && c.ownerId !== sourceOwnerId;
+            const might = d?.might ?? 0;
+            return { id, score: (isEnemy ? 100 : 0) + might };
+          }).sort((a, b) => b.score - a.score);
+          const picked = scored.slice(0, result.remainingTargets).map(s => s.id);
           const targetResult = resolveCardEffects({
-            boardState: useGameStore.getState().boardState!, cardDefs,
+            boardState: freshState, cardDefs: cdefs,
             sourceCardId, sourceOwnerId,
-            triggerKind: 'CAST', selectedTargets: [targetCardId],
+            triggerKind: 'CAST', selectedTargets: picked,
           });
           for (const action of targetResult.actions) dispatchBoardAction(action);
-          if (remaining <= 0) {
-            setTargetingSpell(null);
-            useGameStore.setState({ onTargetSelect: null });
+          if (targetResult.log.length > 0) {
+            gameLog(`  🤖 Bot auto-targets: ${picked.map(id => cardName(id)).join(', ')}`);
           }
-        },
-      });
+        }
+      } else {
+        setTargetingSpell(sourceCardId);
+        let remaining = result.remainingTargets;
+        useGameStore.setState({
+          onTargetSelect: (targetCardId: string) => {
+            const freshState = useGameStore.getState().boardState!;
+            const cardDefs = useGameStore.getState().cardDefs;
+
+            // Feature 6: Deflect — targeting an enemy unit with DEFLECT costs 1 extra energy
+            const targetCard = freshState.cards[targetCardId];
+            if (targetCard && targetCard.ownerId !== sourceOwnerId) {
+              const hasDeflect = targetCard.keywords.includes('DEFLECT') || targetCard.gearKeywords.includes('DEFLECT');
+              if (hasDeflect) {
+                const casterOwner = freshState.players.find(p => p.id === sourceOwnerId);
+                if (casterOwner) {
+                  const readyRune = casterOwner.runePool.find(id => {
+                    const r = freshState.cards[id];
+                    return r && r.status === 'READY';
+                  });
+                  if (!readyRune) {
+                    alert('Target has Deflect! You need 1 extra ready rune to target it, but have none.');
+                    return;
+                  }
+                  dispatchBoardAction({ type: 'TAP_CARD', playerId: sourceOwnerId, cardInstanceId: readyRune });
+                  gameLog(`Deflect: paid 1 extra energy to target ${cardName(targetCardId)}`);
+                }
+              }
+            }
+
+            remaining--;
+            const targetResult = resolveCardEffects({
+              boardState: useGameStore.getState().boardState!, cardDefs,
+              sourceCardId, sourceOwnerId,
+              triggerKind: 'CAST', selectedTargets: [targetCardId],
+            });
+            for (const action of targetResult.actions) dispatchBoardAction(action);
+            if (remaining <= 0) {
+              setTargetingSpell(null);
+              useGameStore.setState({ onTargetSelect: null });
+            }
+          },
+        });
+      }
     }
   };
 
@@ -450,19 +670,38 @@ export function GameBoard() {
     if (!currentState) return;
     const card = currentState.cards[sourceCardId];
     if (!card) return;
+
+    // Fire trigger on the card itself
     const def = cardDefs.get(card.definitionId);
-    if (!def) return;
-    if (!hasStructuredAbilities(cardDefs, def.id, triggerKind)) return;
-    const result = resolveCardEffects({
-      boardState: currentState, cardDefs, sourceCardId, sourceOwnerId, triggerKind,
-    });
-    handleEffectResult(result, sourceOwnerId, sourceCardId, `  ⚡ ${def.name} ${triggerKind}`);
+    if (def && hasStructuredAbilities(cardDefs, def.id, triggerKind)) {
+      const result = resolveCardEffects({
+        boardState: currentState, cardDefs, sourceCardId, sourceOwnerId, triggerKind,
+      });
+      handleEffectResult(result, sourceOwnerId, sourceCardId, `  ⚡ ${def.name} ${triggerKind}`);
+    }
+
+    // Also fire trigger on attached gear (e.g., Last Rites ON_CONQUER/ON_HOLD)
+    if (card.attachments?.length) {
+      for (const gearId of card.attachments) {
+        const gearCard = currentState.cards[gearId];
+        if (!gearCard) continue;
+        const gearDef = cardDefs.get(gearCard.definitionId);
+        if (!gearDef || !hasStructuredAbilities(cardDefs, gearDef.id, triggerKind)) continue;
+        const gearResult = resolveCardEffects({
+          boardState: useGameStore.getState().boardState!, cardDefs,
+          sourceCardId: gearId, sourceOwnerId: gearCard.ownerId, triggerKind,
+        });
+        handleEffectResult(gearResult, gearCard.ownerId, gearId, `  ⚡ ${gearDef.name} ${triggerKind}`);
+      }
+    }
   };
 
   const fireGlobalTrigger = (triggerKind: string, playerId?: string, battlefieldId?: string) => {
     const cardDefs = useGameStore.getState().cardDefs;
     const currentState = useGameStore.getState().boardState;
     if (!currentState) return;
+
+    // Check unit/gear cards on field/base
     for (const [id, card] of Object.entries(currentState.cards)) {
       if (card.zone !== Zone.FIELD && card.zone !== Zone.BASE) continue;
       if (playerId && card.ownerId !== playerId) continue;
@@ -474,9 +713,85 @@ export function GameBoard() {
         boardState: useGameStore.getState().boardState!, cardDefs,
         sourceCardId: id, sourceOwnerId: card.ownerId, triggerKind,
       });
-      for (const action of result.actions) dispatchBoardAction(action);
-      if (result.log.length > 0) {
-        gameLog(`  ⚡ ${def.name} ${triggerKind}: ${result.log.join(', ')}`);
+      handleEffectResult(result, card.ownerId, id, `  ⚡ ${def.name} ${triggerKind}`);
+    }
+
+    // Check battlefield cards for _HERE triggers (e.g., ON_CONQUER_HERE, ON_HOLD_HERE)
+    if (triggerKind.endsWith('_HERE') && battlefieldId) {
+      const bf = currentState.battlefields.find(b => b.id === battlefieldId);
+      if (bf) {
+        const bfDef = cardDefs.get(bf.definitionId);
+        if (bfDef?.structuredAbilities?.length) {
+          const ownerId = playerId ?? bf.controlledBy ?? currentState.players[currentState.activePlayerIndex]?.id ?? '';
+          // Battlefield isn't in boardState.cards, so we resolve its abilities directly
+          const matchingAbilities = (bfDef.structuredAbilities as any[]).filter(
+            (a: any) => a.trigger?.kind === triggerKind
+          );
+          for (const ability of matchingAbilities) {
+            for (const effect of ability.effects ?? []) {
+              if (effect.type === 'LOOK_TOP') {
+                const peekCount = effect.count ?? 2;
+                const peekPlayer = useGameStore.getState().boardState?.players.find(p => p.id === ownerId);
+                if (peekPlayer && peekPlayer.deck.length > 0) {
+                  const topCards = peekPlayer.deck.slice(0, Math.min(peekCount, peekPlayer.deck.length));
+                  if (isBotId(ownerId)) {
+                    // Bot auto-resolves: recycle all peeked cards if mayRecycle, else keep
+                    if (effect.mayRecycle) {
+                      for (const cId of topCards) {
+                        dispatchBoardAction({ type: 'MOVE_CARD', playerId: ownerId, cardInstanceId: cId,
+                          toZone: { playerId: ownerId, zone: Zone.DECK } });
+                      }
+                      gameLog(`🤖 Bot recycles ${topCards.length} cards from top (${bfDef.name})`);
+                    }
+                  } else {
+                    // Show deck peek — mode depends on mayRecycle
+                    setDeckPeek({
+                      playerId: ownerId, revealed: topCards, maxPeek: peekCount,
+                      mode: effect.mayRecycle ? 'browse' : 'browse',
+                      sourceName: bfDef.name,
+                    });
+                    gameLog(`⚡ ${bfDef.name} ${triggerKind}: look at top ${topCards.length} cards`);
+                  }
+                }
+              } else if (effect.type === 'PLAY_FROM_TRASH') {
+                const maxCost = effect.maxEnergyCost ?? 999;
+                const cardFilter = effect.cardFilter ?? 'ANY';
+                if (isBotId(ownerId)) {
+                  // Bot auto-picks highest-cost card from graveyard
+                  const cdefs = useGameStore.getState().cardDefs;
+                  const botPlayer = useGameStore.getState().boardState?.players.find(p => p.id === ownerId);
+                  if (botPlayer) {
+                    const candidates = botPlayer.graveyard
+                      .map(id => ({ id, card: useGameStore.getState().boardState?.cards[id] }))
+                      .filter(({ card }) => {
+                        if (!card) return false;
+                        const d = cdefs.get(card.definitionId);
+                        if (!d) return false;
+                        if (cardFilter !== 'ANY' && d.cardType !== cardFilter) return false;
+                        if (maxCost < 999 && (d.energyCost ?? 0) > maxCost) return false;
+                        return true;
+                      })
+                      .map(({ id, card }) => ({ id, cost: cdefs.get(card!.definitionId)?.energyCost ?? 0 }))
+                      .sort((a, b) => b.cost - a.cost);
+                    if (candidates.length > 0) {
+                      dispatchBoardAction({ type: 'MOVE_CARD', playerId: ownerId, cardInstanceId: candidates[0]!.id,
+                        toZone: { playerId: ownerId, zone: Zone.FIELD } });
+                      gameLog(`🤖 Bot plays a card from graveyard (${bfDef.name})`);
+                    }
+                  }
+                } else {
+                  setGraveyardView({
+                    playerId: ownerId, filter: cardFilter !== 'ANY' ? cardFilter : undefined,
+                    maxEnergyCost: maxCost < 999 ? maxCost : undefined,
+                    selectMode: 'play-from-trash', sourceName: bfDef.name,
+                  });
+                  gameLog(`⚡ ${bfDef.name} ${triggerKind}: choose a card from graveyard to play`);
+                }
+              }
+              // Other effect types from battlefields can be added here as needed
+            }
+          }
+        }
       }
     }
   };
@@ -513,7 +828,24 @@ export function GameBoard() {
 
       const myId = boardState.players[0]?.id;
 
-      // Showdown: pass priority
+      // Chain resolution takes priority over showdown/retreat passing.
+      // If spells are on the chain, resolve them first before passing showdown priority.
+      const chainPriorityId = useGameStore.getState().chainPriorityPlayerId;
+      if (chainCards.length > 0 && !targetingSpell) {
+        // During showdown/retreat with chain: resolve chain via priority passing
+        if (chainPriorityId === myId) {
+          if (consecutivePasses >= 1) {
+            resolveTopOfChain();
+          } else {
+            const otherIdx = chainPriority === 0 ? 1 : 0;
+            setChainPriority(otherIdx);
+            setConsecutivePasses(prev => prev + 1);
+          }
+          return;
+        }
+      }
+
+      // Showdown: pass priority (only when no chain is active)
       if (boardState.showdown && boardState.showdown.phase !== 'RESOLVING') {
         const prioId = boardState.players[boardState.priorityPlayerIndex]?.id;
         if (prioId === myId) {
@@ -522,26 +854,13 @@ export function GameBoard() {
         }
       }
 
-      // Retreat: pass priority
+      // Retreat: pass priority (only when no chain is active)
       if (boardState.retreat && boardState.retreat.phase !== 'RESOLVING') {
         const prioId = boardState.players[boardState.priorityPlayerIndex]?.id;
         if (prioId === myId) {
           dispatchBoardAction({ type: 'RESPOND_RETREAT', playerId: prioId, pass: true });
           return;
         }
-      }
-
-      // Chain: pass priority
-      const chainPriorityId = useGameStore.getState().chainPriorityPlayerId;
-      if (chainPriorityId === myId && chainCards.length > 0 && !targetingSpell) {
-        if (consecutivePasses >= 1) {
-          resolveTopOfChain();
-        } else {
-          const otherIdx = chainPriority === 0 ? 1 : 0;
-          setChainPriority(otherIdx);
-          setConsecutivePasses(prev => prev + 1);
-        }
-        return;
       }
 
       // End turn: spacebar when it's your turn and no showdown/retreat/chain active
@@ -752,9 +1071,28 @@ export function GameBoard() {
           for (const ownerId of dyingOwners) {
             fireGlobalTrigger('ON_FRIENDLY_DEATH', ownerId);
           }
+          // Track if any enemy unit died this turn (for cost reduction like Spoils of War)
+          if (dyingUnits.length > 0) {
+            useGameStore.setState({ enemyDiedThisTurn: true });
+          }
 
           // Check for conquest/hold before cleanup
           let conquestHappened = false;
+
+          // Detach gear from dying units — return gear to field before unit goes to graveyard
+          for (const a of cleanupActions) {
+            if ((a as any).type === 'MOVE_CARD' && (a as any).toZone?.zone === Zone.GRAVEYARD) {
+              const uid = (a as any).cardInstanceId;
+              if (savedUnits.has(uid)) continue;
+              const dyingCard = useGameStore.getState().boardState?.cards[uid];
+              if (dyingCard?.attachments?.length) {
+                for (const gearId of dyingCard.attachments) {
+                  dispatchBoardAction({ type: 'DETACH_CARD', playerId: dyingCard.ownerId, gearInstanceId: gearId });
+                  gameLog(`    🔧 ${cardName(gearId)} detached — returns to field`);
+                }
+              }
+            }
+          }
 
           for (const a of cleanupActions) {
             if ((a as any).type === 'MOVE_CARD' && (a as any).toZone?.zone === Zone.GRAVEYARD) {
@@ -871,16 +1209,42 @@ export function GameBoard() {
           return;
         }
 
-        // Multiple units on at least one side — ask attacker to assign damage first
+        // Multiple units on at least one side — each side assigns their own damage
+        const myId = boardState.players[playerIndex]?.id;
+
         const startAttackerAssignment = () => {
           if (defenderUnits.length <= 1) {
-            // Only 1 defender — auto-assign attacker damage, then ask defender
+            // Only 1 defender — auto-assign attacker damage
             const atkAssign: Record<string, number> = {};
             if (defenderUnits.length === 1) atkAssign[defenderUnits[0]!] = attackerDamage;
             startDefenderAssignment(atkAssign);
             return;
           }
 
+          // If attacker is the bot, auto-assign (prioritize Tank, then spread)
+          const attackerIsBot = sd.attackingPlayerId !== myId;
+          if (attackerIsBot) {
+            const atkAssign: Record<string, number> = {};
+            const sortedDefs = [...defenderUnits].sort((a, b) => {
+              const ca = currentState.cards[a];
+              const cb = currentState.cards[b];
+              const aT = ca?.keywords.includes('TANK') || ca?.gearKeywords.includes('TANK') ? 0 : 1;
+              const bT = cb?.keywords.includes('TANK') || cb?.gearKeywords.includes('TANK') ? 0 : 1;
+              return aT - bT;
+            });
+            let rem = attackerDamage;
+            for (const uid of sortedDefs) {
+              if (rem <= 0) break;
+              const hp = getUnitHP(uid, true);
+              const assign = Math.min(rem, hp);
+              atkAssign[uid] = assign;
+              rem -= assign;
+            }
+            startDefenderAssignment(atkAssign);
+            return;
+          }
+
+          // Human is the attacker — show damage assignment UI
           const targets = defenderUnits.map(id => ({
             unitId: id,
             name: cardName(id),
@@ -907,6 +1271,29 @@ export function GameBoard() {
             // Only 1 attacker — auto-assign defender damage
             const defAssign: Record<string, number> = {};
             if (attackerUnits.length === 1) defAssign[attackerUnits[0]!] = defenderDamage;
+            applyDamageAndCleanup(attackerAssignments, defAssign);
+            return;
+          }
+
+          // In solo/bot mode, auto-assign defender (bot) damage across attackers
+          const defenderIsBot = sd.defendingPlayerId !== myId;
+          if (defenderIsBot) {
+            const defAssign: Record<string, number> = {};
+            const sortedTargets = [...attackerUnits].sort((a, b) => {
+              const ca = currentState.cards[a];
+              const cb = currentState.cards[b];
+              const aHasTank = ca?.keywords.includes('TANK') || ca?.gearKeywords.includes('TANK') ? 0 : 1;
+              const bHasTank = cb?.keywords.includes('TANK') || cb?.gearKeywords.includes('TANK') ? 0 : 1;
+              return aHasTank - bHasTank;
+            });
+            let remaining = defenderDamage;
+            for (const uid of sortedTargets) {
+              if (remaining <= 0) break;
+              const hp = getUnitHP(uid, false);
+              const assign = Math.min(remaining, hp);
+              defAssign[uid] = assign;
+              remaining -= assign;
+            }
             applyDamageAndCleanup(attackerAssignments, defAssign);
             return;
           }
@@ -990,8 +1377,8 @@ export function GameBoard() {
     // Turn actually changed — run start-of-turn for the new active player
     if (lastTurnRef.current !== turnKey) {
       lastTurnRef.current = turnKey;
-      // Reset cards-played-this-turn counters for both players
-      useGameStore.setState({ cardsPlayedThisTurn: {} });
+      // Reset per-turn counters for both players
+      useGameStore.setState({ cardsPlayedThisTurn: {}, holdingScoreThisTurn: {}, enemyDiedThisTurn: false, sealPower: {} });
       const player = boardState.players[boardState.activePlayerIndex]!;
 
       // A — Awaken: Ready all cards
@@ -1006,6 +1393,9 @@ export function GameBoard() {
       if (pointsScored > 0) {
         const newScore = player.score + pointsScored;
         dispatchBoardAction({ type: 'SET_SCORE', playerId: player.id, targetPlayerId: player.id, score: newScore });
+        // Track holding score for cost reduction (Needlessly Large Yordle)
+        const prev = useGameStore.getState().holdingScoreThisTurn;
+        useGameStore.setState({ holdingScoreThisTurn: { ...prev, [player.id]: pointsScored } });
         if (newScore >= 8) {
           setTimeout(() => alert(`${player.name} wins with ${newScore} points!`), 100);
         }
@@ -1053,6 +1443,66 @@ export function GameBoard() {
       if (dragDef?.cardType === 'GEAR' && targetDef?.cardType === 'UNIT'
           && targetCard && targetCard.ownerId === draggedCard.ownerId
           && draggedCard.zone !== Zone.HAND) {
+        // Check additional equip costs before attaching
+        const equipAbility = (dragDef as any).structuredAbilities?.find((a: any) =>
+          a.cost?.type === 'EQUIP' ||
+          (a.trigger?.kind === 'ACTIVATED' && a.effects?.some((e: any) =>
+            e.type === 'ATTACH_TO_UNIT' || e.type === 'ATTACH_EQUIPMENT'))
+        );
+        const equipCost = equipAbility?.cost;
+        const recycleFromAdditional = equipCost?.additional?.find((a: any) =>
+          a.kind === 'RECYCLE_RUNE' || a.kind === 'RECYCLE_FROM_TRASH' || a.kind === 'DISCARD')?.count ?? 0;
+        const recycleCount = equipCost?.recycleCount ?? recycleFromAdditional;
+        const equipPowerCost = equipCost?.equipPowerCost ?? equipCost?.power ?? 0;
+
+        // Check recycle cost
+        if (recycleCount > 0) {
+          const owner = boardState.players.find(p => p.id === draggedCard.ownerId);
+          if (!owner || owner.graveyard.length < recycleCount) {
+            gameLog(`Cannot equip ${dragDef.name}: need ${recycleCount} card(s) in trash to recycle (have ${owner?.graveyard.length ?? 0})`);
+            return;
+          }
+        }
+
+        // Check power cost
+        if (equipPowerCost > 0) {
+          const gearDomains = dragDef.domains ?? [];
+          const sp = useGameStore.getState().sealPower;
+          let sealCanCover = 0;
+          for (const dom of gearDomains) sealCanCover += (sp[dom as string] ?? 0);
+          sealCanCover += (sp['GENERIC'] ?? 0);
+          const owner = boardState.players.find(p => p.id === draggedCard.ownerId);
+          const recyclableMatching = owner?.runePool.filter(id => {
+            const r = boardState.cards[id];
+            if (!r) return false;
+            const rDef = getCardDef(r.definitionId);
+            return rDef?.domains?.some((d: string) => gearDomains.includes(d as any));
+          }) ?? [];
+          if (sealCanCover + recyclableMatching.length < equipPowerCost) {
+            gameLog(`Cannot equip ${dragDef.name}: need ${equipPowerCost} ${gearDomains.join('/')} power`);
+            return;
+          }
+          // Pay power cost: seal power first, then rune recycle
+          let remaining = equipPowerCost;
+          const curSeal = { ...useGameStore.getState().sealPower };
+          for (const dom of gearDomains) {
+            while (remaining > 0 && (curSeal[dom as string] ?? 0) > 0) {
+              curSeal[dom as string]!--;
+              remaining--;
+            }
+          }
+          while (remaining > 0 && (curSeal['GENERIC'] ?? 0) > 0) {
+            curSeal['GENERIC']!--;
+            remaining--;
+          }
+          useGameStore.setState({ sealPower: curSeal });
+          if (remaining > 0) {
+            for (let i = 0; i < remaining && i < recyclableMatching.length; i++) {
+              dispatchBoardAction({ type: 'RECYCLE_RUNE', playerId: draggedCard.ownerId, runeInstanceId: recyclableMatching[i]! });
+            }
+          }
+        }
+
         // Gear on field being attached to unit
         const gearMight = dragDef.might ?? 0;
         const gearKeywords = extractGearKeywords(dragDef);
@@ -1062,7 +1512,39 @@ export function GameBoard() {
           mightBonus: gearMight, keywords: gearKeywords,
         });
         gameLog(`${dragDef.name} equipped to ${targetDef.name}`);
+
+        // Pay recycle-from-trash cost — open graveyard picker
+        if (recycleCount > 0) {
+          setTimeout(() => {
+            useGameStore.setState({
+              pendingGraveyardPick: {
+                playerId: draggedCard.ownerId,
+                selectMode: 'recycle',
+                selectCount: recycleCount,
+                sourceName: dragDef.name,
+              },
+            });
+          }, 100);
+        }
         return;
+      }
+
+      // Not a gear→unit equip — fall through to zone-based drop handling.
+      // Resolve the target card's zone as the drop target instead.
+      if (targetCard) {
+        const fallbackZone = targetCard.zone === Zone.FIELD || targetCard.zone === Zone.BASE
+          ? `${targetCard.ownerId}-field`
+          : targetCard.battlefieldId
+            ? (() => {
+                const bfIdx = boardState.battlefields.findIndex(b => b.id === targetCard.battlefieldId);
+                return bfIdx >= 0 ? `bf-${bfIdx}-${targetCard.ownerId}` : null;
+              })()
+            : null;
+        if (fallbackZone) {
+          // Re-dispatch with the resolved zone ID
+          handleDragEnd({ ...event, over: { ...event.over!, id: fallbackZone } } as DragEndEvent);
+          return;
+        }
       }
     }
 
@@ -1188,6 +1670,7 @@ export function GameBoard() {
           const r = boardState.cards[id];
           return r && r.status === 'READY';
         });
+        const allPoolRunes = cardOwner.runePool;
 
         // Cost reduction from structured abilities (Legion, auras, etc.)
         const spellCostReduction = getCostReduction(spellDef, boardState, card.ownerId, useGameStore.getState().cardDefs);
@@ -1195,55 +1678,65 @@ export function GameBoard() {
         let boardFlagDiscount = 0;
         const nextSpellCostFlag = boardFlagsRef.current['NEXT_SPELL_COSTS_LESS'];
         if (nextSpellCostFlag && nextSpellCostFlag.playerId === card.ownerId) {
-          boardFlagDiscount = 1;
+          boardFlagDiscount = nextSpellCostFlag.amount ?? 1;
         }
         const spellEffectiveEnergy = Math.max(0, spellDef.energyCost - spellCostReduction - boardFlagDiscount);
+        const spellPowerCost = spellDef.powerCost ?? 0;
 
-        const totalRuneCost = Math.max(spellEffectiveEnergy, spellDef.powerCost ?? 0);
-        if (readyRunes.length < totalRuneCost) {
-          alert(`Not enough runes! ${cardOwner.name} needs ${totalRuneCost} total (${spellDef.powerCost ?? 0} power), has ${readyRunes.length} ready runes.`);
+        // Energy check: ready runes needed = energy - power (recycled runes cover both)
+        const spellEnergyAfterPower = Math.max(0, spellEffectiveEnergy - spellPowerCost);
+        if (readyRunes.length < spellEnergyAfterPower) {
+          alert(`Not enough runes! ${cardOwner.name} needs ${spellEffectiveEnergy} energy (${spellPowerCost} power), has ${readyRunes.length} ready runes.`);
           return;
         }
-        // Power cost: tap seals first, then recycle domain-matching runes
-        const spellPowerCost = spellDef.powerCost ?? 0;
+
+        // Power cost: consume seal power first, then recycle matching domain runes (ready OR exhausted)
         let spellRunesRecycled = 0;
         if (spellPowerCost > 0) {
           const spellDomains = spellDef.domains ?? [];
-          const matchingRunes = readyRunes.filter(id => {
-            const r = boardState.cards[id];
-            const rDef = r ? getCardDef(r.definitionId) : null;
-            return rDef?.domains?.some((d: string) => spellDomains.includes(d as any));
-          });
 
-          // Find ready seals of matching domain
-          const spellMatchingSeals = [...cardOwner.field, ...cardOwner.base].filter(id => {
-            const g = boardState.cards[id];
-            if (!g || g.status !== 'READY') return false;
-            const gDef = getCardDef(g.definitionId);
-            if (!gDef || gDef.cardType !== 'GEAR') return false;
-            if (!defHasKeyword(gDef, 'ADD')) return false;
-            return gDef.domains?.some((d: string) => spellDomains.includes(d as any));
-          });
-
-          if (matchingRunes.length + spellMatchingSeals.length < spellPowerCost) {
-            alert(`Not enough matching power sources! Need ${spellPowerCost} ${spellDomains.join('/')} rune(s) or seal(s).`);
-            return;
-          }
-
-          // Prefer seals over runes for power
+          // Consume available seal power: domain-specific first, then GENERIC (Gold)
           let spellPowerRemaining = spellPowerCost;
-          for (const sealId of spellMatchingSeals) {
-            if (spellPowerRemaining <= 0) break;
-            dispatchBoardAction({ type: 'TAP_CARD', playerId: card.ownerId, cardInstanceId: sealId });
-            spellPowerRemaining--;
+          const currentSealPower = { ...useGameStore.getState().sealPower };
+          for (const dom of spellDomains) {
+            while (spellPowerRemaining > 0 && (currentSealPower[dom] ?? 0) > 0) {
+              currentSealPower[dom]!--;
+              spellPowerRemaining--;
+              gameLog(`Seal power consumed: 1 ${dom}`);
+            }
           }
-          for (let i = 0; i < spellPowerRemaining && i < matchingRunes.length; i++) {
-            dispatchBoardAction({ type: 'RECYCLE_RUNE', playerId: card.ownerId, runeInstanceId: matchingRunes[i]! });
-            spellRunesRecycled++;
+          while (spellPowerRemaining > 0 && (currentSealPower['GENERIC'] ?? 0) > 0) {
+            currentSealPower['GENERIC']!--;
+            spellPowerRemaining--;
+            gameLog(`Gold power consumed: 1 generic`);
+          }
+          useGameStore.setState({ sealPower: currentSealPower });
+
+          // Remaining power: recycle matching runes (ready + exhausted)
+          if (spellPowerRemaining > 0) {
+            const matchingRunes = allPoolRunes.filter(id => {
+              const r = boardState.cards[id];
+              if (!r) return false;
+              const rDef = r ? getCardDef(r.definitionId) : null;
+              return rDef?.domains?.some((d: string) => spellDomains.includes(d as any));
+            });
+
+            if (matchingRunes.length < spellPowerRemaining) {
+              alert(`Not enough matching power sources! Need ${spellPowerRemaining} more ${spellDomains.join('/')} rune(s) to recycle. (Tip: tap a seal first.)`);
+              return;
+            }
+
+            const readyMatching = matchingRunes.filter(id => boardState.cards[id]?.status === 'READY');
+            const exhaustedMatching = matchingRunes.filter(id => boardState.cards[id]?.status !== 'READY');
+            const sortedMatching = [...readyMatching, ...exhaustedMatching];
+
+            for (let i = 0; i < spellPowerRemaining && i < sortedMatching.length; i++) {
+              dispatchBoardAction({ type: 'RECYCLE_RUNE', playerId: card.ownerId, runeInstanceId: sortedMatching[i]! });
+              spellRunesRecycled++;
+            }
           }
         }
-        // Energy cost: exhaust remaining runes
-        // Only subtract runes actually RECYCLED (not seal-paid power)
+        // Energy cost: exhaust remaining ready runes (minus those recycled for power)
         const spellEnergyOnly = Math.max(0, spellEffectiveEnergy - spellRunesRecycled);
         const updatedRunes = useGameStore.getState().boardState?.players.find(p => p.id === card.ownerId)?.runePool.filter(id => {
           const r = useGameStore.getState().boardState?.cards[id];
@@ -1405,68 +1898,74 @@ export function GameBoard() {
         const r = boardState.cards[id];
         return r && r.status === 'READY';
       });
+      // All runes in pool (ready OR exhausted) — exhausted runes can still be recycled for power
+      const allPoolRunes = cardOwner.runePool;
 
       // Cost reduction from structured abilities (Legion, cards played, trash, auras, etc.)
       const costReduction = getCostReduction(def, boardState, card!.ownerId, useGameStore.getState().cardDefs);
       const effectiveEnergyCost = Math.max(0, def.energyCost - costReduction);
       const effectivePowerCost = def.powerCost;
 
-      // energyCost is the TOTAL rune cost. powerCost is how many must match the card's domain.
-      const totalRunesNeeded = effectiveEnergyCost;
-      if (readyRunes.length < totalRunesNeeded) {
+      // Energy check: only READY runes can be exhausted for energy.
+      // But power-recycled runes also count toward energy, so check:
+      // readyRunes >= energyCost - powerCost (since recycled runes cover both)
+      const energyAfterPower = Math.max(0, effectiveEnergyCost - effectivePowerCost);
+      if (readyRunes.length < energyAfterPower) {
         const discountNote = costReduction > 0 ? ` (-${costReduction} reduction)` : '';
         alert(`Not enough runes! ${cardOwner.name} needs ${effectiveEnergyCost}${discountNote} total (${effectivePowerCost} power), has ${readyRunes.length} ready runes.`);
         return;
       }
 
-      // Track how many runes were recycled (not seal-paid) to calculate energy correctly
+      // Track how many runes were recycled to calculate remaining energy correctly
       let runesRecycledForPower = 0;
 
-      // Power cost: need to recycle runes OR tap seals matching the card's domain
+      // Power cost: consume seal power first, then recycle matching domain runes (ready OR exhausted)
       if (effectivePowerCost > 0) {
         const cardDomains = def.domains ?? [];
-        const matchingRunes = readyRunes.filter(id => {
-          const r = boardState.cards[id];
-          const rDef = r ? getCardDef(r.definitionId) : null;
-          return rDef?.domains?.some((d: string) => cardDomains.includes(d as any));
-        });
 
-        // Also find ready seals (gear with [Add]) of matching domain as power sources
-        const matchingSeals = [...cardOwner.field, ...cardOwner.base].filter(id => {
-          const g = boardState.cards[id];
-          if (!g || g.status !== 'READY' || g.instanceId === cardId) return false;
-          const gDef = getCardDef(g.definitionId);
-          if (!gDef || gDef.cardType !== 'GEAR') return false;
-          if (!defHasKeyword(gDef, 'ADD')) return false;
-          return gDef.domains?.some((d: string) => cardDomains.includes(d as any));
-        });
-
-        const totalPowerSources = matchingRunes.length + matchingSeals.length;
-        if (totalPowerSources < def.powerCost) {
-          alert(`Not enough matching power sources! Need ${def.powerCost} ${cardDomains.join('/')} rune(s) or seal(s), have ${totalPowerSources}.`);
-          return;
-        }
-
-        // Prefer tapping seals over recycling runes (seals are reusable next turn)
+        // Consume available seal power: domain-specific first, then GENERIC (Gold)
         let powerRemaining = def.powerCost;
-        for (const sealId of matchingSeals) {
-          if (powerRemaining <= 0) break;
-          dispatchBoardAction({ type: 'TAP_CARD', playerId: card!.ownerId, cardInstanceId: sealId });
-          const sealDef = getCardDef(boardState.cards[sealId]?.definitionId ?? '');
-          gameLog(`🔒 ${sealDef?.name ?? 'Seal'} tapped for power`);
-          powerRemaining--;
+        const currentSealPower = { ...useGameStore.getState().sealPower };
+        for (const dom of cardDomains) {
+          while (powerRemaining > 0 && (currentSealPower[dom] ?? 0) > 0) {
+            currentSealPower[dom]!--;
+            powerRemaining--;
+            gameLog(`Seal power consumed: 1 ${dom}`);
+          }
         }
+        while (powerRemaining > 0 && (currentSealPower['GENERIC'] ?? 0) > 0) {
+          currentSealPower['GENERIC']!--;
+          powerRemaining--;
+          gameLog(`Gold power consumed: 1 generic`);
+        }
+        useGameStore.setState({ sealPower: currentSealPower });
 
-        // Recycle runes for any remaining power cost
+        // Remaining power: recycle matching runes (ready + exhausted)
         if (powerRemaining > 0) {
-          const distinctDomains = new Set(matchingRunes.map(id => {
+          const matchingRunes = allPoolRunes.filter(id => {
+            const r = boardState.cards[id];
+            if (!r) return false;
+            const rDef = r ? getCardDef(r.definitionId) : null;
+            return rDef?.domains?.some((d: string) => cardDomains.includes(d as any));
+          });
+
+          if (matchingRunes.length < powerRemaining) {
+            alert(`Not enough matching power sources! Need ${powerRemaining} more ${cardDomains.join('/')} rune(s) to recycle. (Tip: tap a seal first.)`);
+            return;
+          }
+
+          const readyMatching = matchingRunes.filter(id => boardState.cards[id]?.status === 'READY');
+          const exhaustedMatching = matchingRunes.filter(id => boardState.cards[id]?.status !== 'READY');
+          const sortedMatching = [...readyMatching, ...exhaustedMatching];
+
+          const distinctDomains = new Set(sortedMatching.map(id => {
             const r = boardState.cards[id];
             const rDef = r ? getCardDef(r.definitionId) : null;
             return rDef?.domains?.[0] ?? '';
           }));
-          if (matchingRunes.length <= powerRemaining || distinctDomains.size <= 1) {
-            for (let i = 0; i < powerRemaining && i < matchingRunes.length; i++) {
-              dispatchBoardAction({ type: 'RECYCLE_RUNE', playerId: card!.ownerId, runeInstanceId: matchingRunes[i]! });
+          if (sortedMatching.length <= powerRemaining || distinctDomains.size <= 1) {
+            for (let i = 0; i < powerRemaining && i < sortedMatching.length; i++) {
+              dispatchBoardAction({ type: 'RECYCLE_RUNE', playerId: card!.ownerId, runeInstanceId: sortedMatching[i]! });
               runesRecycledForPower++;
             }
           } else {
@@ -1483,9 +1982,7 @@ export function GameBoard() {
         gameLog(`Cost reduced! ${def.name} costs ${effectiveEnergyCost} instead of ${def.energyCost}`);
       }
 
-      // Energy cost: exhaust remaining ready runes
-      // Only subtract runes actually RECYCLED for power (not seal-paid power).
-      // When a seal pays power, no rune is recycled, so all energy runes still needed.
+      // Energy cost: exhaust ready runes (minus those already recycled for power)
       const energyOnly = Math.max(0, effectiveEnergyCost - runesRecycledForPower);
       const updatedState = useGameStore.getState().boardState;
       if (updatedState) {
@@ -1564,20 +2061,9 @@ export function GameBoard() {
       useGameStore.setState({ cardsPlayedThisTurn: { ...prev, [cardOwnerId]: (prev[cardOwnerId] ?? 0) + 1 } });
     }
 
-    // Auto-declare showdown when a unit ATTACKS a battlefield (enters one not controlled by them)
-    // Queue it — it will fire after any pending prompts (discard, peek) close
-    if (target.battlefieldId && !boardState.showdown && def?.cardType === 'UNIT') {
-      const updatedState = useGameStore.getState().boardState;
-      if (updatedState) {
-        const bf = updatedState.battlefields.find(b => b.id === target.battlefieldId);
-        if (bf && bf.controlledBy !== cardOwnerId) {
-          const myUnits = bf.units.filter(id => updatedState.cards[id]?.ownerId === cardOwnerId);
-          if (myUnits.length > 0) {
-            setQueuedShowdown({ battlefieldId: target.battlefieldId!, attackerId: cardOwnerId, cardId });
-          }
-        }
-      }
-    }
+    // Showdown is NOT auto-declared when units enter a battlefield.
+    // The player must click the "Showdown!" button when ready, allowing
+    // them to move multiple units to the battlefield first.
 
     // Auto-exhaust cards on movement — but NOT when staying in the same zone (e.g. base to base rearranging)
     const stayingInBase = !isFromHand && !card?.battlefieldId && !target.battlefieldId
@@ -1709,9 +2195,14 @@ export function GameBoard() {
           if (hasVision) {
             const visionPlayer = useGameStore.getState().boardState?.players.find(p => p.id === cardOwnerId);
             if (visionPlayer && visionPlayer.deck.length > 0) {
-              const topCard = visionPlayer.deck[0]!;
-              setDeckPeek({ playerId: cardOwnerId, revealed: [topCard], maxPeek: 1, mode: 'vision' });
-              gameLog(`Vision: ${def.name} — peek at top card of deck`);
+              const isBotVision = isBotId(cardOwnerId);
+              if (isBotVision) {
+                gameLog(`🤖 Bot peeks at top card (Vision: ${def.name})`);
+              } else {
+                const topCard = visionPlayer.deck[0]!;
+                setDeckPeek({ playerId: cardOwnerId, revealed: [topCard], maxPeek: 1, mode: 'vision', sourceName: `${def.name} (Vision)` });
+                gameLog(`Vision: ${def.name} — peek at top card of deck`);
+              }
             }
           }
 
@@ -1720,22 +2211,70 @@ export function GameBoard() {
             const etbTriggers = ['ETB', 'ON_ETB_OR_HOLD', 'ON_ETB_OR_CONQUER'];
             const etbAbilities = def.structuredAbilities.filter((a: any) => etbTriggers.includes(a.trigger.kind));
             let hasReturnFromTrash = false;
+            const isBotEtb = isBotId(cardOwnerId);
             for (const ab of etbAbilities) {
               for (const eff of ab.effects) {
                 if ((eff as any).type === 'RETURN_FROM_TRASH') {
                   hasReturnFromTrash = true;
                   const cardFilter = (eff as any).cardFilter ?? 'UNIT';
-                  setGraveyardView({ playerId: cardOwnerId, filter: cardFilter, selectMode: 'return-to-hand' });
-                  gameLog(`ETB: ${def.name} — choose a ${cardFilter.toLowerCase()} from graveyard`);
+                  if (isBotEtb) {
+                    // Bot auto-picks highest-cost matching card from graveyard
+                    const cdefs = useGameStore.getState().cardDefs;
+                    const botPlayer = useGameStore.getState().boardState?.players.find(p => p.id === cardOwnerId);
+                    if (botPlayer) {
+                      const candidates = botPlayer.graveyard
+                        .map(id => ({ id, card: useGameStore.getState().boardState?.cards[id] }))
+                        .filter(({ card }) => {
+                          if (!card) return false;
+                          const d = cdefs.get(card.definitionId);
+                          return d && (cardFilter === 'ANY' || d.cardType === cardFilter);
+                        })
+                        .map(({ id, card }) => ({ id, cost: cdefs.get(card!.definitionId)?.energyCost ?? 0 }))
+                        .sort((a, b) => b.cost - a.cost);
+                      if (candidates.length > 0) {
+                        dispatchBoardAction({ type: 'MOVE_CARD', playerId: cardOwnerId, cardInstanceId: candidates[0]!.id,
+                          toZone: { playerId: cardOwnerId, zone: Zone.HAND } });
+                        gameLog(`🤖 Bot returns a card from graveyard (${def.name})`);
+                      }
+                    }
+                  } else {
+                    setGraveyardView({ playerId: cardOwnerId, filter: cardFilter, selectMode: 'return-to-hand', sourceName: def.name });
+                    gameLog(`${def.name}: choose a ${cardFilter.toLowerCase()} from graveyard`);
+                  }
                 } else if ((eff as any).type === 'PLAY_FROM_TRASH' && !hasReturnFromTrash) {
                   const cardFilter = (eff as any).cardFilter ?? 'UNIT';
                   const maxEnergyCost = (eff as any).maxEnergyCost ?? undefined;
                   const shouldRecycle = (eff as any).description?.toLowerCase().includes('recycle') ?? false;
-                  setGraveyardView({
-                    playerId: cardOwnerId, filter: cardFilter, maxEnergyCost,
-                    selectMode: 'play-from-trash', recycleAfterPlay: shouldRecycle,
-                  });
-                  gameLog(`ETB: ${def.name} — choose a ${cardFilter.toLowerCase()}${maxEnergyCost != null ? ` (cost ≤ ${maxEnergyCost})` : ''} from graveyard to play`);
+                  if (isBotEtb) {
+                    // Bot auto-picks highest-cost matching card from graveyard to play
+                    const cdefs = useGameStore.getState().cardDefs;
+                    const botPlayer = useGameStore.getState().boardState?.players.find(p => p.id === cardOwnerId);
+                    if (botPlayer) {
+                      const candidates = botPlayer.graveyard
+                        .map(id => ({ id, card: useGameStore.getState().boardState?.cards[id] }))
+                        .filter(({ card }) => {
+                          if (!card) return false;
+                          const d = cdefs.get(card.definitionId);
+                          if (!d) return false;
+                          if (cardFilter !== 'ANY' && d.cardType !== cardFilter) return false;
+                          if (maxEnergyCost != null && (d.energyCost ?? 0) > maxEnergyCost) return false;
+                          return true;
+                        })
+                        .map(({ id, card }) => ({ id, cost: cdefs.get(card!.definitionId)?.energyCost ?? 0 }))
+                        .sort((a, b) => b.cost - a.cost);
+                      if (candidates.length > 0) {
+                        dispatchBoardAction({ type: 'MOVE_CARD', playerId: cardOwnerId, cardInstanceId: candidates[0]!.id,
+                          toZone: { playerId: cardOwnerId, zone: Zone.FIELD } });
+                        gameLog(`🤖 Bot plays a card from graveyard (${def.name})`);
+                      }
+                    }
+                  } else {
+                    setGraveyardView({
+                      playerId: cardOwnerId, filter: cardFilter, maxEnergyCost,
+                      selectMode: 'play-from-trash', recycleAfterPlay: shouldRecycle,
+                    });
+                    gameLog(`ETB: ${def.name} — choose a ${cardFilter.toLowerCase()}${maxEnergyCost != null ? ` (cost ≤ ${maxEnergyCost})` : ''} from graveyard to play`);
+                  }
                 }
               }
             }
@@ -1749,15 +2288,40 @@ export function GameBoard() {
                   const peekPlayer = useGameStore.getState().boardState?.players.find(p => p.id === cardOwnerId);
                   if (peekPlayer && peekPlayer.deck.length > 0) {
                     const topCards = peekPlayer.deck.slice(0, Math.min(peekCount, peekPlayer.deck.length));
-                    // Check if any sibling effect suggests "pick 1" (DRAW or REVEAL_TOP + draw)
-                    const hasPick = ab.effects.some((e: any) => e.type === 'DRAW' || e.type === 'REVEAL_TOP');
-                    setDeckPeek({
-                      playerId: cardOwnerId,
-                      revealed: topCards,
-                      maxPeek: peekCount,
-                      mode: hasPick ? 'pick1' : 'browse',
-                    });
-                    gameLog(`ETB: ${def.name} — look at top ${topCards.length} cards`);
+                    // Auto-resolve for bot player
+                    const isBotOwner = isBotId(cardOwnerId);
+                    if (isBotOwner) {
+                      // Bot picks highest-cost card, recycles the rest
+                      const cdefs = useGameStore.getState().cardDefs;
+                      const scored = topCards.map(id => {
+                        const c = useGameStore.getState().boardState?.cards[id];
+                        const d = c ? cdefs.get(c.definitionId) : null;
+                        return { id, cost: d?.energyCost ?? 0 };
+                      }).sort((a, b) => b.cost - a.cost);
+                      const picked = scored[0]?.id;
+                      if (picked) {
+                        dispatchBoardAction({ type: 'MOVE_CARD', playerId: cardOwnerId, cardInstanceId: picked,
+                          toZone: { playerId: cardOwnerId, zone: Zone.HAND } });
+                        for (const card of topCards) {
+                          if (card !== picked) {
+                            dispatchBoardAction({ type: 'MOVE_CARD', playerId: cardOwnerId, cardInstanceId: card,
+                              toZone: { playerId: cardOwnerId, zone: Zone.DECK } });
+                          }
+                        }
+                        gameLog(`🤖 Bot picks a card from top ${topCards.length} (ETB)`);
+                      }
+                    } else {
+                      // Check if any sibling effect suggests "pick 1" (DRAW or REVEAL_TOP + draw)
+                      const hasPick = ab.effects.some((e: any) => e.type === 'DRAW' || e.type === 'REVEAL_TOP');
+                      setDeckPeek({
+                        playerId: cardOwnerId,
+                        revealed: topCards,
+                        maxPeek: peekCount,
+                        mode: hasPick ? 'pick1' : 'browse',
+                        sourceName: def.name,
+                      });
+                      gameLog(`ETB: ${def.name} — look at top ${topCards.length} cards`);
+                    }
                   }
                   break;
                 }
@@ -1780,33 +2344,49 @@ export function GameBoard() {
                   return !gc.attachedTo; // not already attached
                 });
                 if (unattachedGear.length > 0) {
-                  const unitIdForWm = cardId;
-                  gameLog(`Weaponmaster: ${def.name} — select a gear to attach`);
-                  setTargetingSpell(unitIdForWm);
-                  useGameStore.setState({
-                    onTargetSelect: (gearTargetId: string) => {
-                      const gc = useGameStore.getState().boardState?.cards[gearTargetId];
-                      if (!gc || gc.ownerId !== cardOwnerId) {
-                        alert('Must select your own unattached gear!');
-                        return;
-                      }
-                      const gDef = getCardDef(gc.definitionId);
-                      if (!gDef || gDef.cardType !== 'GEAR') {
-                        alert('Must select a gear card!');
-                        return;
-                      }
+                  if (isBotId(cardOwnerId)) {
+                    // Bot auto-equips the first unattached gear
+                    const gearId = unattachedGear[0]!;
+                    const gDef = getCardDef(wmState.cards[gearId]!.definitionId);
+                    if (gDef) {
                       const wmMight = gDef.might ?? 0;
                       const wmKw = parseInnateKeywords(gDef);
                       dispatchBoardAction({
                         type: 'ATTACH_CARD', playerId: cardOwnerId,
-                        gearInstanceId: gearTargetId, targetInstanceId: unitIdForWm,
+                        gearInstanceId: gearId, targetInstanceId: cardId,
                         mightBonus: wmMight, keywords: wmKw,
                       });
-                      gameLog(`Weaponmaster: ${gDef.name} equipped to ${def.name}`);
-                      setTargetingSpell(null);
-                      useGameStore.setState({ onTargetSelect: null });
-                    },
-                  });
+                      gameLog(`🤖 Weaponmaster: ${gDef.name} auto-equipped to ${def.name}`);
+                    }
+                  } else {
+                    const unitIdForWm = cardId;
+                    gameLog(`Weaponmaster: ${def.name} — select a gear to attach`);
+                    setTargetingSpell(unitIdForWm);
+                    useGameStore.setState({
+                      onTargetSelect: (gearTargetId: string) => {
+                        const gc = useGameStore.getState().boardState?.cards[gearTargetId];
+                        if (!gc || gc.ownerId !== cardOwnerId) {
+                          alert('Must select your own unattached gear!');
+                          return;
+                        }
+                        const gDef = getCardDef(gc.definitionId);
+                        if (!gDef || gDef.cardType !== 'GEAR') {
+                          alert('Must select a gear card!');
+                          return;
+                        }
+                        const wmMight = gDef.might ?? 0;
+                        const wmKw = parseInnateKeywords(gDef);
+                        dispatchBoardAction({
+                          type: 'ATTACH_CARD', playerId: cardOwnerId,
+                          gearInstanceId: gearTargetId, targetInstanceId: unitIdForWm,
+                          mightBonus: wmMight, keywords: wmKw,
+                        });
+                        gameLog(`Weaponmaster: ${gDef.name} equipped to ${def.name}`);
+                        setTargetingSpell(null);
+                        useGameStore.setState({ onTargetSelect: null });
+                      },
+                    });
+                  }
                 }
               }
             }
@@ -1859,6 +2439,7 @@ export function GameBoard() {
         sourceCardId: topEntry.cardId, sourceOwnerId: topEntry.ownerId,
         triggerKind: 'CAST', selectedTargets: topEntry.targets,
       });
+
       handleEffectResult(castResult, topEntry.ownerId, topEntry.cardId, `  CAST: ${spellDef?.name ?? '?'}`);
 
       // Board flag: NEXT_SPELL_BONUS_DAMAGE — deal 1 extra damage from this spell
@@ -1948,6 +2529,23 @@ export function GameBoard() {
     setConsecutivePasses(0);
   };
 
+  // Auto-continue resolving chain: when chain has cards and consecutivePasses is 0
+  // (just finished resolving a spell), keep resolving without requiring new passes
+  React.useEffect(() => {
+    if (chainCards.length === 0) return;
+    // Only auto-continue if passes were just reset (a spell just resolved)
+    // and no spell needs targeting
+    const hasPending = chainCards.some(c => c.pendingTargets > 0);
+    if (hasPending) return;
+    // Check that nobody currently has explicit chain priority (fresh after resolve)
+    if (consecutivePasses !== 0) return;
+    // Auto-resolve next spell after a short delay for visual feedback
+    const timer = setTimeout(() => {
+      resolveTopOfChain();
+    }, 500);
+    return () => clearTimeout(timer);
+  }, [chainCards.length, consecutivePasses]);
+
   // Check if chain is now empty — if so, run death check cleanup
   React.useEffect(() => {
     if (chainCards.length > 0) return;
@@ -2001,6 +2599,13 @@ export function GameBoard() {
             }
 
             if (!saved) {
+              // Detach gear before unit goes to graveyard — gear returns to field
+              if (card.attachments?.length) {
+                for (const gearId of card.attachments) {
+                  dispatchBoardAction({ type: 'DETACH_CARD', playerId: card.ownerId, gearInstanceId: gearId });
+                  gameLog(`  🔧 ${cardName(gearId)} detached — returns to field`);
+                }
+              }
               fireTrigger('ON_DEATH', id, card.ownerId);
               dyingOwners.add(card.ownerId);
               gameLog(`💀 ${cardName(id)} dies (${card.damage} damage, ${effectiveMight} effective might${allDamageKills ? ', ALL_DAMAGE_KILLS active' : ''})`);
@@ -2338,7 +2943,7 @@ export function GameBoard() {
                   if (useGameStore.getState().gameMode === 'enforced') return;
                   dispatchBoardAction({ type: 'DRAW_CARD', playerId: oppPlayer.id, count: 1 });
                 }} title={useGameStore.getState().gameMode === 'enforced' ? 'Draws are automatic in enforced mode' : 'Draw for opponent'}>
-                  <img src="https://cardgamer.com/wp-content/uploads/2025/06/riftbound-blue-cards-1024x576.jpg" alt="Deck" style={s.pileImg} draggable={false} />
+                  <img src="/back_normal_card.png" alt="Deck" style={s.pileImg} draggable={false} />
                   <div style={s.pileOverlay}>
                     <span style={s.oppPileCount}>{oppPlayer.deck.length}</span>
                     <span style={s.oppPileLabel}>DECK</span>
@@ -2349,7 +2954,7 @@ export function GameBoard() {
                     onClick={() => setGraveyardView({ playerId: oppPlayer.id })}
                     title="View opponent graveyard"
                   >
-                    <img src="https://cardgamer.com/wp-content/uploads/2025/06/riftbound-blue-cards-1024x576.jpg" alt="GY" style={s.pileImg} draggable={false} />
+                    <img src="/back_normal_card.png" alt="GY" style={s.pileImg} draggable={false} />
                     <div style={s.pileOverlay}>
                       <span style={s.oppPileCount}>{oppPlayer.graveyard.length}</span>
                       <span style={s.oppPileLabel}>GY</span>
@@ -2455,9 +3060,27 @@ export function GameBoard() {
                           controlledBy: bf.controlledBy === myPlayer.id ? null : myPlayer.id,
                         })}>{bf.controlledBy === myPlayer.id ? 'Release' : 'Claim'}</button>
                         {isMyTurn && !boardState.showdown && myUnits.length > 0 && (
-                          <button style={s.showdownBtn} onClick={() => dispatchBoardAction({
-                            type: 'DECLARE_SHOWDOWN', playerId: myPlayer.id, battlefieldId: bf.id,
-                          })}>Showdown!</button>
+                          <button style={s.showdownBtn} onClick={() => {
+                            dispatchBoardAction({
+                              type: 'DECLARE_SHOWDOWN', playerId: myPlayer.id, battlefieldId: bf.id,
+                            });
+                            gameLog(`⚔️ Showdown declared at ${bf.id} by ${playerName(myPlayer.id)}`);
+                            // Fire attack/defend triggers for all units at this battlefield
+                            const sdState = useGameStore.getState().boardState;
+                            if (sdState) {
+                              const sdBf = sdState.battlefields.find(b => b.id === bf.id);
+                              if (sdBf) {
+                                const defenderId = sdState.players.find(p => p.id !== myPlayer.id)?.id;
+                                for (const uid of sdBf.units) {
+                                  const uc = sdState.cards[uid];
+                                  if (!uc) continue;
+                                  if (uc.ownerId === myPlayer.id) fireTrigger('ON_ATTACK', uid, uc.ownerId);
+                                  else if (defenderId && uc.ownerId === defenderId) fireTrigger('ON_DEFEND', uid, uc.ownerId);
+                                  fireTrigger('ON_ATTACK_OR_DEFEND', uid, uc.ownerId);
+                                }
+                              }
+                            }
+                          }}>Showdown!</button>
                         )}
                       </div>
 
@@ -2682,7 +3305,7 @@ export function GameBoard() {
             return (
               <div style={s.runeSelectOverlay}>
                 <div style={s.runeSelectPrompt}>
-                  <div style={s.runeSelectTitle}>Discard {remaining} card{remaining !== 1 ? 's' : ''} from hand</div>
+                  <div style={s.runeSelectTitle}>{pd.sourceName ? `${pd.sourceName}: ` : ''}Discard {remaining} card{remaining !== 1 ? 's' : ''} from hand</div>
                   <div style={s.runeSelectCards}>
                     {handCards.map(id => {
                       const c = boardState.cards[id];
@@ -2923,7 +3546,7 @@ export function GameBoard() {
             }}
             title={useGameStore.getState().gameMode === 'enforced' ? 'Click to peek at deck' : 'Click to draw, right-click to peek'}
           >
-            <img src="https://cardgamer.com/wp-content/uploads/2025/06/riftbound-blue-cards-1024x576.jpg" alt="Deck" style={s.pileImg} draggable={false} />
+            <img src="/back_normal_card.png" alt="Deck" style={s.pileImg} draggable={false} />
             <div style={s.pileOverlay}>
               <span style={s.handPileCount}>{myPlayer.deck.length}</span>
               <span style={s.handPileLabel}>DECK</span>
@@ -2934,7 +3557,7 @@ export function GameBoard() {
               onClick={() => setGraveyardView({ playerId: myPlayer.id })}
               title="View graveyard"
             >
-              <img src="https://cardgamer.com/wp-content/uploads/2025/06/riftbound-blue-cards-1024x576.jpg" alt="GY" style={s.pileImg} draggable={false} />
+              <img src="/back_normal_card.png" alt="GY" style={s.pileImg} draggable={false} />
               <div style={s.pileOverlay}>
                 <span style={s.handPileCount}>{myPlayer.graveyard.length}</span>
                 <span style={s.handPileLabel}>GY</span>
@@ -2964,6 +3587,7 @@ export function GameBoard() {
             <div style={s.peekPanel} onClick={e => e.stopPropagation()}>
               <div style={s.peekHeader}>
                 <span style={s.peekTitle}>
+                  {deckPeek.sourceName ? `${deckPeek.sourceName}: ` : ''}
                   {deckPeek.mode === 'vision' ? 'Vision — Top of Deck' :
                    deckPeek.mode === 'pick1' ? 'Pick 1 to Draw' :
                    `Deck (${deckCards.length} cards)`}
@@ -3164,7 +3788,12 @@ export function GameBoard() {
             <div style={{ ...s.peekPanel, maxWidth: 700, maxHeight: '80vh' }} onClick={e => e.stopPropagation()}>
               <div style={s.peekHeader}>
                 <span style={s.peekTitle}>
-                  {isMyGraveyard ? 'Your' : `${gvPlayer.name}'s`} Graveyard ({gyCards.length} cards)
+                  {graveyardView.sourceName ? `${graveyardView.sourceName}: ` : ''}
+                  {graveyardView.selectMode === 'return-to-hand' ? 'Choose card to return to hand'
+                    : graveyardView.selectMode === 'recycle' ? 'Choose card(s) to recycle'
+                    : graveyardView.selectMode === 'play-from-trash' ? 'Choose card to play'
+                    : `${isMyGraveyard ? 'Your' : `${gvPlayer.name}'s`} Graveyard`}
+                  {' '}({filteredCards.length} available)
                   {graveyardView.filter && ` — ${graveyardView.filter}s only`}
                 </span>
                 <button style={s.peekCloseBtn} onClick={() => setGraveyardView(null)}>Close</button>
@@ -3228,9 +3857,28 @@ export function GameBoard() {
                             type: 'MOVE_CARD', playerId: graveyardView.playerId, cardInstanceId: c.instanceId,
                             toZone: { playerId: graveyardView.playerId, zone: Zone.HAND },
                           });
+                          // Reset card state: ready + clear damage
+                          dispatchBoardAction({ type: 'UNTAP_CARD', playerId: graveyardView.playerId, cardInstanceId: c.instanceId });
+                          if (c.damage > 0) dispatchBoardAction({ type: 'SET_DAMAGE', playerId: graveyardView.playerId, cardInstanceId: c.instanceId, damage: 0 });
                           gameLog(`Returned ${cDef?.name ?? '?'} from graveyard to hand`);
                           setGraveyardView(null);
                         }}>To Hand</button>
+                      )}
+                      {isMyGraveyard && graveyardView.selectMode === 'recycle' && (
+                        <button style={{ ...s.gyReturnBtn, background: '#8e44ad' }} onClick={() => {
+                          dispatchBoardAction({
+                            type: 'MOVE_CARD', playerId: graveyardView.playerId, cardInstanceId: c.instanceId,
+                            toZone: { playerId: graveyardView.playerId, zone: Zone.DECK },
+                          });
+                          gameLog(`Recycled ${cDef?.name ?? '?'} from graveyard`);
+                          const remaining = (graveyardView.selectCount ?? 1) - 1;
+                          if (remaining <= 0) {
+                            graveyardView.onSelectComplete?.();
+                            setGraveyardView(null);
+                          } else {
+                            setGraveyardView({ ...graveyardView, selectCount: remaining });
+                          }
+                        }}>Recycle</button>
                       )}
                       {isMyGraveyard && !graveyardView.selectMode && (
                         <button style={s.gyReturnBtn} onClick={() => {
@@ -3238,6 +3886,9 @@ export function GameBoard() {
                             type: 'MOVE_CARD', playerId: graveyardView.playerId, cardInstanceId: c.instanceId,
                             toZone: { playerId: graveyardView.playerId, zone: Zone.HAND },
                           });
+                          // Reset card state: ready + clear damage
+                          dispatchBoardAction({ type: 'UNTAP_CARD', playerId: graveyardView.playerId, cardInstanceId: c.instanceId });
+                          if (c.damage > 0) dispatchBoardAction({ type: 'SET_DAMAGE', playerId: graveyardView.playerId, cardInstanceId: c.instanceId, damage: 0 });
                           gameLog(`Returned ${cDef?.name ?? '?'} from graveyard to hand`);
                         }}>To Hand</button>
                       )}

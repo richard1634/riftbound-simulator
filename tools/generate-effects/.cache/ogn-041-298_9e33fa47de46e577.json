@@ -1,0 +1,51 @@
+[
+  {
+    "id": "keywords",
+    "trigger": {
+      "kind": "ALWAYS"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "GRANT_KEYWORD",
+        "target": {
+          "targetType": "SELF",
+          "location": "ANY",
+          "count": 0,
+          "upTo": false,
+          "scope": "SELF",
+          "filters": []
+        },
+        "keyword": "DEFLECT",
+        "value": 2,
+        "temporary": false
+      }
+    ],
+    "text": "[DEFLECT 2]"
+  },
+  {
+    "id": "attack-trigger",
+    "trigger": {
+      "kind": "ON_ATTACK"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "DAMAGE",
+        "target": {
+          "targetType": "ENEMY_UNIT",
+          "location": "HERE",
+          "count": 0,
+          "upTo": false,
+          "scope": "ALL_ENEMY_HERE",
+          "filters": []
+        },
+        "amount": 5,
+        "splitAmong": true
+      }
+    ],
+    "text": "When I attack, deal 5 damage split among any number of enemy units here."
+  }
+]

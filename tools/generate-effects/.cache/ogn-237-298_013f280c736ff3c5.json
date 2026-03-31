@@ -1,0 +1,19 @@
+[
+  {
+    "id": "cast",
+    "trigger": {
+      "kind": "CAST"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "EACH_PLAYER_KILLS",
+        "target": "unit you don't control",
+        "count": 1,
+        "description": "Starting with the next player, each other player chooses a unit you don't control that hasn't been chosen for this spell. Kill those units."
+      }
+    ],
+    "text": "Starting with the next player, each other player chooses a unit you don't control that hasn't been chosen for this spell. Kill those units."
+  }
+]

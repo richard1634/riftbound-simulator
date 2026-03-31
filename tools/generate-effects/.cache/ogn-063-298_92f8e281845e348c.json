@@ -1,0 +1,69 @@
+[
+  {
+    "id": "etb",
+    "trigger": {
+      "kind": "ETB"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "ADD_BUFF",
+        "target": {
+          "targetType": "FRIENDLY_UNIT",
+          "location": "ANY",
+          "count": 1,
+          "upTo": false,
+          "scope": null,
+          "filters": []
+        }
+      }
+    ],
+    "text": "When you play this, buff a friendly unit."
+  },
+  {
+    "id": "aura-deflect",
+    "trigger": {
+      "kind": "STATIC"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "AURA",
+        "target": {
+          "targetType": "FRIENDLY_UNIT",
+          "location": "ANY",
+          "count": 0,
+          "upTo": false,
+          "scope": "ALL_FRIENDLY",
+          "filters": [
+            {
+              "field": "status",
+              "op": "HAS",
+              "value": "buffed"
+            }
+          ]
+        },
+        "grantedEffects": [
+          {
+            "type": "GRANT_KEYWORD",
+            "target": {
+              "targetType": "FRIENDLY_UNIT",
+              "location": "ANY",
+              "count": 0,
+              "upTo": false,
+              "scope": "ALL_FRIENDLY",
+              "filters": []
+            },
+            "keyword": "DEFLECT",
+            "value": null,
+            "temporary": false
+          }
+        ],
+        "excludeSelf": false
+      }
+    ],
+    "text": "Friendly buffed units have [Deflect] if they didn't already."
+  }
+]

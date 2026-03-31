@@ -1,0 +1,44 @@
+[
+  {
+    "id": "hold-trigger",
+    "trigger": {
+      "kind": "ON_HOLD"
+    },
+    "cost": {
+      "energy": 0,
+      "power": 0,
+      "exhaust": true,
+      "additional": []
+    },
+    "condition": null,
+    "effects": [
+      {
+        "type": "CREATE_GEAR_TOKEN",
+        "tokenName": "Gold",
+        "mightBonus": 0,
+        "keywords": [],
+        "destination": "BASE",
+        "count": 1
+      }
+    ],
+    "text": "When you or an ally hold, you may exhaust me to play a Gold gear token exhausted."
+  },
+  {
+    "id": "gold-bonus",
+    "trigger": {
+      "kind": "STATIC"
+    },
+    "cost": null,
+    "condition": {
+      "kind": "SCORE_WITHIN_MARGIN",
+      "margin": 3
+    },
+    "effects": [
+      {
+        "type": "MANUAL",
+        "description": "Your Gold [ADD] an additional power."
+      }
+    ],
+    "text": "While your score is within 3 points of the Victory Score, your Gold [ADD] an additional power."
+  }
+]

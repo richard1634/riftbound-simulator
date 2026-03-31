@@ -1,0 +1,78 @@
+[
+  {
+    "id": "enter-ready",
+    "trigger": {
+      "kind": "STATIC"
+    },
+    "cost": null,
+    "condition": {
+      "kind": "SCORE_WITHIN_MARGIN",
+      "margin": 3
+    },
+    "effects": [
+      {
+        "type": "ENTER_READY",
+        "target": {
+          "targetType": "SELF",
+          "location": "ANY",
+          "count": 0,
+          "upTo": false,
+          "scope": "SELF",
+          "filters": []
+        }
+      }
+    ],
+    "text": "If an opponent's score is within 3 points of the Victory Score, I enter ready."
+  },
+  {
+    "id": "stunned-debuff",
+    "trigger": {
+      "kind": "STATIC"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "AURA",
+        "target": {
+          "targetType": "ENEMY_UNIT",
+          "location": "HERE",
+          "count": 0,
+          "upTo": false,
+          "scope": "ALL_ENEMY_HERE",
+          "filters": [
+            {
+              "field": "status",
+              "op": "HAS",
+              "value": "stunned"
+            }
+          ]
+        },
+        "grantedEffects": [
+          {
+            "type": "DEBUFF_MIGHT",
+            "target": {
+              "targetType": "ENEMY_UNIT",
+              "location": "HERE",
+              "count": 0,
+              "upTo": false,
+              "scope": "ALL_ENEMY_HERE",
+              "filters": [
+                {
+                  "field": "status",
+                  "op": "HAS",
+                  "value": "stunned"
+                }
+              ]
+            },
+            "amount": 8,
+            "temporary": false,
+            "minimumMight": 1
+          }
+        ],
+        "excludeSelf": false
+      }
+    ],
+    "text": "Stunned enemy units here have -8 Might, to a minimum of 1 Might."
+  }
+]

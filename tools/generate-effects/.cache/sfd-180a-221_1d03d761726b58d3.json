@@ -1,0 +1,24 @@
+[
+  {
+    "id": "mighty-trigger",
+    "trigger": {
+      "kind": "ON_BECOME_MIGHTY"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "READY",
+        "target": {
+          "targetType": "FRIENDLY_UNIT",
+          "location": "ANY",
+          "count": 1,
+          "upTo": false,
+          "scope": null,
+          "filters": []
+        }
+      }
+    ],
+    "text": "When a unit you control becomes [Mighty], you may pay 1 to ready it."
+  }
+]

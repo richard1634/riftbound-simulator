@@ -1,0 +1,18 @@
+[
+  {
+    "id": "copy-abilities",
+    "trigger": {
+      "kind": "STATIC"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "COPY_ALL_ABILITIES",
+        "source": "friendly legends, units, and gear",
+        "description": "I have all activated abilities of all friendly legends, units, and gear."
+      }
+    ],
+    "text": "I have all activated abilities of all friendly legends, units, and gear."
+  }
+]

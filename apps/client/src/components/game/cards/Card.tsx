@@ -9,7 +9,7 @@ import { getCostReduction } from '../../../data/legalMoves.js';
 interface CardAbility {
   label: string;
   description: string;
-  type: 'ACCELERATE' | 'EXHAUST_ABILITY' | 'READY_ABILITY' | 'SEAL_TAP' | 'SPEND_XP' | 'EQUIP';
+  type: 'ACCELERATE' | 'EXHAUST_ABILITY' | 'READY_ABILITY' | 'SEAL_TAP' | 'GOLD_SACRIFICE' | 'SPEND_XP' | 'EQUIP';
   /** For SEAL_TAP: which energy type to add */
   sealDomain?: string;
   /** For SPEND_XP: how much XP to spend */
@@ -25,15 +25,22 @@ function parseCardAbilities(def: CardDefinition): CardAbility[] {
     abilities.push({ label: '⚡ Ready', description: 'Accelerate: Pay extra to enter ready', type: 'ACCELERATE' });
   }
 
-  // Seal: gear with [Add] keyword and an activated ability
+  // Seal / Gold: gear with ACTIVATED ability + READY_RUNE effect (the [Add] mechanic)
+  // Seals exhaust to add power; Gold sacrifices itself to add generic power
   let isSeal = false;
-  if (hasKw('ADD')) {
+  const sealAbility = def.structuredAbilities?.find((a: any) =>
+    a.trigger?.kind === 'ACTIVATED' &&
+    a.effects?.some((e: any) => e.type === 'READY_RUNE')
+  );
+  const hasSealAbility = !!sealAbility || (def.text?.includes('[Add]') && def.cardType === 'GEAR');
+  if (hasSealAbility) {
     isSeal = true;
-    const domain = def.domains?.[0] ?? 'energy';
+    const isSacrifice = (sealAbility?.cost as any)?.type === 'SACRIFICE_SELF';
+    const domain = def.domains?.[0] ?? 'GENERIC';
     abilities.push({
-      label: '💎 Tap',
-      description: `Tap to add ${domain}`,
-      type: 'SEAL_TAP',
+      label: isSacrifice ? '💰 Sacrifice' : '💎 Tap',
+      description: isSacrifice ? `Sacrifice to add 1 power (any color)` : `Tap to add ${domain} power`,
+      type: isSacrifice ? 'GOLD_SACRIFICE' : 'SEAL_TAP',
       sealDomain: String(domain),
     });
   }
@@ -57,8 +64,10 @@ function parseCardAbilities(def: CardDefinition): CardAbility[] {
     }
   }
 
-  // Equip keyword on gear cards
-  if (hasKw('EQUIP')) {
+  // Equip ability on gear cards — detected from structuredAbilities cost type
+  const hasEquip = def.structuredAbilities?.some((a: any) => a.cost?.type === 'EQUIP')
+    || hasKw('EQUIP');
+  if (hasEquip && def.cardType === 'GEAR') {
     abilities.push({
       label: '🔧 Equip',
       description: 'Attach this gear to a friendly unit',
@@ -163,36 +172,29 @@ function handleAbilityClick(ability: CardAbility, card: any, def: CardDefinition
       break;
     }
     case 'SEAL_TAP': {
-      // Seal: tap to add energy — untaps an exhausted matching-domain rune
+      // Seal: tap to add power of this seal's domain
       if (card.status !== 'READY') {
         alert('Seal must be ready to tap.');
         return;
       }
       dispatchBoardAction({ type: 'TAP_CARD', playerId: card.ownerId, cardInstanceId: card.instanceId });
 
-      // Find an exhausted rune matching the seal's domain and untap it
-      const sealDomains = def.domains ?? [];
-      const owner = boardState.players.find(p => p.id === card.ownerId);
-      if (owner) {
-        const exhaustedRune = owner.runePool.find(rid => {
-          const r = boardState.cards[rid];
-          if (!r || r.status === 'READY') return false;
-          const rDef = store.getCardDef(r.definitionId);
-          return rDef?.domains?.some((d: string) => sealDomains.includes(d as any));
-        });
-        if (exhaustedRune) {
-          dispatchBoardAction({ type: 'UNTAP_CARD', playerId: card.ownerId, cardInstanceId: exhaustedRune });
-        } else {
-          // No exhausted matching rune — try any exhausted rune as generic energy
-          const anyExhausted = owner.runePool.find(rid => {
-            const r = boardState.cards[rid];
-            return r && r.status !== 'READY';
-          });
-          if (anyExhausted) {
-            dispatchBoardAction({ type: 'UNTAP_CARD', playerId: card.ownerId, cardInstanceId: anyExhausted });
-          }
-        }
-      }
+      // Add 1 power of this seal's domain to the available pool
+      const sealDomain = (def.domains?.[0] ?? 'GENERIC') as string;
+      const prev = useGameStore.getState().sealPower;
+      useGameStore.setState({ sealPower: { ...prev, [sealDomain]: (prev[sealDomain] ?? 0) + 1 } });
+      break;
+    }
+    case 'GOLD_SACRIFICE': {
+      // Gold: sacrifice to add 1 generic power (works for any color)
+      dispatchBoardAction({
+        type: 'MOVE_CARD', playerId: card.ownerId, cardInstanceId: card.instanceId,
+        toZone: { playerId: card.ownerId, zone: Zone.GRAVEYARD },
+      });
+
+      // Add 1 GENERIC power — consumed before domain-specific checks
+      const gPrev = useGameStore.getState().sealPower;
+      useGameStore.setState({ sealPower: { ...gPrev, GENERIC: (gPrev['GENERIC'] ?? 0) + 1 } });
       break;
     }
     case 'SPEND_XP': {
@@ -224,6 +226,52 @@ function handleAbilityClick(ability: CardAbility, card: any, def: CardDefinition
         alert('This gear is already attached to a unit.');
         return;
       }
+
+      // Extract equip cost from structuredAbilities
+      // Support both old format (cost.type === 'EQUIP') and new AbilityCost format
+      const equipAbility = (def as any).structuredAbilities?.find((a: any) =>
+        a.cost?.type === 'EQUIP' ||
+        (a.trigger?.kind === 'ACTIVATED' && a.effects?.some((e: any) =>
+          e.type === 'ATTACH_TO_UNIT' || e.type === 'ATTACH_EQUIPMENT'))
+      );
+      const equipCost = equipAbility?.cost;
+
+      // Check equip power cost — read from equipPowerCost (old) or power (new AbilityCost)
+      const equipPowerCost = equipCost?.equipPowerCost ?? equipCost?.power ?? 0;
+      if (equipPowerCost > 0) {
+        const gearDomains = def.domains ?? [];
+        // Check seal power first
+        const sp = useGameStore.getState().sealPower;
+        let sealCanCover = 0;
+        for (const dom of gearDomains) sealCanCover += (sp[dom] ?? 0);
+        // Check recyclable runes
+        const owner = boardState.players.find(p => p.id === card.ownerId);
+        const recyclableMatching = owner?.runePool.filter(id => {
+          const r = boardState.cards[id];
+          if (!r) return false;
+          const rDef = store.getCardDef(r.definitionId);
+          return rDef?.domains?.some((d: string) => gearDomains.includes(d as any));
+        }) ?? [];
+        if (sealCanCover + recyclableMatching.length < equipPowerCost) {
+          alert(`Not enough power to equip! Need ${equipPowerCost} ${gearDomains.join('/')} power.`);
+          return;
+        }
+      }
+
+      // Check additional cost (recycle from trash)
+      // Read from recycleCount (old) or additional array (new AbilityCost format)
+      const recycleFromAdditional = equipCost?.additional?.find((a: any) =>
+        a.kind === 'RECYCLE_RUNE' || a.kind === 'RECYCLE_FROM_TRASH' || a.kind === 'DISCARD')?.count ?? 0;
+      const recycleCount = equipCost?.recycleCount ?? recycleFromAdditional;
+      if (recycleCount > 0) {
+        const owner = boardState.players.find(p => p.id === card.ownerId);
+        if (!owner || owner.graveyard.length < recycleCount) {
+          alert(`Need ${recycleCount} card(s) in trash to recycle for equip cost. You have ${owner?.graveyard.length ?? 0}.`);
+          return;
+        }
+      }
+
+      // Gear might bonus from card definition
       const gearMight = def.might ?? 0;
       const gearKeywords: string[] = [];
       if (def.keywords) {
@@ -239,10 +287,13 @@ function handleAbilityClick(ability: CardAbility, card: any, def: CardDefinition
           }
         }
       }
+
       useGameStore.setState({
         onTargetSelect: (targetCardId: string) => {
           const st = useGameStore.getState();
-          const target = st.boardState?.cards[targetCardId];
+          const bs = st.boardState;
+          if (!bs) return;
+          const target = bs.cards[targetCardId];
           if (!target || target.ownerId !== card.ownerId) {
             alert('Must equip to a friendly unit!');
             return;
@@ -252,12 +303,56 @@ function handleAbilityClick(ability: CardAbility, card: any, def: CardDefinition
             alert('Can only equip gear to a unit!');
             return;
           }
+
+          // Pay equip power cost
+          if (equipPowerCost > 0) {
+            const gearDomains = def.domains ?? [];
+            let remaining = equipPowerCost;
+            // Consume seal power first
+            const curSeal = { ...st.sealPower };
+            for (const dom of gearDomains) {
+              while (remaining > 0 && (curSeal[dom] ?? 0) > 0) {
+                curSeal[dom]!--;
+                remaining--;
+              }
+            }
+            useGameStore.setState({ sealPower: curSeal });
+            // Recycle runes for remaining
+            if (remaining > 0) {
+              const owner = bs.players.find(p => p.id === card.ownerId);
+              const matching = owner?.runePool.filter(id => {
+                const r = bs.cards[id];
+                if (!r) return false;
+                const rDef = st.getCardDef(r.definitionId);
+                return rDef?.domains?.some((d: string) => gearDomains.includes(d as any));
+              }) ?? [];
+              for (let i = 0; i < remaining && i < matching.length; i++) {
+                st.dispatchBoardAction({ type: 'RECYCLE_RUNE', playerId: card.ownerId, runeInstanceId: matching[i]! });
+              }
+            }
+          }
+
+          // Attach gear to unit first
           st.dispatchBoardAction({
             type: 'ATTACH_CARD', playerId: card.ownerId,
             gearInstanceId: card.instanceId, targetInstanceId: targetCardId,
             mightBonus: gearMight, keywords: gearKeywords,
           });
           useGameStore.setState({ onTargetSelect: null });
+
+          // Pay recycle-from-trash cost — signal GameBoard to open graveyard picker
+          if (recycleCount > 0) {
+            setTimeout(() => {
+              useGameStore.setState({
+                pendingGraveyardPick: {
+                  playerId: card.ownerId,
+                  selectMode: 'recycle',
+                  selectCount: recycleCount,
+                  sourceName: def.name,
+                },
+              });
+            }, 100);
+          }
         },
       });
       break;
@@ -291,7 +386,7 @@ export function Card({ card, small, medium, tiny, hideImage, onClick, onDoubleCl
         onDoubleClick={onDoubleClick}
         onContextMenu={onContextMenu}
       >
-        <img src="https://cardgamer.com/wp-content/uploads/2025/06/riftbound-blue-cards-1024x576.jpg" alt="Card back" style={cardStyles.backImg} draggable={false} />
+        <img src="/back_normal_card.png" alt="Card back" style={cardStyles.backImg} draggable={false} />
         {isOnField && (
           <button
             style={{
@@ -324,7 +419,8 @@ export function Card({ card, small, medium, tiny, hideImage, onClick, onDoubleCl
     energyCost: def.energyCost,
     keywords: def.keywords,
   };
-  const stats = getEffectiveStats(card, baseStats);
+  const { boardState: bs, cardDefs: cd } = useGameStore.getState();
+  const stats = getEffectiveStats(card, baseStats, bs ?? undefined, cd);
   const isExhausted = card.status === CardStatus.EXHAUSTED;
 
   return (
@@ -385,8 +481,8 @@ export function Card({ card, small, medium, tiny, hideImage, onClick, onDoubleCl
         <div style={{
           ...cardStyles.mightBadge,
           background: stats.keywordMightBonus > 0 ? '#c0392b'
-            : stats.gearMightBonus > 0 || stats.mightModifier > 0 ? '#27ae60'
-            : stats.mightModifier < 0 ? '#e74c3c' : '#3498db',
+            : stats.gearMightBonus > 0 || stats.mightModifier > 0 || stats.permanentMightModifier > 0 ? '#27ae60'
+            : (stats.mightModifier < 0 || stats.permanentMightModifier < 0) ? '#e74c3c' : '#3498db',
         }}>
           {stats.effectiveMight + stats.keywordMightBonus}
         </div>
@@ -396,17 +492,68 @@ export function Card({ card, small, medium, tiny, hideImage, onClick, onDoubleCl
         <div style={cardStyles.damageBadge}>-{stats.damage}</div>
       )}
 
-      {card.attachments.length > 0 && (
-        <div style={cardStyles.gearBadge}>{card.attachments.length} gear</div>
+      {card.attachments.length > 0 && !tiny && (() => {
+        const bs = useGameStore.getState().boardState;
+        return (
+          <div style={{
+            position: 'absolute' as const, bottom: small ? 2 : 4, right: small ? 2 : 4,
+            display: 'flex', gap: small ? -8 : -6, zIndex: 5,
+          }}>
+            {card.attachments.map((gearId, idx) => {
+              const gearCard = bs?.cards[gearId];
+              const gearDef = gearCard ? getCardDef(gearCard.definitionId) : null;
+              const imgUrl = gearDef?.thumbnailUrl || gearDef?.imageUrl;
+              const w = small ? 28 : 36;
+              const h = small ? 39 : 50;
+              return (
+                <div
+                  key={gearId}
+                  style={{
+                    width: w, height: h, borderRadius: 3,
+                    border: '2px solid #f39c12', overflow: 'hidden',
+                    boxShadow: '0 1px 4px rgba(0,0,0,0.6)',
+                    cursor: 'pointer', position: 'relative' as const,
+                    marginLeft: idx > 0 ? (small ? -10 : -8) : 0,
+                    zIndex: idx,
+                  }}
+                  onMouseEnter={() => gearCard && setPreviewCard(gearCard)}
+                  onMouseLeave={() => setPreviewCard(null)}
+                  title={gearDef?.name ?? 'Gear'}
+                >
+                  {imgUrl ? (
+                    <img src={imgUrl} alt={gearDef?.name ?? 'Gear'} style={{
+                      width: '100%', height: '100%', objectFit: 'cover',
+                    }} draggable={false} />
+                  ) : (
+                    <div style={{
+                      width: '100%', height: '100%', background: '#2c2c2c',
+                      display: 'flex', alignItems: 'center', justifyContent: 'center',
+                      fontSize: 8, color: '#f39c12',
+                    }}>{gearDef?.name?.charAt(0) ?? 'G'}</div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        );
+      })()}
+      {card.attachments.length > 0 && tiny && (
+        <div style={cardStyles.gearBadge}>{card.attachments.length}G</div>
       )}
 
-      {/* Ability buttons — only in free mode */}
-      {useGameStore.getState().gameMode === 'free' && def.text && !small && card.zone !== Zone.HAND && card.zone !== Zone.DECK && (() => {
+      {/* Ability buttons — seal/equip always visible, others only in free mode */}
+      {def.text && !small && card.zone !== Zone.HAND && card.zone !== Zone.DECK && (() => {
         const abilities = parseCardAbilities(def);
         if (abilities.length === 0) return null;
+        const mode = useGameStore.getState().gameMode;
+        // In enforced mode, only show interactive ability buttons
+        const filtered = mode === 'enforced'
+          ? abilities.filter(a => a.type === 'SEAL_TAP' || a.type === 'GOLD_SACRIFICE' || a.type === 'EQUIP' || a.type === 'ACCELERATE')
+          : abilities;
+        if (filtered.length === 0) return null;
         return (
           <div style={cardStyles.abilityBar}>
-            {abilities.map((ab, i) => (
+            {filtered.map((ab, i) => (
               <button
                 key={i}
                 style={cardStyles.abilityBtn}
@@ -458,11 +605,11 @@ export function Card({ card, small, medium, tiny, hideImage, onClick, onDoubleCl
       )}
 
       {/* Buff indicator */}
-      {stats.mightModifier > 0 && (
-        <div style={cardStyles.buffBadge}>BUFFED +{stats.mightModifier}</div>
+      {(stats.mightModifier > 0 || stats.permanentMightModifier > 0) && (
+        <div style={cardStyles.buffBadge}>BUFFED +{stats.mightModifier + stats.permanentMightModifier}</div>
       )}
-      {stats.mightModifier < 0 && (
-        <div style={cardStyles.debuffBadge}>-{Math.abs(stats.mightModifier)}</div>
+      {(stats.mightModifier + stats.permanentMightModifier < 0) && !(stats.mightModifier > 0 || stats.permanentMightModifier > 0) && (
+        <div style={cardStyles.debuffBadge}>-{Math.abs(stats.mightModifier + stats.permanentMightModifier)}</div>
       )}
 
       {Object.keys(card.counters).length > 0 && (

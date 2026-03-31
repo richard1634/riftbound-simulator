@@ -1,0 +1,45 @@
+[
+  {
+    "id": "additional-cost",
+    "trigger": {
+      "kind": "ALWAYS"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "ADDITIONAL_PLAY_COST",
+        "additionalCost": {
+          "kind": "KILL_FRIENDLY_GEAR",
+          "description": "kill a friendly gear"
+        },
+        "description": "You may kill a friendly gear as an additional cost to play me."
+      }
+    ],
+    "text": "You may kill a friendly gear as an additional cost to play me."
+  },
+  {
+    "id": "etb-kill-gear",
+    "trigger": {
+      "kind": "ETB"
+    },
+    "cost": null,
+    "condition": {
+      "kind": "PAID_ADDITIONAL_COST"
+    },
+    "effects": [
+      {
+        "type": "KILL",
+        "target": {
+          "targetType": "GEAR",
+          "location": "ANY",
+          "count": 1,
+          "upTo": false,
+          "scope": null,
+          "filters": []
+        }
+      }
+    ],
+    "text": "When you play me, if you paid the additional cost, kill a gear."
+  }
+]

@@ -1,0 +1,45 @@
+[
+  {
+    "id": "keywords",
+    "trigger": {
+      "kind": "ALWAYS"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "GRANT_KEYWORD",
+        "target": {
+          "targetType": "SELF",
+          "location": "ANY",
+          "count": 0,
+          "upTo": false,
+          "scope": "SELF",
+          "filters": []
+        },
+        "keyword": "GANKING",
+        "value": null,
+        "temporary": false
+      }
+    ],
+    "text": "[GANKING]"
+  },
+  {
+    "id": "conquer",
+    "trigger": {
+      "kind": "ON_CONQUER"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "PLAY_FROM_TRASH",
+        "cardFilter": "spell",
+        "ignoreEnergyCost": true,
+        "maxEnergyCost": null,
+        "description": "You may play a spell from your trash with Energy cost less than your points without paying its Energy cost. Then recycle it."
+      }
+    ],
+    "text": "When I conquer, you may play a spell from your trash with Energy cost less than your points without paying its Energy cost. Then recycle it."
+  }
+]

@@ -1,0 +1,21 @@
+[
+  {
+    "id": "cost-reduction",
+    "trigger": {
+      "kind": "STATIC"
+    },
+    "cost": null,
+    "condition": {
+      "kind": "CONTROLS_BATTLEFIELD"
+    },
+    "effects": [
+      {
+        "type": "COST_MODIFIER",
+        "amount": -1,
+        "appliesTo": "ALL_CARDS",
+        "temporary": false
+      }
+    ],
+    "text": "While you control this battlefield, the first friendly non-token gear played each turn costs 1 less."
+  }
+]

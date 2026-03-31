@@ -1,0 +1,26 @@
+[
+  {
+    "id": "trigger-on_attack",
+    "trigger": {
+      "kind": "ON_ATTACK"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "DAMAGE",
+        "target": {
+          "targetType": "ENEMY_UNIT",
+          "location": "HERE",
+          "count": 0,
+          "upTo": false,
+          "scope": "ALL_ENEMY_HERE",
+          "filters": []
+        },
+        "amount": 3,
+        "splitAmong": false
+      }
+    ],
+    "text": "When I attack, deal 3 to all enemy units here."
+  }
+]

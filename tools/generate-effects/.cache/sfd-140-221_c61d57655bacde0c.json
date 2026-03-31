@@ -1,0 +1,20 @@
+[
+  {
+    "id": "etb",
+    "trigger": {
+      "kind": "ETB"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "PLAY_FROM_TRASH",
+        "cardFilter": "spell",
+        "ignoreEnergyCost": true,
+        "maxEnergyCost": 3,
+        "description": "You may play a spell from your trash with Energy cost no more than 3, ignoring its Energy cost. Recycle that spell after you play it."
+      }
+    ],
+    "text": "When you play me, you may play a spell from your trash with Energy cost no more than 3, ignoring its Energy cost. Recycle that spell after you play it."
+  }
+]

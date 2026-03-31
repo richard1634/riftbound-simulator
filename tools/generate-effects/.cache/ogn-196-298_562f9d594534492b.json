@@ -1,0 +1,19 @@
+[
+  {
+    "id": "etb",
+    "trigger": {
+      "kind": "ETB"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "PLAY_FROM_TRASH",
+        "cardFilter": "unit",
+        "ignoreEnergyCost": true,
+        "description": "You may play a unit from your trash, ignoring its Energy cost."
+      }
+    ],
+    "text": "When you play me, you may play a unit from your trash, ignoring its Energy cost."
+  }
+]

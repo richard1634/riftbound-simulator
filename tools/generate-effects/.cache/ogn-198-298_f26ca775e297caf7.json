@@ -1,0 +1,19 @@
+[
+  {
+    "id": "cast",
+    "trigger": {
+      "kind": "CAST"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "PLAY_FROM_TRASH",
+        "cardFilter": "unit",
+        "ignoreEnergyCost": true,
+        "description": "Play a unit from your trash, ignoring its Energy cost"
+      }
+    ],
+    "text": "Play a unit from your trash, ignoring its Energy cost."
+  }
+]

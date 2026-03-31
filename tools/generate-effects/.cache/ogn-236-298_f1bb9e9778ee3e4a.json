@@ -1,0 +1,17 @@
+[
+  {
+    "id": "deathknell-extra",
+    "trigger": {
+      "kind": "STATIC"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "DEATHKNELL_EXTRA_TRIGGER",
+        "count": 1
+      }
+    ],
+    "text": "Your [Deathknell] effects trigger an additional time."
+  }
+]

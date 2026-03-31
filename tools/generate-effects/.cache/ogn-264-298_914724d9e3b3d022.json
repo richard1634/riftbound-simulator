@@ -1,0 +1,25 @@
+[
+  {
+    "id": "cast",
+    "trigger": {
+      "kind": "CAST"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "RETURN_FROM_TRASH",
+        "cardFilter": "cards with [Hidden]",
+        "count": 2,
+        "to": "HAND"
+      },
+      {
+        "type": "COST_MODIFIER",
+        "amount": -99,
+        "appliesTo": "ALL_CARDS",
+        "temporary": true
+      }
+    ],
+    "text": "Return up to two cards with [Hidden] from your trash to your hand. You can hide cards ignoring costs this turn."
+  }
+]

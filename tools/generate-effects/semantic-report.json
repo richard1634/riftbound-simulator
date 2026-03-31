@@ -1,0 +1,4167 @@
+[
+  {
+    "cardId": "sfd-117-221",
+    "cardName": "Ancient Henge",
+    "cardType": "GEAR",
+    "severity": "error",
+    "mismatches": [
+      "[Add] abilities should use READY_RUNE effect type, not MANUAL. The text 'Pay any amount of Energy to [Add] that much' should be structured as READY_RUNE with variable count based on energy paid."
+    ]
+  },
+  {
+    "cardId": "sfd-019-221",
+    "cardName": "Assembly Rig",
+    "cardType": "GEAR",
+    "severity": "error",
+    "mismatches": [
+      "Cost should use RECYCLE_FROM_TRASH additional cost, not RECYCLE_RUNE - the text says 'Recycle a unit from your trash'"
+    ]
+  },
+  {
+    "cardId": "ogn-277-298",
+    "cardName": "Back-Alley Bar",
+    "cardType": "BATTLEFIELD",
+    "severity": "error",
+    "mismatches": [
+      "Filter 'movedFrom' with value 'HERE' is not a standard TargetFilter field. Should use a different approach to track units moving from this battlefield."
+    ]
+  },
+  {
+    "cardId": "ogn-278-298",
+    "cardName": "Bandle Tree",
+    "cardType": "BATTLEFIELD",
+    "severity": "error",
+    "mismatches": [
+      "Effect type 'EXTRA_HIDDEN_SLOT' is not defined in the schema. Should use 'LOG_ONLY' with type 'EXTRA_HIDDEN_SLOT'."
+    ]
+  },
+  {
+    "cardId": "sfd-250-221",
+    "cardName": "Battle Mistress",
+    "cardType": "LEGEND",
+    "severity": "error",
+    "mismatches": [
+      "First ability should not have exhaust cost in the ability cost - the 'may exhaust me' is part of the effect, not the trigger cost. Should be optional activation."
+    ]
+  },
+  {
+    "cardId": "sfd-132-221",
+    "cardName": "Beast Below",
+    "cardType": "UNIT",
+    "severity": "error",
+    "mismatches": [
+      "Filter using 'id' field with card ID is incorrect. Should use a different approach to exclude self, or use 'NOT_SELF' scope."
+    ]
+  },
+  {
+    "cardId": "sfd-080-221",
+    "cardName": "Bellows Breath",
+    "cardType": "SPELL",
+    "severity": "error",
+    "mismatches": [
+      "Target location should be 'HERE' not 'BATTLEFIELD' since the text says 'at the same location', implying same battlefield as the spell is cast."
+    ]
+  },
+  {
+    "cardId": "ogn-125-298",
+    "cardName": "Bilgewater Bully",
+    "cardType": "UNIT",
+    "severity": "error",
+    "mismatches": [
+      "Card has [Ganking] in keywords array but the ability grants it conditionally. Should not have the keyword in the base keywords array."
+    ]
+  },
+  {
+    "cardId": "sfd-121-221",
+    "cardName": "Black Market Broker",
+    "cardType": "UNIT",
+    "severity": "error",
+    "mismatches": [
+      "Should use CREATE_GEAR_TOKEN effect instead of MANUAL for creating Gold gear token exhausted."
+    ]
+  },
+  {
+    "cardId": "sfd-246-221",
+    "cardName": "Blade Dancer",
+    "cardType": "LEGEND",
+    "severity": "error",
+    "mismatches": [
+      "First ability has wrong trigger - should be a custom trigger or different approach since 'when you choose a friendly unit' is not a standard trigger type."
+    ]
+  },
+  {
+    "cardId": "sfd-013-221",
+    "cardName": "Blast Corps Cadet",
+    "cardType": "UNIT",
+    "severity": "error",
+    "mismatches": [
+      "ADDITIONAL_PLAY_COST effect should use 'PAY_ENERGY' additional cost type, but the cost structure should be {kind: 'PAY_ENERGY', amount: 0} not nested in additionalCost object."
+    ]
+  },
+  {
+    "cardId": "sfd-071-221",
+    "cardName": "Breakneck Mech",
+    "cardType": "UNIT",
+    "severity": "error",
+    "mismatches": [
+      "Condition uses COUNT_GTE with filter field, but should exclude self from count - condition should check for 'another Mech' not just any Mech"
+    ]
+  },
+  {
+    "cardId": "ogn-026-298",
+    "cardName": "Brynhir Thundersong",
+    "cardType": "UNIT",
+    "severity": "error",
+    "mismatches": [
+      "Effect type 'PLAY_RESTRICTION' does not exist in schema - should use LOG_ONLY with type 'PLAY_RESTRICTION'"
+    ]
+  },
+  {
+    "cardId": "sfd-004-221",
+    "cardName": "Bushwhack",
+    "cardType": "SPELL",
+    "severity": "error",
+    "mismatches": [
+      "First effect should be ENTER_READY or similar, not PLAY_UNIT_TO_BATTLEFIELD",
+      "Gold gear token creation should be a single CREATE_GEAR_TOKEN effect with exhausted state, not separate create + exhaust"
+    ]
+  },
+  {
+    "cardId": "sfd-122-221",
+    "cardName": "Called Shot",
+    "cardType": "SPELL",
+    "severity": "error",
+    "mismatches": [
+      "Should use LOOK_TOP effect with count: 2 instead of MANUAL effect for structured deck manipulation"
+    ]
+  },
+  {
+    "cardId": "sfd-249-221",
+    "cardName": "Chem-Baroness",
+    "cardType": "LEGEND",
+    "severity": "error",
+    "mismatches": [
+      "First ability trigger should be ON_HOLD, not ON_CONQUER_OR_HOLD - card text says 'When you or an ally hold'",
+      "Second ability uses ADD_RESOURCE but should use READY_RUNE for Gold [ADD] abilities"
+    ]
+  },
+  {
+    "cardId": "ogn-004-298",
+    "cardName": "Cleave",
+    "cardType": "SPELL",
+    "severity": "error",
+    "mismatches": [
+      "Keywords array shows ASSAULT 3 but card text shows [Action] - should only have ACTION keyword"
+    ]
+  },
+  {
+    "cardId": "ogn-044-298",
+    "cardName": "Clockwork Keeper",
+    "cardType": "UNIT",
+    "severity": "error",
+    "mismatches": [
+      "Additional cost ability should use OPTIONAL_ADDITIONAL_COST effect type, not empty effects array with cost in ability.cost"
+    ]
+  },
+  {
+    "cardId": "sfd-064-221",
+    "cardName": "Cloth Armor",
+    "cardType": "GEAR",
+    "severity": "error",
+    "mismatches": [
+      "Missing [Equip] keyword in keywords array - card has [Equip] 1 text",
+      "Equip ability cost should be 1 power, not 1 energy based on the colon notation"
+    ]
+  },
+  {
+    "cardId": "ogn-129-298",
+    "cardName": "Confront",
+    "cardType": "SPELL",
+    "severity": "error",
+    "mismatches": [
+      "ENTER_READY effect should target units played this turn, not all friendly units - scope should be more specific"
+    ]
+  },
+  {
+    "cardId": "ogn-083-298",
+    "cardName": "Consult the Past",
+    "cardType": "SPELL",
+    "severity": "error",
+    "mismatches": [
+      "Missing HIDDEN keyword in keywords array - card text shows [Hidden]"
+    ]
+  },
+  {
+    "cardId": "ogn-027-298",
+    "cardName": "Darius, Trifarian",
+    "cardType": "UNIT",
+    "severity": "error",
+    "mismatches": [
+      "Wrong trigger type: 'When you play your second card in a turn' should use a generic trigger, not ON_PLAY_UNIT which is specifically for unit play events",
+      "Wrong condition scope: 'CARDS_PLAYED_THIS_TURN' is not a valid AoeScope - should use CUSTOM condition or different approach"
+    ]
+  },
+  {
+    "cardId": "ogs-017-024",
+    "cardName": "Dark Child - Starter",
+    "cardType": "LEGEND",
+    "severity": "error",
+    "mismatches": [
+      "Wrong trigger type: 'At the end of your turn' is a phase trigger, should not use STATIC trigger"
+    ]
+  },
+  {
+    "cardId": "ogn-160-298",
+    "cardName": "Dazzling Aurora",
+    "cardType": "GEAR",
+    "severity": "error",
+    "mismatches": [
+      "Wrong trigger type: 'At the end of your turn' is a phase trigger, should not use STATIC trigger"
+    ]
+  },
+  {
+    "cardId": "sfd-163-221",
+    "cardName": "Deathgrip",
+    "cardType": "SPELL",
+    "severity": "error",
+    "mismatches": [
+      "BUFF_MIGHT target should be 'another friendly unit' - needs filter to exclude the killed unit",
+      "ScalingExpr source should be 'KILLED_UNIT' or similar, not 'TARGET' which refers to the buff target"
+    ]
+  },
+  {
+    "cardId": "sfd-005-221",
+    "cardName": "Detonate",
+    "cardType": "SPELL",
+    "severity": "error",
+    "mismatches": [
+      "DRAW player should be 'TARGET' or use a different mechanism - 'Its controller' refers to the gear's controller, not necessarily the spell caster"
+    ]
+  },
+  {
+    "cardId": "sfd-094-221",
+    "cardName": "Direwing",
+    "cardType": "UNIT",
+    "severity": "error",
+    "mismatches": [
+      "Condition needs excludeSelf or similar - 'another Dragon' means excluding self",
+      "COUNT_GTE filter structure incorrect - should use 'filters' array in TargetSpec, not 'filter' field in condition"
+    ]
+  },
+  {
+    "cardId": "sfd-147-221",
+    "cardName": "Downwell",
+    "cardType": "SPELL",
+    "severity": "error",
+    "mismatches": [
+      "Missing AoeScope 'ALL_GEAR' - schema only defines unit-related scopes, should use 'ALL_FRIENDLY' and 'ALL_ENEMY' with targetType 'GEAR'"
+    ]
+  },
+  {
+    "cardId": "sfd-020-221",
+    "cardName": "Draven, Vanquisher",
+    "cardType": "UNIT",
+    "severity": "error",
+    "mismatches": [
+      "CREATE_GEAR_TOKEN missing 'exhausted' field - should be a separate effect or field on the token creation",
+      "Cost should use energy: 1 not a separate cost structure for optional payment"
+    ]
+  },
+  {
+    "cardId": "sfd-072-221",
+    "cardName": "Dropboarder",
+    "cardType": "UNIT",
+    "severity": "error",
+    "mismatches": [
+      "Condition uses 'ALL_FRIENDLY_GEAR' scope which doesn't exist - should use COUNT with proper scope",
+      "Missing filter specification in COUNT_GTE condition"
+    ]
+  },
+  {
+    "cardId": "ogn-131-298",
+    "cardName": "Dune Drake",
+    "cardType": "UNIT",
+    "severity": "error",
+    "mismatches": [
+      "Condition has 'filter' field but should use 'filters' array",
+      "Filter structure is incorrect - should be in filters array of COUNT_GTE condition"
+    ]
+  },
+  {
+    "cardId": "sfd-027-221",
+    "cardName": "Dunebreaker",
+    "cardType": "UNIT",
+    "severity": "error",
+    "mismatches": [
+      "CARD_IN_ZONE condition should specify 'LTE' comparison for 'two or fewer cards'",
+      "Missing comparison operator in condition"
+    ]
+  },
+  {
+    "cardId": "ogn-084-298",
+    "cardName": "Eager Apprentice",
+    "cardType": "UNIT",
+    "severity": "error",
+    "mismatches": [
+      "COST_REDUCTION should not be used for ongoing auras affecting other cards - should use COST_MODIFIER with appliesTo: 'ALL_SPELLS'",
+      "Missing minimumCost field for 'to a minimum of 0'"
+    ]
+  },
+  {
+    "cardId": "ogn-110-298",
+    "cardName": "Ekko, Recurrent",
+    "cardType": "UNIT",
+    "severity": "error",
+    "mismatches": [
+      "READY_RUNE effect uses count: 99 which is incorrect - should use count based on actual runes or proper 'all' mechanism"
+    ]
+  },
+  {
+    "cardId": "ogn-167-298",
+    "cardName": "Ember Monk",
+    "cardType": "UNIT",
+    "severity": "error",
+    "mismatches": [
+      "Trigger should be ON_PLAYED_FROM_HIDDEN not ON_PLAY_SPELL",
+      "Text specifies 'card' not just 'spell' so trigger is too narrow"
+    ]
+  },
+  {
+    "cardId": "sfd-207-221",
+    "cardName": "Emperor's Dais",
+    "cardType": "BATTLEFIELD",
+    "severity": "error",
+    "mismatches": [
+      "Payment of 1 energy should be modeled as an additional cost in the ability cost, not as a COST_MODIFIER effect",
+      "The conditional structure should check for payment of the additional cost rather than using COST_MODIFIER"
+    ]
+  },
+  {
+    "cardId": "ogn-046-298",
+    "cardName": "En Garde",
+    "cardType": "SPELL",
+    "severity": "error",
+    "mismatches": [
+      "The conditional effect targets SELF instead of the originally targeted friendly unit - should reference the same target as the first buff effect"
+    ]
+  },
+  {
+    "cardId": "ogn-220-298",
+    "cardName": "Facebreaker",
+    "cardType": "SPELL",
+    "severity": "error",
+    "mismatches": [
+      "Second STUN effect should target ENEMY_UNIT at BATTLEFIELD, not HERE - the spell requires targeting units at the same battlefield, not necessarily where the spell is cast from"
+    ]
+  },
+  {
+    "cardId": "sfd-101-221",
+    "cardName": "Fae Dragon",
+    "cardType": "UNIT",
+    "severity": "error",
+    "mismatches": [
+      "Second ability uses wrong trigger - 'When you spend a buff' should use a specific trigger type, not STATIC with description"
+    ]
+  },
+  {
+    "cardId": "sfd-125-221",
+    "cardName": "Fae Porter",
+    "cardType": "UNIT",
+    "severity": "error",
+    "mismatches": [
+      "Missing the payment mechanism - 'you may pay 1' should be modeled as an optional additional cost in the ability cost, not just a PAID_ADDITIONAL_COST condition",
+      "MOVE effect should specify destinationBattlefieldId as 'SAME' or similar to indicate same battlefield as self"
+    ]
+  },
+  {
+    "cardId": "sfd-180a-221",
+    "cardName": "Fiora, Worthy",
+    "cardType": "UNIT",
+    "severity": "error",
+    "mismatches": [
+      "Target filter uses 'BECAME_MIGHTY_THIS_TRIGGER' status which is not a standard status marker - should target the unit that became mighty using proper trigger context"
+    ]
+  },
+  {
+    "cardId": "ogn-132-298",
+    "cardName": "First Mate",
+    "cardType": "UNIT",
+    "severity": "error",
+    "mismatches": [
+      "Target filter uses 'SELF' as a value for cardId comparison, but should use a proper self-exclusion mechanism or different filter approach"
+    ]
+  },
+  {
+    "cardId": "ogn-006-298",
+    "cardName": "Flame Chompers",
+    "cardType": "UNIT",
+    "severity": "error",
+    "mismatches": [
+      "Cost should be in ability cost field, not as separate cost object - the text says 'you may pay 1' which should be cost: {energy: 1, power: 0, exhaust: false, additional: []} and the effect should be simpler play effect"
+    ]
+  },
+  {
+    "cardId": "sfd-065-221",
+    "cardName": "Forecaster",
+    "cardType": "UNIT",
+    "severity": "error",
+    "mismatches": [
+      "Filter should use 'cardType' field, not 'tag' field for Mech units"
+    ]
+  },
+  {
+    "cardId": "ogn-212-298",
+    "cardName": "Forge of the Future",
+    "cardType": "GEAR",
+    "severity": "error",
+    "mismatches": [
+      "Second ability cost is wrong - 'Kill this' means kill the gear itself, should be additional cost KILL_FRIENDLY_UNIT targeting self, not a separate unit"
+    ]
+  },
+  {
+    "cardId": "sfd-067-221",
+    "cardName": "Frostcoat Cub",
+    "cardType": "UNIT",
+    "severity": "error",
+    "mismatches": [
+      "Optional additional cost should be energy cost 0, not described as 'pay 0 energy' - should use PAY_ENERGY additional cost type"
+    ]
+  },
+  {
+    "cardId": "ogs-008-024",
+    "cardName": "Gentlemen's Duel",
+    "cardType": "SPELL",
+    "severity": "error",
+    "mismatches": [
+      "FIGHT effect target1 should target the friendly unit that was buffed, not SELF. The spell doesn't fight - the buffed friendly unit fights the chosen enemy unit."
+    ]
+  },
+  {
+    "cardId": "sfd-t03",
+    "cardName": "Gold",
+    "cardType": "GEAR",
+    "severity": "error",
+    "mismatches": [
+      "Cost should use KILL_FRIENDLY_UNIT but the card says 'Kill this' which means kill self, not kill any friendly unit. Should be a custom additional cost for self-sacrifice."
+    ]
+  },
+  {
+    "cardId": "sfd-154-221",
+    "cardName": "Guards!",
+    "cardType": "SPELL",
+    "severity": "error",
+    "mismatches": [
+      "The conditional effect for paying 1 to ready the token is missing the actual cost mechanism. There should be an optional additional cost of 1 energy, not just checking PAID_ADDITIONAL_COST condition."
+    ]
+  },
+  {
+    "cardId": "ogn-264-298",
+    "cardName": "Guerilla Warfare",
+    "cardType": "SPELL",
+    "severity": "error",
+    "mismatches": [
+      "RETURN_FROM_TRASH effect has redundant target field - the cardFilter and count fields should be sufficient",
+      "target.location should be 'GRAVEYARD' but effect type suggests this is handled by the cardFilter"
+    ]
+  },
+  {
+    "cardId": "sfd-210-221",
+    "cardName": "Hall of Legends",
+    "cardType": "BATTLEFIELD",
+    "severity": "error",
+    "mismatches": [
+      "Cost structure is incorrect - should use upTo: true on the effect rather than cost.additional with PAID_ADDITIONAL_COST condition",
+      "Target filter should use 'tag' field with value 'Legend' rather than 'cardType' field"
+    ]
+  },
+  {
+    "cardId": "ogn-302-star-298",
+    "cardName": "Hand of Noxus",
+    "cardType": "LEGEND",
+    "severity": "error",
+    "mismatches": [
+      "READY_RUNE effect is missing upTo field - should be upTo: false since it adds exactly 1 rune",
+      "Text parsing issue: the activated ability text should not include the keywords portion"
+    ]
+  },
+  {
+    "cardId": "sfd-136-221",
+    "cardName": "Hard Bargain",
+    "cardType": "SPELL",
+    "severity": "error",
+    "mismatches": [
+      "Missing [Repeat] 0 keyword in the cast ability - should have a REPEAT effect or the keyword should be handled in the cast trigger",
+      "COUNTER effect is missing maxEnergyCost and maxPowerCost fields for the 'unless pays' clause"
+    ]
+  },
+  {
+    "cardId": "ogn-213-298",
+    "cardName": "Hidden Blade",
+    "cardType": "SPELL",
+    "severity": "error",
+    "mismatches": [
+      "Missing DRAW effect for 'Its controller draws 2' - should not be MANUAL"
+    ]
+  },
+  {
+    "cardId": "ogn-037-298",
+    "cardName": "Immortal Phoenix",
+    "cardType": "UNIT",
+    "severity": "error",
+    "mismatches": [
+      "Wrong trigger type - 'When you kill a unit with a spell' should use a specific trigger, not STATIC with description"
+    ]
+  },
+  {
+    "cardId": "sfd-057a-221",
+    "cardName": "Irelia, Fervent",
+    "cardType": "UNIT",
+    "severity": "error",
+    "mismatches": [
+      "Wrong trigger type - 'When you choose or ready me' should use a specific trigger, not STATIC with description"
+    ]
+  },
+  {
+    "cardId": "sfd-142-221",
+    "cardName": "Jae Medarda",
+    "cardType": "UNIT",
+    "severity": "error",
+    "mismatches": [
+      "Wrong trigger type - 'When you choose me with a spell' should use a specific trigger, not STATIC with description"
+    ]
+  },
+  {
+    "cardId": "ogn-236-298",
+    "cardName": "Karthus, Eternal",
+    "cardType": "UNIT",
+    "severity": "error",
+    "mismatches": [
+      "Card has [Deathknell] keyword in keywords array but no corresponding GRANT_KEYWORD effect in structuredAbilities"
+    ]
+  },
+  {
+    "cardId": "sfd-150-221",
+    "cardName": "Last Rites",
+    "cardType": "GEAR",
+    "severity": "error",
+    "mismatches": [
+      "Equip cost should use RECYCLE_RUNE additional cost, not RECYCLE_FROM_TRASH",
+      "Draw from trash effect should use RETURN_FROM_TRASH with to: 'HAND', which is correct"
+    ]
+  },
+  {
+    "cardId": "ogn-069-298",
+    "cardName": "Last Stand",
+    "cardType": "SPELL",
+    "severity": "error",
+    "mismatches": [
+      "GRANT_KEYWORD target should be the friendly unit being doubled, not SELF"
+    ]
+  },
+  {
+    "cardId": "ogn-301-298",
+    "cardName": "Loose Cannon",
+    "cardType": "LEGEND",
+    "severity": "error",
+    "mismatches": [
+      "ScalingExpr uses 'CONTROLLER_HAND' scope which is not a valid AoeScope - should use COUNT with custom scope or different approach"
+    ]
+  },
+  {
+    "cardId": "ogn-070-298",
+    "cardName": "Mageseeker Warden",
+    "cardType": "UNIT",
+    "severity": "error",
+    "mismatches": [
+      "Both abilities use PLAY_RESTRICTION_OVERRIDE but these are different types of restrictions - the second should be a different effect type for preventing ready effects"
+    ]
+  },
+  {
+    "cardId": "ogn-011-298",
+    "cardName": "Magma Wurm",
+    "cardType": "UNIT",
+    "severity": "error",
+    "mismatches": [
+      "Uses GRANT_KEYWORD with 'ENTER_READY' but this is not a valid keyword - should use a different effect type or mechanism for making units enter ready"
+    ]
+  },
+  {
+    "cardId": "ogn-113-298",
+    "cardName": "Malzahar, Fanatic",
+    "cardType": "UNIT",
+    "severity": "error",
+    "mismatches": [
+      "Additional cost should allow killing either friendly unit OR gear, but KILL_FRIENDLY_UNIT only covers units - missing gear option"
+    ]
+  },
+  {
+    "cardId": "sfd-211-221",
+    "cardName": "Marai Spire",
+    "cardType": "BATTLEFIELD",
+    "severity": "error",
+    "mismatches": [
+      "Wrong effect type: should use COST_MODIFIER for aura effects that reduce costs of other cards, not COST_REDUCTION which is for the card's own cost"
+    ]
+  },
+  {
+    "cardId": "ogn-060-298",
+    "cardName": "Mask of Foresight",
+    "cardType": "GEAR",
+    "severity": "error",
+    "mismatches": [
+      "Wrong target: should target SELF (the attacking/defending unit) not FRIENDLY_UNIT with count 1"
+    ]
+  },
+  {
+    "cardId": "ogn-048-298",
+    "cardName": "Meditation",
+    "cardType": "SPELL",
+    "severity": "error",
+    "mismatches": [
+      "Missing additional cost specification: should have additional cost array with exhaust friendly unit option, not handle it in conditional effect"
+    ]
+  },
+  {
+    "cardId": "sfd-014-221",
+    "cardName": "Minotaur Reckoner",
+    "cardType": "UNIT",
+    "severity": "error",
+    "mismatches": [
+      "Wrong effect type: RESTRICTION is not a valid StructuredEffect type, should use LogOnlyEffect with type 'RESTRICTION'"
+    ]
+  },
+  {
+    "cardId": "ogn-152-298",
+    "cardName": "Mistfall",
+    "cardType": "GEAR",
+    "severity": "error",
+    "mismatches": [
+      "Wrong trigger: should be a specific trigger for 'when you buff a friendly unit', not STATIC with cost. This is an event-triggered ability, not an activated ability"
+    ]
+  },
+  {
+    "cardId": "ogn-303-298",
+    "cardName": "Nine-Tailed Fox",
+    "cardType": "LEGEND",
+    "severity": "error",
+    "mismatches": [
+      "Trigger should be a custom trigger for 'when an enemy unit attacks a battlefield you control' - ON_ATTACK alone doesn't capture the condition about controlling the battlefield being attacked",
+      "Target should be the attacking enemy unit, not just any enemy unit on battlefield"
+    ]
+  },
+  {
+    "cardId": "ogn-012-298",
+    "cardName": "Noxus Hopeful",
+    "cardType": "UNIT",
+    "severity": "error",
+    "mismatches": [
+      "Condition should be PLAYED_CARD_THIS_TURN not a custom 'LEGION' condition - Legion is defined as 'if you've played another card this turn'"
+    ]
+  },
+  {
+    "cardId": "ogn-018-298",
+    "cardName": "Noxus Saboteur",
+    "cardType": "UNIT",
+    "severity": "error",
+    "mismatches": [
+      "Effect type should be LOG_ONLY with type 'PLAY_RESTRICTION' not 'PLAY_RESTRICTION' as a direct effect type"
+    ]
+  },
+  {
+    "cardId": "ogn-143-298",
+    "cardName": "Pirate's Haven",
+    "cardType": "GEAR",
+    "severity": "error",
+    "mismatches": [
+      "Wrong trigger type: 'When you ready a friendly unit' is an event trigger, not STATIC. Should use a specific trigger type or MANUAL effect with proper trigger."
+    ]
+  },
+  {
+    "cardId": "ogn-091-298",
+    "cardName": "Pit Crew",
+    "cardType": "UNIT",
+    "severity": "error",
+    "mismatches": [
+      "Wrong trigger type: 'When you play a gear' is not ETB (which is for the card itself). This should be a different trigger type or use MANUAL effect."
+    ]
+  },
+  {
+    "cardId": "ogn-061-298",
+    "cardName": "Poro Herder",
+    "cardType": "UNIT",
+    "severity": "error",
+    "mismatches": [
+      "Condition is missing Poro tag filter: should check for units with 'Poro' tag, not just any friendly units."
+    ]
+  },
+  {
+    "cardId": "sfd-046-221",
+    "cardName": "Poro Snax",
+    "cardType": "GEAR",
+    "severity": "error",
+    "mismatches": [
+      "Activated ability cost is wrong: 'Kill this' should target SELF, not use KILL_FRIENDLY_UNIT additional cost."
+    ]
+  },
+  {
+    "cardId": "sfd-075-221",
+    "cardName": "Prize of Progress",
+    "cardType": "UNIT",
+    "severity": "error",
+    "mismatches": [
+      "Wrong trigger type: 'When you use an activated ability of a gear' is an event trigger, not STATIC. Should use proper trigger type or MANUAL effect."
+    ]
+  },
+  {
+    "cardId": "sfd-076-221",
+    "cardName": "Production Surge",
+    "cardType": "SPELL",
+    "severity": "error",
+    "mismatches": [
+      "Cost reduction condition uses COUNT_GTE with ALL_FRIENDLY scope but should use a filter for Mech units specifically"
+    ]
+  },
+  {
+    "cardId": "ogn-286-298",
+    "cardName": "Reckoner's Arena",
+    "cardType": "BATTLEFIELD",
+    "severity": "error",
+    "mismatches": [
+      "Effect type 'RE_TRIGGER_CONQUER' should be 'LOG_ONLY' with type field"
+    ]
+  },
+  {
+    "cardId": "ogn-173-298",
+    "cardName": "Ride the Wind",
+    "cardType": "SPELL",
+    "severity": "error",
+    "mismatches": [
+      "Should use MOVE_UNIT and READY effects instead of MANUAL for 'Move a friendly unit and ready it'"
+    ]
+  },
+  {
+    "cardId": "sfd-216-221",
+    "cardName": "Rockfall Path",
+    "cardType": "BATTLEFIELD",
+    "severity": "error",
+    "mismatches": [
+      "Effect type should be LOG_ONLY with type 'PLAY_RESTRICTION' instead of 'PLAY_RESTRICTION' as main type"
+    ]
+  },
+  {
+    "cardId": "sfd-105-221",
+    "cardName": "Ruin Runner",
+    "cardType": "UNIT",
+    "severity": "error",
+    "mismatches": [
+      "Effect type should be LOG_ONLY with type 'RESTRICTION' instead of 'RESTRICTION' as main type"
+    ]
+  },
+  {
+    "cardId": "sfd-217-221",
+    "cardName": "Seat of Power",
+    "cardType": "BATTLEFIELD",
+    "severity": "error",
+    "mismatches": [
+      "ScalingExpr uses invalid scope 'CONTROLLED_BATTLEFIELDS_OTHER' - should use COUNT with proper scope or custom description"
+    ]
+  },
+  {
+    "cardId": "ogn-240-298",
+    "cardName": "Sett, Kingpin",
+    "cardType": "UNIT",
+    "severity": "error",
+    "mismatches": [
+      "DynamicMightEffect uses invalid source kind 'COUNT_BUFFED_FRIENDLY_AT_BF' - should use proper ScalingExpr with COUNT scope"
+    ]
+  },
+  {
+    "cardId": "ogn-270-298",
+    "cardName": "Showstopper",
+    "cardType": "SPELL",
+    "severity": "error",
+    "mismatches": [
+      "CONDITIONAL condition 'IS_BUFFED' checks wrong target - should check the selected unit, not self",
+      "Both THEN and ELSE branches target same unit but should be same target throughout sequence"
+    ]
+  },
+  {
+    "cardId": "sfd-047-221",
+    "cardName": "Simian Ancestor",
+    "cardType": "UNIT",
+    "severity": "error",
+    "mismatches": [
+      "Trigger should be a specific buff trigger type, not STATIC with description - 'When you buff me' is an event trigger"
+    ]
+  },
+  {
+    "cardId": "ogn-014-298",
+    "cardName": "Sky Splitter",
+    "cardType": "SPELL",
+    "severity": "error",
+    "mismatches": [
+      "COST_REDUCTION effect has incorrect amount field - should be a number, not a ScalingExpr object",
+      "Keywords array is empty but card has [Action] keyword - missing ACTION keyword in keywords array"
+    ]
+  },
+  {
+    "cardId": "ogn-225-298",
+    "cardName": "Solari Chief",
+    "cardType": "UNIT",
+    "severity": "error",
+    "mismatches": [
+      "CONDITIONAL effect targets the same enemy unit in both then and else branches, but card text says 'choose an enemy unit' once - should use same target reference"
+    ]
+  },
+  {
+    "cardId": "ogn-073-298",
+    "cardName": "Sona, Harmonious",
+    "cardType": "UNIT",
+    "severity": "error",
+    "mismatches": [
+      "Wrong trigger - 'At the end of your turn' should not use AT_START_OF_BEGINNING_PHASE trigger"
+    ]
+  },
+  {
+    "cardId": "ogn-250-298",
+    "cardName": "Stormbringer",
+    "cardType": "SPELL",
+    "severity": "error",
+    "mismatches": [
+      "Missing target selection for the friendly unit - the spell needs to choose which unit to use for damage calculation and movement, but the DAMAGE effect references TARGET without establishing what TARGET is"
+    ]
+  },
+  {
+    "cardId": "sfd-230-star-221",
+    "cardName": "Teemo, Strategist",
+    "cardType": "UNIT",
+    "severity": "error",
+    "mismatches": [
+      "Card text says 'When I defend or I'm played from [Hidden]' but has two separate abilities instead of one with OR trigger",
+      "Should use single ability with combined trigger or conditional logic, not duplicate effects"
+    ]
+  },
+  {
+    "cardId": "ogn-290-298",
+    "cardName": "The Arena's Greatest",
+    "cardType": "BATTLEFIELD",
+    "severity": "error",
+    "mismatches": [
+      "Card text says 'each player's first Beginning Phase, that player gains 1 point' but effect has player: 'BOTH' instead of dynamic player assignment",
+      "Should track which player's turn it is and give points to that specific player"
+    ]
+  },
+  {
+    "cardId": "ogn-293-298",
+    "cardName": "The Grand Plaza",
+    "cardType": "BATTLEFIELD",
+    "severity": "error",
+    "mismatches": [
+      "Effect type 'WIN_CONDITION' should be 'LOG_ONLY' with type 'WIN_CONDITION'"
+    ]
+  },
+  {
+    "cardId": "ogn-022-298",
+    "cardName": "Thermo Beam",
+    "cardType": "SPELL",
+    "severity": "error",
+    "mismatches": [
+      "KILL effect target should have scope: 'ALL_ENEMY' and 'ALL_FRIENDLY' or similar AoeScope, not scope: null for 'all gear'"
+    ]
+  },
+  {
+    "cardId": "sfd-040-221",
+    "cardName": "Thwonk!",
+    "cardType": "SPELL",
+    "severity": "error",
+    "mismatches": [
+      "Missing [Repeat] keyword in keywords ability",
+      "REPEAT effect should use ScalingExpr for count, not fixed value 1 for unlimited repeats"
+    ]
+  },
+  {
+    "cardId": "sfd-060-221",
+    "cardName": "Tianna Crownguard",
+    "cardType": "UNIT",
+    "severity": "error",
+    "mismatches": [
+      "SCORING_RESTRICTION is not a valid effect type - should use LogOnlyEffect with type 'SCORING_RESTRICTION'"
+    ]
+  },
+  {
+    "cardId": "sfd-220-221",
+    "cardName": "Treasure Hoard",
+    "cardType": "BATTLEFIELD",
+    "severity": "error",
+    "mismatches": [
+      "Should use CREATE_GEAR_TOKEN effect instead of OPTIONAL_ADDITIONAL_COST for creating Gold gear token"
+    ]
+  },
+  {
+    "cardId": "sfd-130-221",
+    "cardName": "Treasure Hunter",
+    "cardType": "UNIT",
+    "severity": "error",
+    "mismatches": [
+      "CREATE_GEAR_TOKEN destination should be 'BASE' but gear tokens are played exhausted, which suggests they should enter the field"
+    ]
+  },
+  {
+    "cardId": "sfd-175-221",
+    "cardName": "Undertitan",
+    "cardType": "UNIT",
+    "severity": "error",
+    "mismatches": [
+      "Second ability uses ON_PLAYED_FROM_HIDDEN trigger but card text says 'As I'm revealed from your deck' which should be a different trigger type for deck revelation"
+    ]
+  },
+  {
+    "cardId": "ogn-023-298",
+    "cardName": "Unlicensed Armory",
+    "cardType": "GEAR",
+    "severity": "error",
+    "mismatches": [
+      "Cost should include DISCARD additional cost, not separate discard effect",
+      "Effect should be REPLACEMENT or more specific death prevention effect, not MANUAL"
+    ]
+  },
+  {
+    "cardId": "ogn-228-298",
+    "cardName": "Vanguard Helm",
+    "cardType": "GEAR",
+    "severity": "error",
+    "mismatches": [
+      "Condition IS_BUFFED should apply to the dying unit, but it's structured as if checking the gear itself",
+      "Target should exclude the dying unit from selection"
+    ]
+  },
+  {
+    "cardId": "ogn-036-298",
+    "cardName": "Vi, Destructive",
+    "cardType": "UNIT",
+    "severity": "error",
+    "mismatches": [
+      "Additional cost should be RECYCLE_RUNE with count: 1, not RECYCLE_FROM_TRASH - the text says 'Recycle 1 from your trash' which means recycling runes, not cards from trash"
+    ]
+  },
+  {
+    "cardId": "ogn-117-298",
+    "cardName": "Viktor, Innovator",
+    "cardType": "UNIT",
+    "severity": "error",
+    "mismatches": [
+      "Wrong trigger type - should use a proper trigger type, not STATIC with description. This appears to be a custom trigger that needs MANUAL effect or different approach"
+    ]
+  },
+  {
+    "cardId": "sfd-138-221",
+    "cardName": "Windsinger",
+    "cardType": "UNIT",
+    "severity": "error",
+    "mismatches": [
+      "Filter 'instanceId NEQ SELF' is invalid - should use a different approach to exclude self from targeting"
+    ]
+  },
+  {
+    "cardId": "ogs-019-024",
+    "cardName": "Wuju Bladesman - Starter",
+    "cardType": "LEGEND",
+    "severity": "error",
+    "mismatches": [
+      "Condition IS_ALONE_IN_COMBAT should be on the target units, not the source. The aura should target friendly units that are defending alone, not apply when the source is alone in combat."
+    ]
+  },
+  {
+    "cardId": "sfd-176-221",
+    "cardName": "Xin Zhao, Vigilant",
+    "cardType": "UNIT",
+    "severity": "error",
+    "mismatches": [
+      "Condition COUNT_GTE has invalid 'filter' field - should use 'scope' string instead. Should be scope: 'ALL_FRIENDLY_IN_BASE' or similar, not a filter object."
+    ]
+  },
+  {
+    "cardId": "sfd-100-221",
+    "cardName": "Yordle Explorer",
+    "cardType": "UNIT",
+    "severity": "error",
+    "mismatches": [
+      "Card text says 'When you play a card' but uses separate ON_PLAY_UNIT and ON_PLAY_SPELL triggers. Should use a single trigger that covers both card types, or the text should specify 'unit or spell'."
+    ]
+  },
+  {
+    "cardId": "ogn-188-298",
+    "cardName": "Zaunite Bouncer",
+    "cardType": "UNIT",
+    "severity": "error",
+    "mismatches": [
+      "Filter uses 'instanceId' field with value 'SELF' which is not a valid TargetFilter pattern. Should use a different approach to exclude self, or the filter field should be different."
+    ]
+  },
+  {
+    "cardId": "sfd-041-221",
+    "cardName": "Apprentice Smith",
+    "cardType": "UNIT",
+    "severity": "warning",
+    "mismatches": [
+      "Uses MANUAL effect for 'recycle it' instead of proper RECYCLE_RUNE effect"
+    ]
+  },
+  {
+    "cardId": "ogn-207-298",
+    "cardName": "Call to Glory",
+    "cardType": "SPELL",
+    "severity": "warning",
+    "mismatches": [
+      "OPTIONAL_ADDITIONAL_COST effect type is declarative - the cost reduction logic should be handled by cost calculation, not as a runtime effect"
+    ]
+  },
+  {
+    "cardId": "sfd-081-221",
+    "cardName": "Card Sharp",
+    "cardType": "UNIT",
+    "severity": "warning",
+    "mismatches": [
+      "Complex multi-player gear token creation could potentially be structured with CREATE_GEAR_TOKEN effects and conditions, but MANUAL is acceptable for this complexity"
+    ]
+  },
+  {
+    "cardId": "sfd-194-221",
+    "cardName": "Counter Strike",
+    "cardType": "SPELL",
+    "severity": "warning",
+    "mismatches": [
+      "REPLACEMENT effect condition is very generic - damage prevention mechanics may need more specific targeting"
+    ]
+  },
+  {
+    "cardId": "ogn-258-298",
+    "cardName": "Dragon's Rage",
+    "cardType": "SPELL",
+    "severity": "warning",
+    "mismatches": [
+      "FIGHT effect should specify that target2 must be at the same destination as target1, not just any enemy unit"
+    ]
+  },
+  {
+    "cardId": "sfd-148-221",
+    "cardName": "Draven, Audacious",
+    "cardType": "UNIT",
+    "severity": "warning",
+    "mismatches": [
+      "Death in combat condition uses CUSTOM instead of a more specific condition type",
+      "Text says 'choose an opponent' but effect directly scores for opponent without choice"
+    ]
+  },
+  {
+    "cardId": "sfd-139-221",
+    "cardName": "Edge of Night",
+    "cardType": "GEAR",
+    "severity": "warning",
+    "mismatches": [
+      "HIDDEN keyword should have value: 3 to specify the hide cost",
+      "Equip ability text doesn't match the structured format exactly"
+    ]
+  },
+  {
+    "cardId": "ogn-180-298",
+    "cardName": "Fading Memories",
+    "cardType": "SPELL",
+    "severity": "warning",
+    "mismatches": [
+      "Could be simplified to a single GRANT_KEYWORD effect with target type ANY and appropriate filters, rather than using CHOOSE with two options"
+    ]
+  },
+  {
+    "cardId": "ogn-099-298",
+    "cardName": "Garbage Grabber",
+    "cardType": "GEAR",
+    "severity": "warning",
+    "mismatches": [
+      "Text description shows comma separator but should show 'exhaust:' format more clearly"
+    ]
+  },
+  {
+    "cardId": "sfd-165-221",
+    "cardName": "Glasc Mixologist",
+    "cardType": "UNIT",
+    "severity": "warning",
+    "mismatches": [
+      "PLAY_FROM_TRASH effect should have ignoreEnergyCost: true and ignorePowerCost: true since the text says 'ignoring its cost' which includes both energy and power costs."
+    ]
+  },
+  {
+    "cardId": "sfd-245-221",
+    "cardName": "Grandmaster at Arms",
+    "cardType": "LEGEND",
+    "severity": "warning",
+    "mismatches": [
+      "First ability cost should have energy: 1 and exhaust: true based on ', :' notation. Second ability cost should have energy: 1 and exhaust: false based on ':' notation."
+    ]
+  },
+  {
+    "cardId": "sfd-035-221",
+    "cardName": "Guardian of the Passage",
+    "cardType": "UNIT",
+    "severity": "warning",
+    "mismatches": [
+      "RETURN_FROM_TRASH effect should specify 'to' field as 'hand' (lowercase) to match standard zone naming conventions."
+    ]
+  },
+  {
+    "cardId": "sfd-137-221",
+    "cardName": "Harpoon Squad",
+    "cardType": "UNIT",
+    "severity": "warning",
+    "mismatches": [
+      "Condition should be more specific - could use a proper condition type rather than CUSTOM for 'move from battlefield'"
+    ]
+  },
+  {
+    "cardId": "ogn-140-298",
+    "cardName": "Herald of Scales",
+    "cardType": "UNIT",
+    "severity": "warning",
+    "mismatches": [
+      "COST_REDUCTION effect should specify which cards it applies to - missing target specification for Dragons"
+    ]
+  },
+  {
+    "cardId": "sfd-111-221",
+    "cardName": "Here to Help",
+    "cardType": "SPELL",
+    "severity": "warning",
+    "mismatches": [
+      "PLAY_FROM_HAND effect description mentions 'reducing cost by 1' but costReduction is just boolean true"
+    ]
+  },
+  {
+    "cardId": "sfd-083-221",
+    "cardName": "Hextech Anomaly",
+    "cardType": "GEAR",
+    "severity": "warning",
+    "mismatches": [
+      "MANUAL effect could potentially be modeled as a variable cost ability, but MANUAL is acceptable for complex variable payment mechanics"
+    ]
+  },
+  {
+    "cardId": "ogs-020-024",
+    "cardName": "Highlander",
+    "cardType": "SPELL",
+    "severity": "warning",
+    "mismatches": [
+      "Complex replacement effect using MANUAL is acceptable but could be more structured"
+    ]
+  },
+  {
+    "cardId": "sfd-155-221",
+    "cardName": "Honest Broker",
+    "cardType": "UNIT",
+    "severity": "warning",
+    "mismatches": [
+      "Token creation using MANUAL is acceptable but could use CREATE_GEAR_TOKEN"
+    ]
+  },
+  {
+    "cardId": "sfd-202-221",
+    "cardName": "Hostile Takeover",
+    "cardType": "SPELL",
+    "severity": "warning",
+    "mismatches": [
+      "Complex control change effect using MANUAL is acceptable"
+    ]
+  },
+  {
+    "cardId": "ogn-221-298",
+    "cardName": "Imperial Decree",
+    "cardType": "SPELL",
+    "severity": "warning",
+    "mismatches": [
+      "Complex conditional kill effect using MANUAL is acceptable"
+    ]
+  },
+  {
+    "cardId": "sfd-119-221",
+    "cardName": "Jax, Unrelenting",
+    "cardType": "UNIT",
+    "severity": "warning",
+    "mismatches": [
+      "Weaponmaster keyword should not be granted via GRANT_KEYWORD - it's already handled by the ETB ability"
+    ]
+  },
+  {
+    "cardId": "ogs-021-024",
+    "cardName": "Lady of Luminosity - Starter",
+    "cardType": "LEGEND",
+    "severity": "warning",
+    "mismatches": [
+      "Card text shows 'costs  or more' with missing energy symbol, but condition uses value 1 - assuming this is correct"
+    ]
+  },
+  {
+    "cardId": "sfd-126-221",
+    "cardName": "Loyal Pup",
+    "cardType": "UNIT",
+    "severity": "warning",
+    "mismatches": [
+      "Effect doesn't capture the 'may' optional nature - should use upTo: true or conditional effect",
+      "destinationBattlefieldId should specify which battlefield the unit is defending at"
+    ]
+  },
+  {
+    "cardId": "ogs-006-024",
+    "cardName": "Lux, Illuminated",
+    "cardType": "UNIT",
+    "severity": "warning",
+    "mismatches": [
+      "Card text shows energy cost symbol but condition uses CUSTOM - should use proper energy cost condition if available in schema"
+    ]
+  },
+  {
+    "cardId": "ogn-284-298",
+    "cardName": "Obelisk of Power",
+    "cardType": "BATTLEFIELD",
+    "severity": "warning",
+    "mismatches": [
+      "Text mentions 'first Beginning Phase' but effect doesn't specify this limitation - should have condition or different trigger"
+    ]
+  },
+  {
+    "cardId": "sfd-074-221",
+    "cardName": "Pickpocket",
+    "cardType": "UNIT",
+    "severity": "warning",
+    "mismatches": [
+      "Card text shows 'no more than ⚡' (energy symbol) but structured ability uses hardcoded value 3 - should use dynamic cost reference"
+    ]
+  },
+  {
+    "cardId": "sfd-069-221",
+    "cardName": "Plundering Poro",
+    "cardType": "UNIT",
+    "severity": "warning",
+    "mismatches": [
+      "Complex token creation and exhaustion sequence could be simplified, but functionally correct."
+    ]
+  },
+  {
+    "cardId": "ogn-203-298",
+    "cardName": "Possession",
+    "cardType": "SPELL",
+    "severity": "warning",
+    "mismatches": [
+      "CHANGE_OWNER effect may need to target the same unit as RECALL_BASE for proper sequencing."
+    ]
+  },
+  {
+    "cardId": "sfd-199-221",
+    "cardName": "Prodigal Explorer",
+    "cardType": "LEGEND",
+    "severity": "warning",
+    "mismatches": [
+      "Missing [Reaction] keyword grant in structuredAbilities despite having it in keywords array."
+    ]
+  },
+  {
+    "cardId": "ogn-032-298",
+    "cardName": "Ravenborn Tome",
+    "cardType": "GEAR",
+    "severity": "warning",
+    "mismatches": [
+      "BONUS_DAMAGE effect should specify 'NEXT_SPELL' scope rather than 'SPELLS' to match 'the next spell' in card text"
+    ]
+  },
+  {
+    "cardId": "ogn-062-298",
+    "cardName": "Reinforce",
+    "cardType": "SPELL",
+    "severity": "warning",
+    "mismatches": [
+      "Complex effect combining LOOK_TOP with conditional banish/play/recycle could be more precisely modeled"
+    ]
+  },
+  {
+    "cardId": "sfd-170a-221",
+    "cardName": "Rek'Sai, Swarm Queen",
+    "cardType": "UNIT",
+    "severity": "warning",
+    "mismatches": [
+      "Complex sequence with conditional play location could be more precisely structured"
+    ]
+  },
+  {
+    "cardId": "sfd-184-221",
+    "cardName": "Relentless Pursuit",
+    "cardType": "SPELL",
+    "severity": "warning",
+    "mismatches": [
+      "Temporary ability granting effect uses MANUAL instead of proper structured effect"
+    ]
+  },
+  {
+    "cardId": "sfd-024-221",
+    "cardName": "Rell, Magnetic",
+    "cardType": "UNIT",
+    "severity": "warning",
+    "mismatches": [
+      "Equipment cost restriction 'no more than X' not precisely captured in PLAY_FROM_HAND effect"
+    ]
+  },
+  {
+    "cardId": "sfd-171a-221",
+    "cardName": "Renata Glasc, Industrialist",
+    "cardType": "UNIT",
+    "severity": "warning",
+    "mismatches": [
+      "Token entry modification should use proper effect type instead of MANUAL"
+    ]
+  },
+  {
+    "cardId": "ogn-156-298",
+    "cardName": "Sabotage",
+    "cardType": "SPELL",
+    "severity": "warning",
+    "mismatches": [
+      "HAND_DISRUPTION effect has 'chooseAndDiscard' but card text says 'recycle' not 'discard'"
+    ]
+  },
+  {
+    "cardId": "ogn-033-298",
+    "cardName": "Shakedown",
+    "cardType": "SPELL",
+    "severity": "warning",
+    "mismatches": [
+      "Complex conditional damage effect could be structured with CONDITIONAL effect instead of MANUAL"
+    ]
+  },
+  {
+    "cardId": "ogn-226-298",
+    "cardName": "Spectral Matron",
+    "cardType": "UNIT",
+    "severity": "warning",
+    "mismatches": [
+      "Effect uses ignoreEnergyCost: true but also has maxEnergyCost: 5 - should use ignoreCost: true instead for full cost ignoring"
+    ]
+  },
+  {
+    "cardId": "sfd-144-221",
+    "cardName": "Spirit Wheel",
+    "cardType": "GEAR",
+    "severity": "warning",
+    "mismatches": [
+      "Complex conditional activation ability using MANUAL effect - could potentially be modeled with proper trigger and optional cost"
+    ]
+  },
+  {
+    "cardId": "ogn-183-298",
+    "cardName": "Stacked Deck",
+    "cardType": "SPELL",
+    "severity": "warning",
+    "mismatches": [
+      "Complex deck manipulation using MANUAL effect - could potentially use LOOK_TOP with count: 3 and specific handling"
+    ]
+  },
+  {
+    "cardId": "ogn-053-298",
+    "cardName": "Stand United",
+    "cardType": "SPELL",
+    "severity": "warning",
+    "mismatches": [
+      "Second effect 'Buffs give an additional +1 Might' uses MANUAL - could potentially be modeled as temporary aura or buff modifier"
+    ]
+  },
+  {
+    "cardId": "ogn-177-298",
+    "cardName": "Stealthy Pursuer",
+    "cardType": "UNIT",
+    "severity": "warning",
+    "mismatches": [
+      "Complex movement trigger condition using CUSTOM condition - trigger should be more specific about friendly unit movement from same location"
+    ]
+  },
+  {
+    "cardId": "sfd-107-221",
+    "cardName": "Strike Down",
+    "cardType": "SPELL",
+    "severity": "warning",
+    "mismatches": [
+      "Uses VARIABLE_DAMAGE instead of standard DAMAGE with ScalingExpr - should use DAMAGE with amount: {kind: 'STAT', stat: 'MIGHT', source: 'TARGET'} for consistency"
+    ]
+  },
+  {
+    "cardId": "ogn-021-298",
+    "cardName": "Sun Disc",
+    "cardType": "GEAR",
+    "severity": "warning",
+    "mismatches": [
+      "Uses MANUAL effect instead of proper ENTER_READY effect type for 'next unit enters ready' functionality"
+    ]
+  },
+  {
+    "cardId": "sfd-218-221",
+    "cardName": "Sunken Temple",
+    "cardType": "BATTLEFIELD",
+    "severity": "warning",
+    "mismatches": [
+      "Uses CUSTOM conditions instead of proper condition types - should use HAS_KEYWORD condition for [Mighty] units and structured optional payment"
+    ]
+  },
+  {
+    "cardId": "ogn-252-298",
+    "cardName": "Super Mega Death Rocket!",
+    "cardType": "SPELL",
+    "severity": "warning",
+    "mismatches": [
+      "Uses MANUAL effect for 'return from trash to hand' instead of proper RETURN_FROM_TRASH effect type"
+    ]
+  },
+  {
+    "cardId": "ogn-263-298",
+    "cardName": "Swift Scout",
+    "cardType": "LEGEND",
+    "severity": "warning",
+    "mismatches": [
+      "Both abilities use MANUAL effects instead of proper structured effects - hide cost reduction should use COST_REDUCTION, champion retrieval should use structured targeting"
+    ]
+  },
+  {
+    "cardId": "ogn-121-298",
+    "cardName": "Teemo, Strategist",
+    "cardType": "UNIT",
+    "severity": "warning",
+    "mismatches": [
+      "Card text says 'choose an enemy unit here' but target spec doesn't enforce the choosing aspect clearly"
+    ]
+  },
+  {
+    "cardId": "ogn-292-298",
+    "cardName": "The Dreaming Tree",
+    "cardType": "BATTLEFIELD",
+    "severity": "warning",
+    "mismatches": [
+      "Using CUSTOM trigger and condition for complex spell targeting trigger - acceptable but could be more specific"
+    ]
+  },
+  {
+    "cardId": "sfd-090-221",
+    "cardName": "The Zero Drive",
+    "cardType": "GEAR",
+    "severity": "warning",
+    "mismatches": [
+      "Activated ability cost should include banishing self as additional cost rather than as first effect"
+    ]
+  },
+  {
+    "cardId": "ogn-199-298",
+    "cardName": "Tideturner",
+    "cardType": "UNIT",
+    "severity": "warning",
+    "mismatches": [
+      "Missing keyword in keywords array - card text shows [Hidden] but keywords array is empty"
+    ]
+  },
+  {
+    "cardId": "ogn-217-298",
+    "cardName": "Trifarian Gloryseeker",
+    "cardType": "UNIT",
+    "severity": "warning",
+    "mismatches": [
+      "Missing keyword in keywords array - card text shows [Legion] but keywords array shows LEGION keyword correctly"
+    ]
+  },
+  {
+    "cardId": "sfd-115-221",
+    "cardName": "Trinity Force",
+    "cardType": "GEAR",
+    "severity": "warning",
+    "mismatches": [
+      "Missing [Equip] keyword in keywords array"
+    ]
+  },
+  {
+    "cardId": "ogn-200-298",
+    "cardName": "Twisted Fate, Gambler",
+    "cardType": "UNIT",
+    "severity": "warning",
+    "mismatches": [
+      "Card text mentions 'based on its domain' but CHOOSE effect doesn't specify domain-based selection logic"
+    ]
+  },
+  {
+    "cardId": "sfd-099-221",
+    "cardName": "Veteran Poro",
+    "cardType": "UNIT",
+    "severity": "warning",
+    "mismatches": [
+      "Missing WEAPONMASTER keyword in keywords array - should be present since it's a named keyword ability"
+    ]
+  },
+  {
+    "cardId": "sfd-188-221",
+    "cardName": "Void Rush",
+    "cardType": "SPELL",
+    "severity": "warning",
+    "mismatches": [
+      "Card text shows 'reducing its cost by .' which appears to have a missing number - should probably be 'reducing its cost by 1' based on the MANUAL description"
+    ]
+  },
+  {
+    "cardId": "sfd-070-221",
+    "cardName": "Wages of Pain",
+    "cardType": "SPELL",
+    "severity": "warning",
+    "mismatches": [
+      "'Play a Gold gear token exhausted' should use CREATE_GEAR_TOKEN effect instead of MANUAL"
+    ]
+  },
+  {
+    "cardId": "ogn-262-298",
+    "cardName": "Zenith Blade",
+    "cardType": "SPELL",
+    "severity": "warning",
+    "mismatches": [
+      "Second effect should use MOVE_UNIT or proper targeting instead of MANUAL for 'move a friendly unit to that enemy unit's battlefield'"
+    ]
+  },
+  {
+    "cardId": "ogn-077-298",
+    "cardName": "Zhonya's Hourglass",
+    "cardType": "GEAR",
+    "severity": "warning",
+    "mismatches": [
+      "Replacement effect should use proper HEAL, EXHAUST, and RECALL_BASE effects instead of MANUAL description"
+    ]
+  },
+  {
+    "cardId": "ogn-179-298",
+    "cardName": "Acceptable Losses",
+    "cardType": "SPELL",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-056-298",
+    "cardName": "Adaptatron",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-001-221",
+    "cardName": "Against the Odds",
+    "cardType": "SPELL",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-066a-298",
+    "cardName": "Ahri, Alluring",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-227-star-221",
+    "cardName": "Ahri, Inquisitive",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-119-298",
+    "cardName": "Ahri, Inquisitive",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-109-221",
+    "cardName": "Akshan, Mischievous",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-230-298",
+    "cardName": "Albus Ferros",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-169-221",
+    "cardName": "Altar of Memories",
+    "cardType": "GEAR",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-275-298",
+    "cardName": "Altar to Unity",
+    "cardType": "BATTLEFIELD",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-131-221",
+    "cardName": "Ancient Warmonger",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-011-221",
+    "cardName": "Angle Shot",
+    "cardType": "SPELL",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-148-298",
+    "cardName": "Anivia, Primal",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogs-001-024",
+    "cardName": "Annie, Fiery",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogs-010-024",
+    "cardName": "Annie, Stubborn",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-224-star-221",
+    "cardName": "Aphelios, Exalted",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-200-221",
+    "cardName": "Arcane Shift",
+    "cardType": "SPELL",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-124-298",
+    "cardName": "Arena Bar",
+    "cardType": "GEAR",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-198-221",
+    "cardName": "Arise!",
+    "cardType": "SPELL",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-002-221",
+    "cardName": "Armed Assailant",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-276-298",
+    "cardName": "Aspirant's Climb",
+    "cardType": "BATTLEFIELD",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-061-221",
+    "cardName": "Aspiring Engineer",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-107-298",
+    "cardName": "Ava Achiever",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-050a-221",
+    "cardName": "Azir, Ascendant",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-177a-221",
+    "cardName": "Azir, Sovereign",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-161-221",
+    "cardName": "B.F. Sword",
+    "cardType": "GEAR",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-206-298",
+    "cardName": "Back to Back",
+    "cardType": "SPELL",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-242-298",
+    "cardName": "Baited Hook",
+    "cardType": "GEAR",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-228-star-221",
+    "cardName": "Bard, Mercurial",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-012-221",
+    "cardName": "Battering Ram",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-178-221",
+    "cardName": "Blade of the Ruined King",
+    "cardType": "GEAR",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogs-012-024",
+    "cardName": "Blast of Power",
+    "cardType": "SPELL",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-097-298",
+    "cardName": "Blastcone Fae",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-001-298",
+    "cardName": "Blazing Scorcher",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-025-298",
+    "cardName": "Blind Fury",
+    "cardType": "SPELL",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-257-298",
+    "cardName": "Blind Monk",
+    "cardType": "LEGEND",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-067-298",
+    "cardName": "Blitzcrank, Impassive",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-057-298",
+    "cardName": "Block",
+    "cardType": "SPELL",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-162-221",
+    "cardName": "Blood Money",
+    "cardType": "SPELL",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-003-221",
+    "cardName": "Blood Rush",
+    "cardType": "SPELL",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-151-221",
+    "cardName": "Bonds of Strength",
+    "cardType": "SPELL",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-118-221",
+    "cardName": "Boneshiver",
+    "cardType": "GEAR",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-133-221",
+    "cardName": "Boots of Swiftness",
+    "cardType": "GEAR",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-267-298",
+    "cardName": "Bounty Hunter",
+    "cardType": "LEGEND",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-002-298",
+    "cardName": "Brazen Buccaneer",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-042-221",
+    "cardName": "Brutalizer",
+    "cardType": "GEAR",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-062-221",
+    "cardName": "Bubble Bot",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-091-221",
+    "cardName": "Buhru Captain",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-268-298",
+    "cardName": "Bullet Time",
+    "cardType": "SPELL",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-068-298",
+    "cardName": "Caitlyn, Patrolling",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-127-298",
+    "cardName": "Cannon Barrage",
+    "cardType": "SPELL",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-015-298",
+    "cardName": "Captain Farron",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-149-298",
+    "cardName": "Carnivorous Snapvine",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-138-298",
+    "cardName": "Catalyst of Aeons",
+    "cardType": "SPELL",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-165-298",
+    "cardName": "Cemetery Attendant",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-128-298",
+    "cardName": "Challenge",
+    "cardType": "SPELL",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-043-298",
+    "cardName": "Charm",
+    "cardType": "SPELL",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-063-221",
+    "cardName": "Chemtech Cask",
+    "cardType": "GEAR",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-003-298",
+    "cardName": "Chemtech Enforcer",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-139-298",
+    "cardName": "Cithria of Cloudfield",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-092-221",
+    "cardName": "Combat Chef",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-231-298",
+    "cardName": "Commander Ledros",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-108-298",
+    "cardName": "Convergent Mutation",
+    "cardType": "SPELL",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-179-221",
+    "cardName": "Corina Veraza",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-123-221",
+    "cardName": "Corrupt Enforcer",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-130-298",
+    "cardName": "Crackshot Corsair",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-208-298",
+    "cardName": "Cruel Patron",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-134-221",
+    "cardName": "Cull",
+    "cardType": "GEAR",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-209-298",
+    "cardName": "Cull the Weak",
+    "cardType": "SPELL",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-182-221",
+    "cardName": "Danger Zone",
+    "cardType": "SPELL",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-016-298",
+    "cardName": "Dangerous Duo",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-210-298",
+    "cardName": "Daring Poro",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-236-221",
+    "cardName": "Darius, Executioner",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-243a-298",
+    "cardName": "Darius, Executioner",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-299-298",
+    "cardName": "Daughter of the Void",
+    "cardType": "LEGEND",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-093-221",
+    "cardName": "Dauntless Vanguard",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-161-298",
+    "cardName": "Deadbloom Predator",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogs-024-024",
+    "cardName": "Decisive Strike",
+    "cardType": "SPELL",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-196-221",
+    "cardName": "Defiant Dance",
+    "cardType": "SPELL",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-045-298",
+    "cardName": "Defy",
+    "cardType": "SPELL",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-031-221",
+    "cardName": "Desert's Call",
+    "cardType": "SPELL",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-032-221",
+    "cardName": "Disarming Rake",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-058-298",
+    "cardName": "Discipline",
+    "cardType": "SPELL",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-005-298",
+    "cardName": "Disintegrate",
+    "cardType": "SPELL",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-244-298",
+    "cardName": "Divine Judgment",
+    "cardType": "SPELL",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-095-221",
+    "cardName": "Doran's Blade",
+    "cardType": "GEAR",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-124-221",
+    "cardName": "Doran's Ring",
+    "cardType": "GEAR",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-033-221",
+    "cardName": "Doran's Shield",
+    "cardType": "GEAR",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-109-298",
+    "cardName": "Dr. Mundo, Expert",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-164-221",
+    "cardName": "Drag Under",
+    "cardType": "SPELL",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-028-298",
+    "cardName": "Draven, Showboat",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-006-221",
+    "cardName": "Eager Drakehound",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-059-298",
+    "cardName": "Eclipse Herald",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-152-221",
+    "cardName": "Eminent Benefactor",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-197-221",
+    "cardName": "Emperor of the Sands",
+    "cardType": "LEGEND",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-043-221",
+    "cardName": "Emperor's Divide",
+    "cardType": "SPELL",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-098-298",
+    "cardName": "Energy Conduit",
+    "cardType": "GEAR",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-073-221",
+    "cardName": "Experimental Hexplate",
+    "cardType": "GEAR",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-153-221",
+    "cardName": "Eye of the Herald",
+    "cardType": "GEAR",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-082a-221",
+    "cardName": "Ezreal, Dashing",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-149-221",
+    "cardName": "Ezreal, Prodigy",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-135-221",
+    "cardName": "Factory Recall",
+    "cardType": "SPELL",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-211-298",
+    "cardName": "Faithful Manufactor",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-085-298",
+    "cardName": "Falling Comet",
+    "cardType": "SPELL",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-029-298",
+    "cardName": "Falling Star",
+    "cardType": "SPELL",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-034-221",
+    "cardName": "Feral Strength",
+    "cardType": "SPELL",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-021-221",
+    "cardName": "Ferrous Forerunner",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-168-298",
+    "cardName": "Fight or Flight",
+    "cardType": "SPELL",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogs-022-024",
+    "cardName": "Final Spark",
+    "cardType": "SPELL",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-047-298",
+    "cardName": "Find Your Center",
+    "cardType": "SPELL",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-110-221",
+    "cardName": "Fiora, Peerless",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-232-298",
+    "cardName": "Fiora, Victorious",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-189-221",
+    "cardName": "Fire Below the Mountain",
+    "cardType": "LEGEND",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogs-002-024",
+    "cardName": "Firestorm",
+    "cardType": "SPELL",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-140-221",
+    "cardName": "Fizz, Trickster",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogs-011-024",
+    "cardName": "Flash",
+    "cardType": "SPELL",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-133-298",
+    "cardName": "Flurry of Blades",
+    "cardType": "SPELL",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-208-221",
+    "cardName": "Forge of the Fluft",
+    "cardType": "BATTLEFIELD",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-190-221",
+    "cardName": "Forgefire Cape",
+    "cardType": "GEAR",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-209-221",
+    "cardName": "Forgotten Monument",
+    "cardType": "BATTLEFIELD",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-279-298",
+    "cardName": "Fortified Position",
+    "cardType": "BATTLEFIELD",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-256-298",
+    "cardName": "Fox-Fire",
+    "cardType": "SPELL",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-066-221",
+    "cardName": "Frigid Touch",
+    "cardType": "SPELL",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogs-013-024",
+    "cardName": "Garen, Commander",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogs-007-024",
+    "cardName": "Garen, Rugged",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-068-221",
+    "cardName": "Gearhead",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-007-221",
+    "cardName": "Gem Jammer",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-100-298",
+    "cardName": "Gemcraft Seer",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-008-298",
+    "cardName": "Get Excited!",
+    "cardType": "SPELL",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-242-221",
+    "cardName": "Glorious Executioner",
+    "cardType": "LEGEND",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-205-221",
+    "cardName": "Grand Duelist",
+    "cardType": "LEGEND",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-233-298",
+    "cardName": "Grand Strategem",
+    "cardType": "SPELL",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-280-298",
+    "cardName": "Grove of the God-Willow",
+    "cardType": "BATTLEFIELD",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-051-221",
+    "cardName": "Guardian Angel",
+    "cardType": "GEAR",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-169-298",
+    "cardName": "Gust",
+    "cardType": "SPELL",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-281-298",
+    "cardName": "Hallowed Tomb",
+    "cardType": "BATTLEFIELD",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-234-298",
+    "cardName": "Harnessed Dragon",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-052-221",
+    "cardName": "Heart of Dark Ice",
+    "cardType": "GEAR",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-111-298",
+    "cardName": "Heimerdinger, Inventor",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-265-298",
+    "cardName": "Herald of the Arcane",
+    "cardType": "LEGEND",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-102-221",
+    "cardName": "Hexdrinker",
+    "cardType": "GEAR",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-009-298",
+    "cardName": "Hextech Ray",
+    "cardType": "SPELL",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-248-298",
+    "cardName": "Icathian Rain",
+    "cardType": "SPELL",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogs-003-024",
+    "cardName": "Incinerate",
+    "cardType": "SPELL",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-201-298",
+    "cardName": "Invert Timelines",
+    "cardType": "SPELL",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-141-221",
+    "cardName": "Irelia, Graceful",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-017-298",
+    "cardName": "Iron Ballista",
+    "cardType": "GEAR",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-053-221",
+    "cardName": "Janna, Savior",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-103-221",
+    "cardName": "Jaull-Fish",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-054-221",
+    "cardName": "Jax, Unmatched",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-084-221",
+    "cardName": "Jayce, Man of Progress",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-086-298",
+    "cardName": "Jeweled Colossus",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-030a-298",
+    "cardName": "Jinx, Demolitionist",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-202-298",
+    "cardName": "Jinx, Rebel",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-038-298",
+    "cardName": "Kadregrin the Infernal",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-112-298",
+    "cardName": "Kai'Sa, Evolutionary",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-039a-298",
+    "cardName": "Kai'Sa, Survivor",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-237-221",
+    "cardName": "Karma, Channeler",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-235-298",
+    "cardName": "Karma, Channeler",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-112-221",
+    "cardName": "Kato the Arm",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-189-298",
+    "cardName": "Kayn, Unleashed",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-237-298",
+    "cardName": "King's Edict",
+    "cardType": "SPELL",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-141-298",
+    "cardName": "Kinkou Monk",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-190-298",
+    "cardName": "Kog'Maw, Caustic",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-150-298",
+    "cardName": "Kraken Hunter",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-260-298",
+    "cardName": "Last Breath",
+    "cardType": "SPELL",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-096-221",
+    "cardName": "Laurent Bladekeeper",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-156-221",
+    "cardName": "Laurent Duelist",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-087-298",
+    "cardName": "Lecturing Yordle",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-078a-298",
+    "cardName": "Lee Sin, Ascetic",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-151a-298",
+    "cardName": "Lee Sin, Centered",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-044-221",
+    "cardName": "Legion Quartermaster",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-010-298",
+    "cardName": "Legion Rearguard",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-238-298",
+    "cardName": "Leona, Determined",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-079-298",
+    "cardName": "Leona, Zealot",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-036-221",
+    "cardName": "Lonely Poro",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-022-221",
+    "cardName": "Long Sword",
+    "cardType": "GEAR",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-028-221",
+    "cardName": "Lucian, Gunslinger",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-113a-221",
+    "cardName": "Lucian, Merciless",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogs-014-024",
+    "cardName": "Lux, Crownguard",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-239-298",
+    "cardName": "Machine Evangel",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-191-298",
+    "cardName": "Maddened Marauder",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-114-221",
+    "cardName": "Marching Orders",
+    "cardType": "SPELL",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-127-221",
+    "cardName": "Master Bingwen",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-240-221",
+    "cardName": "Mechanized Menace",
+    "cardType": "LEGEND",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogs-023-024",
+    "cardName": "Might of Demacia - Starter",
+    "cardType": "LEGEND",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-192-298",
+    "cardName": "Mindsplitter",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-212-221",
+    "cardName": "Minefield",
+    "cardType": "BATTLEFIELD",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-193-298",
+    "cardName": "Miss Fortune, Buccaneer",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-162a-298",
+    "cardName": "Miss Fortune, Captain",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-134-298",
+    "cardName": "Mobilize",
+    "cardType": "SPELL",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-282-298",
+    "cardName": "Monastery of Hirana",
+    "cardType": "BATTLEFIELD",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-170-298",
+    "cardName": "Morbid Return",
+    "cardType": "SPELL",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-101-298",
+    "cardName": "Mushroom Pouch",
+    "cardType": "GEAR",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-171-298",
+    "cardName": "Mystic Poro",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-080-298",
+    "cardName": "Mystic Reversal",
+    "cardType": "SPELL",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-283-298",
+    "cardName": "Navori Fighting Pit",
+    "cardType": "BATTLEFIELD",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-037-221",
+    "cardName": "Navori Scout",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-055-221",
+    "cardName": "Needlessly Large Yordle",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-194-298",
+    "cardName": "Nocturne, Horrifying",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-045-221",
+    "cardName": "Not So Fast",
+    "cardType": "SPELL",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-222-298",
+    "cardName": "Noxian Drummer",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-254-298",
+    "cardName": "Noxian Guillotine",
+    "cardType": "SPELL",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-204-221",
+    "cardName": "On the Hunt",
+    "cardType": "SPELL",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-090-298",
+    "cardName": "Orb of Regret",
+    "cardType": "GEAR",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-213-221",
+    "cardName": "Ornn's Forge",
+    "cardType": "BATTLEFIELD",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-058a-221",
+    "cardName": "Ornn, Blacksmith",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-085a-221",
+    "cardName": "Ornn, Forge God",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-153-298",
+    "cardName": "Overt Operation",
+    "cardType": "SPELL",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-128-221",
+    "cardName": "Overzealous Fan",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-181-298",
+    "cardName": "Pack of Wonders",
+    "cardType": "GEAR",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-135-298",
+    "cardName": "Pakaa Cub",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-071-298",
+    "cardName": "Party Favors",
+    "cardType": "SPELL",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-223-298",
+    "cardName": "Peak Guardian",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-015-221",
+    "cardName": "Perched Grimwyrm",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-104-221",
+    "cardName": "Petricite Monument",
+    "cardType": "GEAR",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-215-298",
+    "cardName": "Petty Officer",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-023-221",
+    "cardName": "Piercing Light",
+    "cardType": "SPELL",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-136-298",
+    "cardName": "Pit Rookie",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-102-298",
+    "cardName": "Portal Rescue",
+    "cardType": "SPELL",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-013-298",
+    "cardName": "Pouty Poro",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-214-221",
+    "cardName": "Power Nexus",
+    "cardType": "BATTLEFIELD",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-087-221",
+    "cardName": "Premonition",
+    "cardType": "SPELL",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-154-298",
+    "cardName": "Primal Strength",
+    "cardType": "SPELL",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-114-298",
+    "cardName": "Progress Day",
+    "cardType": "SPELL",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-115-298",
+    "cardName": "Promising Future",
+    "cardType": "SPELL",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-097-221",
+    "cardName": "Punch First",
+    "cardType": "SPELL",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-183-221",
+    "cardName": "Purifier",
+    "cardType": "LEGEND",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-155-298",
+    "cardName": "Qiyana, Victorious",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-191-221",
+    "cardName": "Rabadon's Deathcrown",
+    "cardType": "GEAR",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-306-298",
+    "cardName": "Radiant Dawn",
+    "cardType": "LEGEND",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-031-298",
+    "cardName": "Raging Firebrand",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-019-298",
+    "cardName": "Raging Soul",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-166-221",
+    "cardName": "Rally the Troops",
+    "cardType": "SPELL",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-215-221",
+    "cardName": "Ravenbloom Conservatory",
+    "cardType": "BATTLEFIELD",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-103-298",
+    "cardName": "Ravenbloom Student",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-285-298",
+    "cardName": "Reaver's Row",
+    "cardType": "BATTLEFIELD",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-172-298",
+    "cardName": "Rebuke",
+    "cardType": "SPELL",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogs-015-024",
+    "cardName": "Recruit the Vanguard",
+    "cardType": "SPELL",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-016-221",
+    "cardName": "Recurve Bow",
+    "cardType": "GEAR",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-029a-221",
+    "cardName": "Rek'Sai, Breacher",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-300-298",
+    "cardName": "Relentless Storm",
+    "cardType": "LEGEND",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-088-221",
+    "cardName": "Renata Glasc, Mastermind",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-025-221",
+    "cardName": "Rengar, Pouncing",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-104-298",
+    "cardName": "Retreat",
+    "cardType": "SPELL",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-195-298",
+    "cardName": "Rhasa the Sunderer",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-038-221",
+    "cardName": "Ribbon Dancer",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-206-221",
+    "cardName": "Riposte",
+    "cardType": "SPELL",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-092-298",
+    "cardName": "Riptide Rex",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-077-221",
+    "cardName": "Rocket Barrage",
+    "cardType": "SPELL",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-039-221",
+    "cardName": "Royal Entourage",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-157-221",
+    "cardName": "Royal Guard",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-026-221",
+    "cardName": "Rumble, Hotheaded",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-089-221",
+    "cardName": "Rumble, Scrapper",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-050-298",
+    "cardName": "Rune Prison",
+    "cardType": "SPELL",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-172-221",
+    "cardName": "Sacred Shears",
+    "cardType": "GEAR",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-174-298",
+    "cardName": "Sai Scout",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-224-298",
+    "cardName": "Salvage",
+    "cardType": "SPELL",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-158-221",
+    "cardName": "Sandshifter",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-182-298",
+    "cardName": "Scrapheap",
+    "cardType": "GEAR",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-020-298",
+    "cardName": "Scrapyard Champion",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-098-221",
+    "cardName": "Sea Monkey",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-234-221",
+    "cardName": "Seal of Discord",
+    "cardType": "GEAR",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-204-298",
+    "cardName": "Seal of Discord",
+    "cardType": "GEAR",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-226-221",
+    "cardName": "Seal of Focus",
+    "cardType": "GEAR",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-081-298",
+    "cardName": "Seal of Focus",
+    "cardType": "GEAR",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-229-221",
+    "cardName": "Seal of Insight",
+    "cardType": "GEAR",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-120-298",
+    "cardName": "Seal of Insight",
+    "cardType": "GEAR",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-222-221",
+    "cardName": "Seal of Rage",
+    "cardType": "GEAR",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-040-298",
+    "cardName": "Seal of Rage",
+    "cardType": "GEAR",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-231-221",
+    "cardName": "Seal of Strength",
+    "cardType": "GEAR",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-163-298",
+    "cardName": "Seal of Strength",
+    "cardType": "GEAR",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-238-221",
+    "cardName": "Seal of Unity",
+    "cardType": "GEAR",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-245-298",
+    "cardName": "Seal of Unity",
+    "cardType": "GEAR",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-008-221",
+    "cardName": "Sentinel Adept",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-009-221",
+    "cardName": "Serrated Dirk",
+    "cardType": "GEAR",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-232-star-221",
+    "cardName": "Sett, Brawler",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-164a-298",
+    "cardName": "Sett, Brawler",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-241-298",
+    "cardName": "Shen, Kinkou",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-106-221",
+    "cardName": "Show of Strength",
+    "cardType": "SPELL",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-192-221",
+    "cardName": "Shurelya's Requiem",
+    "cardType": "GEAR",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-287-298",
+    "cardName": "Sigil of the Storm",
+    "cardType": "BATTLEFIELD",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-105-298",
+    "cardName": "Singularity",
+    "cardType": "SPELL",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-266-298",
+    "cardName": "Siphon Power",
+    "cardType": "SPELL",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-120-221",
+    "cardName": "Sivir, Ambitious",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-143-221",
+    "cardName": "Sivir, Mercenary",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-030-221",
+    "cardName": "Skyfall of Areion",
+    "cardType": "GEAR",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-093-298",
+    "cardName": "Smoke Screen",
+    "cardType": "SPELL",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-176-298",
+    "cardName": "Sneaky Deckhand",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-216-298",
+    "cardName": "Soaring Scout",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-051-298",
+    "cardName": "Solari Shieldbearer",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-072-298",
+    "cardName": "Solari Shrine",
+    "cardType": "GEAR",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-239-star-221",
+    "cardName": "Soraka, Wanderer",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-196-298",
+    "cardName": "Soulgorger",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-186-221",
+    "cardName": "Spinning Axe",
+    "cardType": "GEAR",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-063-298",
+    "cardName": "Spirit's Refuge",
+    "cardType": "GEAR",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-144-298",
+    "cardName": "Spoils of War",
+    "cardType": "SPELL",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-274-298",
+    "cardName": "Sprite",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-094-298",
+    "cardName": "Sprite Call",
+    "cardType": "SPELL",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-106-298",
+    "cardName": "Sprite Mother",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-052-298",
+    "cardName": "Stalwart Poro",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-288-298",
+    "cardName": "Startipped Peak",
+    "cardType": "BATTLEFIELD",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-048-221",
+    "cardName": "Stellacorn Herder",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-056-221",
+    "cardName": "Sterak's Gage",
+    "cardType": "GEAR",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-137-298",
+    "cardName": "Stormclaw Ursine",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-095-298",
+    "cardName": "Stupefy",
+    "cardType": "SPELL",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-017-221",
+    "cardName": "Sudden Storm",
+    "cardType": "SPELL",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-054-298",
+    "cardName": "Sunlit Guardian",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-059-221",
+    "cardName": "Svellsongur",
+    "cardType": "GEAR",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-145-221",
+    "cardName": "Switcheroo",
+    "cardType": "SPELL",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-227-298",
+    "cardName": "Symbol of the Solari",
+    "cardType": "GEAR",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-289-298",
+    "cardName": "Targon's Peak",
+    "cardType": "BATTLEFIELD",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-074-298",
+    "cardName": "Taric, Protector",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-075-298",
+    "cardName": "Tasty Faefolk",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-197a-298",
+    "cardName": "Teemo, Scout",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-078-221",
+    "cardName": "Temporal Portal",
+    "cardType": "GEAR",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-129-221",
+    "cardName": "Temptation",
+    "cardType": "SPELL",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-310-star-298",
+    "cardName": "The Boss",
+    "cardType": "LEGEND",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-291-298",
+    "cardName": "The Candlelit Sanctum",
+    "cardType": "BATTLEFIELD",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-198-298",
+    "cardName": "The Harrowing",
+    "cardType": "SPELL",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-219-221",
+    "cardName": "The Papertree",
+    "cardType": "BATTLEFIELD",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-184-298",
+    "cardName": "The Syren",
+    "cardType": "GEAR",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-116-298",
+    "cardName": "Thousand-Tailed Watcher",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogs-018-024",
+    "cardName": "Tibbers",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-122-298",
+    "cardName": "Time Warp",
+    "cardType": "SPELL",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-185-298",
+    "cardName": "Traveling Merchant",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-186-298",
+    "cardName": "Treasure Trove",
+    "cardType": "GEAR",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-294-298",
+    "cardName": "Trifarian War Camp",
+    "cardType": "BATTLEFIELD",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-174-221",
+    "cardName": "Trove Golem",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-159-221",
+    "cardName": "Trusty Ramhound",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-034-298",
+    "cardName": "Tryndamere, Barbarian",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-157-298",
+    "cardName": "Udyr, Wildman",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-123-298",
+    "cardName": "Unchecked Power",
+    "cardType": "SPELL",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-178-298",
+    "cardName": "Undercover Agent",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-305-star-298",
+    "cardName": "Unforgiven",
+    "cardType": "LEGEND",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-167-221",
+    "cardName": "Unsung Hero",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-145-298",
+    "cardName": "Unyielding Spirit",
+    "cardType": "SPELL",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-168-221",
+    "cardName": "Vanguard Armory",
+    "cardType": "GEAR",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogs-016-024",
+    "cardName": "Vanguard Attendant",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-218-298",
+    "cardName": "Vanguard Captain",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-223-star-221",
+    "cardName": "Vayne, Hunter",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-035-298",
+    "cardName": "Vayne, Hunter",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-221-221",
+    "cardName": "Veiled Temple",
+    "cardType": "BATTLEFIELD",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-229-298",
+    "cardName": "Vengeance",
+    "cardType": "SPELL",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-146-221",
+    "cardName": "Vex, Cheerless",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-246-298",
+    "cardName": "Viktor, Leader",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-295-298",
+    "cardName": "Vilemaw's Lair",
+    "cardType": "BATTLEFIELD",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-243-221",
+    "cardName": "Void Burrower",
+    "cardType": "LEGEND",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-010-221",
+    "cardName": "Void Drone",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-296-298",
+    "cardName": "Void Gate",
+    "cardType": "BATTLEFIELD",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-018-221",
+    "cardName": "Void Hatchling",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-024-298",
+    "cardName": "Void Seeker",
+    "cardType": "SPELL",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-041-298",
+    "cardName": "Volibear, Furious",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-158a-298",
+    "cardName": "Volibear, Imposing",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-146-298",
+    "cardName": "Wallop",
+    "cardType": "SPELL",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-108-221",
+    "cardName": "Warmog's Armor",
+    "cardType": "GEAR",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-159-298",
+    "cardName": "Warwick, Hunter",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-096-298",
+    "cardName": "Watchful Sentry",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-187-298",
+    "cardName": "Whirlwind",
+    "cardType": "SPELL",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-082-298",
+    "cardName": "Whiteflame Protector",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-055-298",
+    "cardName": "Wielder of Water",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-147-298",
+    "cardName": "Wildclaw Shaman",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-064-298",
+    "cardName": "Wind Wall",
+    "cardType": "SPELL",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-297-298",
+    "cardName": "Windswept Hillock",
+    "cardType": "BATTLEFIELD",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-065-298",
+    "cardName": "Wizened Elder",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-086-221",
+    "cardName": "World Atlas",
+    "cardType": "GEAR",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-118-298",
+    "cardName": "Wraith of Echoes",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-076a-298",
+    "cardName": "Yasuo, Remorseful",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-205-298",
+    "cardName": "Yasuo, Windrider",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-235-star-221",
+    "cardName": "Yasuo, Windrider",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogs-009-024",
+    "cardName": "Yi, Honed",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogs-004-024",
+    "cardName": "Yi, Meditative",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-233-221",
+    "cardName": "Yone, Blademaster",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "sfd-160-221",
+    "cardName": "Zaun Punk",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogn-298-298",
+    "cardName": "Zaun Warrens",
+    "cardType": "BATTLEFIELD",
+    "severity": "ok",
+    "mismatches": []
+  },
+  {
+    "cardId": "ogs-005-024",
+    "cardName": "Zephyr Sage",
+    "cardType": "UNIT",
+    "severity": "ok",
+    "mismatches": []
+  }
+]

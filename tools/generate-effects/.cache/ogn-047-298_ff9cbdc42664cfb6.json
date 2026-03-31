@@ -1,0 +1,57 @@
+[
+  {
+    "id": "keywords",
+    "trigger": {
+      "kind": "ALWAYS"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "GRANT_KEYWORD",
+        "target": {
+          "targetType": "SELF",
+          "location": "ANY",
+          "count": 0,
+          "upTo": false,
+          "scope": "SELF",
+          "filters": []
+        },
+        "keyword": "ACTION",
+        "value": null,
+        "temporary": false
+      }
+    ],
+    "text": "[ACTION]"
+  },
+  {
+    "id": "cast",
+    "trigger": {
+      "kind": "CAST"
+    },
+    "cost": null,
+    "condition": {
+      "kind": "SCORE_WITHIN_MARGIN",
+      "margin": 3
+    },
+    "effects": [
+      {
+        "type": "COST_MODIFIER",
+        "amount": -2,
+        "appliesTo": "ALL_CARDS",
+        "temporary": true
+      },
+      {
+        "type": "DRAW",
+        "count": 1,
+        "player": "CONTROLLER"
+      },
+      {
+        "type": "CHANNEL_RUNE",
+        "count": 1,
+        "exhausted": true
+      }
+    ],
+    "text": "If an opponent's score is within 3 points of the Victory Score, this costs 2 less. Draw 1 and channel 1 rune exhausted."
+  }
+]

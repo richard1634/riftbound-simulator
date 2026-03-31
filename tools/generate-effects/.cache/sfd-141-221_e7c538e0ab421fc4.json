@@ -1,0 +1,22 @@
+[
+  {
+    "id": "cost-reduction",
+    "trigger": {
+      "kind": "STATIC"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "COST_REDUCTION",
+        "reductionSource": {
+          "kind": "SPELLS_TARGETING_SELF",
+          "description": "spells that choose me"
+        },
+        "amount": 1,
+        "description": "Your spells that choose me cost 1 energy or 1 power less."
+      }
+    ],
+    "text": "Your spells that choose me cost 1 energy or 1 power less."
+  }
+]

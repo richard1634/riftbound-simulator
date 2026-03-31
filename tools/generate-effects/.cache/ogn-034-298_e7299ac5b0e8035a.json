@@ -1,0 +1,21 @@
+[
+  {
+    "id": "conquer-score",
+    "trigger": {
+      "kind": "ON_CONQUER"
+    },
+    "cost": null,
+    "condition": {
+      "kind": "CUSTOM",
+      "description": "if you assigned 5 or more excess damage to enemy units"
+    },
+    "effects": [
+      {
+        "type": "SCORE",
+        "amount": 1,
+        "player": "CONTROLLER"
+      }
+    ],
+    "text": "When I conquer after an attack, if you assigned 5 or more excess damage to enemy units, you score 1 point."
+  }
+]

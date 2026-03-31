@@ -7,7 +7,7 @@
 
 import type { BoardState, BoardAction } from '@riftbound/shared';
 import type { CardDefinition, StructuredAbility, ResolverAction } from '@riftbound/engine';
-import { resolveAbility, findAbilitiesForTrigger, createEffectContext, toResolverState } from '@riftbound/engine';
+import { resolveAbility, findAbilitiesForTrigger, createEffectContext, toResolverState, getValidTargets } from '@riftbound/engine';
 
 /**
  * Convert a ResolverAction to a BoardAction (they're the same shape).
@@ -52,7 +52,7 @@ export interface ResolveEffectResult {
   /** If the effect triggers a RETURN_FROM_TRASH flow. */
   pendingReturnFromTrash: { playerId: string; cardFilter: string; count: number; to: string } | null;
   /** If the effect sets a board flag. */
-  pendingBoardFlag: { playerId: string; flag: string; duration: string } | null;
+  pendingBoardFlag: { playerId: string; flag: string; duration: string; amount: number } | null;
   /** If the effect grants an extra turn. */
   pendingExtraTurn: { playerId: string } | null;
   /** If the effect triggers hand disruption. */
@@ -168,6 +168,7 @@ export function resolveCardEffects(opts: ResolveEffectOptions): ResolveEffectRes
           playerId: parts[1]!,
           flag: parts[2]!,
           duration: parts[3]!,
+          amount: parts[4] ? parseInt(parts[4], 10) : 1,
         };
         allLog.push(`Board flag: ${parts[2]!.replace(/_/g, ' ').toLowerCase()}`);
       } else if (entry.startsWith('EXTRA_TURN:')) {
@@ -221,6 +222,32 @@ export function resolveCardEffects(opts: ResolveEffectOptions): ResolveEffectRes
         validTargetIds = [...result.pendingTargets.validTargetIds];
         remainingTargets = result.pendingTargets.remainingCount;
       }
+    }
+  }
+
+  // If no targets were provided and effects have targeted (non-AoE) specs,
+  // detect that we need UI target selection. This handles spells like DAMAGE,
+  // BOUNCE_HAND, STUN, etc. that use resolveTargets() with selectedTargets.
+  if (!needsTargets && (!opts.selectedTargets || opts.selectedTargets.length === 0)) {
+    for (const ability of abilities) {
+      for (const effect of ability.effects) {
+        const target = (effect as any).target;
+        if (!target || target.scope || target.targetType === 'SELF' || target.targetType === 'CONTROLLER' || target.targetType === 'OPPONENT' || target.targetType === 'PLAYER') continue;
+        if (target.count > 0) {
+          const ctx = createEffectContext(resolverState, cardDefs, sourceCardId, sourceOwnerId, {
+            battlefieldId: opts.battlefieldId ?? boardState.cards[sourceCardId]?.battlefieldId ?? null,
+            selectedTargets: [],
+          });
+          const valid = getValidTargets(target, ctx);
+          if (valid.length > 0) {
+            needsTargets = true;
+            validTargetIds = [...valid];
+            remainingTargets = target.count;
+            break;
+          }
+        }
+      }
+      if (needsTargets) break;
     }
   }
 

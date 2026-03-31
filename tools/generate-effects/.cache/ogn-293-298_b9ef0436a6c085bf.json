@@ -1,0 +1,21 @@
+[
+  {
+    "id": "hold-win-condition",
+    "trigger": {
+      "kind": "ON_HOLD_HERE"
+    },
+    "cost": null,
+    "condition": {
+      "kind": "COUNT_GTE",
+      "scope": "ALL_FRIENDLY_HERE",
+      "count": 7
+    },
+    "effects": [
+      {
+        "type": "WIN_CONDITION",
+        "description": "You win the game"
+      }
+    ],
+    "text": "When you hold here, if you have 7+ units here, you win the game."
+  }
+]

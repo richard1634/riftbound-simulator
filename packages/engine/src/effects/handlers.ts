@@ -132,7 +132,7 @@ export function resolveEffect(effect: StructuredEffect, ctx: EffectContext): Eff
     case 'MOVE_UNITS_TO_BF': return actionsResult([], [`Manual: PLAYER: Move any number of your units from base to a battlefield.`]);
     case 'WIN_CONDITION': return actionsResult([], [`Manual: PLAYER: Check if the win condition on this card is met. If so, you win the game.`]);
     case 'SAVE_ALLY': return actionsResult([], [`SAVE_ALLY:${ctx.sourceOwnerId}:${ctx.sourceCardId}:${(effect as any).sacrificeSelf ? 'SACRIFICE' : 'KEEP'}:${(effect as any).description ?? ''}`]);
-    case 'SET_BOARD_FLAG': return actionsResult([], [`SET_BOARD_FLAG:${ctx.sourceOwnerId}:${(effect as any).flag ?? 'UNKNOWN'}:${(effect as any).duration ?? 'THIS_TURN'}`]);
+    case 'SET_BOARD_FLAG': return actionsResult([], [`SET_BOARD_FLAG:${ctx.sourceOwnerId}:${(effect as any).flag ?? 'UNKNOWN'}:${(effect as any).duration ?? 'THIS_TURN'}:${(effect as any).amount ?? 1}`]);
     case 'RESTRICTION': return actionsResult([], [`Manual: PLAYER: Restriction active — ${(effect as any).restriction ?? 'see card text'}.`]);
     case 'EXTRA_HIDDEN_SLOT': return actionsResult([], [`Manual: PLAYER: You gain an additional hidden zone slot this turn.`]);
     case 'MASS_CHOOSE_AND_RECYCLE': return actionsResult([], [`Manual: PLAYER: Look at the revealed cards, choose which to keep (draw), recycle the rest to the bottom of your deck.`]);
@@ -164,6 +164,16 @@ export function resolveEffect(effect: StructuredEffect, ctx: EffectContext): Eff
     case 'OPPONENT_REVEAL_AND_BANISH': return actionsResult([], [`Manual: PLAYER: Opponent reveals cards from top of deck. Choose one to banish and play for free.`]);
     case 'REVEAL_UNTIL': return actionsResult([], [`Manual: PLAYER: Reveal cards from top of deck until you find a ${(effect as any).cardFilter ?? 'card'}. Draw it, recycle the rest.`]);
     case 'PLAY_BANISHED_UNITS': return actionsResult([], [`Manual: PLAYER: Play all units that were banished with this card back onto the field (ignoring costs). Fire their ETB effects.`]);
+
+    // ── New structured types (from parser, handled by getLegalMoves or UI) ──
+    case 'PLAY_LOCATION_OVERRIDE': return emptyResult(); // Handled by getLegalMoves.getPlayLocationOverrides()
+    case 'PLAY_RESTRICTION_OVERRIDE': return emptyResult(); // Handled by getLegalMoves
+    case 'PLAY_UNIT_TO_BATTLEFIELD': return actionsResult([], [`Manual: PLAYER: Play a unit from hand directly to a battlefield you control, reducing its cost by ${(effect as any).costReduction ?? 0}.`]);
+    case 'PLAY_AND_ATTACH_EQUIPMENT': return actionsResult([], [`Manual: PLAYER: Play an Equipment${(effect as any).maxEnergyCost != null ? ` (cost ≤ ${(effect as any).maxEnergyCost})` : ''}${(effect as any).ignoreEnergyCost ? ', ignoring its cost' : ''}, and attach it to this unit.`]);
+    case 'RECYCLE_UNIT_TO_PLAY_FROM_TRASH': return actionsResult([], [`Manual: PLAYER: Recycle a friendly unit to play a ${(effect as any).cardFilter ?? 'unit'} from your trash. Reduce its cost by the recycled unit's Might.`]);
+    case 'COPY_STATS_TO_ALLY': return actionsResult([], [`Manual: PLAYER: Give another friendly unit this unit's keywords and +Might equal to this unit's Might this turn.`]);
+    case 'EXCESS_DAMAGE_TO_TARGET': return actionsResult([], [`Manual: PLAYER: If you assigned ${(effect as any).threshold ?? 5}+ excess damage to enemies, deal that much to another enemy unit.`]);
+    case 'PLAY_FROM_DECK_TOP': return actionsResult([], [`Manual: PLAYER: ${(effect as any).description ?? 'Play a card from the revealed top cards, ignoring its cost. Recycle the rest.'}`]);
 
     default:
       return emptyResult();
@@ -210,59 +220,66 @@ function resolveBuffMight(effect: BuffMightEffect, ctx: EffectContext): EffectRe
   const targets = resolveTargets(effect.target, ctx);
   const amount = resolveAmount(effect.amount, ctx);
   const actions: ResolverAction[] = [];
+  const actionType = effect.temporary ? 'SET_MIGHT_MODIFIER' as const : 'SET_PERMANENT_MIGHT_MODIFIER' as const;
 
   for (const targetId of targets) {
     const card = ctx.boardState.cards[targetId];
     if (!card) continue;
+    const currentMod = effect.temporary ? card.mightModifier : (card.permanentMightModifier ?? 0);
     actions.push({
-      type: 'SET_MIGHT_MODIFIER', playerId: ctx.sourceOwnerId,
-      cardInstanceId: targetId, modifier: card.mightModifier + amount,
+      type: actionType, playerId: ctx.sourceOwnerId,
+      cardInstanceId: targetId, modifier: currentMod + amount,
     });
   }
 
-  return actionsResult(actions, [`+${amount} Might to ${targets.length} target(s)`]);
+  return actionsResult(actions, [`+${amount} ${effect.temporary ? 'temporary ' : ''}Might to ${targets.length} target(s)`]);
 }
 
 function resolveDebuffMight(effect: DebuffMightEffect, ctx: EffectContext): EffectResult {
   const targets = resolveTargets(effect.target, ctx);
   const amount = resolveAmount(effect.amount, ctx);
   const actions: ResolverAction[] = [];
+  const actionType = effect.temporary ? 'SET_MIGHT_MODIFIER' as const : 'SET_PERMANENT_MIGHT_MODIFIER' as const;
 
   for (const targetId of targets) {
     const card = ctx.boardState.cards[targetId];
     if (!card) continue;
     const def = ctx.cardDefs.get(card.definitionId);
+    const currentMod = effect.temporary ? card.mightModifier : (card.permanentMightModifier ?? 0);
 
-    let newModifier = card.mightModifier - amount;
+    let newModifier = currentMod - amount;
     if (effect.minimumMight != null && def) {
       const baseMight = def.might ?? 0;
-      const effectiveAfter = baseMight + newModifier + card.gearMightBonus;
+      const totalOtherMod = (effect.temporary ? (card.permanentMightModifier ?? 0) : card.mightModifier) + card.gearMightBonus;
+      const effectiveAfter = baseMight + newModifier + totalOtherMod;
       if (effectiveAfter < effect.minimumMight) {
-        newModifier = effect.minimumMight - baseMight - card.gearMightBonus;
+        newModifier = effect.minimumMight - baseMight - totalOtherMod;
       }
     }
 
     actions.push({
-      type: 'SET_MIGHT_MODIFIER', playerId: ctx.sourceOwnerId,
+      type: actionType, playerId: ctx.sourceOwnerId,
       cardInstanceId: targetId, modifier: newModifier,
     });
   }
 
-  return actionsResult(actions, [`-${amount} Might to ${targets.length} target(s)`]);
+  return actionsResult(actions, [`-${amount} ${effect.temporary ? 'temporary ' : ''}Might to ${targets.length} target(s)`]);
 }
 
 function resolveDoubleMight(effect: DoubleMightEffect, ctx: EffectContext): EffectResult {
   const targets = resolveTargets(effect.target, ctx);
   const actions: ResolverAction[] = [];
+  const actionType = effect.temporary ? 'SET_MIGHT_MODIFIER' as const : 'SET_PERMANENT_MIGHT_MODIFIER' as const;
 
   for (const targetId of targets) {
     const card = ctx.boardState.cards[targetId];
     if (!card) continue;
     const def = ctx.cardDefs.get(card.definitionId);
-    const currentMight = (def?.might ?? 0) + card.mightModifier + card.gearMightBonus;
+    const currentMight = (def?.might ?? 0) + card.mightModifier + (card.permanentMightModifier ?? 0) + card.gearMightBonus;
+    const currentMod = effect.temporary ? card.mightModifier : (card.permanentMightModifier ?? 0);
     actions.push({
-      type: 'SET_MIGHT_MODIFIER', playerId: ctx.sourceOwnerId,
-      cardInstanceId: targetId, modifier: card.mightModifier + currentMight,
+      type: actionType, playerId: ctx.sourceOwnerId,
+      cardInstanceId: targetId, modifier: currentMod + currentMight,
     });
   }
 
@@ -466,9 +483,13 @@ function resolveDiscard(effect: DiscardEffect, ctx: EffectContext): EffectResult
   };
 }
 
-function resolveCounter(_effect: CounterEffect, _ctx: EffectContext): EffectResult {
+function resolveCounter(effect: CounterEffect, _ctx: EffectContext): EffectResult {
   // Counter is handled by the chain system, not the effect resolver
-  return actionsResult([], ['Counter a spell']);
+  const parts = ['Counter a spell'];
+  if (effect.maxEnergyCost != null) parts.push(`maxEnergy:${effect.maxEnergyCost}`);
+  if (effect.maxPowerCost != null) parts.push(`maxPower:${effect.maxPowerCost}`);
+  if (effect.unlessPayAmount != null) parts.push(`unlessPay:${effect.unlessPayAmount}`);
+  return actionsResult([], [parts.join(' ')]);
 }
 
 function resolveBanish(effect: BanishEffect, ctx: EffectContext): EffectResult {
@@ -565,11 +586,12 @@ function resolveAddBuff(effect: AddBuffEffect, ctx: EffectContext): EffectResult
   for (const targetId of targets) {
     const card = ctx.boardState.cards[targetId];
     if (!card) continue;
-    // Only add buff if not already buffed
-    if (card.mightModifier <= 0) {
+    // Buffs are permanent +1 Might; only add if not already buffed
+    const permMod = card.permanentMightModifier ?? 0;
+    if (permMod <= 0) {
       actions.push({
-        type: 'SET_MIGHT_MODIFIER', playerId: ctx.sourceOwnerId,
-        cardInstanceId: targetId, modifier: card.mightModifier + 1,
+        type: 'SET_PERMANENT_MIGHT_MODIFIER', playerId: ctx.sourceOwnerId,
+        cardInstanceId: targetId, modifier: permMod + 1,
       });
     }
   }
@@ -581,11 +603,13 @@ function resolveSpendBuff(effect: SpendBuffEffect, ctx: EffectContext): EffectRe
   const actions: ResolverAction[] = [];
   for (const targetId of targets) {
     const card = ctx.boardState.cards[targetId];
-    if (!card || card.mightModifier <= 0) continue;
-    const spent = effect.count === 'ALL' ? card.mightModifier : Math.min(effect.count, card.mightModifier);
+    if (!card) continue;
+    const permMod = card.permanentMightModifier ?? 0;
+    if (permMod <= 0) continue;
+    const spent = effect.count === 'ALL' ? permMod : Math.min(effect.count, permMod);
     actions.push({
-      type: 'SET_MIGHT_MODIFIER', playerId: ctx.sourceOwnerId,
-      cardInstanceId: targetId, modifier: card.mightModifier - spent,
+      type: 'SET_PERMANENT_MIGHT_MODIFIER', playerId: ctx.sourceOwnerId,
+      cardInstanceId: targetId, modifier: permMod - spent,
     });
   }
   return actionsResult(actions, ['Spend buff']);
@@ -776,7 +800,7 @@ function resolveFight(effect: FightEffect, ctx: EffectContext): EffectResult {
     const card = ctx.boardState.cards[cardId];
     if (!card) return 0;
     const def = ctx.cardDefs.get(card.definitionId);
-    return (def?.might ?? 0) + card.mightModifier + card.gearMightBonus;
+    return (def?.might ?? 0) + card.mightModifier + (card.permanentMightModifier ?? 0) + card.gearMightBonus;
   };
 
   for (const id1 of units1) {
@@ -1100,12 +1124,12 @@ function resolveSwapMight(effect: SwapMightEffect, ctx: EffectContext): EffectRe
   const def2 = ctx.cardDefs.get(card2.definitionId);
   const baseMight1 = (def1?.might ?? 0);
   const baseMight2 = (def2?.might ?? 0);
-  const effectiveMight1 = baseMight1 + card1.mightModifier + card1.gearMightBonus;
-  const effectiveMight2 = baseMight2 + card2.mightModifier + card2.gearMightBonus;
+  const effectiveMight1 = baseMight1 + card1.mightModifier + (card1.permanentMightModifier ?? 0) + card1.gearMightBonus;
+  const effectiveMight2 = baseMight2 + card2.mightModifier + (card2.permanentMightModifier ?? 0) + card2.gearMightBonus;
 
-  // To swap effective mights: set modifier so that base + newMod + gear = other's effective
-  const newMod1 = effectiveMight2 - baseMight1 - card1.gearMightBonus;
-  const newMod2 = effectiveMight1 - baseMight2 - card2.gearMightBonus;
+  // To swap effective mights: set temporary modifier so that base + permMod + newTempMod + gear = other's effective
+  const newMod1 = effectiveMight2 - baseMight1 - (card1.permanentMightModifier ?? 0) - card1.gearMightBonus;
+  const newMod2 = effectiveMight1 - baseMight2 - (card2.permanentMightModifier ?? 0) - card2.gearMightBonus;
 
   return actionsResult([
     { type: 'SET_MIGHT_MODIFIER', playerId: ctx.sourceOwnerId, cardInstanceId: id1, modifier: newMod1 },

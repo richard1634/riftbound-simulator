@@ -1,0 +1,47 @@
+[
+  {
+    "id": "etb",
+    "trigger": {
+      "kind": "ETB"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "CREATE_UNIT_TOKEN",
+        "tokenName": "Recruit",
+        "might": 1,
+        "keywords": [],
+        "destination": "BASE",
+        "count": 1,
+        "enterReady": false
+      }
+    ],
+    "text": "When you play this, play a 1 Might Recruit unit token at your base."
+  },
+  {
+    "id": "activated",
+    "trigger": {
+      "kind": "ACTIVATED"
+    },
+    "cost": {
+      "energy": 0,
+      "power": 0,
+      "exhaust": false,
+      "additional": [
+        {
+          "kind": "KILL_FRIENDLY_UNIT"
+        }
+      ]
+    },
+    "condition": null,
+    "effects": [
+      {
+        "type": "RECYCLE_FROM_TRASH",
+        "count": 4,
+        "player": "CONTROLLER"
+      }
+    ],
+    "text": "Kill this: Recycle up to 4 cards from trashes."
+  }
+]

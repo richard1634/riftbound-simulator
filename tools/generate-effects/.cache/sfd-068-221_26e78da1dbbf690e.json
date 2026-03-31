@@ -1,0 +1,42 @@
+[
+  {
+    "id": "keywords",
+    "trigger": {
+      "kind": "ALWAYS"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "GRANT_KEYWORD",
+        "target": {
+          "targetType": "SELF",
+          "location": "ANY",
+          "count": 0,
+          "upTo": false,
+          "scope": "SELF",
+          "filters": []
+        },
+        "keyword": "ACCELERATE",
+        "value": null,
+        "temporary": false
+      }
+    ],
+    "text": "[ACCELERATE]"
+  },
+  {
+    "id": "double-equipment-bonus",
+    "trigger": {
+      "kind": "STATIC"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "MANUAL",
+        "description": "Each Equipment attached to me gives double its base Might bonus."
+      }
+    ],
+    "text": "Each Equipment attached to me gives double its base Might bonus."
+  }
+]

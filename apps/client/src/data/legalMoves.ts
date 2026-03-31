@@ -24,12 +24,12 @@ export function getLegalMoves(
   inChain: boolean = false,
   hasPriority: boolean = true,
 ): ReturnType<typeof getLegalMovesCore> {
-  const cardsPlayedThisTurn = useGameStore.getState().cardsPlayedThisTurn;
-  return getLegalMovesCore(boardState, playerId, cardDefs, inChain, hasPriority, { cardsPlayedThisTurn });
+  const { cardsPlayedThisTurn, holdingScoreThisTurn, enemyDiedThisTurn } = useGameStore.getState();
+  return getLegalMovesCore(boardState, playerId, cardDefs, inChain, hasPriority, { cardsPlayedThisTurn, holdingScoreThisTurn, enemyDiedThisTurn });
 }
 
 /**
- * Client wrapper for getCostReduction that auto-injects cardsPlayedThisTurn from Zustand store.
+ * Client wrapper for getCostReduction that auto-injects turn context from Zustand store.
  */
 export function getCostReduction(
   def: CardDefinition,
@@ -37,6 +37,6 @@ export function getCostReduction(
   playerId: string,
   cardDefs: Map<string, CardDefinition>,
 ): number {
-  const cardsPlayedThisTurn = useGameStore.getState().cardsPlayedThisTurn;
-  return getCostReductionCore(def, boardState, playerId, cardDefs, { cardsPlayedThisTurn });
+  const { cardsPlayedThisTurn, holdingScoreThisTurn, enemyDiedThisTurn } = useGameStore.getState();
+  return getCostReductionCore(def, boardState, playerId, cardDefs, { cardsPlayedThisTurn, holdingScoreThisTurn, enemyDiedThisTurn });
 }

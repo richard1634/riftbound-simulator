@@ -1,0 +1,28 @@
+[
+  {
+    "id": "trigger-alone-combat",
+    "trigger": {
+      "kind": "ON_ATTACK_OR_DEFEND"
+    },
+    "cost": null,
+    "condition": {
+      "kind": "IS_ALONE_IN_COMBAT"
+    },
+    "effects": [
+      {
+        "type": "BUFF_MIGHT",
+        "target": {
+          "targetType": "SELF",
+          "location": "ANY",
+          "count": 0,
+          "upTo": false,
+          "scope": "SELF",
+          "filters": []
+        },
+        "amount": 1,
+        "temporary": true
+      }
+    ],
+    "text": "When a friendly unit attacks or defends alone, give it +1 Might this turn."
+  }
+]

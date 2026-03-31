@@ -1,0 +1,21 @@
+[
+  {
+    "id": "etb",
+    "trigger": {
+      "kind": "ETB"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "CREATE_GEAR_TOKEN",
+        "tokenName": "Gold",
+        "mightBonus": 1,
+        "keywords": [],
+        "destination": "BASE",
+        "count": 4
+      }
+    ],
+    "text": "When you play me, play four Gold gear tokens exhausted."
+  }
+]

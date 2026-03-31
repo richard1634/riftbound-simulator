@@ -1,0 +1,26 @@
+[
+  {
+    "id": "combat-cost-modifier",
+    "trigger": {
+      "kind": "STATIC"
+    },
+    "cost": null,
+    "condition": {
+      "kind": "CUSTOM",
+      "description": "while I'm in combat"
+    },
+    "effects": [
+      {
+        "type": "COST_MODIFIER",
+        "amount": -1,
+        "appliesTo": "ALL_SPELLS",
+        "temporary": false
+      },
+      {
+        "type": "MANUAL",
+        "description": "Enemy spells cost 1 more while I'm in combat"
+      }
+    ],
+    "text": "While I'm in combat, friendly spells cost 1 less to a minimum of 0, and enemy spells cost 1 more."
+  }
+]

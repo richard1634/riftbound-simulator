@@ -1,0 +1,57 @@
+[
+  {
+    "id": "keywords",
+    "trigger": {
+      "kind": "ALWAYS"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "GRANT_KEYWORD",
+        "target": {
+          "targetType": "SELF",
+          "location": "ANY",
+          "count": 0,
+          "upTo": false,
+          "scope": "SELF",
+          "filters": []
+        },
+        "keyword": "REACTION",
+        "value": null,
+        "temporary": false
+      },
+      {
+        "type": "GRANT_KEYWORD",
+        "target": {
+          "targetType": "SELF",
+          "location": "ANY",
+          "count": 0,
+          "upTo": false,
+          "scope": "SELF",
+          "filters": []
+        },
+        "keyword": "ASSAULT",
+        "value": 2,
+        "temporary": false
+      }
+    ],
+    "text": "[REACTION] [ASSAULT 2]"
+  },
+  {
+    "id": "play-restriction-override",
+    "trigger": {
+      "kind": "STATIC"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "PLAY_RESTRICTION_OVERRIDE",
+        "restriction": "CAN_PLAY_TO_ATTACKING_BATTLEFIELD",
+        "description": "I can be played to a battlefield you're attacking."
+      }
+    ],
+    "text": "I can be played to a battlefield you're attacking."
+  }
+]

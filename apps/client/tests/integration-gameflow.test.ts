@@ -110,6 +110,7 @@ function makeCard(overrides: Partial<FreePlayCardInstance> & {
     attachedTo: null,
     attachments: [],
     mightModifier: 0,
+    permanentMightModifier: 0,
     gearMightBonus: 0,
     damage: 0,
     keywords: [],
@@ -1541,7 +1542,7 @@ describe('Sequence and Conditional Effects', () => {
 
     expect(result.actions).toHaveLength(2);
     expect(result.actions[0]).toMatchObject({ type: 'DRAW_CARD' });
-    expect(result.actions[1]).toMatchObject({ type: 'SET_MIGHT_MODIFIER' });
+    expect(result.actions[1]).toMatchObject({ type: 'SET_PERMANENT_MIGHT_MODIFIER' });
   });
 
   it('conditional effect fires then-branch when condition is met', () => {

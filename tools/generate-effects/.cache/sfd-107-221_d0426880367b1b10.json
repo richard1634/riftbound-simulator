@@ -1,0 +1,30 @@
+[
+  {
+    "id": "cast",
+    "trigger": {
+      "kind": "CAST"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "VARIABLE_DAMAGE",
+        "target": {
+          "targetType": "ENEMY_UNIT",
+          "location": "ANY",
+          "count": 1,
+          "upTo": false,
+          "scope": null,
+          "filters": []
+        },
+        "amountSource": "equipped_unit_might",
+        "description": "It deals damage equal to its Might to an enemy unit"
+      },
+      {
+        "type": "DETACH_EQUIPMENT",
+        "description": "Then detach an Equipment from it"
+      }
+    ],
+    "text": "Choose an equipped friendly unit. It deals damage equal to its Might to an enemy unit. Then detach an Equipment from it."
+  }
+]

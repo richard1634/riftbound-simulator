@@ -1,0 +1,50 @@
+[
+  {
+    "id": "keywords",
+    "trigger": {
+      "kind": "ALWAYS"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "GRANT_KEYWORD",
+        "target": {
+          "targetType": "SELF",
+          "location": "ANY",
+          "count": 0,
+          "upTo": false,
+          "scope": "SELF",
+          "filters": []
+        },
+        "keyword": "REPEAT",
+        "value": 0,
+        "temporary": false
+      }
+    ],
+    "text": "[REPEAT 0]"
+  },
+  {
+    "id": "cast",
+    "trigger": {
+      "kind": "CAST"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "MOVE_UNIT",
+        "target": {
+          "targetType": "ENEMY_UNIT",
+          "location": "ANY",
+          "count": 1,
+          "upTo": false,
+          "scope": null,
+          "filters": []
+        },
+        "description": "Move an enemy unit to a location where there's a unit with the same controller."
+      }
+    ],
+    "text": "Move an enemy unit to a location where there's a unit with the same controller."
+  }
+]

@@ -1,0 +1,33 @@
+[
+  {
+    "id": "activated",
+    "trigger": {
+      "kind": "ACTIVATED"
+    },
+    "cost": {
+      "energy": 0,
+      "power": 0,
+      "exhaust": true,
+      "additional": [
+        {
+          "kind": "RECYCLE_FROM_TRASH",
+          "cardFilter": "unit",
+          "count": 1
+        }
+      ]
+    },
+    "condition": null,
+    "effects": [
+      {
+        "type": "CREATE_UNIT_TOKEN",
+        "tokenName": "Mech",
+        "might": 3,
+        "keywords": [],
+        "destination": "BASE",
+        "count": 1,
+        "enterReady": false
+      }
+    ],
+    "text": "Recycle a unit from your trash: Play a 3 Might Mech unit token to your base."
+  }
+]

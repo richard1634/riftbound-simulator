@@ -1,0 +1,20 @@
+[
+  {
+    "id": "etb",
+    "trigger": {
+      "kind": "ETB"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "PLAY_FROM_TRASH",
+        "cardFilter": "unit with energy cost <= 5 and power cost <= 2",
+        "ignoreEnergyCost": true,
+        "maxEnergyCost": 5,
+        "description": "Play a unit costing no more than 5 energy and no more than 2 power from your trash, ignoring its cost."
+      }
+    ],
+    "text": "When you play me, you may play a unit costing no more than 5 energy and no more than 2 power from your trash, ignoring its cost."
+  }
+]

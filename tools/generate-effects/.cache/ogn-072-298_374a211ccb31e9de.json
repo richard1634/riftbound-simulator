@@ -1,0 +1,25 @@
+[
+  {
+    "id": "kill-stunned-trigger",
+    "trigger": {
+      "kind": "ON_ENEMY_DEATH"
+    },
+    "cost": {
+      "energy": 0,
+      "power": 0,
+      "exhaust": true,
+      "additional": []
+    },
+    "condition": {
+      "kind": "IS_STUNNED"
+    },
+    "effects": [
+      {
+        "type": "DRAW",
+        "count": 1,
+        "player": "CONTROLLER"
+      }
+    ],
+    "text": "When you kill a stunned enemy unit, you may exhaust this to draw 1."
+  }
+]

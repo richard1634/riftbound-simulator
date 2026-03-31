@@ -1,0 +1,66 @@
+[
+  {
+    "id": "keywords",
+    "trigger": {
+      "kind": "ALWAYS"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "GRANT_KEYWORD",
+        "target": {
+          "targetType": "SELF",
+          "location": "ANY",
+          "count": 0,
+          "upTo": false,
+          "scope": "SELF",
+          "filters": []
+        },
+        "keyword": "DEFLECT",
+        "value": null,
+        "temporary": false
+      }
+    ],
+    "text": "[DEFLECT]"
+  },
+  {
+    "id": "equipment-aura",
+    "trigger": {
+      "kind": "STATIC"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "AURA",
+        "target": {
+          "targetType": "FRIENDLY_GEAR",
+          "location": "ANY",
+          "count": 0,
+          "upTo": false,
+          "scope": null,
+          "filters": []
+        },
+        "grantedEffects": [
+          {
+            "type": "GRANT_KEYWORD",
+            "target": {
+              "targetType": "FRIENDLY_GEAR",
+              "location": "ANY",
+              "count": 0,
+              "upTo": false,
+              "scope": null,
+              "filters": []
+            },
+            "keyword": "QUICK_DRAW",
+            "value": null,
+            "temporary": false
+          }
+        ],
+        "excludeSelf": false
+      }
+    ],
+    "text": "Your Equipment everywhere have [Quick-Draw]."
+  }
+]

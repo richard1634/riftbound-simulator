@@ -1,0 +1,47 @@
+[
+  {
+    "id": "keywords",
+    "trigger": {
+      "kind": "ALWAYS"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "GRANT_KEYWORD",
+        "target": {
+          "targetType": "SELF",
+          "location": "ANY",
+          "count": 0,
+          "upTo": false,
+          "scope": "SELF",
+          "filters": []
+        },
+        "keyword": "ACCELERATE",
+        "value": null,
+        "temporary": false
+      }
+    ],
+    "text": "[ACCELERATE]"
+  },
+  {
+    "id": "cost-reduction",
+    "trigger": {
+      "kind": "STATIC"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "COST_REDUCTION",
+        "reductionSource": {
+          "kind": "MIGHTY_UNITS",
+          "description": "each of your [Mighty] units"
+        },
+        "amount": 1,
+        "description": "I cost 1 less for each of your [Mighty] units."
+      }
+    ],
+    "text": "I cost 1 less for each of your [Mighty] units."
+  }
+]

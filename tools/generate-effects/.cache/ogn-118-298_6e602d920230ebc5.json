@@ -1,0 +1,21 @@
+[
+  {
+    "id": "first-death-trigger",
+    "trigger": {
+      "kind": "FIRST_TIME_EACH_TURN",
+      "innerTrigger": {
+        "kind": "ON_FRIENDLY_DEATH"
+      }
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "DRAW",
+        "count": 1,
+        "player": "CONTROLLER"
+      }
+    ],
+    "text": "The first time a friendly unit dies each turn, draw 1."
+  }
+]

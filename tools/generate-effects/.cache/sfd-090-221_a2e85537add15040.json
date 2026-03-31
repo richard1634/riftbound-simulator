@@ -1,0 +1,54 @@
+[
+  {
+    "id": "equip",
+    "trigger": {
+      "kind": "ACTIVATED"
+    },
+    "cost": {
+      "energy": 3,
+      "power": 0,
+      "exhaust": true,
+      "additional": []
+    },
+    "condition": null,
+    "effects": [
+      {
+        "type": "ATTACH_TO_UNIT",
+        "target": {
+          "targetType": "FRIENDLY_UNIT",
+          "location": "ANY",
+          "count": 1,
+          "upTo": false,
+          "scope": null,
+          "filters": []
+        }
+      }
+    ],
+    "text": "[Equip] 3"
+  },
+  {
+    "id": "activated-play-banished",
+    "trigger": {
+      "kind": "ACTIVATED"
+    },
+    "cost": {
+      "energy": 0,
+      "power": 0,
+      "exhaust": true,
+      "additional": [
+        {
+          "kind": "BANISH_SELF"
+        }
+      ]
+    },
+    "condition": null,
+    "effects": [
+      {
+        "type": "PLAY_BANISHED_UNITS",
+        "ignoreCost": true,
+        "description": "Play all units banished with this, ignoring their costs"
+      }
+    ],
+    "text": "Banish this: Play all units banished with this, ignoring their costs."
+  }
+]

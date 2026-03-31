@@ -1,0 +1,63 @@
+[
+  {
+    "id": "keywords",
+    "trigger": {
+      "kind": "ALWAYS"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "GRANT_KEYWORD",
+        "target": {
+          "targetType": "SELF",
+          "location": "ANY",
+          "count": 0,
+          "upTo": false,
+          "scope": "SELF",
+          "filters": []
+        },
+        "keyword": "REACTION",
+        "value": null,
+        "temporary": false
+      },
+      {
+        "type": "GRANT_KEYWORD",
+        "target": {
+          "targetType": "SELF",
+          "location": "ANY",
+          "count": 0,
+          "upTo": false,
+          "scope": "SELF",
+          "filters": []
+        },
+        "keyword": "LEGION",
+        "value": null,
+        "temporary": false
+      }
+    ],
+    "text": "[REACTION] [LEGION]"
+  },
+  {
+    "id": "activated",
+    "trigger": {
+      "kind": "ACTIVATED"
+    },
+    "cost": {
+      "energy": 1,
+      "power": 0,
+      "exhaust": false,
+      "additional": []
+    },
+    "condition": {
+      "kind": "PLAYED_CARD_THIS_TURN"
+    },
+    "effects": [
+      {
+        "type": "ADD_RESOURCE",
+        "description": "[Add]"
+      }
+    ],
+    "text": "[Add] (Get the effect if you've played a card this turn.)"
+  }
+]

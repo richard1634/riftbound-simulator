@@ -1,0 +1,48 @@
+[
+  {
+    "id": "keywords",
+    "trigger": {
+      "kind": "ALWAYS"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "GRANT_KEYWORD",
+        "target": {
+          "targetType": "SELF",
+          "location": "ANY",
+          "count": 0,
+          "upTo": false,
+          "scope": "SELF",
+          "filters": []
+        },
+        "keyword": "ACCELERATE",
+        "value": null,
+        "temporary": false
+      }
+    ],
+    "text": "[ACCELERATE]"
+  },
+  {
+    "id": "deathknell",
+    "trigger": {
+      "kind": "ON_DEATH"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "CHANNEL_RUNE",
+        "count": 2,
+        "exhausted": true
+      },
+      {
+        "type": "DRAW",
+        "count": 1,
+        "player": "CONTROLLER"
+      }
+    ],
+    "text": "Channel 2 runes exhausted and draw 1."
+  }
+]

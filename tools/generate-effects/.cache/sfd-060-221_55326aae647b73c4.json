@@ -1,0 +1,46 @@
+[
+  {
+    "id": "keywords",
+    "trigger": {
+      "kind": "ALWAYS"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "GRANT_KEYWORD",
+        "target": {
+          "targetType": "SELF",
+          "location": "ANY",
+          "count": 0,
+          "upTo": false,
+          "scope": "SELF",
+          "filters": []
+        },
+        "keyword": "DEFLECT",
+        "value": null,
+        "temporary": false
+      }
+    ],
+    "text": "[DEFLECT]"
+  },
+  {
+    "id": "static-no-points",
+    "trigger": {
+      "kind": "STATIC"
+    },
+    "cost": null,
+    "condition": {
+      "kind": "CARD_IN_ZONE",
+      "zone": "BATTLEFIELD",
+      "count": 1
+    },
+    "effects": [
+      {
+        "type": "SCORING_RESTRICTION",
+        "description": "Opponents can't gain points"
+      }
+    ],
+    "text": "While I'm at a battlefield, opponents can't gain points."
+  }
+]

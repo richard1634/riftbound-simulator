@@ -1,0 +1,71 @@
+[
+  {
+    "id": "keywords",
+    "trigger": {
+      "kind": "ALWAYS"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "GRANT_KEYWORD",
+        "target": {
+          "targetType": "SELF",
+          "location": "ANY",
+          "count": 0,
+          "upTo": false,
+          "scope": "SELF",
+          "filters": []
+        },
+        "keyword": "LEGION",
+        "value": null,
+        "temporary": false
+      }
+    ],
+    "text": "[LEGION]"
+  },
+  {
+    "id": "cast",
+    "trigger": {
+      "kind": "CAST"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "CONDITIONAL",
+        "condition": {
+          "kind": "PLAYED_CARD_THIS_TURN"
+        },
+        "then": [
+          {
+            "type": "KILL",
+            "target": {
+              "targetType": "UNIT",
+              "location": "ANY",
+              "count": 1,
+              "upTo": false,
+              "scope": null,
+              "filters": []
+            }
+          }
+        ],
+        "else": [
+          {
+            "type": "MARK_FOR_DEATH",
+            "target": {
+              "targetType": "UNIT",
+              "location": "ANY",
+              "count": 1,
+              "upTo": false,
+              "scope": null,
+              "filters": []
+            },
+            "description": "Kill it the next time it takes damage this turn."
+          }
+        ]
+      }
+    ],
+    "text": "Choose a unit. Kill it the next time it takes damage this turn. [Legion] — Kill it now instead."
+  }
+]

@@ -1,0 +1,22 @@
+[
+  {
+    "id": "etb",
+    "trigger": {
+      "kind": "ETB"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "CREATE_UNIT_TOKEN",
+        "tokenName": "Sand Soldier",
+        "might": 2,
+        "keywords": [],
+        "destination": "HERE",
+        "count": 1,
+        "enterReady": false
+      }
+    ],
+    "text": "When you play me, play a 2 Might Sand Soldier unit token here."
+  }
+]

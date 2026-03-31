@@ -1,0 +1,532 @@
+[
+  {
+    "cardId": "sfd-117-221",
+    "cardName": "Ancient Henge",
+    "status": "fixed"
+  },
+  {
+    "cardId": "sfd-019-221",
+    "cardName": "Assembly Rig",
+    "status": "fixed"
+  },
+  {
+    "cardId": "ogn-277-298",
+    "cardName": "Back-Alley Bar",
+    "status": "fixed"
+  },
+  {
+    "cardId": "ogn-278-298",
+    "cardName": "Bandle Tree",
+    "status": "fixed"
+  },
+  {
+    "cardId": "sfd-250-221",
+    "cardName": "Battle Mistress",
+    "status": "fixed"
+  },
+  {
+    "cardId": "sfd-132-221",
+    "cardName": "Beast Below",
+    "status": "fixed"
+  },
+  {
+    "cardId": "sfd-080-221",
+    "cardName": "Bellows Breath",
+    "status": "fixed"
+  },
+  {
+    "cardId": "ogn-125-298",
+    "cardName": "Bilgewater Bully",
+    "status": "fixed"
+  },
+  {
+    "cardId": "sfd-121-221",
+    "cardName": "Black Market Broker",
+    "status": "fixed"
+  },
+  {
+    "cardId": "sfd-246-221",
+    "cardName": "Blade Dancer",
+    "status": "fixed"
+  },
+  {
+    "cardId": "sfd-013-221",
+    "cardName": "Blast Corps Cadet",
+    "status": "fixed"
+  },
+  {
+    "cardId": "sfd-071-221",
+    "cardName": "Breakneck Mech",
+    "status": "fixed"
+  },
+  {
+    "cardId": "ogn-026-298",
+    "cardName": "Brynhir Thundersong",
+    "status": "fixed"
+  },
+  {
+    "cardId": "sfd-004-221",
+    "cardName": "Bushwhack",
+    "status": "fixed"
+  },
+  {
+    "cardId": "sfd-249-221",
+    "cardName": "Chem-Baroness",
+    "status": "fixed"
+  },
+  {
+    "cardId": "ogn-044-298",
+    "cardName": "Clockwork Keeper",
+    "status": "fixed"
+  },
+  {
+    "cardId": "ogn-129-298",
+    "cardName": "Confront",
+    "status": "fixed"
+  },
+  {
+    "cardId": "ogn-027-298",
+    "cardName": "Darius, Trifarian",
+    "status": "fixed"
+  },
+  {
+    "cardId": "ogs-017-024",
+    "cardName": "Dark Child - Starter",
+    "status": "fixed"
+  },
+  {
+    "cardId": "ogn-160-298",
+    "cardName": "Dazzling Aurora",
+    "status": "fixed"
+  },
+  {
+    "cardId": "sfd-005-221",
+    "cardName": "Detonate",
+    "status": "fixed"
+  },
+  {
+    "cardId": "sfd-094-221",
+    "cardName": "Direwing",
+    "status": "fixed"
+  },
+  {
+    "cardId": "sfd-147-221",
+    "cardName": "Downwell",
+    "status": "fixed"
+  },
+  {
+    "cardId": "sfd-020-221",
+    "cardName": "Draven, Vanquisher",
+    "status": "fixed"
+  },
+  {
+    "cardId": "sfd-072-221",
+    "cardName": "Dropboarder",
+    "status": "fixed"
+  },
+  {
+    "cardId": "ogn-131-298",
+    "cardName": "Dune Drake",
+    "status": "fixed"
+  },
+  {
+    "cardId": "sfd-027-221",
+    "cardName": "Dunebreaker",
+    "status": "fixed"
+  },
+  {
+    "cardId": "ogn-084-298",
+    "cardName": "Eager Apprentice",
+    "status": "fixed"
+  },
+  {
+    "cardId": "ogn-167-298",
+    "cardName": "Ember Monk",
+    "status": "fixed"
+  },
+  {
+    "cardId": "sfd-197-221",
+    "cardName": "Emperor of the Sands",
+    "status": "fixed"
+  },
+  {
+    "cardId": "sfd-207-221",
+    "cardName": "Emperor's Dais",
+    "status": "fixed"
+  },
+  {
+    "cardId": "ogn-046-298",
+    "cardName": "En Garde",
+    "status": "fixed"
+  },
+  {
+    "cardId": "sfd-149-221",
+    "cardName": "Ezreal, Prodigy",
+    "status": "fixed"
+  },
+  {
+    "cardId": "ogn-220-298",
+    "cardName": "Facebreaker",
+    "status": "fixed"
+  },
+  {
+    "cardId": "sfd-101-221",
+    "cardName": "Fae Dragon",
+    "status": "fixed"
+  },
+  {
+    "cardId": "sfd-125-221",
+    "cardName": "Fae Porter",
+    "status": "fixed"
+  },
+  {
+    "cardId": "sfd-180a-221",
+    "cardName": "Fiora, Worthy",
+    "status": "fixed"
+  },
+  {
+    "cardId": "ogs-002-024",
+    "cardName": "Firestorm",
+    "status": "fixed"
+  },
+  {
+    "cardId": "ogn-006-298",
+    "cardName": "Flame Chompers",
+    "status": "fixed"
+  },
+  {
+    "cardId": "ogn-212-298",
+    "cardName": "Forge of the Future",
+    "status": "fixed"
+  },
+  {
+    "cardId": "sfd-067-221",
+    "cardName": "Frostcoat Cub",
+    "status": "fixed"
+  },
+  {
+    "cardId": "ogs-008-024",
+    "cardName": "Gentlemen's Duel",
+    "status": "fixed"
+  },
+  {
+    "cardId": "ogn-008-298",
+    "cardName": "Get Excited!",
+    "status": "fixed"
+  },
+  {
+    "cardId": "sfd-t03",
+    "cardName": "Gold",
+    "status": "fixed"
+  },
+  {
+    "cardId": "sfd-245-221",
+    "cardName": "Grandmaster at Arms",
+    "status": "fixed"
+  },
+  {
+    "cardId": "sfd-154-221",
+    "cardName": "Guards!",
+    "status": "fixed"
+  },
+  {
+    "cardId": "ogn-264-298",
+    "cardName": "Guerilla Warfare",
+    "status": "fixed"
+  },
+  {
+    "cardId": "ogn-302-star-298",
+    "cardName": "Hand of Noxus",
+    "status": "fixed"
+  },
+  {
+    "cardId": "sfd-136-221",
+    "cardName": "Hard Bargain",
+    "status": "fixed"
+  },
+  {
+    "cardId": "ogn-265-298",
+    "cardName": "Herald of the Arcane",
+    "status": "fixed"
+  },
+  {
+    "cardId": "ogn-213-298",
+    "cardName": "Hidden Blade",
+    "status": "fixed"
+  },
+  {
+    "cardId": "ogn-037-298",
+    "cardName": "Immortal Phoenix",
+    "status": "fixed"
+  },
+  {
+    "cardId": "sfd-057a-221",
+    "cardName": "Irelia, Fervent",
+    "status": "fixed"
+  },
+  {
+    "cardId": "sfd-142-221",
+    "cardName": "Jae Medarda",
+    "status": "fixed"
+  },
+  {
+    "cardId": "sfd-112-221",
+    "cardName": "Kato the Arm",
+    "status": "fixed"
+  },
+  {
+    "cardId": "sfd-150-221",
+    "cardName": "Last Rites",
+    "status": "fixed"
+  },
+  {
+    "cardId": "ogn-069-298",
+    "cardName": "Last Stand",
+    "status": "fixed"
+  },
+  {
+    "cardId": "ogn-301-298",
+    "cardName": "Loose Cannon",
+    "status": "fixed"
+  },
+  {
+    "cardId": "ogn-011-298",
+    "cardName": "Magma Wurm",
+    "status": "fixed"
+  },
+  {
+    "cardId": "ogn-113-298",
+    "cardName": "Malzahar, Fanatic",
+    "status": "fixed"
+  },
+  {
+    "cardId": "sfd-211-221",
+    "cardName": "Marai Spire",
+    "status": "fixed"
+  },
+  {
+    "cardId": "ogn-060-298",
+    "cardName": "Mask of Foresight",
+    "status": "fixed"
+  },
+  {
+    "cardId": "ogn-048-298",
+    "cardName": "Meditation",
+    "status": "fixed"
+  },
+  {
+    "cardId": "sfd-014-221",
+    "cardName": "Minotaur Reckoner",
+    "status": "fixed"
+  },
+  {
+    "cardId": "ogn-152-298",
+    "cardName": "Mistfall",
+    "status": "fixed"
+  },
+  {
+    "cardId": "ogn-303-298",
+    "cardName": "Nine-Tailed Fox",
+    "status": "fixed"
+  },
+  {
+    "cardId": "ogn-012-298",
+    "cardName": "Noxus Hopeful",
+    "status": "fixed"
+  },
+  {
+    "cardId": "ogn-018-298",
+    "cardName": "Noxus Saboteur",
+    "status": "fixed"
+  },
+  {
+    "cardId": "ogn-143-298",
+    "cardName": "Pirate's Haven",
+    "status": "fixed"
+  },
+  {
+    "cardId": "ogn-091-298",
+    "cardName": "Pit Crew",
+    "status": "fixed"
+  },
+  {
+    "cardId": "ogn-136-298",
+    "cardName": "Pit Rookie",
+    "status": "fixed"
+  },
+  {
+    "cardId": "sfd-069-221",
+    "cardName": "Plundering Poro",
+    "status": "fixed"
+  },
+  {
+    "cardId": "ogn-061-298",
+    "cardName": "Poro Herder",
+    "status": "fixed"
+  },
+  {
+    "cardId": "sfd-046-221",
+    "cardName": "Poro Snax",
+    "status": "fixed"
+  },
+  {
+    "cardId": "ogn-203-298",
+    "cardName": "Possession",
+    "status": "fixed"
+  },
+  {
+    "cardId": "sfd-075-221",
+    "cardName": "Prize of Progress",
+    "status": "fixed"
+  },
+  {
+    "cardId": "sfd-076-221",
+    "cardName": "Production Surge",
+    "status": "fixed"
+  },
+  {
+    "cardId": "ogn-286-298",
+    "cardName": "Reckoner's Arena",
+    "status": "fixed"
+  },
+  {
+    "cardId": "ogn-173-298",
+    "cardName": "Ride the Wind",
+    "status": "fixed"
+  },
+  {
+    "cardId": "sfd-206-221",
+    "cardName": "Riposte",
+    "status": "fixed"
+  },
+  {
+    "cardId": "sfd-216-221",
+    "cardName": "Rockfall Path",
+    "status": "fixed"
+  },
+  {
+    "cardId": "sfd-105-221",
+    "cardName": "Ruin Runner",
+    "status": "fixed"
+  },
+  {
+    "cardId": "sfd-217-221",
+    "cardName": "Seat of Power",
+    "status": "fixed"
+  },
+  {
+    "cardId": "ogn-270-298",
+    "cardName": "Showstopper",
+    "status": "fixed"
+  },
+  {
+    "cardId": "sfd-047-221",
+    "cardName": "Simian Ancestor",
+    "status": "fixed"
+  },
+  {
+    "cardId": "ogn-014-298",
+    "cardName": "Sky Splitter",
+    "status": "fixed"
+  },
+  {
+    "cardId": "ogn-225-298",
+    "cardName": "Solari Chief",
+    "status": "fixed"
+  },
+  {
+    "cardId": "ogn-073-298",
+    "cardName": "Sona, Harmonious",
+    "status": "fixed"
+  },
+  {
+    "cardId": "ogn-250-298",
+    "cardName": "Stormbringer",
+    "status": "fixed"
+  },
+  {
+    "cardId": "sfd-230-star-221",
+    "cardName": "Teemo, Strategist",
+    "status": "fixed"
+  },
+  {
+    "cardId": "ogn-290-298",
+    "cardName": "The Arena's Greatest",
+    "status": "fixed"
+  },
+  {
+    "cardId": "ogn-293-298",
+    "cardName": "The Grand Plaza",
+    "status": "fixed"
+  },
+  {
+    "cardId": "sfd-090-221",
+    "cardName": "The Zero Drive",
+    "status": "fixed"
+  },
+  {
+    "cardId": "ogn-022-298",
+    "cardName": "Thermo Beam",
+    "status": "fixed"
+  },
+  {
+    "cardId": "sfd-060-221",
+    "cardName": "Tianna Crownguard",
+    "status": "fixed"
+  },
+  {
+    "cardId": "sfd-220-221",
+    "cardName": "Treasure Hoard",
+    "status": "fixed"
+  },
+  {
+    "cardId": "sfd-175-221",
+    "cardName": "Undertitan",
+    "status": "fixed"
+  },
+  {
+    "cardId": "ogn-023-298",
+    "cardName": "Unlicensed Armory",
+    "status": "fixed"
+  },
+  {
+    "cardId": "ogn-228-298",
+    "cardName": "Vanguard Helm",
+    "status": "fixed"
+  },
+  {
+    "cardId": "sfd-146-221",
+    "cardName": "Vex, Cheerless",
+    "status": "fixed"
+  },
+  {
+    "cardId": "ogn-036-298",
+    "cardName": "Vi, Destructive",
+    "status": "fixed"
+  },
+  {
+    "cardId": "ogn-117-298",
+    "cardName": "Viktor, Innovator",
+    "status": "fixed"
+  },
+  {
+    "cardId": "sfd-138-221",
+    "cardName": "Windsinger",
+    "status": "fixed"
+  },
+  {
+    "cardId": "ogs-019-024",
+    "cardName": "Wuju Bladesman - Starter",
+    "status": "fixed"
+  },
+  {
+    "cardId": "sfd-176-221",
+    "cardName": "Xin Zhao, Vigilant",
+    "status": "fixed"
+  },
+  {
+    "cardId": "ogn-188-298",
+    "cardName": "Zaunite Bouncer",
+    "status": "fixed"
+  }
+]

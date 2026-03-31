@@ -1,0 +1,51 @@
+[
+  {
+    "id": "keywords",
+    "trigger": {
+      "kind": "ALWAYS"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "GRANT_KEYWORD",
+        "target": {
+          "targetType": "SELF",
+          "location": "ANY",
+          "count": 0,
+          "upTo": false,
+          "scope": "SELF",
+          "filters": []
+        },
+        "keyword": "LEGION",
+        "value": null,
+        "temporary": false
+      }
+    ],
+    "text": "[LEGION]"
+  },
+  {
+    "id": "legion-etb",
+    "trigger": {
+      "kind": "ETB"
+    },
+    "cost": null,
+    "condition": {
+      "kind": "PLAYED_CARD_THIS_TURN"
+    },
+    "effects": [
+      {
+        "type": "DISCARD",
+        "count": 2,
+        "player": "CONTROLLER",
+        "chooser": "CONTROLLER"
+      },
+      {
+        "type": "DRAW",
+        "count": 2,
+        "player": "CONTROLLER"
+      }
+    ],
+    "text": "When you play me, discard 2, then draw 2."
+  }
+]

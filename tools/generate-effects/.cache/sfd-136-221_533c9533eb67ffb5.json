@@ -1,0 +1,66 @@
+[
+  {
+    "id": "keywords",
+    "trigger": {
+      "kind": "ALWAYS"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "GRANT_KEYWORD",
+        "target": {
+          "targetType": "SELF",
+          "location": "ANY",
+          "count": 0,
+          "upTo": false,
+          "scope": "SELF",
+          "filters": []
+        },
+        "keyword": "REACTION",
+        "value": null,
+        "temporary": false
+      }
+    ],
+    "text": "[REACTION]"
+  },
+  {
+    "id": "cast",
+    "trigger": {
+      "kind": "CAST"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "REPEAT",
+        "count": {
+          "kind": "FIXED",
+          "value": 1
+        },
+        "effects": [
+          {
+            "type": "COUNTER",
+            "target": {
+              "targetType": "SPELL",
+              "location": "ANY",
+              "count": 1,
+              "upTo": false,
+              "scope": null,
+              "filters": []
+            },
+            "unlessPayAmount": 1
+          }
+        ],
+        "payToRepeat": true,
+        "repeatCost": {
+          "energy": 0,
+          "power": 0,
+          "exhaust": false,
+          "additional": []
+        }
+      }
+    ],
+    "text": "Counter a spell unless its controller pays 1. [Repeat] 0"
+  }
+]

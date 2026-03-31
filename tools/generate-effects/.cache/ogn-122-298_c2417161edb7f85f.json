@@ -1,0 +1,20 @@
+[
+  {
+    "id": "cast",
+    "trigger": {
+      "kind": "CAST"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "EXTRA_TURN",
+        "player": "CONTROLLER"
+      },
+      {
+        "type": "BANISH_SELF"
+      }
+    ],
+    "text": "Take a turn after this one. Banish this."
+  }
+]

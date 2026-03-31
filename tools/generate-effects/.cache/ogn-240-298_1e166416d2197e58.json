@@ -1,0 +1,45 @@
+[
+  {
+    "id": "keywords",
+    "trigger": {
+      "kind": "ALWAYS"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "GRANT_KEYWORD",
+        "target": {
+          "targetType": "SELF",
+          "location": "ANY",
+          "count": 0,
+          "upTo": false,
+          "scope": "SELF",
+          "filters": []
+        },
+        "keyword": "TANK",
+        "value": null,
+        "temporary": false
+      }
+    ],
+    "text": "[TANK]"
+  },
+  {
+    "id": "dynamic-might",
+    "trigger": {
+      "kind": "STATIC"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "DYNAMIC_MIGHT",
+        "source": {
+          "kind": "COUNT_BUFFED_FRIENDLY_AT_BF"
+        },
+        "description": "I get +1 Might for each buffed friendly unit at my battlefield."
+      }
+    ],
+    "text": "I get +1 Might for each buffed friendly unit at my battlefield."
+  }
+]

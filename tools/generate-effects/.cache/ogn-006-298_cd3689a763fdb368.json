@@ -1,0 +1,19 @@
+[
+  {
+    "id": "discard-trigger",
+    "trigger": {
+      "kind": "ON_DISCARD"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "PLAY_FROM_ZONE",
+        "fromZone": "GRAVEYARD",
+        "payAdditionalCost": true,
+        "description": "When you discard me, you may pay 1 to play me."
+      }
+    ],
+    "text": "When you discard me, you may pay 1 to play me."
+  }
+]

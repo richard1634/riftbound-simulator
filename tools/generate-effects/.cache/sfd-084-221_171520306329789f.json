@@ -1,0 +1,17 @@
+[
+  {
+    "id": "etb",
+    "trigger": {
+      "kind": "ETB"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "MANUAL",
+        "description": "When you play me, you may kill a friendly gear. If you do, you may play a gear with Energy cost no more than 3 from hand this turn, ignoring its Energy cost."
+      }
+    ],
+    "text": "When you play me, you may kill a friendly gear. If you do, you may play a gear with Energy cost no more than 3 from hand this turn, ignoring its Energy cost."
+  }
+]

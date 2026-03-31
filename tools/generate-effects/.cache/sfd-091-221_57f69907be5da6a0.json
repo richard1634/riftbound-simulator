@@ -1,0 +1,45 @@
+[
+  {
+    "id": "etb",
+    "trigger": {
+      "kind": "ETB"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "CHOOSE",
+        "options": [
+          {
+            "label": "Draw 1",
+            "effects": [
+              {
+                "type": "DRAW",
+                "count": 1,
+                "player": "CONTROLLER"
+              }
+            ]
+          },
+          {
+            "label": "Buff me",
+            "effects": [
+              {
+                "type": "ADD_BUFF",
+                "target": {
+                  "targetType": "SELF",
+                  "location": "ANY",
+                  "count": 0,
+                  "upTo": false,
+                  "scope": "SELF",
+                  "filters": []
+                }
+              }
+            ]
+          }
+        ],
+        "uniquePerTurn": false
+      }
+    ],
+    "text": "When you play me, you may draw 1 or buff me."
+  }
+]

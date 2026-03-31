@@ -1,0 +1,21 @@
+[
+  {
+    "id": "cost-reduction",
+    "trigger": {
+      "kind": "STATIC"
+    },
+    "cost": null,
+    "condition": {
+      "kind": "CONTROLS_BATTLEFIELD"
+    },
+    "effects": [
+      {
+        "type": "COST_MODIFIER",
+        "amount": -1,
+        "appliesTo": "ADDITIONAL_COSTS",
+        "temporary": false
+      }
+    ],
+    "text": "While you control this battlefield, friendly [Repeat] costs cost 1 less."
+  }
+]

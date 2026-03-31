@@ -1,0 +1,49 @@
+[
+  {
+    "id": "cast",
+    "trigger": {
+      "kind": "CAST"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "SEQUENCE",
+        "steps": [
+          {
+            "type": "MOVE_UNIT",
+            "target": {
+              "targetType": "ENEMY_UNIT",
+              "location": "ANY",
+              "count": 1,
+              "upTo": false,
+              "scope": null,
+              "filters": []
+            },
+            "description": "Move an enemy unit."
+          },
+          {
+            "type": "FIGHT",
+            "target1": {
+              "targetType": "ENEMY_UNIT",
+              "location": "ANY",
+              "count": 1,
+              "upTo": false,
+              "scope": null,
+              "filters": []
+            },
+            "target2": {
+              "targetType": "ENEMY_UNIT",
+              "location": "ANY",
+              "count": 1,
+              "upTo": false,
+              "scope": null,
+              "filters": []
+            }
+          }
+        ]
+      }
+    ],
+    "text": "Move an enemy unit. Then choose another enemy unit at its destination. They deal damage equal to their Mights to each other."
+  }
+]

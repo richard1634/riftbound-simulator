@@ -79,7 +79,8 @@ export interface FreePlayCardInstance {
   readonly attachments: readonly string[];   // instanceIds attached to this card
 
   // ── Combat & stats ──
-  readonly mightModifier: number;            // manual +/- buff/debuff (spells, abilities)
+  readonly mightModifier: number;            // temporary +/- buff/debuff (cleared at end of turn)
+  readonly permanentMightModifier: number;   // permanent +/- buff/debuff (persists across turns)
   readonly gearMightBonus: number;           // auto-computed sum of attached gear bonuses (DO NOT edit manually)
   readonly damage: number;                   // damage taken this combat/turn
 

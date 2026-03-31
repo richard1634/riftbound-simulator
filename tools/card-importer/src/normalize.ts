@@ -135,6 +135,12 @@ function stripHtml(html: string): string {
     .replace(/&amp;/g, '&')
     .replace(/&lt;/g, '<')
     .replace(/&gt;/g, '>')
+    // Extract numbers from :rb_energy_N: / :rb_power_N: tokens (gist format)
+    .replace(/:rb_energy_(\d+):/g, '$1')
+    .replace(/:rb_power_(\d+):/g, '$1')
+    .replace(/:rb_rune_rainbow:/g, '1')  // rainbow rune = 1 power of any domain
+    .replace(/:rb_rune_\w+:/g, '')       // domain-specific rune icons (cosmetic)
+    .replace(/:rb_exhaust:/g, '')         // exhaust icon
     .replace(/:rb_might:/g, 'Might')
     .replace(/:rb_energy:/g, 'Energy')
     .replace(/:rb_power:/g, 'Power')

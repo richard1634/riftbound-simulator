@@ -1,0 +1,36 @@
+[
+  {
+    "id": "etb-or-hold",
+    "trigger": {
+      "kind": "ON_ETB_OR_HOLD"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "LOOK_TOP",
+        "count": 4,
+        "mayRecycle": true,
+        "reorder": false
+      },
+      {
+        "type": "REVEAL",
+        "target": {
+          "targetType": "GEAR",
+          "location": "DECK",
+          "count": 1,
+          "upTo": true,
+          "scope": null,
+          "filters": []
+        },
+        "source": "TARGET"
+      },
+      {
+        "type": "DRAW",
+        "count": 1,
+        "player": "CONTROLLER"
+      }
+    ],
+    "text": "When you play me or when I hold, look at the top 4 cards of your Main Deck. You may reveal a gear from among them and draw it. Then recycle the rest."
+  }
+]

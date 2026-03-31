@@ -1,0 +1,38 @@
+[
+  {
+    "id": "vision",
+    "trigger": {
+      "kind": "ETB"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "VISION"
+      }
+    ],
+    "text": "[Vision] - Look at the top card of your Main Deck. You may recycle it."
+  },
+  {
+    "id": "recycle-trigger",
+    "trigger": {
+      "kind": "ON_RECYCLE"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "ADD_BUFF",
+        "target": {
+          "targetType": "FRIENDLY_UNIT",
+          "location": "ANY",
+          "count": 1,
+          "upTo": false,
+          "scope": null,
+          "filters": []
+        }
+      }
+    ],
+    "text": "When you recycle one or more cards to your Main Deck, buff a friendly unit."
+  }
+]

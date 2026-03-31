@@ -1,0 +1,21 @@
+[
+  {
+    "id": "on-play-from-hidden",
+    "trigger": {
+      "kind": "ON_PLAYED_FROM_HIDDEN"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "CREATE_GEAR_TOKEN",
+        "tokenName": "Gold",
+        "mightBonus": 1,
+        "keywords": [],
+        "destination": "BASE",
+        "count": 1
+      }
+    ],
+    "text": "When you play a card from face down, play a Gold gear token exhausted."
+  }
+]

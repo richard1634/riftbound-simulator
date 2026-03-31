@@ -1,0 +1,30 @@
+[
+  {
+    "id": "etb",
+    "trigger": {
+      "kind": "ETB"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "READY_OR_EXHAUST",
+        "target": {
+          "targetType": "UNIT",
+          "location": "ANY",
+          "count": 1,
+          "upTo": false,
+          "scope": null,
+          "filters": [
+            {
+              "field": "cardType",
+              "op": "EQ",
+              "value": "LEGEND"
+            }
+          ]
+        }
+      }
+    ],
+    "text": "When you play me, ready or exhaust a legend."
+  }
+]

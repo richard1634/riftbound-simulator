@@ -1,0 +1,30 @@
+[
+  {
+    "id": "action",
+    "trigger": {
+      "kind": "ACTIVATED"
+    },
+    "cost": {
+      "energy": 0,
+      "power": 0,
+      "exhaust": true,
+      "additional": []
+    },
+    "condition": null,
+    "effects": [
+      {
+        "type": "SWAP_POSITIONS",
+        "target": {
+          "targetType": "FRIENDLY_UNIT",
+          "location": "ANY",
+          "count": 1,
+          "upTo": false,
+          "scope": null,
+          "filters": []
+        },
+        "description": "Choose a unit you control. Move me to its location and it to my original location. If it's equipped, you may attach one of its Equipment to me."
+      }
+    ],
+    "text": "[Action] — Choose a unit you control. Move me to its location and it to my original location. If it's equipped, you may attach one of its Equipment to me. Use only once per turn."
+  }
+]

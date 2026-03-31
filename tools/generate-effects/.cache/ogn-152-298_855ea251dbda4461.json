@@ -1,0 +1,29 @@
+[
+  {
+    "id": "buff-trigger",
+    "trigger": {
+      "kind": "ON_FRIENDLY_DEATH"
+    },
+    "cost": {
+      "energy": 1,
+      "power": 0,
+      "exhaust": true,
+      "additional": []
+    },
+    "condition": null,
+    "effects": [
+      {
+        "type": "READY",
+        "target": {
+          "targetType": "FRIENDLY_UNIT",
+          "location": "ANY",
+          "count": 1,
+          "upTo": false,
+          "scope": null,
+          "filters": []
+        }
+      }
+    ],
+    "text": "When you buff a friendly unit, you may pay 1 and exhaust this to ready it."
+  }
+]

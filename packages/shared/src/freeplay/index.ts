@@ -72,6 +72,7 @@ export {
   getCostReduction,
   getEffectiveMight,
   getBattlefieldMight,
+  getVictoryScore,
 } from './legalMoves.js';
 export type { LegalMove, LegalMoveContext } from './legalMoves.js';
 

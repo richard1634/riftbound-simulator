@@ -1,0 +1,21 @@
+[
+  {
+    "id": "conquer",
+    "trigger": {
+      "kind": "ON_CONQUER_HERE"
+    },
+    "cost": null,
+    "condition": {
+      "kind": "HAS_KEYWORD",
+      "keyword": "MIGHTY"
+    },
+    "effects": [
+      {
+        "type": "DRAW",
+        "count": 1,
+        "player": "CONTROLLER"
+      }
+    ],
+    "text": "When you conquer here with one or more [Mighty] units, you may pay 1 to draw 1."
+  }
+]

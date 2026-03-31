@@ -1,0 +1,29 @@
+[
+  {
+    "id": "spell-trigger",
+    "trigger": {
+      "kind": "ON_PLAY_SPELL"
+    },
+    "cost": null,
+    "condition": {
+      "kind": "COMPARE",
+      "left": {
+        "kind": "COST",
+        "costType": "ENERGY"
+      },
+      "op": "GTE",
+      "right": {
+        "kind": "FIXED",
+        "value": 3
+      }
+    },
+    "effects": [
+      {
+        "type": "DRAW",
+        "count": 1,
+        "player": "CONTROLLER"
+      }
+    ],
+    "text": "When you play a spell that costs 3 or more, draw 1."
+  }
+]

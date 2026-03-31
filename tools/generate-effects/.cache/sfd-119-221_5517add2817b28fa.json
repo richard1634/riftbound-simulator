@@ -1,0 +1,33 @@
+[
+  {
+    "id": "weaponmaster",
+    "trigger": {
+      "kind": "ETB"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "MANUAL",
+        "description": "When you play me, you may [Equip] one of your Equipment to me for 1 less, even if it's already attached."
+      }
+    ],
+    "text": "[Weaponmaster] - When you play me, you may [Equip] one of your Equipment to me for 1 less, even if it's already attached."
+  },
+  {
+    "id": "attach-trigger",
+    "trigger": {
+      "kind": "ON_ATTACH_EQUIPMENT"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "OPTIONAL_PAY_TO_SCORE",
+        "amount": 1,
+        "description": "When you attach an Equipment to me, you may pay 1 to draw 1."
+      }
+    ],
+    "text": "When you attach an Equipment to me, you may pay 1 to draw 1."
+  }
+]

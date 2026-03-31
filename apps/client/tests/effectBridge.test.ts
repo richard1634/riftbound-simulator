@@ -45,6 +45,7 @@ function makeCard(overrides: Partial<FreePlayCardInstance> & {
     attachedTo: null,
     attachments: [],
     mightModifier: 0,
+    permanentMightModifier: 0,
     gearMightBonus: 0,
     damage: 0,
     keywords: [],
@@ -228,7 +229,7 @@ describe('resolveCardEffects', () => {
     expect(result2.actions).toHaveLength(0);
   });
 
-  it('BUFF_MIGHT produces SET_MIGHT_MODIFIER action', () => {
+  it('BUFF_MIGHT (permanent) produces SET_PERMANENT_MIGHT_MODIFIER action', () => {
     const ability = makeAbility({
       trigger: { kind: 'ETB' },
       effects: [{
@@ -243,7 +244,25 @@ describe('resolveCardEffects', () => {
       boardState, cardDefs, sourceCardId, sourceOwnerId: 'p1', triggerKind: 'ETB',
     });
     expect(result.actions).toHaveLength(1);
-    expect(result.actions[0]).toMatchObject({ type: 'SET_MIGHT_MODIFIER', modifier: 3 });
+    expect(result.actions[0]).toMatchObject({ type: 'SET_PERMANENT_MIGHT_MODIFIER', modifier: 3 });
+  });
+
+  it('BUFF_MIGHT (temporary) produces SET_MIGHT_MODIFIER action', () => {
+    const ability = makeAbility({
+      trigger: { kind: 'ETB' },
+      effects: [{
+        type: 'BUFF_MIGHT',
+        target: { targetType: 'SELF', location: 'ANY', count: 0, upTo: false, scope: 'SELF', filters: [] },
+        amount: 2,
+        temporary: true,
+      }],
+    });
+    const { boardState, cardDefs, sourceCardId } = makeBoardState({ sourceAbilities: [ability] });
+    const result = resolveCardEffects({
+      boardState, cardDefs, sourceCardId, sourceOwnerId: 'p1', triggerKind: 'ETB',
+    });
+    expect(result.actions).toHaveLength(1);
+    expect(result.actions[0]).toMatchObject({ type: 'SET_MIGHT_MODIFIER', modifier: 2 });
   });
 
   it('STUN produces ADD_STATUS_MARKER and TAP_CARD actions', () => {

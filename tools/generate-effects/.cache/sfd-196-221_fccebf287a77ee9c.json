@@ -1,0 +1,70 @@
+[
+  {
+    "id": "keywords",
+    "trigger": {
+      "kind": "ALWAYS"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "GRANT_KEYWORD",
+        "target": {
+          "targetType": "SELF",
+          "location": "ANY",
+          "count": 0,
+          "upTo": false,
+          "scope": "SELF",
+          "filters": []
+        },
+        "keyword": "REACTION",
+        "value": null,
+        "temporary": false
+      }
+    ],
+    "text": "[REACTION]"
+  },
+  {
+    "id": "cast",
+    "trigger": {
+      "kind": "CAST"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "SEQUENCE",
+        "steps": [
+          {
+            "type": "BUFF_MIGHT",
+            "target": {
+              "targetType": "UNIT",
+              "location": "ANY",
+              "count": 1,
+              "upTo": false,
+              "scope": null,
+              "filters": []
+            },
+            "amount": 2,
+            "temporary": true
+          },
+          {
+            "type": "DEBUFF_MIGHT",
+            "target": {
+              "targetType": "UNIT",
+              "location": "ANY",
+              "count": 1,
+              "upTo": false,
+              "scope": null,
+              "filters": []
+            },
+            "amount": 2,
+            "temporary": true,
+            "minimumMight": null
+          }
+        ]
+      }
+    ],
+    "text": "Give a unit +2 Might this turn and another unit -2 Might this turn."
+  }
+]

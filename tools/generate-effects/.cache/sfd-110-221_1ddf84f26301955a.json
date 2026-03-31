@@ -1,0 +1,27 @@
+[
+  {
+    "id": "trigger-on_attack_or_defend",
+    "trigger": {
+      "kind": "ON_ATTACK_OR_DEFEND"
+    },
+    "cost": null,
+    "condition": {
+      "kind": "IS_ALONE_IN_COMBAT"
+    },
+    "effects": [
+      {
+        "type": "DOUBLE_MIGHT",
+        "target": {
+          "targetType": "SELF",
+          "location": "ANY",
+          "count": 0,
+          "upTo": false,
+          "scope": "SELF",
+          "filters": []
+        },
+        "temporary": true
+      }
+    ],
+    "text": "When I attack or defend one on one, double my Might this combat."
+  }
+]

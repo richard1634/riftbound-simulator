@@ -1,0 +1,37 @@
+[
+  {
+    "id": "move-trigger",
+    "trigger": {
+      "kind": "ON_MOVE"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "REVEAL_TOP",
+        "count": 1
+      },
+      {
+        "type": "CONDITIONAL",
+        "condition": {
+          "kind": "CUSTOM",
+          "description": "revealed card is a gear"
+        },
+        "then": [
+          {
+            "type": "DRAW",
+            "count": 1,
+            "player": "CONTROLLER"
+          }
+        ],
+        "else": [
+          {
+            "type": "MANUAL",
+            "description": "recycle it"
+          }
+        ]
+      }
+    ],
+    "text": "When I move, reveal the top card of your Main Deck. If it's a gear, draw it. Otherwise, recycle it."
+  }
+]

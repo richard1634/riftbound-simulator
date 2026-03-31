@@ -1,0 +1,40 @@
+[
+  {
+    "id": "aura-might",
+    "trigger": {
+      "kind": "STATIC"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "AURA",
+        "target": {
+          "targetType": "UNIT",
+          "location": "HERE",
+          "count": 0,
+          "upTo": false,
+          "scope": "ALL_UNITS_HERE",
+          "filters": []
+        },
+        "grantedEffects": [
+          {
+            "type": "BUFF_MIGHT",
+            "target": {
+              "targetType": "UNIT",
+              "location": "HERE",
+              "count": 0,
+              "upTo": false,
+              "scope": "ALL_UNITS_HERE",
+              "filters": []
+            },
+            "amount": 1,
+            "temporary": false
+          }
+        ],
+        "excludeSelf": false
+      }
+    ],
+    "text": "Units here have +1 Might."
+  }
+]

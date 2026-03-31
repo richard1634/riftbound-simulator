@@ -16,6 +16,7 @@ import {
   toResolverState,
   Zone,
 } from '@riftbound/engine';
+import { applyActions } from './turn-orchestrator.js';
 
 /**
  * Fire a trigger for a specific card's abilities.
@@ -88,6 +89,8 @@ export function fireGlobalTrigger(
 ): { actions: BoardAction[]; log: string[] } {
   const allActions: BoardAction[] = [];
   const allLog: string[] = [];
+  // Use progressive state so each card's trigger sees the results of previous triggers
+  let workingState = boardState;
 
   for (const [id, card] of Object.entries(boardState.cards)) {
     if (card.zone !== Zone.FIELD && card.zone !== Zone.BASE) continue;
@@ -100,7 +103,7 @@ export function fireGlobalTrigger(
     const abilities = findAbilitiesForTrigger(def.structuredAbilities, triggerKind);
     if (abilities.length === 0) continue;
 
-    const resolverState = toResolverState(boardState);
+    const resolverState = toResolverState(workingState);
     for (const ability of abilities) {
       const ctx = createEffectContext(
         resolverState,
@@ -114,11 +117,18 @@ export function fireGlobalTrigger(
       );
 
       const result = resolveAbility(ability, ctx);
+      const batchActions: BoardAction[] = [];
       for (const action of result.actions) {
-        allActions.push(action as unknown as BoardAction);
+        const boardAction = action as unknown as BoardAction;
+        allActions.push(boardAction);
+        batchActions.push(boardAction);
       }
       if (result.log.length > 0) {
         allLog.push(...result.log);
+      }
+      // Apply actions to working state so next trigger sees updated values
+      if (batchActions.length > 0) {
+        workingState = applyActions(workingState, batchActions);
       }
     }
   }

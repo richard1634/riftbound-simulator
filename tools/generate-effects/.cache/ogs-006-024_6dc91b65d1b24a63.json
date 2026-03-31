@@ -1,0 +1,29 @@
+[
+  {
+    "id": "spell-trigger",
+    "trigger": {
+      "kind": "ON_PLAY_SPELL"
+    },
+    "cost": null,
+    "condition": {
+      "kind": "CUSTOM",
+      "description": "spell costs 4 or more energy"
+    },
+    "effects": [
+      {
+        "type": "BUFF_MIGHT",
+        "target": {
+          "targetType": "SELF",
+          "location": "ANY",
+          "count": 0,
+          "upTo": false,
+          "scope": "SELF",
+          "filters": []
+        },
+        "amount": 3,
+        "temporary": true
+      }
+    ],
+    "text": "When you play a spell that costs 4 or more, give me +3 Might this turn."
+  }
+]

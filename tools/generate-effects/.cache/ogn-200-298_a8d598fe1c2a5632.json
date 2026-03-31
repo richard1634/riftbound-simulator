@@ -1,0 +1,84 @@
+[
+  {
+    "id": "attack-reveal-choose",
+    "trigger": {
+      "kind": "ON_ATTACK"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "REVEAL_TOP",
+        "count": 1
+      },
+      {
+        "type": "RECYCLE_RUNE",
+        "count": 1
+      },
+      {
+        "type": "CHOOSE",
+        "options": [
+          {
+            "label": "Deal 2 to an enemy unit here and 1 to all other enemy units here",
+            "effects": [
+              {
+                "type": "DAMAGE",
+                "target": {
+                  "targetType": "ENEMY_UNIT",
+                  "location": "HERE",
+                  "count": 1,
+                  "upTo": false,
+                  "scope": null,
+                  "filters": []
+                },
+                "amount": 2,
+                "splitAmong": false
+              },
+              {
+                "type": "DAMAGE",
+                "target": {
+                  "targetType": "ENEMY_UNIT",
+                  "location": "HERE",
+                  "count": 0,
+                  "upTo": false,
+                  "scope": "ALL_ENEMY_HERE",
+                  "filters": []
+                },
+                "amount": 1,
+                "splitAmong": false
+              }
+            ]
+          },
+          {
+            "label": "Draw 1",
+            "effects": [
+              {
+                "type": "DRAW",
+                "count": 1,
+                "player": "CONTROLLER"
+              }
+            ]
+          },
+          {
+            "label": "Stun an enemy unit",
+            "effects": [
+              {
+                "type": "STUN",
+                "target": {
+                  "targetType": "ENEMY_UNIT",
+                  "location": "ANY",
+                  "count": 1,
+                  "upTo": false,
+                  "scope": null,
+                  "filters": []
+                }
+              }
+            ]
+          }
+        ],
+        "uniquePerTurn": false
+      }
+    ],
+    "text": "When I attack, reveal the top rune of your rune deck, then recycle it. Do one of the following based on its domain."
+  }
+]

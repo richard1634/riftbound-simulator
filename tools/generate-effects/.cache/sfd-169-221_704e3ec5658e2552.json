@@ -1,0 +1,36 @@
+[
+  {
+    "id": "friendly-death",
+    "trigger": {
+      "kind": "ON_FRIENDLY_DEATH"
+    },
+    "cost": {
+      "energy": 0,
+      "power": 0,
+      "exhaust": true,
+      "additional": []
+    },
+    "condition": null,
+    "effects": [
+      {
+        "type": "DRAW",
+        "count": 1,
+        "player": "CONTROLLER"
+      },
+      {
+        "type": "TUCK_TO_DECK",
+        "target": {
+          "targetType": "CARD",
+          "location": "HAND",
+          "count": 1,
+          "upTo": false,
+          "scope": null,
+          "filters": []
+        },
+        "position": "top_or_bottom",
+        "description": "put a card from your hand on the top or bottom of your Main Deck"
+      }
+    ],
+    "text": "When a friendly unit dies, you may exhaust me to draw 1, then put a card from your hand on the top or bottom of your Main Deck."
+  }
+]

@@ -1,0 +1,32 @@
+[
+  {
+    "id": "activated",
+    "trigger": {
+      "kind": "ACTIVATED"
+    },
+    "cost": {
+      "energy": 0,
+      "power": 0,
+      "exhaust": true,
+      "additional": []
+    },
+    "condition": null,
+    "effects": [
+      {
+        "type": "DEBUFF_MIGHT",
+        "target": {
+          "targetType": "UNIT",
+          "location": "ANY",
+          "count": 1,
+          "upTo": false,
+          "scope": null,
+          "filters": []
+        },
+        "amount": 1,
+        "temporary": true,
+        "minimumMight": 1
+      }
+    ],
+    "text": "Give a unit -1 Might this turn, to a minimum of 1 Might."
+  }
+]

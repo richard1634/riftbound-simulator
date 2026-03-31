@@ -1,0 +1,34 @@
+[
+  {
+    "id": "cast",
+    "trigger": {
+      "kind": "CAST"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "CONDITIONAL",
+        "condition": {
+          "kind": "CUSTOM",
+          "description": "can channel rune"
+        },
+        "then": [
+          {
+            "type": "CHANNEL_RUNE",
+            "count": 1,
+            "exhausted": true
+          }
+        ],
+        "else": [
+          {
+            "type": "DRAW",
+            "count": 1,
+            "player": "CONTROLLER"
+          }
+        ]
+      }
+    ],
+    "text": "Channel 1 rune exhausted. If you can't, draw 1."
+  }
+]

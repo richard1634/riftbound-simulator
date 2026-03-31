@@ -1,0 +1,17 @@
+[
+  {
+    "id": "untargetable",
+    "trigger": {
+      "kind": "STATIC"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "RESTRICTION",
+        "description": "I can't be chosen by enemy spells and abilities."
+      }
+    ],
+    "text": "I can't be chosen by enemy spells and abilities."
+  }
+]

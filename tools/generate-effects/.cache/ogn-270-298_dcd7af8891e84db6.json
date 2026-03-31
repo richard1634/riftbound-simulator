@@ -1,0 +1,37 @@
+[
+  {
+    "id": "cast",
+    "trigger": {
+      "kind": "CAST"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "ADD_BUFF",
+        "target": {
+          "targetType": "FRIENDLY_UNIT",
+          "location": "BASE",
+          "count": 1,
+          "upTo": false,
+          "scope": null,
+          "filters": []
+        }
+      },
+      {
+        "type": "MOVE",
+        "target": {
+          "targetType": "FRIENDLY_UNIT",
+          "location": "BASE",
+          "count": 1,
+          "upTo": false,
+          "scope": null,
+          "filters": []
+        },
+        "destination": "BATTLEFIELD",
+        "destinationBattlefieldId": null
+      }
+    ],
+    "text": "Buff a friendly unit in your base, then move it to a battlefield."
+  }
+]

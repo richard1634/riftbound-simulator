@@ -1,0 +1,60 @@
+[
+  {
+    "id": "keywords",
+    "trigger": {
+      "kind": "ALWAYS"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "GRANT_KEYWORD",
+        "target": {
+          "targetType": "SELF",
+          "location": "ANY",
+          "count": 0,
+          "upTo": false,
+          "scope": "SELF",
+          "filters": []
+        },
+        "keyword": "HIDDEN",
+        "value": null,
+        "temporary": false
+      }
+    ],
+    "text": "[HIDDEN]"
+  },
+  {
+    "id": "defend",
+    "trigger": {
+      "kind": "ON_DEFEND"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "REVEAL_TOP",
+        "count": 5
+      },
+      {
+        "type": "VARIABLE_DAMAGE",
+        "target": {
+          "targetType": "ENEMY_UNIT",
+          "location": "HERE",
+          "count": 1,
+          "upTo": false,
+          "scope": null,
+          "filters": []
+        },
+        "amountSource": "hidden_cards_revealed",
+        "description": "Deal 1 to that unit for each card with [Hidden] revealed this way"
+      },
+      {
+        "type": "RECYCLE_FROM_TRASH",
+        "count": 5,
+        "player": "CONTROLLER"
+      }
+    ],
+    "text": "When I defend, choose an enemy unit here and reveal the top 5 cards of your Main Deck. Deal 1 to that unit for each card with [Hidden] revealed this way, then recycle the revealed cards."
+  }
+]

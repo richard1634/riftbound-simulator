@@ -1,0 +1,40 @@
+[
+  {
+    "id": "second-card-trigger",
+    "trigger": {
+      "kind": "ON_PLAY_UNIT"
+    },
+    "cost": null,
+    "condition": {
+      "kind": "CUSTOM",
+      "description": "second card in a turn"
+    },
+    "effects": [
+      {
+        "type": "BUFF_MIGHT",
+        "target": {
+          "targetType": "SELF",
+          "location": "ANY",
+          "count": 0,
+          "upTo": false,
+          "scope": "SELF",
+          "filters": []
+        },
+        "amount": 2,
+        "temporary": true
+      },
+      {
+        "type": "READY",
+        "target": {
+          "targetType": "SELF",
+          "location": "ANY",
+          "count": 0,
+          "upTo": false,
+          "scope": "SELF",
+          "filters": []
+        }
+      }
+    ],
+    "text": "When you play your second card in a turn, give me +2 Might this turn and ready me."
+  }
+]

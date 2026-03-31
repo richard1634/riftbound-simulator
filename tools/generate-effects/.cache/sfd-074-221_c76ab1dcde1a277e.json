@@ -1,0 +1,48 @@
+[
+  {
+    "id": "etb",
+    "trigger": {
+      "kind": "ETB"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "KILL",
+        "target": {
+          "targetType": "GEAR",
+          "location": "ANY",
+          "count": 1,
+          "upTo": true,
+          "scope": null,
+          "filters": [
+            {
+              "field": "energyCost",
+              "op": "LTE",
+              "value": 3
+            }
+          ]
+        }
+      },
+      {
+        "type": "CONDITIONAL",
+        "condition": {
+          "kind": "CUSTOM",
+          "description": "If you killed a gear"
+        },
+        "then": [
+          {
+            "type": "CREATE_GEAR_TOKEN",
+            "tokenName": "Gold",
+            "mightBonus": 0,
+            "keywords": [],
+            "destination": "BASE",
+            "count": 1
+          }
+        ],
+        "else": null
+      }
+    ],
+    "text": "When you play me, you may kill a gear with Energy cost no more than 3. If you do, play a Gold gear token exhausted."
+  }
+]

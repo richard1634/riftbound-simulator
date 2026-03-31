@@ -144,7 +144,17 @@ const TOKEN_DEFINITIONS: CardDefinition[] = [
     artist: '',
     championName: null,
     isSignature: false,
-  },
+    structuredAbilities: [
+      {
+        id: 'gold-sacrifice',
+        trigger: { kind: 'ACTIVATED' },
+        cost: { type: 'SACRIFICE_SELF' },
+        condition: null,
+        effects: [{ type: 'READY_RUNE' }],
+        text: 'Kill this: Add 1 energy (any color).',
+      },
+    ],
+  } as any,
 ];
 
 /** Returns all token CardDefinitions. */

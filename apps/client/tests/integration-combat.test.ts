@@ -540,6 +540,12 @@ describe('Section 3: Combat Triggers', () => {
       ...existingDef,
       keywords: [{ keyword: 'DEATHKNELL', value: null } as any],
       text: '[Deathknell] Draw 1',
+      structuredAbilities: [makeAbility({
+        id: 'deathknell-draw-1',
+        trigger: { kind: 'ON_DEATH' },
+        effects: [{ type: 'DRAW', count: 1, player: 'CONTROLLER' }],
+        text: '[Deathknell] Draw 1',
+      })],
     });
 
     const { combatActions, postState } = applyCombatDamage(setup);
@@ -566,6 +572,12 @@ describe('Section 3: Combat Triggers', () => {
       ...existingDef,
       keywords: [{ keyword: 'DEATHKNELL', value: null } as any],
       text: '[Deathknell] Draw 2',
+      structuredAbilities: [makeAbility({
+        id: 'deathknell-draw-2',
+        trigger: { kind: 'ON_DEATH' },
+        effects: [{ type: 'DRAW', count: 2, player: 'CONTROLLER' }],
+        text: '[Deathknell] Draw 2',
+      })],
     });
 
     const { postState } = applyCombatDamage(setup);
@@ -899,6 +911,12 @@ describe('Section 3: Combat Triggers', () => {
       ...existingDef0,
       keywords: [{ keyword: 'DEATHKNELL', value: null } as any],
       text: '[Deathknell] Draw 1',
+      structuredAbilities: [makeAbility({
+        id: 'deathknell-draw-1a',
+        trigger: { kind: 'ON_DEATH' },
+        effects: [{ type: 'DRAW', count: 1, player: 'CONTROLLER' }],
+        text: '[Deathknell] Draw 1',
+      })],
     });
 
     // Add Deathknell to second defender
@@ -910,6 +928,12 @@ describe('Section 3: Combat Triggers', () => {
       ...existingDef1,
       keywords: [{ keyword: 'DEATHKNELL', value: null } as any],
       text: '[Deathknell] Draw 1',
+      structuredAbilities: [makeAbility({
+        id: 'deathknell-draw-1b',
+        trigger: { kind: 'ON_DEATH' },
+        effects: [{ type: 'DRAW', count: 1, player: 'CONTROLLER' }],
+        text: '[Deathknell] Draw 1',
+      })],
     });
 
     const { postState } = applyCombatDamage(setup);

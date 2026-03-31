@@ -1,0 +1,26 @@
+[
+  {
+    "id": "defend-trigger",
+    "trigger": {
+      "kind": "ON_DEFEND"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "MOVE",
+        "target": {
+          "targetType": "SELF",
+          "location": "ANY",
+          "count": 0,
+          "upTo": false,
+          "scope": "SELF",
+          "filters": []
+        },
+        "destination": "BATTLEFIELD",
+        "destinationBattlefieldId": null
+      }
+    ],
+    "text": "When you defend at a battlefield, you may move me there."
+  }
+]

@@ -1,0 +1,43 @@
+[
+  {
+    "id": "keywords",
+    "trigger": {
+      "kind": "ALWAYS"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "GRANT_KEYWORD",
+        "target": {
+          "targetType": "SELF",
+          "location": "ANY",
+          "count": 0,
+          "upTo": false,
+          "scope": "SELF",
+          "filters": []
+        },
+        "keyword": "DEFLECT",
+        "value": null,
+        "temporary": false
+      }
+    ],
+    "text": "[DEFLECT]"
+  },
+  {
+    "id": "play-restriction-override",
+    "trigger": {
+      "kind": "STATIC"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "PLAY_RESTRICTION_OVERRIDE",
+        "restriction": "occupied_enemy_battlefield",
+        "description": "You may play me to an occupied enemy battlefield."
+      }
+    ],
+    "text": "You may play me to an occupied enemy battlefield."
+  }
+]

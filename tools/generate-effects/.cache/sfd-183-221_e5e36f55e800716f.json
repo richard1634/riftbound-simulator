@@ -1,0 +1,17 @@
+[
+  {
+    "id": "equipment-aura",
+    "trigger": {
+      "kind": "STATIC"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "MANUAL",
+        "description": "Your Equipment each give [Assault]."
+      }
+    ],
+    "text": "Your Equipment each give [Assault]."
+  }
+]

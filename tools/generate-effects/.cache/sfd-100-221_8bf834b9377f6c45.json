@@ -1,0 +1,21 @@
+[
+  {
+    "id": "power-card-draw",
+    "trigger": {
+      "kind": "ON_PLAY_UNIT"
+    },
+    "cost": null,
+    "condition": {
+      "kind": "CUSTOM",
+      "description": "card with Power cost 1 or more"
+    },
+    "effects": [
+      {
+        "type": "DRAW",
+        "count": 1,
+        "player": "CONTROLLER"
+      }
+    ],
+    "text": "When you play a card with Power cost 1 or more, draw 1."
+  }
+]

@@ -1,0 +1,18 @@
+[
+  {
+    "id": "additional-cost",
+    "trigger": {
+      "kind": "STATIC"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "OPTIONAL_ADDITIONAL_COST",
+        "costDescription": "discard 1",
+        "description": "As you play me, you may discard 1 as an additional cost. If you do, reduce my cost by 2."
+      }
+    ],
+    "text": "As you play me, you may discard 1 as an additional cost. If you do, reduce my cost by 2."
+  }
+]

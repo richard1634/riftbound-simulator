@@ -1,0 +1,23 @@
+[
+  {
+    "id": "cost-reduction",
+    "trigger": {
+      "kind": "STATIC"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "COST_REDUCTION",
+        "reductionSource": {
+          "kind": "dragon-aura",
+          "description": "Dragons you control"
+        },
+        "amount": 1,
+        "minimumCost": 0,
+        "description": "Your Dragons' Energy costs are reduced by 1, to a minimum of 0."
+      }
+    ],
+    "text": "Your Dragons' Energy costs are reduced by 1, to a minimum of 0."
+  }
+]

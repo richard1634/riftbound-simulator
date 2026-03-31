@@ -1,0 +1,30 @@
+[
+  {
+    "id": "etb-bounce",
+    "trigger": {
+      "kind": "ETB"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "BOUNCE_HAND",
+        "target": {
+          "targetType": "UNIT",
+          "location": "BATTLEFIELD",
+          "count": 1,
+          "upTo": false,
+          "scope": null,
+          "filters": [
+            {
+              "field": "cardId",
+              "op": "NEQ",
+              "value": "self"
+            }
+          ]
+        }
+      }
+    ],
+    "text": "When you play me, return another unit at a battlefield to its owner's hand."
+  }
+]

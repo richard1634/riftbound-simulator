@@ -1,0 +1,55 @@
+[
+  {
+    "id": "aura-legend-ability",
+    "trigger": {
+      "kind": "STATIC"
+    },
+    "cost": null,
+    "condition": {
+      "kind": "CONTROLS_BATTLEFIELD"
+    },
+    "effects": [
+      {
+        "type": "AURA",
+        "target": {
+          "targetType": "FRIENDLY_UNIT",
+          "location": "ANY",
+          "count": 0,
+          "upTo": false,
+          "scope": "ALL_FRIENDLY",
+          "filters": [
+            {
+              "field": "cardType",
+              "op": "EQ",
+              "value": "LEGEND"
+            }
+          ]
+        },
+        "grantedEffects": [
+          {
+            "type": "GRANT_KEYWORD",
+            "target": {
+              "targetType": "FRIENDLY_UNIT",
+              "location": "ANY",
+              "count": 0,
+              "upTo": false,
+              "scope": "ALL_FRIENDLY",
+              "filters": [
+                {
+                  "field": "cardType",
+                  "op": "EQ",
+                  "value": "LEGEND"
+                }
+              ]
+            },
+            "keyword": "ACTIVATED_ATTACH_EQUIPMENT",
+            "value": null,
+            "temporary": false
+          }
+        ],
+        "excludeSelf": false
+      }
+    ],
+    "text": "While you control this battlefield, friendly legends have \": Attach an Equipment you control to a unit you control.\""
+  }
+]

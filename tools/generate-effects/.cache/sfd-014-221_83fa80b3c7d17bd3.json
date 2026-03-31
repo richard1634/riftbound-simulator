@@ -1,0 +1,17 @@
+[
+  {
+    "id": "movement-restriction",
+    "trigger": {
+      "kind": "STATIC"
+    },
+    "cost": null,
+    "condition": null,
+    "effects": [
+      {
+        "type": "PLAY_RESTRICTION",
+        "description": "Units can't move to base."
+      }
+    ],
+    "text": "Units can't move to base."
+  }
+]
