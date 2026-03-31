@@ -54,16 +54,20 @@ export function evaluateCondition(condition: EffectCondition, ctx: EffectContext
       return ctx.xp >= condition.threshold;
 
     case 'COUNT_GTE': {
-      const scope = condition.scope as AoeScope;
+      const scope = condition.scope;
+      // Handle special non-AoE scopes
+      if (scope === 'CARDS_PLAYED_THIS_TURN') {
+        return ctx.cardsPlayedThisTurn >= condition.count;
+      }
       const dummySpec = {
         targetType: 'UNIT' as const,
         location: 'ANY' as const,
         count: 0,
         upTo: false,
-        scope,
+        scope: scope as AoeScope,
         filters: [],
       };
-      const count = expandAoeTargets(scope, dummySpec, ctx).length;
+      const count = expandAoeTargets(scope as AoeScope, dummySpec, ctx).length;
       return count >= condition.count;
     }
 

@@ -44,8 +44,9 @@ export function resolveEffectList(
     const result = resolveEffect(effect, ctx);
     results.push(result);
 
-    // If a step needs targets or a choice, stop and return
-    if (result.pendingTargets || result.pendingChoice) {
+    // If a step needs a choice (CHOOSE), stop — can't resolve further without the choice.
+    // But for pendingTargets (DISCARD), continue — the UI defers remaining actions.
+    if (result.pendingChoice) {
       return mergeResults(...results);
     }
   }

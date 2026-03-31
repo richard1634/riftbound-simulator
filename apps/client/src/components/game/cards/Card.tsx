@@ -317,15 +317,19 @@ function handleAbilityClick(ability: CardAbility, card: any, def: CardDefinition
               }
             }
             useGameStore.setState({ sealPower: curSeal });
-            // Recycle runes for remaining
+            // Recycle runes for remaining (prefer exhausted runes first)
             if (remaining > 0) {
               const owner = bs.players.find(p => p.id === card.ownerId);
-              const matching = owner?.runePool.filter(id => {
+              const matching = (owner?.runePool.filter(id => {
                 const r = bs.cards[id];
                 if (!r) return false;
                 const rDef = st.getCardDef(r.definitionId);
                 return rDef?.domains?.some((d: string) => gearDomains.includes(d as any));
-              }) ?? [];
+              }) ?? []).sort((a, b) => {
+                const sa = bs.cards[a]?.status === 'READY' ? 1 : 0;
+                const sb = bs.cards[b]?.status === 'READY' ? 1 : 0;
+                return sa - sb; // exhausted first
+              });
               for (let i = 0; i < remaining && i < matching.length; i++) {
                 st.dispatchBoardAction({ type: 'RECYCLE_RUNE', playerId: card.ownerId, runeInstanceId: matching[i]! });
               }
@@ -422,6 +426,7 @@ export function Card({ card, small, medium, tiny, hideImage, onClick, onDoubleCl
   const { boardState: bs, cardDefs: cd } = useGameStore.getState();
   const stats = getEffectiveStats(card, baseStats, bs ?? undefined, cd);
   const isExhausted = card.status === CardStatus.EXHAUSTED;
+  const isChainTarget = useGameStore(s => s.chainTargetedCards.includes(card.instanceId));
 
   return (
     <div
@@ -430,6 +435,7 @@ export function Card({ card, small, medium, tiny, hideImage, onClick, onDoubleCl
         ...cardStyles.base,
         ...(tiny ? cardStyles.tiny : small ? cardStyles.small : medium ? cardStyles.medium : {}),
         ...(isExhausted ? cardStyles.exhausted : {}),
+        ...(isChainTarget ? { boxShadow: '0 0 8px 3px #e74c3c', border: '2px solid #e74c3c' } : {}),
         ...style,
       }}
       onClick={(e) => {

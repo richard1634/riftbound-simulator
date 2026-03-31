@@ -38,6 +38,7 @@ export interface GameStore {
   contextMenuCardId: string | null;
   onTargetSelect: ((cardId: string) => void) | null;
   chainPriorityPlayerId: string | null;
+  chainTargetedCards: string[]; // card IDs targeted by spells on the chain (for UI highlight)
   botChainPassCounter: number;
   botSpellPlayed: { cardId: string; targets: string[]; ownerId: string } | null;
   cardsPlayedThisTurn: Record<string, number>; // playerId -> count of cards played from hand this turn
@@ -129,6 +130,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
   contextMenuCardId: null,
   onTargetSelect: null,
   chainPriorityPlayerId: null,
+  chainTargetedCards: [],
   botChainPassCounter: 0,
   botSpellPlayed: null,
   cardsPlayedThisTurn: {},

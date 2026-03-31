@@ -738,8 +738,9 @@ function resolveSequence(effect: SequenceEffect, ctx: EffectContext): EffectResu
   for (const step of effect.steps) {
     const result = resolveEffect(step, ctx);
     results.push(result);
-    // If a step needs targets, stop and return the pending request
-    if (result.pendingTargets || result.pendingChoice) {
+    // If a step needs a choice, stop — can't continue without the choice.
+    // But for pendingTargets (DISCARD), continue — remaining actions are deferred by the UI.
+    if (result.pendingChoice) {
       return mergeResults(...results);
     }
   }

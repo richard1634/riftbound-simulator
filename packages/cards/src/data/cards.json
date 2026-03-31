@@ -6977,8 +6977,10 @@
         "condition": null,
         "effects": [
           {
-            "type": "MANUAL",
-            "description": "Look at the top 2 cards of your Main Deck. Draw one and recycle the other."
+            "type": "LOOK_TOP",
+            "count": 2,
+            "mayRecycle": true,
+            "reorder": false
           }
         ],
         "text": "Look at the top 2 cards of your Main Deck. Draw one and recycle the other."
@@ -10386,6 +10388,50 @@
           }
         ],
         "text": "When you play your second card in a turn, give me +2 Might this turn and ready me."
+      },
+      {
+        "id": "second-card-trigger-spell",
+        "trigger": {
+          "kind": "ON_PLAY_SPELL"
+        },
+        "cost": null,
+        "condition": {
+          "kind": "COUNT_GTE",
+          "scope": "CARDS_PLAYED_THIS_TURN",
+          "count": 2
+        },
+        "effects": [
+          {
+            "type": "SEQUENCE",
+            "steps": [
+              {
+                "type": "BUFF_MIGHT",
+                "target": {
+                  "targetType": "SELF",
+                  "location": "ANY",
+                  "count": 0,
+                  "upTo": false,
+                  "scope": "SELF",
+                  "filters": []
+                },
+                "amount": 2,
+                "temporary": true
+              },
+              {
+                "type": "READY",
+                "target": {
+                  "targetType": "SELF",
+                  "location": "ANY",
+                  "count": 0,
+                  "upTo": false,
+                  "scope": "SELF",
+                  "filters": []
+                }
+              }
+            ]
+          }
+        ],
+        "text": "When you play your second card in a turn, give me +2 Might this turn and ready me."
       }
     ]
   },
@@ -10417,6 +10463,50 @@
         "id": "second-card-trigger",
         "trigger": {
           "kind": "ON_PLAY_UNIT"
+        },
+        "cost": null,
+        "condition": {
+          "kind": "COUNT_GTE",
+          "scope": "CARDS_PLAYED_THIS_TURN",
+          "count": 2
+        },
+        "effects": [
+          {
+            "type": "SEQUENCE",
+            "steps": [
+              {
+                "type": "BUFF_MIGHT",
+                "target": {
+                  "targetType": "SELF",
+                  "location": "ANY",
+                  "count": 0,
+                  "upTo": false,
+                  "scope": "SELF",
+                  "filters": []
+                },
+                "amount": 2,
+                "temporary": true
+              },
+              {
+                "type": "READY",
+                "target": {
+                  "targetType": "SELF",
+                  "location": "ANY",
+                  "count": 0,
+                  "upTo": false,
+                  "scope": "SELF",
+                  "filters": []
+                }
+              }
+            ]
+          }
+        ],
+        "text": "When you play your second card in a turn, give me +2 Might this turn and ready me."
+      },
+      {
+        "id": "second-card-trigger-spell",
+        "trigger": {
+          "kind": "ON_PLAY_SPELL"
         },
         "cost": null,
         "condition": {
@@ -14969,20 +15059,15 @@
         "condition": null,
         "effects": [
           {
-            "type": "SEQUENCE",
-            "steps": [
-              {
-                "type": "DISCARD",
-                "count": 1,
-                "player": "CONTROLLER",
-                "chooser": "CONTROLLER"
-              },
-              {
-                "type": "DRAW",
-                "count": 2,
-                "player": "CONTROLLER"
-              }
-            ]
+            "type": "DISCARD",
+            "count": 1,
+            "player": "CONTROLLER",
+            "chooser": "CONTROLLER"
+          },
+          {
+            "type": "DRAW",
+            "count": 2,
+            "player": "CONTROLLER"
           }
         ],
         "text": "When you play me, discard 1, then draw 2."
@@ -15038,20 +15123,15 @@
         "condition": null,
         "effects": [
           {
-            "type": "SEQUENCE",
-            "steps": [
-              {
-                "type": "DISCARD",
-                "count": 1,
-                "player": "CONTROLLER",
-                "chooser": "CONTROLLER"
-              },
-              {
-                "type": "DRAW",
-                "count": 2,
-                "player": "CONTROLLER"
-              }
-            ]
+            "type": "DISCARD",
+            "count": 1,
+            "player": "CONTROLLER",
+            "chooser": "CONTROLLER"
+          },
+          {
+            "type": "DRAW",
+            "count": 2,
+            "player": "CONTROLLER"
           }
         ],
         "text": "When you play me, discard 1, then draw 2."
@@ -18637,28 +18717,23 @@
         "condition": null,
         "effects": [
           {
-            "type": "SEQUENCE",
-            "steps": [
-              {
-                "type": "DISCARD",
-                "count": 1,
-                "player": "CONTROLLER",
-                "chooser": "CONTROLLER"
-              },
-              {
-                "type": "VARIABLE_DAMAGE",
-                "target": {
-                  "targetType": "UNIT",
-                  "location": "BATTLEFIELD",
-                  "count": 1,
-                  "upTo": false,
-                  "scope": null,
-                  "filters": []
-                },
-                "amountSource": "discarded_card_energy_cost",
-                "description": "Deal its Energy cost as damage to a unit at a battlefield."
-              }
-            ]
+            "type": "DISCARD",
+            "count": 1,
+            "player": "CONTROLLER",
+            "chooser": "CONTROLLER"
+          },
+          {
+            "type": "VARIABLE_DAMAGE",
+            "target": {
+              "targetType": "UNIT",
+              "location": "BATTLEFIELD",
+              "count": 1,
+              "upTo": false,
+              "scope": null,
+              "filters": []
+            },
+            "amountSource": "discarded_card_energy_cost",
+            "description": "Deal its Energy cost as damage to a unit at a battlefield."
           }
         ],
         "text": "Discard 1. Deal its Energy cost as damage to a unit at a battlefield."
@@ -45479,8 +45554,10 @@
         "condition": null,
         "effects": [
           {
-            "type": "MANUAL",
-            "description": "Look at the top 3 cards of your Main Deck. Put 1 into your hand and recycle the rest."
+            "type": "LOOK_TOP",
+            "count": 3,
+            "mayRecycle": true,
+            "reorder": false
           }
         ],
         "text": "Look at the top 3 cards of your Main Deck. Put 1 into your hand and recycle the rest."

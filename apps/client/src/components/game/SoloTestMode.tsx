@@ -109,6 +109,8 @@ export function useSoloTestMode() {
       if (state.showdown || state.retreat) return;
       const chainPrio = useGameStore.getState().chainPriorityPlayerId;
       if (chainPrio) return; // Chain is active — wait for it to resolve
+      // Also wait if bot just played a spell (GameBoard hasn't processed it yet)
+      if (useGameStore.getState().botSpellPlayed) return;
 
       const chainCards: any[] = []; // Bot doesn't track chain cards — uses empty for normal turns
       const action = bot.chooseAction(state, chainCards);

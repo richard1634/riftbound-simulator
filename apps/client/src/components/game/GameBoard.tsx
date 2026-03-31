@@ -140,6 +140,12 @@ export function GameBoard() {
     cardId: string; target: any; powerNeeded: number; powerDomain: string; cardOwnerId: string; selectedRuneIds: string[];
   } | null>(null);
   const [targetArrow, setTargetArrow] = React.useState<{ fromId: string; toId: string } | null>(null);
+
+  // Sync chain targets to store so Card component can show highlights
+  React.useEffect(() => {
+    const allTargets = chainCards.flatMap(c => c.targets);
+    useGameStore.setState({ chainTargetedCards: allTargets });
+  }, [chainCards]);
   const [chainPriority, setChainPriorityRaw] = React.useState<number>(0);
   const [consecutivePasses, setConsecutivePasses] = React.useState(0);
 
@@ -343,13 +349,18 @@ export function GameBoard() {
       } else {
         // Discard needed — defer ALL other actions until discard completes
         const srcDef = useGameStore.getState().cardDefs.get(boardState?.cards[sourceCardId]?.definitionId ?? '');
+        const capturedActions = [...deferredActions]; // defensive copy
         setPendingDiscard({
           playerId: result.pendingDiscard.playerId,
           count: result.pendingDiscard.count,
           selected: [],
           sourceName: srcDef?.name ?? cardName(sourceCardId),
           onComplete: () => {
-            for (const action of deferredActions) dispatchBoardAction(action);
+            console.log('[DEFERRED] Dispatching', capturedActions.length, 'deferred actions after discard');
+            for (const action of capturedActions) {
+              console.log('[DEFERRED] action:', action.type, action);
+              dispatchBoardAction(action);
+            }
           },
         });
       }
@@ -877,11 +888,19 @@ export function GameBoard() {
   const botSpellPlayed = useGameStore(s => s.botSpellPlayed);
   React.useEffect(() => {
     if (!botSpellPlayed || !boardState) return;
-    // Clear the signal immediately so it doesn't re-fire
-    useGameStore.setState({ botSpellPlayed: null });
 
     const { cardId, targets, ownerId } = botSpellPlayed;
     const botCardDef = getCardDef(boardState.cards[cardId]?.definitionId ?? '');
+
+    // Give priority to the human player BEFORE clearing the signal
+    // This prevents the bot's interval from firing before chainPriorityPlayerId is set
+    const humanIdx = boardState.players.findIndex(p => p.id !== ownerId);
+    if (humanIdx !== -1) {
+      setChainPriority(humanIdx);
+    }
+
+    // Clear the signal after priority is set
+    useGameStore.setState({ botSpellPlayed: null });
 
     // Only spell cards can go on the chain — reject units/gear
     if (!botCardDef || botCardDef.cardType !== 'SPELL') return;
@@ -891,12 +910,6 @@ export function GameBoard() {
     gameLog(`🤖 ${playerName(ownerId)} plays ${cardName(cardId)}${targetNames ? ` → ${targetNames}` : ''} to chain`);
     setChainCards(prev => [...prev, { cardId, targets, pendingTargets: 0, ownerId }]);
     setConsecutivePasses(0);
-
-    // Give priority to the human player to react
-    const humanIdx = boardState.players.findIndex(p => p.id !== ownerId);
-    if (humanIdx !== -1) {
-      setChainPriority(humanIdx);
-    }
   }, [botSpellPlayed]);
 
   // React to bot passing chain priority — auto-resolve since bot declined to respond
@@ -2480,7 +2493,7 @@ export function GameBoard() {
             return r && r.status === 'READY';
           }) ?? [];
 
-          // Check for repeat cost discounts (Ezreal Prodigy, Marai Spire)
+          // Check for repeat cost discounts (Ezreal Prodigy, Marai Spire, OPTIONAL_ADDITIONAL_COST)
           let repeatDiscount = 0;
           const discountSources: string[] = [];
           if (freshState && freshOwner) {
@@ -2493,10 +2506,16 @@ export function GameBoard() {
               for (const ab of fcDef.structuredAbilities) {
                 if (ab.trigger.kind !== 'STATIC') continue;
                 for (const eff of ab.effects) {
+                  // COST_MODIFIER_AURA with REPEAT_COSTS
                   if ((eff as any).type === 'COST_MODIFIER_AURA' && (eff as any).appliesTo === 'REPEAT_COSTS') {
                     const amt = Math.abs((eff as any).amount ?? 1);
                     repeatDiscount += amt;
                     discountSources.push(`${fcDef.name} (-${amt})`);
+                  }
+                  // OPTIONAL_ADDITIONAL_COST (Ezreal Prodigy — reduces optional/repeat costs)
+                  if ((eff as any).type === 'OPTIONAL_ADDITIONAL_COST' && (eff as any).costDescription?.includes('cost')) {
+                    repeatDiscount += 1;
+                    discountSources.push(`${fcDef.name} (-1)`);
                   }
                 }
               }
@@ -2506,7 +2525,50 @@ export function GameBoard() {
           const repeatEnergyCost = Math.max(0, (spellDef.energyCost ?? 0) - repeatDiscount);
           const repeatPowerCost = Math.max(0, (spellDef.powerCost ?? 0) - repeatDiscount);
 
-          if (freshReady.length >= repeatEnergyCost) {
+          // If the spell owner is a bot, auto-decide repeat (don't show prompt to human)
+          if (isBotId(topEntry.ownerId)) {
+            if (freshReady.length >= repeatEnergyCost) {
+              // Bot auto-pays and repeats
+              const allRunes = freshOwner?.runePool ?? [];
+              const spellDomains = spellDef.domains ?? [];
+              // Pay power cost first (prefer exhausted runes)
+              let remaining = repeatPowerCost;
+              const matching = allRunes.filter(id => {
+                const r = freshState?.cards[id];
+                const rDef = r ? getCardDef(r.definitionId) : null;
+                return rDef?.domains?.some((d: string) => spellDomains.includes(d as any));
+              }).sort((a, b) => {
+                const sa = freshState?.cards[a]?.status === 'READY' ? 1 : 0;
+                const sb = freshState?.cards[b]?.status === 'READY' ? 1 : 0;
+                return sa - sb; // exhausted first
+              });
+              for (let i = 0; i < remaining && i < matching.length; i++) {
+                dispatchBoardAction({ type: 'RECYCLE_RUNE', playerId: topEntry.ownerId, runeInstanceId: matching[i]! });
+              }
+              // Pay energy cost
+              const energyOnly = Math.max(0, repeatEnergyCost - repeatPowerCost);
+              const readyAfter = (freshOwner?.runePool ?? []).filter(id => {
+                const r = useGameStore.getState().boardState?.cards[id];
+                return r && r.status === 'READY';
+              });
+              for (let i = 0; i < energyOnly && i < readyAfter.length; i++) {
+                dispatchBoardAction({ type: 'TAP_CARD', playerId: topEntry.ownerId, cardInstanceId: readyAfter[i]! });
+              }
+              // Re-resolve spell
+              const spellCardEntry = Object.entries(freshState!.cards).find(([, c]) =>
+                c.definitionId === spellDef.id && c.ownerId === topEntry.ownerId
+              );
+              if (spellCardEntry) {
+                const result = resolveCardEffects({
+                  boardState: useGameStore.getState().boardState!, cardDefs: useGameStore.getState().cardDefs,
+                  sourceCardId: spellCardEntry[0], sourceOwnerId: topEntry.ownerId,
+                  triggerKind: 'CAST', selectedTargets: topEntry.targets,
+                });
+                handleEffectResult(result, topEntry.ownerId, spellCardEntry[0], `🔁 ${spellDef.name} repeated (bot)`);
+              }
+              gameLog(`🤖 Bot repeats ${spellDef.name}`);
+            }
+          } else if (freshReady.length >= repeatEnergyCost) {
             setRepeatPrompt({
               spellDefId: spellDef.id,
               spellName: spellDef.name,
@@ -3346,8 +3408,8 @@ export function GameBoard() {
             );
           })()}
 
-          {/* Repeat prompt overlay */}
-          {repeatPrompt && (() => {
+          {/* Repeat prompt overlay — only show to the spell owner */}
+          {repeatPrompt && boardState?.players[playerIndex]?.id === repeatPrompt.ownerId && (() => {
             const rp = repeatPrompt;
             return (
               <div style={s.runeSelectOverlay}>
@@ -3374,18 +3436,24 @@ export function GameBoard() {
                         return r && r.status === 'READY';
                       });
 
-                      // Pay power cost (recycle matching domain runes)
+                      // Pay power cost (recycle matching domain runes — prefer exhausted first)
                       const repeatDef = getCardDef(rp.spellDefId);
                       const spellDomains = repeatDef?.domains ?? [];
                       let runesUsed = 0;
                       if (rp.powerCost > 0) {
-                        const matching = readyRunes.filter(id => {
+                        const allMatchingRunes = owner.runePool.filter(id => {
                           const r = currentState.cards[id];
-                          const rDef = r ? getCardDef(r.definitionId) : null;
+                          if (!r) return false;
+                          const rDef = getCardDef(r.definitionId);
                           return rDef?.domains?.some((d: string) => spellDomains.includes(d as any));
+                        }).sort((a, b) => {
+                          // Exhausted runes first (prefer recycling already-tapped runes)
+                          const sa = currentState.cards[a]?.status === 'READY' ? 1 : 0;
+                          const sb = currentState.cards[b]?.status === 'READY' ? 1 : 0;
+                          return sa - sb;
                         });
-                        for (let i = 0; i < rp.powerCost && i < matching.length; i++) {
-                          dispatchBoardAction({ type: 'RECYCLE_RUNE', playerId: rp.ownerId, runeInstanceId: matching[i]! });
+                        for (let i = 0; i < rp.powerCost && i < allMatchingRunes.length; i++) {
+                          dispatchBoardAction({ type: 'RECYCLE_RUNE', playerId: rp.ownerId, runeInstanceId: allMatchingRunes[i]! });
                           runesUsed++;
                         }
                       }

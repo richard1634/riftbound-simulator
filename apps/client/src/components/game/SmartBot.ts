@@ -572,7 +572,15 @@ export class SmartBot {
   private scoreShowdown(move: LegalMove, eval_: BoardEvaluation, boardState: BoardState): { action: BotAction; score: number } | null {
     const bfId = move.targetBattlefieldId!;
     const bfAssess = eval_.battlefields.find(b => b.bfId === bfId);
-    if (!bfAssess || !bfAssess.contested) return null;
+    if (!bfAssess) return null;
+
+    // Uncontested battlefield — free conquer, always take it
+    if (!bfAssess.contested) {
+      return {
+        action: { type: 'DECLARE_SHOWDOWN', battlefieldId: bfId },
+        score: 60, // high priority — free conquer
+      };
+    }
 
     // Don't declare when significantly outmatched (unless critical)
     if (bfAssess.mightAdvantage < 0 && eval_.urgency !== 'CRITICAL') return null;

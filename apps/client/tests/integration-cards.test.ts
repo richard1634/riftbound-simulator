@@ -709,9 +709,8 @@ describe('Section 2: Spell Cards — real card effects', () => {
     });
 
     expect(result.resolvedAbilities).toHaveLength(1);
-    // Fix pass changed LOOK_TOP to MANUAL (complex deck manipulation not automatable)
     const castAbility = result.resolvedAbilities[0];
-    expect(castAbility.effects[0]).toHaveProperty('type', 'MANUAL');
+    expect(castAbility.effects[0]).toHaveProperty('type', 'LOOK_TOP');
   });
 
   it('14. Called Shot: CAST produces LOOK_TOP (top 2)', () => {
@@ -733,9 +732,9 @@ describe('Section 2: Spell Cards — real card effects', () => {
     });
 
     expect(result.resolvedAbilities).toHaveLength(1);
-    // Third fix pass changed to MANUAL (complex deck manipulation not automatable)
     const castEffect = result.resolvedAbilities[0].effects[0] as any;
-    expect(castEffect.type).toBe('MANUAL');
+    expect(castEffect.type).toBe('LOOK_TOP');
+    expect(castEffect.count).toBe(2);
   });
 
   it('15. Back to Back: CAST buffs 2 friendly units +2 Might (requires target selection)', () => {
@@ -1691,9 +1690,8 @@ describe('Section 4: Token & Resource Cards — real card effects', () => {
     expect(def.structuredAbilities).toBeDefined();
     const castAbility = def.structuredAbilities!.find(a => a.trigger.kind === 'CAST');
     expect(castAbility).toBeDefined();
-    // Fix pass changed to MANUAL (complex deck manipulation not automatable)
     expect(castAbility!.effects).toHaveLength(1);
-    expect(castAbility!.effects[0]).toMatchObject({ type: 'MANUAL' });
+    expect(castAbility!.effects[0]).toMatchObject({ type: 'LOOK_TOP', count: 3 });
   });
 
   it('39. Called Shot: CAST ability has LOOK_TOP effect with count 2', () => {
@@ -1701,9 +1699,8 @@ describe('Section 4: Token & Resource Cards — real card effects', () => {
     expect(def.structuredAbilities).toBeDefined();
     const castAbility = def.structuredAbilities!.find(a => a.trigger.kind === 'CAST');
     expect(castAbility).toBeDefined();
-    // Third fix pass changed to MANUAL (complex deck manipulation not automatable)
     expect(castAbility!.effects).toHaveLength(1);
-    expect(castAbility!.effects[0]).toMatchObject({ type: 'MANUAL' });
+    expect(castAbility!.effects[0]).toMatchObject({ type: 'LOOK_TOP', count: 2 });
   });
 
   it('40. Scrapheap: ON_DEATH triggers draw 1 (fix pass split triggers)', () => {
